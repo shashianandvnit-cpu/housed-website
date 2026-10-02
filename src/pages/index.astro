@@ -4,13 +4,25 @@ import AppLine from '../components/AppLine.astro';
 import Icon from '../components/Icon.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import StickyHome from '../components/StickyHome.astro';
+import Steps from '../components/Steps.astro';
+import FaqRow from '../components/FaqRow.astro';
 import { places } from '../data/site.js';
+import { about } from '../data/about.js';
+import { kharadiFaqs, vimanFaqs } from '../data/faqs.js';
+const pick = (list, qs) => qs.map((q) => list.find((f) => f.q === q)).filter(Boolean);
+const faqs = [
+  ...pick(kharadiFaqs, ['What does a PG in Kharadi cost at Housed Infinity?', 'What is included in the rent?', 'What security does the property have?']),
+  ...pick(vimanFaqs, ['What does a girls PG in Viman Nagar cost at Housed Goodluck?', 'What security does the property have?']).map((f) => ({ ...f, q: 'What security does Housed Goodluck in Viman Nagar have?' })),
+  { q: 'Which Housed PG is for women only?', a: 'Housed Goodluck in Viman Nagar is 100% female only. Housed Infinity in Kharadi is unisex, for working men and women.' },
+];
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const i = places.infinity, g = places.goodluck;
 ---
 <Base
   title="Housed PG in Pune: Kharadi and Viman Nagar, from ₹10,000"
   description="Housed runs two PGs in Pune: Housed Infinity in Kharadi from ₹10,000 and Housed Goodluck, girls only, in Viman Nagar from ₹11,500."
   path="/"
+  schema={faqSchema}
 >
   <header>
     <h1>Housed PG in Pune: Kharadi and Viman Nagar</h1>
@@ -44,9 +56,22 @@ const i = places.infinity, g = places.goodluck;
       <address>{g.name}<br />{g.address}</address>
     </section>
 
+    <section aria-labelledby="about-pgs">
+      <h2 id="about-pgs">About the two PGs</h2>
+      <h3>Housed Infinity in Kharadi</h3>
+      {about.infinity.map((t) => <p>{t}</p>)}
+      <h3>Housed Goodluck in Viman Nagar</h3>
+      {about.goodluck.map((t) => <p>{t}</p>)}
+    </section>
+
+    <section aria-labelledby="steps">
+      <Steps />
+    </section>
+
     <section aria-labelledby="questions">
       <h2 id="questions">Questions</h2>
-      <p><a class="linkblock" href="/faq">Read the FAQ for both PGs</a></p>
+      {faqs.map((f) => <FaqRow q={f.q} a={f.a} />)}
+      <p><a class="linkblock" href="/faq">Read the full FAQ for both PGs</a></p>
       <AppLine />
     </section>
   </main>

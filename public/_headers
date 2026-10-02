@@ -1,0 +1,6 @@
+# Preview-only: keep pages.dev hosts out of search indexes. Host-scoped, so it never
+# applies to housed.co.in. Remove at cutover only if you want pages.dev indexable (not recommended).
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:hash.:project.pages.dev/*
+  X-Robots-Tag: noindex

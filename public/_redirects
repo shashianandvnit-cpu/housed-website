@@ -1,0 +1,51 @@
+# Real routes and assets are listed first with 200 so the catch-all at the bottom
+# never swallows them. First match wins.
+/ / 200
+/pg-in-kharadi /pg-in-kharadi 200
+/girls-pg-in-viman-nagar /girls-pg-in-viman-nagar 200
+/faq /faq 200
+/img/* /img/:splat 200
+/robots.txt /robots.txt 200
+/sitemap.xml /sitemap.xml 200
+/pg-in-kharadi/ /pg-in-kharadi 301
+/pg-in-kharadi.html /pg-in-kharadi 301
+/girls-pg-in-viman-nagar/ /girls-pg-in-viman-nagar 301
+/girls-pg-in-viman-nagar.html /girls-pg-in-viman-nagar 301
+/faq/ /faq 301
+/faq.html /faq 301
+/index.html / 301
+
+# Kharadi
+/premium-pg-kharadi /pg-in-kharadi 301
+/property-details-kharadi /pg-in-kharadi 301
+/kharadi /pg-in-kharadi 301
+/kharadi/* /pg-in-kharadi 301
+/pg/eon-it-park /pg-in-kharadi 301
+/ac_pg/kharadi /pg-in-kharadi 301
+
+# Viman Nagar
+/property-details-viman-nagar /girls-pg-in-viman-nagar 301
+/premium-pg-viman-nagar /girls-pg-in-viman-nagar 301
+/viman-nagar /girls-pg-in-viman-nagar 301
+/viman-nagar/* /girls-pg-in-viman-nagar 301
+
+# Blog placeholders
+/blog-post / 301
+/blog-post1 / 301
+/blog-post2 / 301
+/blog-post3 / 301
+/blog-post4 / 301
+/blog-post5 / 301
+
+# Other old Hostinger pages and ad display-URL paths
+/housed-rules / 301
+/pune-living-guide / 301
+/terms-and-conditions / 301
+/property-details-bliss-ful / 301
+/single-room-pg-contact-pune / 301
+/premium-pg-pune / 301
+/single/sharing_ac / 301
+/single_at/15000 / 301
+
+# Everything else
+/* / 301

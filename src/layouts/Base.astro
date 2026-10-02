@@ -1,0 +1,30 @@
+---
+import gclidRef from '../scripts/gclid-ref.js?raw';
+import '../styles/global.css';
+interface Props { title: string; description: string; path: string; noindex?: boolean; schema?: object }
+const { title, description, path, noindex = false, schema } = Astro.props;
+const canonical = new URL(path, Astro.site).toString();
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="data:," />
+    {noindex && <meta name="robots" content="noindex" />}
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/pg-in-kharadi">PG in Kharadi</a>
+      <a href="/girls-pg-in-viman-nagar">Girls PG in Viman Nagar</a>
+      <a href="/faq">FAQ</a>
+    </nav>
+    <slot />
+    <script is:inline set:html={gclidRef} />
+  </body>
+</html>

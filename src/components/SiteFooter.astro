@@ -2,35 +2,20 @@
 import { places, phone } from '../data/site.js';
 const i = places.infinity, g = places.goodluck;
 ---
-<footer>
-  <div class="foot">
-    <section aria-labelledby="f-inf">
-      <h2 id="f-inf">{i.name}</h2>
-      <address>{i.address}</address>
-      <ul class="flinks">
-        <li><a href="tel:+918000580800">{phone}</a></li>
-        <li><a href={i.wa}>WhatsApp this PG</a></li>
-        <li><a href={i.page}>PG in Kharadi</a></li>
-      </ul>
-    </section>
-    <section aria-labelledby="f-gl">
-      <h2 id="f-gl">{g.name}</h2>
-      <address>{g.address}</address>
-      <ul class="flinks">
-        <li><a href="tel:+918000580800">{phone}</a></li>
-        <li><a href={g.wa}>WhatsApp this PG</a></li>
-        <li><a href={g.page}>Girls PG in Viman Nagar</a></li>
-      </ul>
-    </section>
-    <section aria-labelledby="f-more">
-      <h2 id="f-more">More</h2>
-      <ul class="flinks">
-        <li><a href="/">Home</a></li>
-        <li><a href="/faq">FAQ</a></li>
-        <li><a href="/privacy">Privacy Policy</a></li>
-        <li><a href="https://apps.apple.com/in/app/housed/id6702028353">Housed app on the App Store</a></li>
-        <li><a href="https://play.google.com/store/apps/details?id=com.crib.housed&hl=en_IN">Housed app on Play Store</a></li>
-      </ul>
-    </section>
+<footer class="foot">
+  <div class="col3">
+    <div class="n">{i.name}</div>
+    <address>{i.address}</address>
+    <div><a href="tel:+918000580800">{phone}</a> · <a href={i.page}>PG in Kharadi</a></div>
   </div>
+  <div class="col3">
+    <div class="n">{g.name}</div>
+    <address>{g.address}</address>
+    <div><a href="tel:+918000580800">{phone}</a> · <a href={g.page}>Girls PG in Viman Nagar</a></div>
+  </div>
+  <div class="col3">
+    <div class="n">Housed app</div>
+    <div>Manage your stay on the Housed app: <a href="https://apps.apple.com/in/app/housed/id6702028353">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.crib.housed&hl=en_IN">Play Store</a></div>
+  </div>
+  <div class="more-links"><a href="/">Home</a><a href="/faq">FAQ</a><a href="/privacy">Privacy Policy</a></div>
 </footer>

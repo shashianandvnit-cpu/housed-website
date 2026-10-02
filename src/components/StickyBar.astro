@@ -1,20 +1,7 @@
 ---
-import Icon from './Icon.astro';
-import { phone } from '../data/site.js';
-const { wa } = Astro.props;
+const { wa, visit = '#visit', visitLabel = 'Book a visit' } = Astro.props;
 ---
-<div class="cta-bar cta-bar--prop">
-  <div class="inner">
-    <a class="btn" href={wa}><Icon name="chat" />WhatsApp</a>
-    <a class="btn btn--ghost" href="tel:+918000580800"><Icon name="phone" />Call {phone}</a>
-  </div>
+<div class="cta-bar">
+  <a class="btn" href={wa}>WhatsApp us</a>
+  <a class="btn btn--ghost" href={visit}>{visitLabel}</a>
 </div>
-<script is:inline>
-  (function () {
-    var t = document.getElementById('hero-cta'), b = document.querySelector('.cta-bar');
-    if (!b) return;
-    if (t && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) { b.classList.toggle('show', !e[0].isIntersecting); }).observe(t);
-    } else { b.classList.add('show'); }
-  })();
-</script>

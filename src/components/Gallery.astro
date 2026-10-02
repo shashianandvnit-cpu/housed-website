@@ -1,5 +1,5 @@
 ---
-// Mobile: native scroll-snap strip with counter and prev/next buttons. 768px and up: mosaic with "View all".
+// Mobile: native scroll-snap strip with counter. 1024px and up: one large photo, three small and a "View all" tile.
 // Any photo opens a <dialog> viewer that loads the 1600px WebP on demand.
 import { gallery } from '../data/gallery.js';
 const { property } = Astro.props;
@@ -14,7 +14,7 @@ const n = items.length;
         <img
           src={`${dir}/${im.id}-800.webp`}
           srcset={`${dir}/${im.id}-800.webp 800w, ${dir}/${im.id}-1600.webp 1600w`}
-          sizes={i === 0 ? "(min-width: 1024px) 30rem, (min-width: 768px) 55vw, 390px" : "(min-width: 768px) 14rem, 390px"}
+          sizes={i === 0 ? "(min-width: 1024px) 40vw, 100vw" : "(min-width: 1024px) 20vw, 100vw"}
           width={im.w} height={im.h} alt={im.alt}
           loading={i === 0 ? 'eager' : 'lazy'} decoding={i === 0 ? 'sync' : 'async'} fetchpriority={i === 0 ? 'high' : 'low'}
           data-full={`${dir}/${im.id}-1600.webp`}
@@ -23,8 +23,6 @@ const n = items.length;
     ))}
   </div>
   <p class="g-counter" id="g-counter" role="status" aria-live="polite">1 / {n}</p>
-  <button type="button" class="g-nav g-prev" aria-label="Previous photo">‹</button>
-  <button type="button" class="g-nav g-next" aria-label="Next photo">›</button>
   <button type="button" class="btn btn--ghost g-all" id="g-all">View all {n} photos</button>
 
   <dialog class="photo-viewer" id="photo-viewer" aria-label="Photo viewer">
@@ -47,11 +45,8 @@ const n = items.length;
     var n = items.length, counter = document.getElementById('g-counter');
     var dlg = document.getElementById('photo-viewer'), img = document.getElementById('lb-img'), cnt = document.getElementById('lb-count'), alt = document.getElementById('lb-alt');
     var cur = 0;
-    function stripIndex() { var w = items[0].getBoundingClientRect().width + 8; return Math.max(0, Math.min(n - 1, Math.round(strip.scrollLeft / w))); }
+    function stripIndex() { var w = items[0].getBoundingClientRect().width; return Math.max(0, Math.min(n - 1, Math.round(strip.scrollLeft / w))); }
     strip.addEventListener('scroll', function () { counter.textContent = (stripIndex() + 1) + ' / ' + n; }, { passive: true });
-    function step(d) { var w = items[0].getBoundingClientRect().width + 8; strip.scrollBy({ left: d * w, behavior: 'smooth' }); }
-    root.querySelector('.g-prev').addEventListener('click', function () { step(-1); });
-    root.querySelector('.g-next').addEventListener('click', function () { step(1); });
     function show(i) {
       cur = (i + n) % n; var el = items[cur].querySelector('img');
       img.src = el.getAttribute('data-full'); img.alt = el.alt; alt.textContent = el.alt; cnt.textContent = (cur + 1) + ' / ' + n;

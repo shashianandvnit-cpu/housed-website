@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import FaqRow from '../components/FaqRow.astro';
-import Icon from '../components/Icon.astro';
+import StickyHome from '../components/StickyHome.astro';
 import { topics, kharadiFaqs, vimanFaqs } from '../data/faqs.js';
 
 const groups = [
@@ -29,29 +29,30 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
   schema={faqSchema}
   breadcrumb={[['Home', '/'], ['FAQ', '/faq']]}
 >
-  <header>
+  <section class="page-h">
     <h1>Frequently asked questions</h1>
     <p>Answers on prices, food, security, commute, booking and policies for both PGs, grouped by topic under each PG. Prices are as of 2 October 2026.</p>
-    <ul class="chips">
-      {prepared.map((g) => <li><a class="linkblock" href={`#${g.id}`}>{g.name.split(',')[0]}</a></li>)}
+    <ul class="chips" style="margin-top:8px">
+      {prepared.map((g) => <li><a href={`#${g.id}`}>{g.name.split(',')[0]}</a></li>)}
     </ul>
-  </header>
+  </section>
   <main id="main" tabindex="-1">
     {prepared.map((g) => (
-      <section aria-labelledby={g.id}>
+      <section class="fgroup" aria-labelledby={g.id}>
         <h2 id={g.id}>{g.name}</h2>
         <ul class="chips">
-          {g.sections.map((s) => <li><a class="linkblock" href={`#${g.id}-${s.key}`}>{s.label}</a></li>)}
+          {g.sections.map((s) => <li><a href={`#${g.id}-${s.key}`}>{s.label}</a></li>)}
         </ul>
-        <p class="cta-row"><a class="btn btn--ghost" href={g.page}>Full details and prices</a> <a class="btn" href={g.wa}><Icon name="chat" />{g.cta}</a></p>
+        <p class="cta-row"><a class="btn btn--ghost" href={g.page}>Full details and prices</a> <a class="btn" href={g.wa}>{g.cta}</a></p>
         {g.sections.map((s) => (
           <>
             <h3 id={`${g.id}-${s.key}`}>{s.label}</h3>
-            {s.items.map((f) => <FaqRow q={f.q} a={f.a} open={f.open} level={4} />)}
+            <div class="faq-list">{s.items.map((f) => <FaqRow q={f.q} a={f.a} open={f.open} level={4} />)}</div>
           </>
         ))}
       </section>
     ))}
   </main>
   <SiteFooter />
+  <StickyHome />
 </Base>

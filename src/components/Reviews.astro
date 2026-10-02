@@ -5,17 +5,16 @@ const { property } = Astro.props;
 const list = reviews[property] ?? [];
 const p = places[property];
 ---
-<section aria-labelledby="rating">
-  <h2 id="rating">What residents say</h2>
-  <p>Rated {p.rating} on Google from {p.reviewCount} reviews (as of {ratingAsOf}).</p>
+<section class="sec sec--reviews" aria-labelledby="rating">
+  <h2 id="rating">Residents say</h2>
   <div class="reviews">
     {list.map((r) => (
       <figure class="review">
-        <blockquote><p>“{r.quote}”</p></blockquote>
-        <figcaption>{r.name}, {r.date}</figcaption>
+        <blockquote>“{r.quote}”</blockquote>
+        <figcaption>{r.name} · Google review, {r.date}</figcaption>
       </figure>
     ))}
   </div>
-  {list.length > 0 && <p class="note">Quotes and dates as shown on Google on {capturedOn}.</p>}
-  <p><a class="linkblock" href={profiles[property]}>Read all {p.reviewCount} reviews on Google</a></p>
+  <p class="note">Rated {p.rating} on Google from {p.reviewCount} reviews as of {ratingAsOf}. Quotes and dates as shown on Google on {capturedOn}.</p>
+  <a class="linkblock" href={profiles[property]}>All {p.reviewCount} reviews on Google</a>
 </section>

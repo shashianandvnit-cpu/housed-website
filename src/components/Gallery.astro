@@ -1,6 +1,6 @@
 ---
 // Mobile: native scroll-snap strip with counter and prev/next buttons. 768px and up: mosaic with "View all".
-// Any photo opens a <dialog> lightbox that loads the 1600px WebP on demand.
+// Any photo opens a <dialog> viewer that loads the 1600px WebP on demand.
 import { gallery } from '../data/gallery.js';
 const { property } = Astro.props;
 const dir = `/img/g/${property}`;
@@ -27,7 +27,7 @@ const n = items.length;
   <button type="button" class="g-nav g-next" aria-label="Next photo">›</button>
   <button type="button" class="btn btn--ghost g-all" id="g-all">View all {n} photos</button>
 
-  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <dialog class="photo-viewer" id="photo-viewer" aria-label="Photo viewer">
     <div class="lb-bar">
       <p class="lb-count" id="lb-count" role="status" aria-live="polite"></p>
       <button type="button" class="lb-btn" id="lb-close" aria-label="Close">×</button>
@@ -45,7 +45,7 @@ const n = items.length;
     var root = document.querySelector('.gallery'); if (!root) return;
     var strip = document.getElementById('g-strip'), items = [].slice.call(strip.querySelectorAll('.g-item'));
     var n = items.length, counter = document.getElementById('g-counter');
-    var dlg = document.getElementById('lightbox'), img = document.getElementById('lb-img'), cnt = document.getElementById('lb-count'), alt = document.getElementById('lb-alt');
+    var dlg = document.getElementById('photo-viewer'), img = document.getElementById('lb-img'), cnt = document.getElementById('lb-count'), alt = document.getElementById('lb-alt');
     var cur = 0;
     function stripIndex() { var w = items[0].getBoundingClientRect().width + 8; return Math.max(0, Math.min(n - 1, Math.round(strip.scrollLeft / w))); }
     strip.addEventListener('scroll', function () { counter.textContent = (stripIndex() + 1) + ' / ' + n; }, { passive: true });

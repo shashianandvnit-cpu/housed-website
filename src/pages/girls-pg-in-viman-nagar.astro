@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import CallbackForm from '../components/CallbackForm.astro';
+import AppLine from '../components/AppLine.astro';
 import { vimanFaqs } from '../data/faqs.js';
 
 const WA = 'https://wa.me/918000580800?text=Hi%20Housed%20Goodluck';
@@ -39,7 +40,7 @@ const faqs = vimanFaqs.filter((f) => !f.x);
 ---
 <Base
   title="Girls PG in Viman Nagar near Symbiosis, from ₹11,500 | Housed Goodluck"
-  description="Female-only girls PG in Viman Nagar, Pune near Symbiosis. Triple sharing ₹11,500 all-inclusive, home-cooked vegetarian meals, 3-layer security."
+  description="Female-only girls PG in Viman Nagar, Pune near Symbiosis. Triple sharing ₹11,500 all-inclusive except electricity, vegetarian meals, 3-layer security."
   path="/girls-pg-in-viman-nagar"
   schema={schema}
 >
@@ -50,6 +51,7 @@ const faqs = vimanFaqs.filter((f) => !f.x);
       <li>Home-cooked vegetarian meals included</li>
       <li>3-layer security: boom barrier, biometric, guard</li>
     </ul>
+    <AppLine />
     <p><a class="btn" href={WA}>WhatsApp for availability</a></p>
   </header>
 
@@ -57,12 +59,12 @@ const faqs = vimanFaqs.filter((f) => !f.x);
     <section aria-labelledby="prices">
       <h2 id="prices">Prices (as of 2 October 2026)</h2>
       <table>
-        <caption>Room prices; meals, WiFi and housekeeping included</caption>
+        <caption>Room prices; meals, WiFi and housekeeping included; electricity on actuals for every room type</caption>
         <thead><tr><th scope="col">Room</th><th scope="col">Price</th><th scope="col">Included</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Triple sharing</th><td>₹11,500 all-inclusive</td><td>Meals, AC, WiFi, housekeeping</td></tr>
-          <tr><th scope="row">Double sharing</th><td>From ₹15,000</td><td>Meals, WiFi, housekeeping</td></tr>
-          <tr><th scope="row">Single</th><td>From ₹22,000</td><td>Meals, WiFi, housekeeping</td></tr>
+          <tr><th scope="row">Triple sharing</th><td>₹11,500 all-inclusive except electricity (on actuals)</td><td>Meals, AC, WiFi, housekeeping</td></tr>
+          <tr><th scope="row">Double sharing</th><td>Prices start from ₹15,000</td><td>Meals, WiFi, housekeeping; AC in select rooms</td></tr>
+          <tr><th scope="row">Single</th><td>Prices start from ₹22,000</td><td>Meals, WiFi, housekeeping; AC in select rooms</td></tr>
         </tbody>
       </table>
     </section>
@@ -71,15 +73,15 @@ const faqs = vimanFaqs.filter((f) => !f.x);
       <h2 id="inclusions">What is included</h2>
       <ul>
         <li>Meals: home-cooked vegetarian, daily</li>
-        <li>WiFi</li>
+        <li>WiFi: 100 Mbps</li>
         <li>Housekeeping</li>
-        <li>AC (confirmed for Triple sharing)</li>
+        <li>AC: included in Triple sharing; in select rooms for Double and Single</li>
       </ul>
     </section>
 
     <section aria-labelledby="security">
       <h2 id="security">Security</h2>
-      <p>3-layer security: boom barrier, biometric access and a guard on duty. Strictly female only, with no males on premises.</p>
+      <p>3-layer security: boom barrier, biometric access and a guard on duty. Residents are 100% female only.</p>
     </section>
 
     <section aria-labelledby="terms">
@@ -89,8 +91,8 @@ const faqs = vimanFaqs.filter((f) => !f.x);
         <tbody>
           <tr><th scope="row">Deposit</th><td>1 month</td></tr>
           <tr><th scope="row">Lock-in</th><td>6 months</td></tr>
-          <tr><th scope="row">Notice period</th><td><span class="confirm">CONFIRM</span></td></tr>
-          <tr><th scope="row">Electricity</th><td>On actuals <span class="confirm">CONFIRM</span> (whether the Triple sharing all-inclusive price covers it)</td></tr>
+          <tr><th scope="row">Notice period</th><td>1 month</td></tr>
+          <tr><th scope="row">Electricity</th><td>On actuals, for every room type</td></tr>
         </tbody>
       </table>
     </section>
@@ -98,8 +100,8 @@ const faqs = vimanFaqs.filter((f) => !f.x);
     <section aria-labelledby="distances">
       <h2 id="distances">Distances</h2>
       <table>
-        <caption>Time from the PG (walk or drive: <span class="confirm">CONFIRM</span>)</caption>
-        <thead><tr><th scope="col">Place</th><th scope="col">Time</th></tr></thead>
+        <caption>Drive time from the PG</caption>
+        <thead><tr><th scope="col">Place</th><th scope="col">Drive time</th></tr></thead>
         <tbody>
           {distances.map(([n, t]) => <tr><th scope="row">{n}</th><td>{t}</td></tr>)}
         </tbody>
@@ -122,15 +124,14 @@ const faqs = vimanFaqs.filter((f) => !f.x);
       <ul>
         <li>Residents: female only, no males, no co-ed</li>
         <li>Food: home-cooked vegetarian, included daily</li>
-        <li>Deposit: 1 month. Lock-in: 6 months.</li>
-        <li>Electricity: on actuals <span class="confirm">CONFIRM</span></li>
-        <li>Notice period: <span class="confirm">CONFIRM</span></li>
-        <li>Visitors (beyond no males on premises): <span class="confirm">CONFIRM</span></li>
-        <li>Laundry: <span class="confirm">CONFIRM</span></li>
-        <li>Parking: <span class="confirm">CONFIRM</span></li>
-        <li>Meal timings: <span class="confirm">CONFIRM</span></li>
-        <li>WiFi speed: <span class="confirm">CONFIRM</span></li>
-        <li>Power backup: <span class="confirm">CONFIRM</span></li>
+        <li>Meal timings: 7:30 to 9:00 am and 7:30 to 9:30 pm</li>
+        <li>Deposit: 1 month. Lock-in: 6 months. Notice period: 1 month.</li>
+        <li>Electricity: on actuals for every room type</li>
+        <li>Visitors: allowed in common areas only</li>
+        <li>Laundry: not included; self-service machines available</li>
+        <li>Parking: legal two-wheeler parking inside the society</li>
+        <li>WiFi: 100 Mbps</li>
+        <li>Power backup: in common areas</li>
       </ul>
     </section>
 

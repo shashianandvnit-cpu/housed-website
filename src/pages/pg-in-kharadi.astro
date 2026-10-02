@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import CallbackForm from '../components/CallbackForm.astro';
+import AppLine from '../components/AppLine.astro';
 import { kharadiFaqs } from '../data/faqs.js';
 
 const WA = 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity';
@@ -54,6 +55,7 @@ const faqs = kharadiFaqs.filter((f) => !f.x);
       <li>100% power backup</li>
       <li>Pure veg home-cooked meals</li>
     </ul>
+    <AppLine />
     <p><a class="btn" href={WA}>WhatsApp for availability</a></p>
     <img src="/img/room-placeholder.webp" width="800" height="500" alt="Placeholder for a Housed Infinity AC room in Kharadi" fetchpriority="high" />
   </header>

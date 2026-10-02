@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import AppLine from '../components/AppLine.astro';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -22,6 +23,7 @@ const schema = {
   <header>
     <h1>Housed PG in Pune: Kharadi and Viman Nagar</h1>
     <p>Two PGs with meals included, prices as of 2 October 2026.</p>
+    <AppLine />
   </header>
 
   <main>
@@ -46,7 +48,7 @@ const schema = {
       <h2 id="goodluck">Housed Goodluck, Viman Nagar: from ₹11,500</h2>
       <ul>
         <li>100% female only</li>
-        <li>Triple sharing ₹11,500 all-inclusive; Double from ₹15,000; Single from ₹22,000</li>
+        <li>Triple sharing ₹11,500 all-inclusive except electricity; Double and Single prices start from ₹15,000 and ₹22,000</li>
         <li>Home-cooked vegetarian meals included, 3-layer security</li>
         <li>Symbiosis (SCMS, SLS, SID) 2 min</li>
       </ul>

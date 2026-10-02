@@ -1,0 +1,11 @@
+---
+import { places } from '../data/site.js';
+const { property } = Astro.props;
+const p = places[property];
+---
+<ul class="trust" aria-label="Why people choose this PG">
+  <li><strong>{p.rating} on Google</strong><span>{p.reviewCount} reviews</span></li>
+  <li><strong>No brokerage</strong></li>
+  <li><strong>Direct owner</strong></li>
+  <li><strong>1-month deposit</strong></li>
+</ul>

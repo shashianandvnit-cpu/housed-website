@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Faq from '../components/Faq.astro';
+import FaqRow from '../components/FaqRow.astro';
 import CallbackForm from '../components/CallbackForm.astro';
 import AppLine from '../components/AppLine.astro';
 import Photo from '../components/Photo.astro';
@@ -9,12 +9,17 @@ import DriveCards from '../components/DriveCards.astro';
 import Icon from '../components/Icon.astro';
 import Amenities from '../components/Amenities.astro';
 import Reviews from '../components/Reviews.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import Steps from '../components/Steps.astro';
 import StickyBar from '../components/StickyBar.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { photos } from '../data/photos.js';
 import { vimanFaqs } from '../data/faqs.js';
+import { about } from '../data/about.js';
+import { places, phone } from '../data/site.js';
 
-const WA = 'https://wa.me/918000580800?text=Hi%20Housed%20Goodluck';
+const place = places.goodluck;
+const WA = place.wa;
 
 const schema = {
   '@context': 'https://schema.org',
@@ -40,23 +45,28 @@ const schema = {
   sameAs: ['https://share.google/ZfeVnkqIWoJon3Zoj'],
 };
 
-const origin = 'Ganga Nebula, B4, Mhada Colony, Viman Nagar, Pune, Maharashtra 411014';
+const faqs = vimanFaqs.filter((f) => !f.x);
+// FAQPage structured data is built from the same list that is rendered below, so the two always match.
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const origin = place.address;
 const drive = [
   { name: 'Symbiosis SCMS', time: '3 min', query: 'Symbiosis SCMS, Viman Nagar, Pune' },
   { name: 'Panchshil Tech Park', time: '5 min', query: 'Panchshil Tech Park, Viman Nagar, Pune' },
   { name: 'Phoenix Marketcity', time: '7 min', query: 'Phoenix Marketcity, Viman Nagar, Pune' },
   { name: 'Airport', time: '7 min', query: 'Pune International Airport, Lohegaon, Pune' },
 ];
-
-const faqs = vimanFaqs.filter((f) => !f.x);
 const ph = photos.goodluck;
 const amenities = [
-  { icon: 'wifi', title: 'WiFi', text: '100 Mbps' },
-  { icon: 'power', title: 'Power backup', text: 'In common areas' },
-  { icon: 'meals', title: 'Meals', text: 'Breakfast and dinner, home-cooked vegetarian (7:30 to 9:00 am and 7:30 to 9:30 pm)' },
-  { icon: 'security', title: 'Security', text: 'Boom barrier, biometric entry, 24/7 CCTV and a guard on duty' },
-  { icon: 'housekeeping', title: 'Housekeeping', text: 'Daily' },
-  { icon: 'ac', title: 'AC', text: 'Included in Triple sharing; in select rooms for Double and Single' },
+  { icon: 'wifi', title: 'WiFi', short: 'WiFi', text: '100 Mbps' },
+  { icon: 'power', title: 'Power backup', short: 'Power', text: 'In common areas' },
+  { icon: 'meals', title: 'Meals', short: 'Meals', text: 'Breakfast and dinner, home-cooked vegetarian (7:30 to 9:00 am and 7:30 to 9:30 pm)' },
+  { icon: 'security', title: 'Security', short: 'Security', text: 'Boom barrier, biometric entry, 24/7 CCTV and a guard on duty' },
+  { icon: 'housekeeping', title: 'Housekeeping', short: 'Cleaning', text: 'Daily' },
+  { icon: 'ac', title: 'AC', short: 'AC', text: 'Included in Triple sharing; in select rooms for Double and Single' },
 ];
 ---
 <Base
@@ -64,27 +74,26 @@ const amenities = [
   title="Girls PG in Viman Nagar near Symbiosis, from ₹11,500 | Housed Goodluck"
   description="Female-only girls PG in Viman Nagar, Pune near Symbiosis. Triple sharing ₹11,500 all-inclusive except electricity, breakfast and dinner, 24/7 CCTV and a guard on duty."
   path="/girls-pg-in-viman-nagar"
-  schema={schema}
+  schema={[schema, faqSchema]}
+  breadcrumb={[['Home', '/'], ['Girls PG in Viman Nagar', '/girls-pg-in-viman-nagar']]}
 >
   <div class="page">
   <div class="content">
   <header>
     <h1>Girls PG in Viman Nagar near Symbiosis, from ₹11,500</h1>
+    <p class="rating-line">Rated {place.rating} on Google from {place.reviewCount} reviews</p>
     <Gallery property="goodluck" />
     <div class="price-cards">
-      <div class="card"><p class="ct">Triple sharing</p><p class="price">₹11,500</p><p class="note">All-inclusive except electricity (on actuals)</p></div>
-      <div class="card"><p class="ct">Double and Single</p><p class="note">Double from <strong>₹15,000</strong></p><p class="note">Single from <strong>₹22,000</strong></p></div>
+      <div class="card"><p class="ct">Triple sharing</p><p class="price">₹11,500 <small>per month</small></p><p class="note">All-inclusive except electricity (on actuals)</p></div>
+      <div class="card"><p class="ct">Double and Single</p><p class="price">From ₹15,000 <small>Double, per month</small></p><p class="note">Single from ₹22,000. Meals, WiFi and housekeeping included</p></div>
     </div>
-    <p class="note">Prices as of 2 October 2026. Meals, WiFi and housekeeping included.</p>
+    <p class="note">Prices as of 2 October 2026.</p>
     <div class="cta-row">
       <a id="hero-cta" class="btn" href={WA}><Icon name="chat" />WhatsApp for availability</a>
-      <a class="btn btn--ghost" href="tel:+918000580800"><Icon name="phone" />Call</a>
+      <a class="btn btn--ghost" href="tel:+918000580800"><Icon name="phone" />Call {phone}</a>
     </div>
-    <ul class="usp">
-      <li>100% female only</li>
-      <li>Home-cooked vegetarian meals included</li>
-      <li>Boom barrier, biometric entry, 24/7 CCTV, guard on duty</li>
-    </ul>
+    <TrustStrip property="goodluck" />
+    <Steps />
     <AppLine />
   </header>
 
@@ -95,7 +104,7 @@ const amenities = [
         <li class="card">
           <div class="body">
             <h3>Triple sharing</h3>
-            <p class="price">₹11,500</p>
+            <p class="price">₹11,500 <small>per month</small></p>
             <p>All-inclusive except electricity, which is on actuals. Breakfast and dinner, AC, WiFi and daily housekeeping included.</p>
             <a class="btn btn--ghost" href={WA}><Icon name="chat" />Ask about Triple</a>
           </div>
@@ -104,7 +113,7 @@ const amenities = [
           <Photo base="/img/p/goodluck/double" alt={ph.double.alt} w={ph.double.w} h={ph.double.h} />
           <div class="body">
             <h3>Double sharing</h3>
-            <p class="price"><small>Prices start from</small> ₹15,000</p>
+            <p class="price">₹15,000 <small>prices start from, per month</small></p>
             <p>Breakfast and dinner, WiFi and daily housekeeping included. AC in select rooms. Electricity on actuals.</p>
             <a class="btn btn--ghost" href={WA}><Icon name="chat" />Ask about Double</a>
           </div>
@@ -113,14 +122,13 @@ const amenities = [
           <Photo base="/img/p/goodluck/single" alt={ph.single.alt} w={ph.single.w} h={ph.single.h} />
           <div class="body">
             <h3>Single</h3>
-            <p class="price"><small>Prices start from</small> ₹22,000</p>
+            <p class="price">₹22,000 <small>prices start from, per month</small></p>
             <p>Breakfast and dinner, WiFi and daily housekeeping included. AC in select rooms. Electricity on actuals.</p>
             <a class="btn btn--ghost" href={WA}><Icon name="chat" />Ask about Single</a>
           </div>
         </li>
       </ul>
     </section>
-
     <section aria-labelledby="prices">
       <h2 id="prices">Prices (as of 2 October 2026)</h2>
       <div class="tablewrap">
@@ -147,6 +155,7 @@ const amenities = [
       <p>Boom barrier, biometric entry, 24/7 CCTV and a guard on duty. Residents are 100% female only.</p>
     </section>
 
+
     <section aria-labelledby="terms">
       <h2 id="terms">Deposit, lock-in and notice</h2>
       <div class="tablewrap">
@@ -165,22 +174,29 @@ const amenities = [
 
     <section aria-labelledby="distances">
       <h2 id="distances">Distances</h2>
-      <p class="note">Drive time from the PG, with directions.</p>
+      <p class="note">Drive time from the PG.</p>
       <DriveCards origin={origin} items={drive} />
-      <p>Address: Ganga Nebula, B4, Mhada Colony, Viman Nagar, Pune, Maharashtra 411014.</p>
+      <p>Address: {place.address}.</p>
     </section>
 
-    <Reviews property="goodluck" summary="Rated 4.8 on Google, from 140 reviews." />
+    <Reviews property="goodluck" />
+
+    <section class="about" aria-labelledby="about">
+      <h2 id="about">About this PG</h2>
+      {about.goodluck.map((s) => <p>{s}</p>)}
+      <p><a class="linkblock" href="/pg-in-kharadi">Looking for a PG near EON IT Park? See Housed Infinity in Kharadi</a></p>
+      <p><a class="linkblock" href="/faq">Read the FAQ for both PGs</a></p>
+    </section>
 
     <section aria-labelledby="faqs">
       <h2 id="faqs">Frequently asked questions</h2>
-      {faqs.map((f) => <Faq q={f.q} a={f.a} c={f.c} />)}
+      {faqs.map((f, i) => <FaqRow q={f.q} a={f.a} open={i < 6} />)}
       <p class="cta-row"><a class="btn" href={WA}><Icon name="chat" />Still have a question? Ask on WhatsApp</a></p>
     </section>
 
     <section aria-labelledby="policies">
       <h2 id="policies">Policies</h2>
-      <ul>
+      <ul class="facts">
         <li>Residents are 100% female. No males in the living areas; visitors, including family, are received in the common area only.</li>
         <li>Meals: breakfast and dinner, home-cooked vegetarian, included</li>
         <li>Meal timings: 7:30 to 9:00 am and 7:30 to 9:30 pm</li>
@@ -192,7 +208,6 @@ const amenities = [
         <li>Power backup: in common areas</li>
       </ul>
     </section>
-
   </main>
   </div>
   <aside class="side" aria-label="Prices and callback">
@@ -206,7 +221,7 @@ const amenities = [
       <p class="note">Meals, WiFi and housekeeping included. Prices as of 2 October 2026.</p>
       <div class="cta-row">
         <a class="btn" href={WA}><Icon name="chat" />WhatsApp for availability</a>
-        <a class="btn btn--ghost" href="tel:+918000580800"><Icon name="phone" />Call</a>
+        <a class="btn btn--ghost" href="tel:+918000580800"><Icon name="phone" />Call {phone}</a>
       </div>
     </div>
     <section aria-labelledby="callback">
@@ -216,7 +231,6 @@ const amenities = [
   </aside>
   </div>
 
-
-  <SiteFooter kind="goodluck" />
-  <StickyBar wa={WA} price="₹11,500" />
+  <SiteFooter />
+  <StickyBar wa={WA} />
 </Base>

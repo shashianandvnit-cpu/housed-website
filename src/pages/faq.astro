@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import FaqRow from '../components/FaqRow.astro';
 import Icon from '../components/Icon.astro';
 import { topics, kharadiFaqs, vimanFaqs } from '../data/faqs.js';
 
@@ -23,6 +24,7 @@ const prepared = groups.map((g) => {
   title="FAQ: Housed PG in Kharadi and Girls PG in Viman Nagar"
   description="Answers on prices, food, security, commute, booking and policies for Housed Infinity in Kharadi and Housed Goodluck in Viman Nagar, Pune."
   path="/faq"
+  breadcrumb={[['Home', '/'], ['FAQ', '/faq']]}
 >
   <header>
     <h1>Frequently asked questions</h1>
@@ -42,16 +44,11 @@ const prepared = groups.map((g) => {
         {g.sections.map((s) => (
           <>
             <h3 id={`${g.id}-${s.key}`}>{s.label}</h3>
-            {s.items.map((f) => (
-              <details open={f.open}>
-                <summary><h4>{f.q}</h4></summary>
-                <p>{f.a}{f.c ? ' ' : ''}</p>
-              </details>
-            ))}
+            {s.items.map((f) => <FaqRow q={f.q} a={f.a} open={f.open} level={4} />)}
           </>
         ))}
       </section>
     ))}
   </main>
-  <SiteFooter kind="both" />
+  <SiteFooter />
 </Base>

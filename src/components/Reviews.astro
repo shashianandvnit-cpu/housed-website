@@ -1,17 +1,21 @@
 ---
 import { reviews, profiles, capturedOn } from '../data/reviews.js';
-const { property, summary } = Astro.props;
+import { places, ratingAsOf } from '../data/site.js';
+const { property } = Astro.props;
 const list = reviews[property] ?? [];
+const p = places[property];
 ---
 <section aria-labelledby="rating">
-  <h2 id="rating">Rating and reviews</h2>
-  <p>{summary}</p>
-  {list.map((r) => (
-    <figure class="review">
-      <blockquote><p>“{r.quote}”</p></blockquote>
-      <figcaption>{r.name}, {r.date}</figcaption>
-    </figure>
-  ))}
+  <h2 id="rating">What residents say</h2>
+  <p>Rated {p.rating} on Google from {p.reviewCount} reviews (as of {ratingAsOf}).</p>
+  <div class="reviews">
+    {list.map((r) => (
+      <figure class="review">
+        <blockquote><p>“{r.quote}”</p></blockquote>
+        <figcaption>{r.name}, {r.date}</figcaption>
+      </figure>
+    ))}
+  </div>
   {list.length > 0 && <p class="note">Quotes and dates as shown on Google on {capturedOn}.</p>}
-  <p><a class="linkblock" href={profiles[property]}>Read all reviews on Google</a></p>
+  <p><a class="linkblock" href={profiles[property]}>Read all {p.reviewCount} reviews on Google</a></p>
 </section>

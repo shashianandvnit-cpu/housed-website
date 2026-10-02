@@ -1,0 +1,8 @@
+---
+const { q, a, open = false, level = 3 } = Astro.props;
+const H = `h${level}`;
+---
+<details open={open}>
+  <summary><H>{q}</H></summary>
+  <p>{a}</p>
+</details>

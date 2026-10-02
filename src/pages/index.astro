@@ -4,24 +4,13 @@ import AppLine from '../components/AppLine.astro';
 import Icon from '../components/Icon.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import StickyHome from '../components/StickyHome.astro';
-
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'Housed',
-  url: 'https://www.housed.co.in/',
-  telephone: '+91-80005-80800',
-  subOrganization: [
-    { '@type': 'LodgingBusiness', name: 'Housed Infinity PG - Kharadi Branch', url: 'https://www.housed.co.in/pg-in-kharadi' },
-    { '@type': 'LodgingBusiness', name: 'Goodluck Girls PG - Viman Nagar Branch', url: 'https://www.housed.co.in/girls-pg-in-viman-nagar' },
-  ],
-};
+import { places } from '../data/site.js';
+const i = places.infinity, g = places.goodluck;
 ---
 <Base
   title="Housed PG in Pune: Kharadi and Viman Nagar, from ₹10,000"
   description="Housed runs two PGs in Pune: Housed Infinity in Kharadi from ₹10,000 and Housed Goodluck, girls only, in Viman Nagar from ₹11,500."
   path="/"
-  schema={schema}
 >
   <header>
     <h1>Housed PG in Pune: Kharadi and Viman Nagar</h1>
@@ -31,34 +20,28 @@ const schema = {
   <main id="main" tabindex="-1">
     <section aria-labelledby="infinity">
       <h2 id="infinity">Housed Infinity, Kharadi: from ₹10,000</h2>
-      <ul>
+      <p class="rating-line">Rated {i.rating} on Google from {i.reviewCount} reviews</p>
+      <ul class="facts">
         <li>Unisex, working men and women</li>
         <li>Double AC ₹10,000 per person, Single AC ₹17,000, meals included</li>
         <li>300 Mbps Airtel Fiber, 100% power backup, pure veg home-cooked meals</li>
         <li>EON Free Zone 6 min, WTC Kharadi 5 min by drive</li>
       </ul>
-      <p><a class="linkblock" href="/pg-in-kharadi">PG in Kharadi: prices, FAQs and details</a></p>
-      <p class="cta-row"><a id="hero-cta" class="btn" href="https://wa.me/918000580800?text=Hi%20Housed%20Infinity"><Icon name="chat" />WhatsApp Housed Infinity</a></p>
-      <address>
-        Housed Infinity PG - Kharadi Branch<br />
-        Pune Nagar Rd, near Chandan Marbles, Tulaja Bhawani Nagar, Kharadi, Pune 411014
-      </address>
+      <p class="cta-row"><a id="hero-cta" class="btn" href={i.wa}><Icon name="chat" />WhatsApp Housed Infinity</a><a class="btn btn--ghost" href={i.page}>PG in Kharadi: prices and details</a></p>
+      <address>{i.name}<br />{i.address}</address>
     </section>
 
     <section aria-labelledby="goodluck">
       <h2 id="goodluck">Housed Goodluck, Viman Nagar: from ₹11,500</h2>
-      <ul>
+      <p class="rating-line">Rated {g.rating} on Google from {g.reviewCount} reviews</p>
+      <ul class="facts">
         <li>100% female only</li>
         <li>Triple sharing ₹11,500 all-inclusive except electricity; Double and Single prices start from ₹15,000 and ₹22,000</li>
         <li>Breakfast and dinner, home-cooked vegetarian; boom barrier, biometric entry, 24/7 CCTV, guard on duty</li>
-        <li>Symbiosis SCMS 3 min</li>
+        <li>Symbiosis SCMS 3 min by drive</li>
       </ul>
-      <p><a class="linkblock" href="/girls-pg-in-viman-nagar">Girls PG in Viman Nagar: prices, FAQs and details</a></p>
-      <p class="cta-row"><a class="btn" href="https://wa.me/918000580800?text=Hi%20Housed%20Goodluck"><Icon name="chat" />WhatsApp Housed Goodluck</a></p>
-      <address>
-        Goodluck Girls PG - Viman Nagar Branch<br />
-        Ganga Nebula, B4, Mhada Colony, Viman Nagar, Pune, Maharashtra 411014
-      </address>
+      <p class="cta-row"><a class="btn" href={g.wa}><Icon name="chat" />WhatsApp Housed Goodluck</a><a class="btn btn--ghost" href={g.page}>Girls PG in Viman Nagar: prices and details</a></p>
+      <address>{g.name}<br />{g.address}</address>
     </section>
 
     <section aria-labelledby="questions">
@@ -68,6 +51,6 @@ const schema = {
     </section>
   </main>
 
-  <SiteFooter kind="both" />
+  <SiteFooter />
   <StickyHome />
 </Base>

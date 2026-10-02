@@ -6,6 +6,7 @@ import SiteFooter from '../components/SiteFooter.astro';
   title="Privacy Policy | Housed"
   description="What the Housed website collects when you send a callback request or tap WhatsApp, and why."
   path="/privacy"
+  breadcrumb={[['Home', '/'], ['Privacy Policy', '/privacy']]}
 >
   <header>
     <h1>Privacy Policy</h1>
@@ -53,5 +54,5 @@ import SiteFooter from '../components/SiteFooter.astro';
       <p>Questions about this page or your details: housed.india@gmail.com or 080005 80800.</p>
     </section>
   </main>
-  <SiteFooter kind="both" />
+  <SiteFooter />
 </Base>

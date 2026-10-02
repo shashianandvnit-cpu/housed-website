@@ -1,0 +1,23 @@
+// Shared facts. Addresses and phone are as shown on the Google Business Profiles (read 3 Oct 2026).
+export const SITE = 'https://www.housed.co.in';
+export const ratingAsOf = '3 October 2026';
+export const sameAs = [
+  'https://share.google/t31MghNS1W03l5l4L',
+  'https://share.google/ZfeVnkqIWoJon3Zoj',
+  'https://www.facebook.com/housedpg',
+  'https://apps.apple.com/in/app/housed/id6702028353',
+  'https://play.google.com/store/apps/details?id=com.crib.housed&hl=en_IN',
+];
+export const phone = '080005 80800';
+export const places = {
+  infinity: {
+    name: 'Housed Infinity PG - Kharadi Branch', short: 'Housed Infinity', page: '/pg-in-kharadi',
+    address: 'Pune - Nagar Rd, near Chandan Marbles, Tulaja Bhawani Nagar, Kharadi, Pune, Maharashtra 411014',
+    rating: '4.6', reviewCount: '55', wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity',
+  },
+  goodluck: {
+    name: 'Goodluck Girls PG - Viman Nagar Branch', short: 'Housed Goodluck', page: '/girls-pg-in-viman-nagar',
+    address: 'Ganga Nebula, B4, Mhada Colony, Viman Nagar, Pune, Maharashtra 411014',
+    rating: '4.6', reviewCount: '171', wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Goodluck',
+  },
+};

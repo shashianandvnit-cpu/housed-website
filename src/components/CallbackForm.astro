@@ -1,0 +1,39 @@
+---
+const { property, owner } = Astro.props;
+const ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeXKpGzK1s3wfLukQ2RsZ1K3Av8zmyS5erwzDrrg2r_d1x8wA/formResponse';
+---
+<iframe name="gform_target" title="Form submission target" hidden></iframe>
+<form id="callback-form" action={ACTION} method="POST" target="gform_target">
+  <input type="hidden" name="entry.642090360" value={property} />
+  <input type="hidden" name="entry.173879803" value="Other" />
+  <input type="hidden" name="entry.2042857620" value={owner} />
+  <input type="hidden" name="entry.1035839828" value="Normal" />
+  <input type="hidden" name="entry.2046634026" value="website" />
+  <input type="hidden" id="f-gclid" name="entry.645389533" value="" />
+  <input type="hidden" name="entry.1144445797" value="" />
+  <label for="f-name">Name</label>
+  <input id="f-name" name="entry.1606928510" type="text" autocomplete="name" required />
+  <label for="f-phone">Phone</label>
+  <input id="f-phone" name="entry.1152094147" type="tel" autocomplete="tel" inputmode="tel" required />
+  <label for="f-move">Move-in timeline</label>
+  <select id="f-move" name="entry.800289173" required>
+    <option value="">Select</option>
+    <option>Immediately</option>
+    <option>June 2026</option>
+    <option>July 2026</option>
+    <option>Later</option>
+  </select>
+  <button type="submit">Request callback</button>
+  <p id="form-msg" class="small" role="status"></p>
+</form>
+<script is:inline>
+  document.getElementById('callback-form').addEventListener('submit', function () {
+    var g = '';
+    try {
+      var s = window.sessionStorage;
+      if (s.getItem('housed_clid_type') === 'gclid') g = s.getItem('housed_gclid') || '';
+    } catch (e) {}
+    document.getElementById('f-gclid').value = g;
+    document.getElementById('form-msg').textContent = 'Thanks. We will call you back.';
+  });
+</script>

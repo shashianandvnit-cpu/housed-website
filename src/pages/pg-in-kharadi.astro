@@ -1,11 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
+import CallbackForm from '../components/CallbackForm.astro';
 import { kharadiFaqs } from '../data/faqs.js';
 
-const C = null; // null in an answer renders the visible CONFIRM placeholder
 const WA = 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity';
-const FORM_ACTION = 'https://docs.google.com/forms/d/e/FORM_ID_PLACEHOLDER/formResponse';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -37,7 +36,7 @@ const distances = [
   ['BNY Mellon', '4 min'],
   ['Barclays', '6 min'],
   ['Synechron', '7 min'],
-  ['ZS Associates', C],
+  ['ZS Associates', '5 min'],
 ];
 
 const faqs = kharadiFaqs.filter((f) => !f.x);
@@ -92,7 +91,7 @@ const faqs = kharadiFaqs.filter((f) => !f.x);
         <tbody>
           <tr><th scope="row">Deposit</th><td>1 month</td></tr>
           <tr><th scope="row">Lock-in</th><td>3 months</td></tr>
-          <tr><th scope="row">Notice period</th><td><span class="confirm">CONFIRM</span></td></tr>
+          <tr><th scope="row">Notice period</th><td>1 month</td></tr>
           <tr><th scope="row">Electricity</th><td>On actuals</td></tr>
         </tbody>
       </table>
@@ -126,45 +125,17 @@ const faqs = kharadiFaqs.filter((f) => !f.x);
         <li>Residents: unisex, working men and women, majority male</li>
         <li>Food: pure vegetarian only, no eggs and no meat</li>
         <li>Deposit: 1 month. Lock-in: 3 months. Electricity on actuals.</li>
-        <li>Notice period: <span class="confirm">CONFIRM</span></li>
-        <li>Visitors: <span class="confirm">CONFIRM</span></li>
-        <li>Laundry: <span class="confirm">CONFIRM</span></li>
-        <li>Parking: <span class="confirm">CONFIRM</span></li>
-        <li>Meal timings: <span class="confirm">CONFIRM</span></li>
+        <li>Notice period: 1 month</li>
+        <li>Visitors: allowed in common areas only</li>
+        <li>Laundry: not included</li>
+        <li>Parking: on the road in front of the gate</li>
+        <li>Meal timings: 7:30 to 9:00 am and 7:30 to 9:30 pm</li>
       </ul>
     </section>
 
     <section aria-labelledby="callback">
       <h2 id="callback">Request a callback</h2>
-      <iframe name="gform_target" title="Form submission target" hidden></iframe>
-      <form id="callback-form" action={FORM_ACTION} method="POST" target="gform_target">
-        <input type="hidden" name="entry.PROPERTY_ID_PLACEHOLDER" value="Infinity" />
-        <label for="f-name">Name</label>
-        <input id="f-name" name="entry.NAME_ID_PLACEHOLDER" type="text" autocomplete="name" required />
-        <label for="f-phone">Phone</label>
-        <input id="f-phone" name="entry.PHONE_ID_PLACEHOLDER" type="tel" autocomplete="tel" inputmode="tel" required />
-        <label for="f-move">Move-in timeline</label>
-        <select id="f-move" name="entry.MOVEIN_ID_PLACEHOLDER" required>
-          <option value="">Select</option>
-          <option>Immediately</option>
-          <option>Within 7 days</option>
-          <option>Within 15 days</option>
-          <option>Just exploring</option>
-        </select>
-        <button type="submit">Request callback</button>
-        <p id="form-msg" class="small" role="status"></p>
-      </form>
-      <script is:inline>
-        document.getElementById('callback-form').addEventListener('submit', function (e) {
-          var m = document.getElementById('form-msg');
-          if (this.action.indexOf('PLACEHOLDER') !== -1) {
-            e.preventDefault();
-            m.textContent = 'The callback form is not live yet. Please use WhatsApp.';
-            return;
-          }
-          m.textContent = 'Thanks. We will call you back.';
-        });
-      </script>
+      <CallbackForm property="Infinity" owner="CT Kharadi" />
     </section>
   </main>
 

@@ -1,12 +1,38 @@
 ---
 import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import { topics, kharadiFaqs, vimanFaqs } from '../data/faqs.js';
+
+const groups = [
+  { id: 'kharadi', name: 'Housed Infinity, Kharadi (unisex)', page: '/pg-in-kharadi', faqs: kharadiFaqs, wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity', cta: 'WhatsApp Housed Infinity' },
+  { id: 'viman', name: 'Housed Goodluck, Viman Nagar (girls only)', page: '/girls-pg-in-viman-nagar', faqs: vimanFaqs, wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Goodluck', cta: 'WhatsApp Housed Goodluck' },
+];
 ---
-<Base title="Housed FAQ" description="Frequently asked questions about Housed PGs." path="/faq" noindex>
+<Base
+  title="FAQ: Housed PG in Kharadi and Girls PG in Viman Nagar"
+  description="Answers on prices, food, security, commute, booking and policies for Housed Infinity in Kharadi and Housed Goodluck in Viman Nagar, Pune."
+  path="/faq"
+>
   <main>
     <h1>Frequently asked questions</h1>
-    <h2>Prices and payments</h2>
-    <h2>Food and amenities</h2>
-    <h2>Policies</h2>
-    <h2>Booking</h2>
+    <p>Prices are as of 2 October 2026. Items marked <span class="confirm">CONFIRM</span> are being verified.</p>
+    <ul>
+      {groups.map((g) => <li><a href={`#${g.id}`}>{g.name}</a></li>)}
+    </ul>
+    {groups.map((g) => (
+      <section aria-labelledby={g.id}>
+        <h2 id={g.id}>{g.name}</h2>
+        <p><a href={g.page}>Full details and prices</a> · <a class="btn" href={g.wa}>{g.cta}</a></p>
+        {topics.map(([key, label]) => {
+          const items = g.faqs.filter((f) => f.t === key);
+          return items.length > 0 && (
+            <>
+              <h3>{label}</h3>
+              {items.map((f) => <Faq q={f.q} a={f.a} c={f.c} level={4} />)}
+            </>
+          );
+        })}
+      </section>
+    ))}
   </main>
 </Base>

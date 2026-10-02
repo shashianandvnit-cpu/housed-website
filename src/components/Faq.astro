@@ -1,0 +1,6 @@
+---
+const { q, a, c = false, level = 3 } = Astro.props;
+const H = `h${level}`;
+---
+<H>{q}</H>
+<p>{a}{a && c ? ' ' : ''}{(a === null || c) && <span class="confirm">CONFIRM</span>}</p>

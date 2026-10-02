@@ -1,13 +1,178 @@
 ---
 import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import { vimanFaqs } from '../data/faqs.js';
+
+const WA = 'https://wa.me/918000580800?text=Hi%20Housed%20Goodluck';
+const FORM_ACTION = 'https://docs.google.com/forms/d/e/FORM_ID_PLACEHOLDER/formResponse';
+
+// Street address and postal code are CONFIRM, so they are omitted from the schema rather than guessed.
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'LodgingBusiness',
+  name: 'Goodluck Girls PG - Viman Nagar Branch',
+  url: 'https://www.housed.co.in/girls-pg-in-viman-nagar',
+  description: 'Female-only paying guest accommodation in Viman Nagar, Pune with home-cooked vegetarian meals included and 3-layer security.',
+  telephone: '+91-80005-80800',
+  priceRange: '₹11,500+',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Viman Nagar, Pune',
+    addressRegion: 'Maharashtra',
+    addressCountry: 'IN',
+  },
+  amenityFeature: [
+    { '@type': 'LocationFeatureSpecification', name: 'Home-cooked vegetarian meals included', value: true },
+    { '@type': 'LocationFeatureSpecification', name: '3-layer security: boom barrier, biometric, guard', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'WiFi included', value: true },
+  ],
+};
+
+const distances = [
+  ['Symbiosis (SCMS, SLS, SID)', '2 min'],
+  ['Panchshil and Weikfield IT Park', '3 min'],
+  ['Phoenix Mall', '4 min'],
+  ['Ramwadi Metro Station', '5 min'],
+];
+
+const faqs = vimanFaqs.filter((f) => !f.x);
 ---
-<Base title="Girls PG in Viman Nagar | Housed" description="Girls PG in Viman Nagar, Pune." path="/girls-pg-in-viman-nagar" noindex>
+<Base
+  title="Girls PG in Viman Nagar near Symbiosis, from ₹11,500 | Housed Goodluck"
+  description="Female-only girls PG in Viman Nagar, Pune near Symbiosis. Triple sharing ₹11,500 all-inclusive, home-cooked vegetarian meals, 3-layer security."
+  path="/girls-pg-in-viman-nagar"
+  schema={schema}
+>
+  <header>
+    <h1>Girls PG in Viman Nagar near Symbiosis, from ₹11,500</h1>
+    <ul class="usp">
+      <li>100% female only</li>
+      <li>Home-cooked vegetarian meals included</li>
+      <li>3-layer security: boom barrier, biometric, guard</li>
+    </ul>
+    <p><a class="btn" href={WA}>WhatsApp for availability</a></p>
+  </header>
+
   <main>
-    <h1>Girls PG in Viman Nagar</h1>
-    <h2>Prices</h2>
-    <h2>What is included</h2>
-    <h2>Location</h2>
-    <h2>FAQs</h2>
-    <h2>Contact</h2>
+    <section aria-labelledby="prices">
+      <h2 id="prices">Prices (as of 2 October 2026)</h2>
+      <table>
+        <caption>Room prices; meals, WiFi and housekeeping included</caption>
+        <thead><tr><th scope="col">Room</th><th scope="col">Price</th><th scope="col">Included</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Triple sharing</th><td>₹11,500 all-inclusive</td><td>Meals, AC, WiFi, housekeeping</td></tr>
+          <tr><th scope="row">Double sharing</th><td>From ₹15,000</td><td>Meals, WiFi, housekeeping</td></tr>
+          <tr><th scope="row">Single</th><td>From ₹22,000</td><td>Meals, WiFi, housekeeping</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="inclusions">
+      <h2 id="inclusions">What is included</h2>
+      <ul>
+        <li>Meals: home-cooked vegetarian, daily</li>
+        <li>WiFi</li>
+        <li>Housekeeping</li>
+        <li>AC (confirmed for Triple sharing)</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="security">
+      <h2 id="security">Security</h2>
+      <p>3-layer security: boom barrier, biometric access and a guard on duty. Strictly female only, with no males on premises.</p>
+    </section>
+
+    <section aria-labelledby="terms">
+      <h2 id="terms">Deposit, lock-in and notice</h2>
+      <table>
+        <thead><tr><th scope="col">Term</th><th scope="col">Detail</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Deposit</th><td>1 month</td></tr>
+          <tr><th scope="row">Lock-in</th><td>6 months</td></tr>
+          <tr><th scope="row">Notice period</th><td><span class="confirm">CONFIRM</span></td></tr>
+          <tr><th scope="row">Electricity</th><td>On actuals <span class="confirm">CONFIRM</span> (whether the Triple sharing all-inclusive price covers it)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="distances">
+      <h2 id="distances">Distances</h2>
+      <table>
+        <caption>Time from the PG (walk or drive: <span class="confirm">CONFIRM</span>)</caption>
+        <thead><tr><th scope="col">Place</th><th scope="col">Time</th></tr></thead>
+        <tbody>
+          {distances.map(([n, t]) => <tr><th scope="row">{n}</th><td>{t}</td></tr>)}
+        </tbody>
+      </table>
+      <p>Address: Viman Nagar, Pune. Street address: <span class="confirm">CONFIRM</span>.</p>
+    </section>
+
+    <section aria-labelledby="rating">
+      <h2 id="rating">Rating</h2>
+      <p>Rated 4.8 on Google, from 140 reviews.</p>
+    </section>
+
+    <section aria-labelledby="faqs">
+      <h2 id="faqs">Frequently asked questions</h2>
+      {faqs.map((f) => <Faq q={f.q} a={f.a} c={f.c} />)}
+    </section>
+
+    <section aria-labelledby="policies">
+      <h2 id="policies">Policies</h2>
+      <ul>
+        <li>Residents: female only, no males, no co-ed</li>
+        <li>Food: home-cooked vegetarian, included daily</li>
+        <li>Deposit: 1 month. Lock-in: 6 months.</li>
+        <li>Electricity: on actuals <span class="confirm">CONFIRM</span></li>
+        <li>Notice period: <span class="confirm">CONFIRM</span></li>
+        <li>Visitors (beyond no males on premises): <span class="confirm">CONFIRM</span></li>
+        <li>Laundry: <span class="confirm">CONFIRM</span></li>
+        <li>Parking: <span class="confirm">CONFIRM</span></li>
+        <li>Meal timings: <span class="confirm">CONFIRM</span></li>
+        <li>WiFi speed: <span class="confirm">CONFIRM</span></li>
+        <li>Power backup: <span class="confirm">CONFIRM</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="callback">
+      <h2 id="callback">Request a callback</h2>
+      <iframe name="gform_target" title="Form submission target" hidden></iframe>
+      <form id="callback-form" action={FORM_ACTION} method="POST" target="gform_target">
+        <input type="hidden" name="entry.PROPERTY_ID_PLACEHOLDER" value="Goodluck" />
+        <label for="f-name">Name</label>
+        <input id="f-name" name="entry.NAME_ID_PLACEHOLDER" type="text" autocomplete="name" required />
+        <label for="f-phone">Phone</label>
+        <input id="f-phone" name="entry.PHONE_ID_PLACEHOLDER" type="tel" autocomplete="tel" inputmode="tel" required />
+        <label for="f-move">Move-in timeline</label>
+        <select id="f-move" name="entry.MOVEIN_ID_PLACEHOLDER" required>
+          <option value="">Select</option>
+          <option>Immediately</option>
+          <option>Within 7 days</option>
+          <option>Within 15 days</option>
+          <option>Just exploring</option>
+        </select>
+        <button type="submit">Request callback</button>
+        <p id="form-msg" class="small" role="status"></p>
+      </form>
+      <script is:inline>
+        document.getElementById('callback-form').addEventListener('submit', function (e) {
+          var m = document.getElementById('form-msg');
+          if (this.action.indexOf('PLACEHOLDER') !== -1) {
+            e.preventDefault();
+            m.textContent = 'The callback form is not live yet. Please use WhatsApp.';
+            return;
+          }
+          m.textContent = 'Thanks. We will call you back.';
+        });
+      </script>
+    </section>
   </main>
+
+  <footer>
+    <p><strong>Goodluck Girls PG - Viman Nagar Branch</strong><br />
+    Viman Nagar, Pune. Street address: <span class="confirm">CONFIRM</span><br />
+    <a href="tel:+918000580800">+91-80005-80800</a></p>
+  </footer>
+
+  <a class="btn cta-fixed" href={WA}>WhatsApp: Hi Housed Goodluck</a>
 </Base>

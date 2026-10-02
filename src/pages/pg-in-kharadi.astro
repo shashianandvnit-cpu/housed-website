@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import { kharadiFaqs } from '../data/faqs.js';
 
 const C = null; // null in an answer renders the visible CONFIRM placeholder
 const WA = 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity';
@@ -38,26 +40,7 @@ const distances = [
   ['ZS Associates', C],
 ];
 
-const faqs = [
-  ['What does a PG in Kharadi cost at Housed Infinity?', 'A Single AC room is ₹17,000 per month. A Double Sharing AC room is ₹10,000 per person per month. Meals are included. Prices are as of 2 October 2026.'],
-  ['What is included in the rent?', 'Meals, WiFi, housekeeping, maintenance and security are included. Electricity is charged on actuals.'],
-  ['Is the food vegetarian?', 'Yes. Meals are 100% pure vegetarian and home-cooked, made in-house daily. No eggs and no meat.'],
-  ['What are the meal timings?', C],
-  ['How fast is the WiFi? Can I work from the PG?', 'The PG has 300 Mbps Airtel Fiber, dedicated broadband with no throttling, so you can work from the PG.'],
-  ['Is there power backup?', 'Yes. The PG has 100% power backup.'],
-  ['What is the security deposit?', 'The deposit is one month.'],
-  ['Is there a lock-in period?', 'Yes. The lock-in is 3 months.'],
-  ['What is the notice period?', C],
-  ['Is electricity charged separately?', 'Yes. Electricity is charged on actuals.'],
-  ['How far is the PG from EON IT Park and other offices?', 'By drive: EON Free Zone 6 min, WTC Kharadi 5 min, Gera Commerzone 5 min, BNY Mellon 4 min, Barclays 6 min, Synechron 7 min. ZS Associates is also nearby.'],
-  ['What is the room sharing like?', 'The Single AC room is private, with no roommates. The Double Sharing AC room is for 2 people only.'],
-  ['Are visitors allowed?', C],
-  ['Is laundry available?', C],
-  ['Is parking available?', C],
-  ['As of when are these prices valid?', 'The prices on this page are as of 2 October 2026. Message us on WhatsApp to confirm current availability.'],
-  ['Is the PG for men only?', 'No. Housed Infinity is unisex, for working men and women. Most residents are men.'],
-  ['How do I book or visit?', 'Message us on WhatsApp, or send the callback form on this page with your name, phone number and move-in timeline.'],
-];
+const faqs = kharadiFaqs.filter((f) => !f.x);
 ---
 <Base
   title="PG in Kharadi near EON IT Park for Working Professionals, from ₹10,000 | Housed Infinity"
@@ -134,10 +117,7 @@ const faqs = [
 
     <section aria-labelledby="faqs">
       <h2 id="faqs">Frequently asked questions</h2>
-      {faqs.map(([q, a]) => (
-        <h3>{q}</h3>
-        <p>{a ?? <span class="confirm">CONFIRM</span>}</p>
-      ))}
+      {faqs.map((f) => <Faq q={f.q} a={f.a} c={f.c} />)}
     </section>
 
     <section aria-labelledby="policies">
@@ -158,6 +138,7 @@ const faqs = [
       <h2 id="callback">Request a callback</h2>
       <iframe name="gform_target" title="Form submission target" hidden></iframe>
       <form id="callback-form" action={FORM_ACTION} method="POST" target="gform_target">
+        <input type="hidden" name="entry.PROPERTY_ID_PLACEHOLDER" value="Infinity" />
         <label for="f-name">Name</label>
         <input id="f-name" name="entry.NAME_ID_PLACEHOLDER" type="text" autocomplete="name" required />
         <label for="f-phone">Phone</label>

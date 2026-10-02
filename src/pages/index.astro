@@ -1,11 +1,67 @@
 ---
 import Base from '../layouts/Base.astro';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Housed',
+  url: 'https://www.housed.co.in/',
+  telephone: '+91-80005-80800',
+  subOrganization: [
+    { '@type': 'LodgingBusiness', name: 'Housed Infinity PG - Kharadi Branch', url: 'https://www.housed.co.in/pg-in-kharadi' },
+    { '@type': 'LodgingBusiness', name: 'Goodluck Girls PG - Viman Nagar Branch', url: 'https://www.housed.co.in/girls-pg-in-viman-nagar' },
+  ],
+};
 ---
-<Base title="Housed Infinity PG" description="Housed Infinity paying guest accommodation in Pune." path="/" noindex>
+<Base
+  title="Housed PG in Pune: Kharadi and Viman Nagar, from ₹10,000"
+  description="Housed runs two PGs in Pune: Housed Infinity in Kharadi from ₹10,000 and Housed Goodluck, girls only, in Viman Nagar from ₹11,500."
+  path="/"
+  schema={schema}
+>
+  <header>
+    <h1>Housed PG in Pune: Kharadi and Viman Nagar</h1>
+    <p>Two PGs with meals included, prices as of 2 October 2026.</p>
+  </header>
+
   <main>
-    <h1>Housed Infinity</h1>
-    <h2>Our residences</h2>
-    <h2>Why Housed</h2>
-    <h2>Contact</h2>
+    <section aria-labelledby="infinity">
+      <h2 id="infinity">Housed Infinity, Kharadi: from ₹10,000</h2>
+      <ul>
+        <li>Unisex, working men and women</li>
+        <li>Double AC ₹10,000 per person, Single AC ₹17,000, meals included</li>
+        <li>300 Mbps Airtel Fiber, 100% power backup, pure veg home-cooked meals</li>
+        <li>EON Free Zone 6 min, WTC Kharadi 5 min by drive</li>
+      </ul>
+      <p><a href="/pg-in-kharadi">PG in Kharadi: prices, FAQs and details</a></p>
+      <p><a class="btn" href="https://wa.me/918000580800?text=Hi%20Housed%20Infinity">WhatsApp Housed Infinity</a></p>
+      <address>
+        Housed Infinity PG - Kharadi Branch<br />
+        Pune Nagar Rd, near Chandan Marbles, Tulaja Bhawani Nagar, Kharadi, Pune 411014<br />
+        <a href="tel:+918000580800">080005 80800</a>
+      </address>
+    </section>
+
+    <section aria-labelledby="goodluck">
+      <h2 id="goodluck">Housed Goodluck, Viman Nagar: from ₹11,500</h2>
+      <ul>
+        <li>100% female only</li>
+        <li>Triple sharing ₹11,500 all-inclusive; Double from ₹15,000; Single from ₹22,000</li>
+        <li>Home-cooked vegetarian meals included, 3-layer security</li>
+        <li>Symbiosis (SCMS, SLS, SID) 2 min</li>
+      </ul>
+      <p><a href="/girls-pg-in-viman-nagar">Girls PG in Viman Nagar: prices, FAQs and details</a></p>
+      <p><a class="btn" href="https://wa.me/918000580800?text=Hi%20Housed%20Goodluck">WhatsApp Housed Goodluck</a></p>
+      <address>
+        Goodluck Girls PG - Viman Nagar Branch<br />
+        Viman Nagar, Pune. Street address: <span class="confirm">CONFIRM</span><br />
+        <a href="tel:+918000580800">+91-80005-80800</a>
+      </address>
+    </section>
+
+    <section aria-labelledby="questions">
+      <h2 id="questions">Questions</h2>
+      <p><a href="/faq">Read the FAQ for both PGs</a></p>
+    </section>
   </main>
 </Base>

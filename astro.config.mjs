@@ -1,12 +1,24 @@
 import { defineConfig } from 'astro/config';
 import geoReady from './integrations/astro-geoready/index.mjs';
 import { kharadiFaqs, vimanFaqs } from './src/data/faqs.js';
+import { about } from './src/data/about.js';
 
 // Questions for /ai/faq.json come from the same data as the visible FAQs, prefixed with the property.
 const faqs = [
   ...kharadiFaqs.filter((f) => !f.x).map((f) => ({ q: `Housed Infinity, Kharadi: ${f.q}`, a: f.a })),
   ...vimanFaqs.filter((f) => !f.x).map((f) => ({ q: `Housed Goodluck, Viman Nagar: ${f.q}`, a: f.a })),
 ];
+
+// Long-form body of llms.txt, from the same data the pages render: About sentences and every visible FAQ.
+const section = (title, sentences, list) => [
+  `## ${title}`, '', ...sentences.map((t) => `${t}`), '',
+  ...list.filter((f) => !f.x).flatMap((f) => [`### ${f.q}`, '', f.a, '']),
+].join('\n');
+const details = [
+  section('About Housed Infinity, Kharadi', about.infinity, kharadiFaqs),
+  section('About Housed Goodluck, Viman Nagar', about.goodluck, vimanFaqs),
+  '## Contact', '', 'Phone 080005 80800. WhatsApp: https://wa.me/918000580800', '',
+].join('\n');
 
 export default defineConfig({
   site: 'https://www.housed.co.in',
@@ -24,6 +36,7 @@ export default defineConfig({
         faq: 'FAQ: both PGs, by topic',
         privacy: 'Privacy Policy',
       },
+      details,
       faqs,
       service: {
         type: 'Paying guest (PG) accommodation with meals',

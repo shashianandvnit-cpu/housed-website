@@ -16,6 +16,7 @@
  *   2. Links follow Astro's `trailingSlash` setting (upstream always appends "/", which would 301 on this site).
  *   3. The upstream promotional footer line in llms.txt is removed.
  *   4. The home page is listed first in each section.
+ *   5. `details` option: markdown appended to llms.txt and also served as /llms-full.txt; service.json carries `capabilities`.
  *
  * Existing files are never overwritten (your hand-curated llms.txt wins);
  * pass `overwrite: true` to regenerate on every build.
@@ -60,7 +61,7 @@ function groupPages(pages, maxPerSection, titles = {}) {
   );
 }
 
-function buildLlmsTxt({ siteName, description, siteUrl, pages, maxPerSection, titles, trailingSlash }) {
+function buildLlmsTxt({ siteName, description, siteUrl, pages, maxPerSection, titles, trailingSlash, details }) {
   const lines = [`# ${siteName}`, ''];
   if (description) lines.push(`> ${description}`, '');
   for (const [section, entries] of groupPages(pages, maxPerSection, titles)) {
@@ -71,6 +72,7 @@ function buildLlmsTxt({ siteName, description, siteUrl, pages, maxPerSection, ti
     }
     lines.push('');
   }
+  if (details) lines.push(details.trim(), '');
   return lines.join('\n').replace(/\n+$/, '') + '\n';
 }
 
@@ -130,6 +132,7 @@ function buildServiceJson({ siteName, description, siteUrl, service }) {
       provider: service.provider || undefined,
       offers: service.offers || undefined,
       features: service.features || undefined,
+      capabilities: service.capabilities || service.features || undefined,
       generated_by: 'astro-geoready',
       generated_at: new Date().toISOString(),
     },
@@ -160,6 +163,7 @@ export default function geoReady(options = {}) {
     maxPerSection = 20,
     faqs = [],
     service = null,
+    details = '',
     titles = {},
   } = options;
 
@@ -191,9 +195,13 @@ export default function geoReady(options = {}) {
         }
         const dirPath = fileURLToPath(dir);
         const name = siteName || new URL(siteUrl).hostname;
-        const ctx = { siteName: name, description, siteUrl, pages, maxPerSection, faqs, service, titles, trailingSlash };
+        const ctx = { siteName: name, description, siteUrl, pages, maxPerSection, faqs, service, titles, trailingSlash, details };
 
-        if (llmsTxt) await emit(dirPath, 'llms.txt', buildLlmsTxt(ctx), logger);
+        if (llmsTxt) {
+          const body = buildLlmsTxt(ctx);
+          await emit(dirPath, 'llms.txt', body, logger);
+          if (details) await emit(dirPath, 'llms-full.txt', body, logger);
+        }
         if (aiDiscovery) {
           await emit(dirPath, path.join('.well-known', 'ai.txt'), buildAiTxt(ctx), logger);
           await emit(dirPath, path.join('ai', 'summary.json'), buildSummaryJson(ctx), logger);

@@ -9,12 +9,9 @@ import FaqRow from '../components/FaqRow.astro';
 import { places } from '../data/site.js';
 import { about } from '../data/about.js';
 import { kharadiFaqs, vimanFaqs } from '../data/faqs.js';
-const pick = (list, qs) => qs.map((q) => list.find((f) => f.q === q)).filter(Boolean);
-const faqs = [
-  ...pick(kharadiFaqs, ['What does a PG in Kharadi cost at Housed Infinity?', 'What is included in the rent?', 'What security does the property have?']),
-  ...pick(vimanFaqs, ['What does a girls PG in Viman Nagar cost at Housed Goodluck?', 'What security does the property have?']).map((f) => ({ ...f, q: 'What security does Housed Goodluck in Viman Nagar have?' })),
-  { q: 'Which Housed PG is for women only?', a: 'Housed Goodluck in Viman Nagar is 100% female only. Housed Infinity in Kharadi is unisex, for working men and women.' },
-];
+const kFaqs = kharadiFaqs.filter((f) => !f.x).slice(0, 10);
+const vFaqs = vimanFaqs.filter((f) => !f.x).slice(0, 10);
+const faqs = [...kFaqs, ...vFaqs];
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 const i = places.infinity, g = places.goodluck;
 ---
@@ -39,8 +36,8 @@ const i = places.infinity, g = places.goodluck;
         <li>300 Mbps Airtel Fiber, 100% power backup, pure veg home-cooked meals</li>
         <li>EON Free Zone 6 min, WTC Kharadi 5 min by drive</li>
       </ul>
-      <p class="cta-row"><a id="hero-cta" class="btn" href={i.wa}><Icon name="chat" />WhatsApp Housed Infinity</a><a class="btn btn--ghost" href={i.page}>PG in Kharadi: prices and details</a></p>
-      <address>{i.name}<br />{i.address}</address>
+      <p class="cta-row"><a id="hero-cta" class="btn" href={i.wa}><Icon name="chat" />WhatsApp Infinity</a><a class="btn btn--ghost" href={i.page}>PG in Kharadi: prices and details</a></p>
+      <address>{i.address}</address>
     </section>
 
     <section aria-labelledby="goodluck">
@@ -52,15 +49,15 @@ const i = places.infinity, g = places.goodluck;
         <li>Breakfast and dinner, home-cooked vegetarian; boom barrier, biometric entry, 24/7 CCTV, guard on duty</li>
         <li>Symbiosis SCMS 3 min by drive</li>
       </ul>
-      <p class="cta-row"><a class="btn" href={g.wa}><Icon name="chat" />WhatsApp Housed Goodluck</a><a class="btn btn--ghost" href={g.page}>Girls PG in Viman Nagar: prices and details</a></p>
-      <address>{g.name}<br />{g.address}</address>
+      <p class="cta-row"><a class="btn" href={g.wa}><Icon name="chat" />WhatsApp Goodluck</a><a class="btn btn--ghost" href={g.page}>Girls PG in Viman Nagar: prices and details</a></p>
+      <address>{g.address}</address>
     </section>
 
     <section aria-labelledby="about-pgs">
       <h2 id="about-pgs">About the two PGs</h2>
-      <h3>Housed Infinity in Kharadi</h3>
+      <h3>Infinity in Kharadi</h3>
       {about.infinity.map((t) => <p>{t}</p>)}
-      <h3>Housed Goodluck in Viman Nagar</h3>
+      <h3>Goodluck in Viman Nagar</h3>
       {about.goodluck.map((t) => <p>{t}</p>)}
     </section>
 
@@ -70,7 +67,10 @@ const i = places.infinity, g = places.goodluck;
 
     <section aria-labelledby="questions">
       <h2 id="questions">Questions</h2>
-      {faqs.map((f) => <FaqRow q={f.q} a={f.a} />)}
+      <h3 class="faq-group">Kharadi</h3>
+      {kFaqs.map((f) => <FaqRow q={f.q} a={f.a} level={4} />)}
+      <h3 class="faq-group">Viman Nagar</h3>
+      {vFaqs.map((f) => <FaqRow q={f.q} a={f.a} level={4} />)}
       <p><a class="linkblock" href="/faq">Read the full FAQ for both PGs</a></p>
       <AppLine />
     </section>

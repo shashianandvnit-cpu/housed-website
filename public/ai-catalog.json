@@ -1,0 +1,141 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Housed",
+    "documentationUrl": "https://www.housed.co.in/faq",
+    "logoUrl": "https://www.housed.co.in/img/brand/logo.png"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:housed.co.in:site:housed",
+      "displayName": "Housed PG in Pune",
+      "type": "text/html",
+      "url": "https://www.housed.co.in/",
+      "description": "Housed runs two PGs in Pune: Housed Infinity in Kharadi for working men and women, and Housed Goodluck in Viman Nagar for women only. Meals are included.",
+      "representativeQueries": [
+        "PG in Pune with meals included",
+        "paying guest accommodation in Kharadi and Viman Nagar",
+        "Housed PG Pune"
+      ]
+    },
+    {
+      "identifier": "urn:air:housed.co.in:page:pg-in-kharadi",
+      "displayName": "PG in Kharadi near EON IT Park: Housed Infinity",
+      "type": "text/html",
+      "url": "https://www.housed.co.in/pg-in-kharadi",
+      "description": "Housed Infinity, a PG in Kharadi for working men and women: Single AC ₹17,000 and Double Sharing AC ₹10,000 per person per month, meals included, 300 Mbps WiFi, 100% power backup.",
+      "representativeQueries": [
+        "PG in Kharadi near EON IT Park",
+        "PG for working professionals in Kharadi",
+        "Single AC PG in Kharadi price",
+        "PG near WTC Kharadi"
+      ]
+    },
+    {
+      "identifier": "urn:air:housed.co.in:page:girls-pg-in-viman-nagar",
+      "displayName": "Girls PG in Viman Nagar near Symbiosis: Housed Goodluck",
+      "type": "text/html",
+      "url": "https://www.housed.co.in/girls-pg-in-viman-nagar",
+      "description": "Housed Goodluck, a girls-only PG in Viman Nagar: Triple sharing ₹11,500 all-inclusive except electricity, Double from ₹15,000, Single from ₹22,000, meals included, boom barrier, biometric entry, 24/7 CCTV and a guard on duty.",
+      "representativeQueries": [
+        "girls PG in Viman Nagar",
+        "ladies PG near Symbiosis Viman Nagar",
+        "women only PG Viman Nagar price"
+      ]
+    },
+    {
+      "identifier": "urn:air:housed.co.in:page:faq",
+      "displayName": "FAQ for both PGs",
+      "type": "text/html",
+      "url": "https://www.housed.co.in/faq",
+      "description": "Answers on prices, food, security, commute, booking and policies for Housed Infinity in Kharadi and Housed Goodluck in Viman Nagar.",
+      "representativeQueries": [
+        "Housed PG deposit and lock-in",
+        "is the food vegetarian at Housed PG",
+        "Housed PG meal timings"
+      ]
+    },
+    {
+      "identifier": "urn:air:housed.co.in:page:privacy",
+      "displayName": "Privacy Policy",
+      "type": "text/html",
+      "url": "https://www.housed.co.in/privacy",
+      "description": "What the Housed website collects when you send a callback request or tap WhatsApp, and why.",
+      "representativeQueries": [
+        "Housed website privacy policy",
+        "what data does the Housed callback form collect"
+      ]
+    },
+    {
+      "identifier": "urn:air:housed.co.in:contact:housed",
+      "displayName": "Contact Housed",
+      "type": "text/html",
+      "url": "https://wa.me/918000580800",
+      "description": "Phone 080005 80800 (+91 80005 80800), WhatsApp, or email housed.india@gmail.com.",
+      "representativeQueries": [
+        "how to contact Housed PG",
+        "Housed PG phone number and WhatsApp"
+      ],
+      "metadata": {
+        "telephone": "+918000580800",
+        "whatsapp": "https://wa.me/918000580800",
+        "email": "housed.india@gmail.com"
+      }
+    },
+    {
+      "identifier": "urn:air:housed.co.in:llms:llms-txt",
+      "displayName": "llms.txt",
+      "type": "text/plain",
+      "url": "https://www.housed.co.in/llms.txt",
+      "description": "Markdown index of the Housed site for language models, with the two PGs, prices and FAQ answers.",
+      "representativeQueries": [
+        "Housed PG llms.txt",
+        "summary of Housed PGs for an AI assistant"
+      ]
+    },
+    {
+      "identifier": "urn:air:housed.co.in:llms:llms-full-txt",
+      "displayName": "llms-full.txt",
+      "type": "text/plain",
+      "url": "https://www.housed.co.in/llms-full.txt",
+      "description": "Extended version of llms.txt with the same content.",
+      "representativeQueries": [
+        "Housed PG full text for an AI assistant",
+        "Housed PG prices and FAQ in plain text"
+      ]
+    },
+    {
+      "identifier": "urn:air:housed.co.in:data:summary",
+      "displayName": "Site summary",
+      "type": "application/json",
+      "url": "https://www.housed.co.in/ai/summary.json",
+      "description": "Machine-readable summary of the Housed site: name, description, URL and page count.",
+      "representativeQueries": [
+        "Housed site summary JSON",
+        "Housed PG machine-readable overview"
+      ]
+    },
+    {
+      "identifier": "urn:air:housed.co.in:data:faq",
+      "displayName": "FAQ as JSON",
+      "type": "application/json",
+      "url": "https://www.housed.co.in/ai/faq.json",
+      "description": "The visible FAQ answers of both PGs as question and answer pairs.",
+      "representativeQueries": [
+        "Housed PG FAQ as JSON",
+        "Housed PG questions and answers machine-readable"
+      ]
+    },
+    {
+      "identifier": "urn:air:housed.co.in:data:service",
+      "displayName": "Service and prices as JSON",
+      "type": "application/json",
+      "url": "https://www.housed.co.in/ai/service.json",
+      "description": "Service descriptor with room types, prices, and features of both PGs.",
+      "representativeQueries": [
+        "Housed PG room prices as JSON",
+        "Housed PG services and features machine-readable"
+      ]
+    }
+  ]
+}

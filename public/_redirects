@@ -13,6 +13,9 @@
 /llms.txt /llms.txt 200
 /llms-full.txt /llms-full.txt 200
 /.well-known/ai.txt /.well-known/ai.txt 200
+/ai-catalog.json /ai-catalog.json 200
+/.well-known/ai-catalog.json /.well-known/ai-catalog.json 200
+/.well-known/ard.json /.well-known/ard.json 200
 /ai/summary.json /ai/summary.json 200
 /ai/faq.json /ai/faq.json 200
 /ai/service.json /ai/service.json 200
@@ -120,5 +123,4 @@
 /single/sharing_ac / 301
 /single_at/15000 / 301
 
-# Everything else
-/* / 301
+# No catch-all: unknown paths get the custom 404 page (src/pages/404.astro).

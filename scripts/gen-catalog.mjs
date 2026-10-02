@@ -1,0 +1,60 @@
+// Writes the ARD catalog (https://agenticresourcediscovery.org/spec/) from one object to the three paths
+// Lighthouse and the spec look at: /ai-catalog.json, /.well-known/ai-catalog.json, /.well-known/ard.json.
+// Schema checked against spec/schemas/ard-entry.schema.json and Lighthouse's ConformanceTester (specVersion, entries,
+// URN identifiers, exactly one of url/data, 2-5 representativeQueries).
+import fs from 'node:fs';
+import path from 'node:path';
+
+const SITE = 'https://www.housed.co.in';
+const PUB = 'housed.co.in';
+const entry = (ns, name, displayName, type, url, description, representativeQueries) => ({
+  identifier: `urn:air:${PUB}:${ns}:${name}`, displayName, type, url: `${SITE}${url}`, description, representativeQueries,
+});
+
+const catalog = {
+  specVersion: '1.0',
+  host: { displayName: 'Housed', documentationUrl: `${SITE}/faq`, logoUrl: `${SITE}/img/brand/logo.png` },
+  entries: [
+    entry('site', 'housed', 'Housed PG in Pune', 'text/html', '/',
+      'Housed runs two PGs in Pune: Housed Infinity in Kharadi for working men and women, and Housed Goodluck in Viman Nagar for women only. Meals are included.',
+      ['PG in Pune with meals included', 'paying guest accommodation in Kharadi and Viman Nagar', 'Housed PG Pune']),
+    entry('page', 'pg-in-kharadi', 'PG in Kharadi near EON IT Park: Housed Infinity', 'text/html', '/pg-in-kharadi',
+      'Housed Infinity, a PG in Kharadi for working men and women: Single AC ₹17,000 and Double Sharing AC ₹10,000 per person per month, meals included, 300 Mbps WiFi, 100% power backup.',
+      ['PG in Kharadi near EON IT Park', 'PG for working professionals in Kharadi', 'Single AC PG in Kharadi price', 'PG near WTC Kharadi']),
+    entry('page', 'girls-pg-in-viman-nagar', 'Girls PG in Viman Nagar near Symbiosis: Housed Goodluck', 'text/html', '/girls-pg-in-viman-nagar',
+      'Housed Goodluck, a girls-only PG in Viman Nagar: Triple sharing ₹11,500 all-inclusive except electricity, Double from ₹15,000, Single from ₹22,000, meals included, boom barrier, biometric entry, 24/7 CCTV and a guard on duty.',
+      ['girls PG in Viman Nagar', 'ladies PG near Symbiosis Viman Nagar', 'women only PG Viman Nagar price']),
+    entry('page', 'faq', 'FAQ for both PGs', 'text/html', '/faq',
+      'Answers on prices, food, security, commute, booking and policies for Housed Infinity in Kharadi and Housed Goodluck in Viman Nagar.',
+      ['Housed PG deposit and lock-in', 'is the food vegetarian at Housed PG', 'Housed PG meal timings']),
+    entry('page', 'privacy', 'Privacy Policy', 'text/html', '/privacy',
+      'What the Housed website collects when you send a callback request or tap WhatsApp, and why.',
+      ['Housed website privacy policy', 'what data does the Housed callback form collect']),
+    { ...entry('contact', 'housed', 'Contact Housed', 'text/html', '/privacy',
+      'Phone 080005 80800 (+91 80005 80800), WhatsApp, or email housed.india@gmail.com.',
+      ['how to contact Housed PG', 'Housed PG phone number and WhatsApp']),
+      url: 'https://wa.me/918000580800', metadata: { telephone: '+918000580800', whatsapp: 'https://wa.me/918000580800', email: 'housed.india@gmail.com' } },
+    entry('llms', 'llms-txt', 'llms.txt', 'text/plain', '/llms.txt',
+      'Markdown index of the Housed site for language models, with the two PGs, prices and FAQ answers.',
+      ['Housed PG llms.txt', 'summary of Housed PGs for an AI assistant']),
+    entry('llms', 'llms-full-txt', 'llms-full.txt', 'text/plain', '/llms-full.txt',
+      'Extended version of llms.txt with the same content.',
+      ['Housed PG full text for an AI assistant', 'Housed PG prices and FAQ in plain text']),
+    entry('data', 'summary', 'Site summary', 'application/json', '/ai/summary.json',
+      'Machine-readable summary of the Housed site: name, description, URL and page count.',
+      ['Housed site summary JSON', 'Housed PG machine-readable overview']),
+    entry('data', 'faq', 'FAQ as JSON', 'application/json', '/ai/faq.json',
+      'The visible FAQ answers of both PGs as question and answer pairs.',
+      ['Housed PG FAQ as JSON', 'Housed PG questions and answers machine-readable']),
+    entry('data', 'service', 'Service and prices as JSON', 'application/json', '/ai/service.json',
+      'Service descriptor with room types, prices, and features of both PGs.',
+      ['Housed PG room prices as JSON', 'Housed PG services and features machine-readable']),
+  ],
+};
+
+const body = JSON.stringify(catalog, null, 2) + '\n';
+for (const f of ['public/ai-catalog.json', 'public/.well-known/ai-catalog.json', 'public/.well-known/ard.json']) {
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, body);
+}
+console.log(`gen-catalog: ${catalog.entries.length} entries`);

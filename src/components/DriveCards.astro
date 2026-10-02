@@ -5,6 +5,6 @@ const url = (q) => `https://www.google.com/maps/dir/?api=1&origin=${encodeURICom
 ---
 <ul class="drive">
   {items.map((d) => (
-    <li><a href={url(d.query)} aria-label={`${d.name} ${d.time}, directions`}><span>{d.name}</span><strong>{d.time}</strong></a></li>
+    <li><a href={url(d.query)} aria-label={`${d.name} ${d.time}, directions`}><span>{d.name}</span>{' '}<strong>{d.time}</strong></a></li>
   ))}
 </ul>

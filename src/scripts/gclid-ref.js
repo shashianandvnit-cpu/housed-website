@@ -5,6 +5,14 @@
     q = new URLSearchParams(location.search);
     for (j = 0; j < 3 && !gclid; j++) { gclid = (q.get(P[j]) || '').replace(/[^\w-]/g, ''); type = gclid ? P[j] : ''; }
   } catch (e) { gclid = ''; }
+  // Campaign attribution: utm_campaign and utm_term are kept for the tab session when present on landing.
+  // Only letters, digits, space, _ - . and + survive, so the value cannot carry the | or = delimiters; 100 characters at most.
+  if (s) try {
+    ['utm_campaign', 'utm_term'].forEach(function (k) {
+      var v = ((q && q.get(k)) || '').replace(/[^\w .+-]/g, '').trim().slice(0, 100);
+      if (v) s.setItem('housed_' + k, v);
+    });
+  } catch (e) {}
   if (gclid) {
     var h = 2166136261, i, A = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
     for (i = 0; i < gclid.length; i++) h = Math.imul(h ^ gclid.charCodeAt(i), 16777619) >>> 0;

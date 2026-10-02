@@ -83,6 +83,16 @@ const ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeXKpGzK1s3wfLukQ2RsZ1K
       el.setAttribute('aria-invalid', 'true'); e.hidden = false; e.textContent = rules[id][2]; el.focus();
       return true;
     }
+    // "website", or "website|utm_campaign=<id>|utm_term=<keyword>" when the landing carried those parameters.
+    function leadSource() {
+      var out = 'website';
+      try {
+        var c = window.sessionStorage.getItem('housed_utm_campaign'), t = window.sessionStorage.getItem('housed_utm_term');
+        if (c) out += '|utm_campaign=' + c;
+        if (t) out += '|utm_term=' + t;
+      } catch (err) {}
+      return out;
+    }
     function sendJson(g) {
       var ctl = window.AbortController ? new AbortController() : null;
       timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
@@ -137,6 +147,7 @@ const ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeXKpGzK1s3wfLukQ2RsZ1K
         if (s.getItem('housed_clid_type') === 'gclid') g = s.getItem('housed_gclid') || '';
       } catch (err) {}
       document.getElementById('f-gclid').value = g;
+      form.elements['entry.2046634026'].value = leadSource();
       pending = true; btn.disabled = true; btn.textContent = 'Sending…';
       if (window.fetch) { sendJson(g); return; }
       timer = setTimeout(function () { done(false); }, 10000);

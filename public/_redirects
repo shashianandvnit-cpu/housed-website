@@ -11,6 +11,10 @@
 /privacy /privacy 200
 /favicon.ico /favicon.ico 200
 /llms.txt /llms.txt 200
+/.well-known/ai.txt /.well-known/ai.txt 200
+/ai/summary.json /ai/summary.json 200
+/ai/faq.json /ai/faq.json 200
+/ai/service.json /ai/service.json 200
 /privacy/ /privacy 301
 /privacy.html /privacy 301
 # BEGIN generated: files under public/img (rewritten by scripts/gen-redirects.mjs on every build)

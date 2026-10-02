@@ -17,6 +17,7 @@ const organization = {
   name: 'Housed',
   url: `${SITE}/`,
   logo: `${SITE}/img/brand/logo.png`,
+  description: 'Housed runs two PGs in Pune: Housed Infinity in Kharadi from ₹10,000 and Housed Goodluck, girls only, in Viman Nagar from ₹11,500.',
   telephone: '+91-80005-80800',
   sameAs,
   subOrganization: [
@@ -24,7 +25,7 @@ const organization = {
     { '@type': 'LodgingBusiness', name: 'Goodluck Girls PG - Viman Nagar Branch', url: `${SITE}/girls-pg-in-viman-nagar` },
   ],
 };
-const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Housed', inLanguage: 'en-IN', publisher: { '@id': `${SITE}/#organization` } };
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Housed', inLanguage: 'en-IN', dateModified: new Date().toISOString().slice(0, 10), publisher: { '@id': `${SITE}/#organization` } };
 const blocks = [organization, website, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
 if (breadcrumb) {
   blocks.push({
@@ -42,6 +43,8 @@ if (breadcrumb) {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en-IN" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
     <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="16x16" href="/img/brand/icon-16.png" />

@@ -8,7 +8,7 @@ const file = 'public/_redirects';
 const begin = '# BEGIN generated: files under public/img (rewritten by scripts/gen-redirects.mjs on every build)';
 const end = '# END generated';
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
-const files = walk('public/img').map((f) => '/' + path.relative('public', f).split(path.sep).join('/')).sort();
+const files = walk('public/img').filter((f) => !path.basename(f).startsWith('.') && !/\s/.test(f)).map((f) => '/' + path.relative('public', f).split(path.sep).join('/')).sort();
 const src = fs.readFileSync(file, 'utf8');
 const i = src.indexOf(begin);
 const j = src.indexOf(end);

@@ -7,7 +7,7 @@ const ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeXKpGzK1s3wfLukQ2RsZ1K
   <p>Please fix the following:</p>
   <ul id="errlist"></ul>
 </div>
-<form id="callback-form" action={ACTION} method="POST" target="gform_target" novalidate data-wa={wa}>
+<form id="callback-form" action={ACTION} method="POST" target="gform_target" data-wa={wa}>
   <input type="hidden" name="entry.642090360" value={property} />
   <input type="hidden" name="entry.173879803" value="Other" />
   <input type="hidden" name="entry.2042857620" value={owner} />
@@ -41,7 +41,8 @@ const ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeXKpGzK1s3wfLukQ2RsZ1K
     var form = document.getElementById('callback-form'), frame = document.querySelector('iframe[name=gform_target]');
     var btn = document.getElementById('f-submit'), msg = document.getElementById('form-msg');
     var sum = document.getElementById('errsum'), list = document.getElementById('errlist');
-    var pending = false, timer = null;
+    var pending = false, timer = null, failed = false;
+    form.noValidate = true; // custom validation below; without JavaScript the browser's own required checks still apply
     var rules = {
       'f-name': ['e-name', function (v) { return v.trim().length >= 2; }, 'Enter your name.'],
       'f-phone': ['e-phone', function (v) { return /^(\+91|91|0)?[6-9][0-9]{9}$/.test(v.replace(/[\s\-]/g, '')); }, 'Enter a 10-digit mobile number starting with 6, 7, 8 or 9.'],
@@ -59,7 +60,7 @@ const ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeXKpGzK1s3wfLukQ2RsZ1K
       el.addEventListener('input', function () { if (el.getAttribute('aria-invalid') === 'true') check(id); });
     });
     function done(ok) {
-      clearTimeout(timer); pending = false; btn.disabled = false; btn.textContent = 'Request callback';
+      clearTimeout(timer); pending = false; failed = !ok; btn.disabled = false; btn.textContent = 'Request callback';
       var wa = form.getAttribute('data-wa');
       if (ok) {
         form.reset();
@@ -68,7 +69,8 @@ const ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeXKpGzK1s3wfLukQ2RsZ1K
         msg.innerHTML = '<p>We could not confirm that your request went through.</p><p><a class="btn btn--ghost" href="' + wa + '">Please WhatsApp us instead</a></p>';
       }
     }
-    frame.addEventListener('load', function () { if (pending) done(true); });
+    // A response that arrives after the 10-second fallback still counts as sent.
+    frame.addEventListener('load', function () { if (pending || failed) done(true); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (pending) return;

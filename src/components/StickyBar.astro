@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 const { wa, price } = Astro.props;
 ---
-<div class="cta-bar">
+<div class="cta-bar cta-bar--prop">
   <div class="inner">
     <a class="btn" href={wa}><Icon name="chat" />Chat on WhatsApp · from {price}</a>
     <a class="btn btn--ghost" href="tel:+918000580800"><Icon name="phone" />Call</a>

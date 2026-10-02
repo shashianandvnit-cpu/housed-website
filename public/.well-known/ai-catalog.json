@@ -67,6 +67,30 @@
       ]
     },
     {
+      "identifier": "urn:air:housed.co.in:page:terms",
+      "displayName": "Terms",
+      "type": "text/html",
+      "url": "https://www.housed.co.in/terms",
+      "description": "Terms of a stay at Housed Infinity and Housed Goodluck: monthly rent in advance, one-month deposit, 3-month lock-in, 1,000 rupee pre-booking fee, 30-day notice and refunds.",
+      "representativeQueries": [
+        "Housed PG terms and conditions",
+        "Housed PG notice period and deposit refund",
+        "is there a booking fee at Housed PG"
+      ]
+    },
+    {
+      "identifier": "urn:air:housed.co.in:page:rules",
+      "displayName": "House rules",
+      "type": "text/html",
+      "url": "https://www.housed.co.in/rules",
+      "description": "House rules at Housed Infinity and Housed Goodluck: guests, conduct, pantry, water and electricity, CCTV and general rules.",
+      "representativeQueries": [
+        "Housed PG house rules",
+        "guest policy at Housed PG",
+        "can I cook in my room at Housed PG"
+      ]
+    },
+    {
       "identifier": "urn:air:housed.co.in:contact:housed",
       "displayName": "Contact Housed",
       "type": "text/html",

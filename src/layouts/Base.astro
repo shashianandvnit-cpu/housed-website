@@ -5,6 +5,7 @@ interface Props { title: string; description: string; path: string; noindex?: bo
 const { title, description, path, noindex = false, schema, wide = false } = Astro.props;
 const canonical = new URL(path, Astro.site).toString();
 const current = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/\/$/, '') || '/';
+const ogImage = new URL('/img/brand/og.png', Astro.site).toString();
 const nav = [['/', 'Home'], ['/pg-in-kharadi', 'Kharadi'], ['/girls-pg-in-viman-nagar', 'Viman Nagar'], ['/faq', 'FAQ']];
 ---
 <!doctype html>
@@ -15,7 +16,25 @@ const nav = [['/', 'Home'], ['/pg-in-kharadi', 'Kharadi'], ['/girls-pg-in-viman-
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/img/brand/icon-16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/brand/icon-32.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/img/brand/icon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/img/brand/icon-180.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Housed" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Housed PG" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     {noindex && <meta name="robots" content="noindex" />}
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
     <script is:inline>document.documentElement.className += ' js';</script>
@@ -23,11 +42,14 @@ const nav = [['/', 'Home'], ['/pg-in-kharadi', 'Kharadi'], ['/girls-pg-in-viman-
   <body>
     <a class="skip" href="#main">Skip to main content</a>
     <div class={`wrap ${wide ? 'wrap--wide' : ''}`}>
-      <nav aria-label="Main">
-        <ul>
-          {nav.map(([href, label]) => <li><a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a></li>)}
-        </ul>
-      </nav>
+      <div class="site-head">
+        <a class="brand" href="/" aria-label="Housed, home"><img src="/img/brand/logo.svg" width="145" height="26" alt="Housed" /></a>
+        <nav aria-label="Main">
+          <ul>
+            {nav.map(([href, label]) => <li><a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a></li>)}
+          </ul>
+        </nav>
+      </div>
       <slot />
     </div>
     <script is:inline set:html={gclidRef} />

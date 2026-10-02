@@ -9,9 +9,18 @@
 /robots.txt /robots.txt 200
 /sitemap.xml /sitemap.xml 200
 /privacy /privacy 200
+/favicon.ico /favicon.ico 200
 /privacy/ /privacy 301
 /privacy.html /privacy 301
 # BEGIN generated: files under public/img (rewritten by scripts/gen-redirects.mjs on every build)
+/img/brand/icon-16.png /img/brand/icon-16.png 200
+/img/brand/icon-180.png /img/brand/icon-180.png 200
+/img/brand/icon-32.png /img/brand/icon-32.png 200
+/img/brand/icon-512.png /img/brand/icon-512.png 200
+/img/brand/logo-square.png /img/brand/logo-square.png 200
+/img/brand/logo.png /img/brand/logo.png 200
+/img/brand/logo.svg /img/brand/logo.svg 200
+/img/brand/og.png /img/brand/og.png 200
 /img/g/goodluck/02_exterior-1600.webp /img/g/goodluck/02_exterior-1600.webp 200
 /img/g/goodluck/02_exterior-800.webp /img/g/goodluck/02_exterior-800.webp 200
 /img/g/goodluck/03_room-1600.webp /img/g/goodluck/03_room-1600.webp 200

@@ -10,7 +10,7 @@ export const topics = [
 ];
 
 export const kharadiFaqs = [
-  { t: 'prices', q: 'What does a PG in Kharadi cost at Housed Infinity?', a: 'A Single AC room is ₹17,000 per month. A Double Sharing AC room is ₹10,000 per person per month. Meals are included. Prices are as of 2 October 2026.' },
+  { t: 'prices', q: 'What does a PG in Kharadi cost at Housed Infinity?', a: 'A Single AC room is ₹17,000 per month. A Double Sharing AC room is ₹10,000 per person per month. Meals are included.' },
   { t: 'prices', q: 'What is included in the rent?', a: 'Breakfast and dinner (home-cooked vegetarian), WiFi, daily housekeeping, maintenance and security are included. Electricity is charged on actuals.' },
   { t: 'food', q: 'Is the food vegetarian?', a: 'Yes. Breakfast and dinner are 100% pure vegetarian and home-cooked, made in-house daily. No eggs and no meat.' },
   { t: 'food', q: 'What are the meal timings?', a: 'Breakfast is 7:30 to 9:00 am and dinner is 7:30 to 9:30 pm.' },
@@ -26,18 +26,17 @@ export const kharadiFaqs = [
   { t: 'policies', q: 'Are visitors allowed?', a: 'Visitors are allowed in common areas only.' },
   { t: 'policies', q: 'Is laundry available?', a: 'Laundry is not included.' },
   { t: 'policies', q: 'Is parking available?', a: 'Parking is on the road in front of the gate.' },
-  { t: 'prices', q: 'As of when are these prices valid?', a: 'The prices on this page are as of 2 October 2026. Message us on WhatsApp to confirm current availability.' },
   { t: 'policies', q: 'Is the PG for men only?', a: 'No. Housed Infinity is unisex, for working men and women. Most residents are men.' },
   { t: 'booking', q: 'How do I book or visit?', a: 'Message us on WhatsApp, or send the callback form on this page with your name, phone number and move-in timeline.' },
   { x: true, t: 'commute', q: 'Where is Housed Infinity in Kharadi?', a: 'Pune - Nagar Rd, near Chandan Marbles, Tulaja Bhawani Nagar, Kharadi, Pune, Maharashtra 411014.' },
-  { x: true, t: 'booking', q: 'What is the Google rating of Housed Infinity in Kharadi?', a: 'It is rated 4.6 on Google, from 55 reviews (as of 3 October 2026).' },
+  { x: true, t: 'booking', q: 'What is the Google rating of Housed Infinity in Kharadi?', a: 'It is rated 4.6 on Google, from 55 reviews.' },
   { x: true, t: 'policies', q: 'Are the rooms in Kharadi air-conditioned?', a: 'Yes. Both room types are AC: Single AC and Double Sharing AC.' },
   { x: true, t: 'prices', q: 'Is housekeeping included in the Kharadi rent?', a: 'Yes. Housekeeping is daily and included, along with meals, WiFi, maintenance and security.' },
   { x: true, t: 'booking', q: 'What phone number can I call for the Kharadi PG?', a: '080005 80800, or message on WhatsApp.' },
 ];
 
 export const vimanFaqs = [
-  { t: 'prices', q: 'What does a girls PG in Viman Nagar cost at Housed Goodluck?', a: 'Triple sharing is ₹11,500, all-inclusive except electricity, which is on actuals. Double sharing prices start from ₹15,000 and Single prices start from ₹22,000. Prices are as of 2 October 2026.' },
+  { t: 'prices', q: 'What does a girls PG in Viman Nagar cost at Housed Goodluck?', a: 'Triple sharing is ₹11,500, all-inclusive except electricity, which is on actuals. Double sharing prices start from ₹15,000 and Single prices start from ₹22,000.' },
   { t: 'prices', q: 'What is included in the rent?', a: 'Breakfast and dinner (home-cooked vegetarian), WiFi and daily housekeeping are included. The Triple sharing price of ₹11,500 also covers AC. For Double and Single, AC is in select rooms.' },
   { t: 'prices', q: 'Is electricity charged separately?', a: 'Yes. Electricity is on actuals for every room type, including Triple sharing.' },
   { t: 'policies', q: 'Is this PG only for girls?', a: 'Yes. Housed Goodluck is 100% female only. No males, no co-ed.' },
@@ -54,8 +53,7 @@ export const vimanFaqs = [
   { t: 'policies', q: 'Is laundry available?', a: 'Laundry is not included. Self-service machines are available.' },
   { t: 'policies', q: 'Is parking available?', a: 'Yes. Legal two-wheeler parking is available inside the society.' },
   { t: 'policies', q: 'How fast is the WiFi, and is there power backup?', a: 'WiFi is 100 Mbps. Power backup is in common areas.' },
-  { t: 'prices', q: 'As of when are these prices valid?', a: 'The prices on this page are as of 2 October 2026. Message us on WhatsApp to confirm current availability.' },
-  { t: 'booking', q: 'What is the Google rating of Housed Goodluck?', a: 'It is rated 4.6 on Google, from 171 reviews (as of 3 October 2026).' },
+  { t: 'booking', q: 'What is the Google rating of Housed Goodluck?', a: 'It is rated 4.6 on Google, from 171 reviews.' },
   { t: 'booking', q: 'How do I book or visit?', a: 'Message us on WhatsApp, or send the callback form on this page with your name, phone number and move-in timeline.' },
   { x: true, t: 'commute', q: 'Where is Housed Goodluck located?', a: 'Ganga Nebula, B4, Mhada Colony, Viman Nagar, Pune, Maharashtra 411014.' },
   { x: true, t: 'booking', q: 'What phone number can I call for the Viman Nagar PG?', a: '+91-80005-80800, or message on WhatsApp.' },

@@ -6,8 +6,8 @@ import Icon from '../components/Icon.astro';
 import { topics, kharadiFaqs, vimanFaqs } from '../data/faqs.js';
 
 const groups = [
-  { id: 'kharadi', name: 'Housed Infinity, Kharadi (unisex)', page: '/pg-in-kharadi', faqs: kharadiFaqs, wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity', cta: 'WhatsApp Housed Infinity' },
-  { id: 'viman', name: 'Housed Goodluck, Viman Nagar (girls only)', page: '/girls-pg-in-viman-nagar', faqs: vimanFaqs, wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Goodluck', cta: 'WhatsApp Housed Goodluck' },
+  { id: 'kharadi', name: 'Housed Infinity, Kharadi (unisex)', page: '/pg-in-kharadi', faqs: kharadiFaqs, wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity', cta: 'WhatsApp Infinity' },
+  { id: 'viman', name: 'Housed Goodluck, Viman Nagar (girls only)', page: '/girls-pg-in-viman-nagar', faqs: vimanFaqs, wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Goodluck', cta: 'WhatsApp Goodluck' },
 ];
 // Render order is topic by topic; the first six questions of each property start open.
 const OPEN = 6;
@@ -19,11 +19,14 @@ const prepared = groups.map((g) => {
   })).filter((s) => s.items.length > 0);
   return { ...g, sections };
 });
+// FAQPage structured data from the same lists that are rendered below.
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: groups.flatMap((g) => g.faqs).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
 <Base
   title="FAQ: Housed PG in Kharadi and Girls PG in Viman Nagar"
   description="Answers on prices, food, security, commute, booking and policies for Housed Infinity in Kharadi and Housed Goodluck in Viman Nagar, Pune."
   path="/faq"
+  schema={faqSchema}
   breadcrumb={[['Home', '/'], ['FAQ', '/faq']]}
 >
   <header>

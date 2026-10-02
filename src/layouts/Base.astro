@@ -25,7 +25,7 @@ const organization = {
     { '@type': 'LodgingBusiness', name: 'Goodluck Girls PG - Viman Nagar Branch', url: `${SITE}/girls-pg-in-viman-nagar` },
   ],
 };
-const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Housed', inLanguage: 'en-IN', dateModified: new Date().toISOString().slice(0, 10), publisher: { '@id': `${SITE}/#organization` } };
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Housed', inLanguage: 'en-IN', author: { '@id': `${SITE}/#organization` }, dateModified: new Date().toISOString().slice(0, 10), publisher: { '@id': `${SITE}/#organization` } };
 const blocks = [organization, website, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
 if (breadcrumb) {
   blocks.push({

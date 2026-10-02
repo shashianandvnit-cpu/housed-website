@@ -1,12 +1,9 @@
 ---
-import Base from '../layouts/Base.astro';
-import Faq from '../components/Faq.astro';
-import CallbackForm from '../components/CallbackForm.astro';
-import AppLine from '../components/AppLine.astro';
+import PropertyPage from '../components/PropertyPage.astro';
 import { vimanFaqs } from '../data/faqs.js';
+import { places } from '../data/site.js';
 
-const WA = 'https://wa.me/918000580800?text=Hi%20Housed%20Goodluck';
-
+const place = places.goodluck;
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'LodgingBusiness',
@@ -31,123 +28,58 @@ const schema = {
   sameAs: ['https://share.google/ZfeVnkqIWoJon3Zoj'],
 };
 
-const distances = [
-  ['Symbiosis (SCMS, SLS, SID)', '2 min'],
-  ['Panchshil and Weikfield IT Park', '3 min'],
-  ['Phoenix Mall', '4 min'],
-  ['Ramwadi Metro Station', '5 min'],
-];
-
 const faqs = vimanFaqs.filter((f) => !f.x);
+// FAQPage structured data is built from the same list that is rendered, so the two always match.
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const meta = {
+  title: 'Girls PG in Viman Nagar near Symbiosis, from ₹11,500 | Housed Goodluck',
+  description: 'Female-only girls PG in Viman Nagar, Pune near Symbiosis. Triple sharing ₹11,500 all-inclusive except electricity, breakfast and dinner, 24/7 CCTV and a guard on duty.',
+  path: '/girls-pg-in-viman-nagar',
+  schema: [schema, faqSchema],
+  breadcrumb: [['Home', '/'], ['Girls PG in Viman Nagar', '/girls-pg-in-viman-nagar']],
+};
+const c = {
+  key: 'goodluck', form: 'Goodluck', wa: place.wa, faqs,
+  h1: 'Girls PG in Viman Nagar near Symbiosis', h1Wide: ', for working women and Symbiosis students',
+  sub: 'Housed Goodluck · girls only · 3 min to Symbiosis SCMS',
+  addrShort: 'Ganga Nebula, B4, Mhada Colony, Viman Nagar',
+  rating: place.rating, reviewCount: place.reviewCount, origin: place.address,
+  priceCards: [
+    { l: 'Triple sharing', v: '₹11,500', n: 'per month, all-inclusive except electricity' },
+    { l: 'Double sharing', v: 'From ₹15,000', n: 'Single from ₹22,000, meals included' },
+  ],
+  terms: '1-month deposit · 6-month lock-in · 1-month notice · electricity on actuals · no brokerage',
+  tiles: [
+    { icon: 'wifi', m: '100 Mbps WiFi' },
+    { icon: 'ac', m: 'AC in Triple, select rooms' },
+    { icon: 'meals', m: 'Veg meals, 2 a day', d: 'Veg meals, twice daily' },
+    { icon: 'housekeeping', m: 'Daily housekeeping' },
+    { icon: 'power', m: 'Power backup, common areas' },
+    { icon: 'security', m: 'Boom barrier, biometric, CCTV, guard' },
+    { icon: 'laundry', m: 'Self-service laundry' },
+    { icon: 'parking', m: 'Two-wheeler parking' },
+    { icon: 'app', m: 'Housed app', mobileOnly: true },
+  ],
+  rooms: [
+    { name: 'Triple sharing', img: '/img/g/goodluck/06_room-800.webp', w: 800, h: 457, alt: 'Room with two single beds, window curtains and wardrobes',
+      desc: 'All-inclusive except electricity. Breakfast and dinner, AC, WiFi and daily housekeeping included.', price: '₹11,500', unit: 'per month', unitWide: '' },
+    { name: 'Double sharing', img: '/img/p/goodluck/double-800.webp', w: 800, h: 457, alt: 'Two beds with grey bedding and padded headboards',
+      desc: 'Breakfast and dinner, WiFi and daily housekeeping included. AC in select rooms.', price: '₹15,000', unit: 'prices start from, per month', unitWide: '' },
+    { name: 'Single', img: '/img/p/goodluck/single-800.webp', w: 800, h: 457, alt: 'Single bed and a tall wardrobe in a room with a window',
+      desc: 'Breakfast and dinner, WiFi and daily housekeeping included. AC in select rooms.', price: '₹22,000', unit: 'prices start from, per month', unitWide: '' },
+  ],
+  drive: [
+    { name: 'Symbiosis SCMS', time: '3 min', query: 'Symbiosis SCMS, Viman Nagar, Pune' },
+    { name: 'Panchshil Tech Park', time: '5 min', query: 'Panchshil Tech Park, Viman Nagar, Pune' },
+    { name: 'Phoenix Marketcity', time: '7 min', query: 'Phoenix Marketcity, Viman Nagar, Pune' },
+    { name: 'Airport', time: '7 min', query: 'Pune International Airport, Lohegaon, Pune' },
+  ],
+  sideRows: [{ k: 'Triple sharing', v: '₹11,500' }, { k: 'Double from', v: '₹15,000' }, { k: 'Single from', v: '₹22,000' }],
+  sideNote: 'Per month. Triple is all-inclusive except electricity; meals, WiFi and housekeeping included. 1-month deposit, 6-month lock-in.',
+};
 ---
-<Base
-  title="Girls PG in Viman Nagar near Symbiosis, from ₹11,500 | Housed Goodluck"
-  description="Female-only girls PG in Viman Nagar, Pune near Symbiosis. Triple sharing ₹11,500 all-inclusive except electricity, breakfast and dinner, 24/7 CCTV and a guard on duty."
-  path="/girls-pg-in-viman-nagar"
-  schema={schema}
->
-  <header>
-    <h1>Girls PG in Viman Nagar near Symbiosis, from ₹11,500</h1>
-    <ul class="usp">
-      <li>100% female only</li>
-      <li>Home-cooked vegetarian meals included</li>
-      <li>Boom barrier, biometric entry, 24/7 CCTV, guard on duty</li>
-    </ul>
-    <AppLine />
-    <p><a class="btn" href={WA}>WhatsApp for availability</a></p>
-  </header>
-
-  <main>
-    <section aria-labelledby="prices">
-      <h2 id="prices">Prices (as of 2 October 2026)</h2>
-      <table>
-        <caption>Room prices; meals, WiFi and housekeeping included; electricity on actuals for every room type</caption>
-        <thead><tr><th scope="col">Room</th><th scope="col">Price</th><th scope="col">Included</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Triple sharing</th><td>₹11,500 all-inclusive except electricity (on actuals)</td><td>Meals, AC, WiFi, housekeeping</td></tr>
-          <tr><th scope="row">Double sharing</th><td>Prices start from ₹15,000</td><td>Meals, WiFi, housekeeping; AC in select rooms</td></tr>
-          <tr><th scope="row">Single</th><td>Prices start from ₹22,000</td><td>Meals, WiFi, housekeeping; AC in select rooms</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section aria-labelledby="inclusions">
-      <h2 id="inclusions">What is included</h2>
-      <ul>
-        <li>Meals: breakfast and dinner, home-cooked vegetarian (7:30 to 9:00 am and 7:30 to 9:30 pm)</li>
-        <li>WiFi: 100 Mbps</li>
-        <li>Housekeeping: daily</li>
-        <li>Security: Boom barrier, biometric entry, 24/7 CCTV and a guard on duty</li>
-        <li>AC: included in Triple sharing; in select rooms for Double and Single</li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="security">
-      <h2 id="security">Security</h2>
-      <p>Boom barrier, biometric entry, 24/7 CCTV and a guard on duty. Residents are 100% female only.</p>
-    </section>
-
-    <section aria-labelledby="terms">
-      <h2 id="terms">Deposit, lock-in and notice</h2>
-      <table>
-        <thead><tr><th scope="col">Term</th><th scope="col">Detail</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Deposit</th><td>1 month</td></tr>
-          <tr><th scope="row">Lock-in</th><td>6 months</td></tr>
-          <tr><th scope="row">Notice period</th><td>1 month</td></tr>
-          <tr><th scope="row">Electricity</th><td>On actuals, for every room type</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section aria-labelledby="distances">
-      <h2 id="distances">Distances</h2>
-      <table>
-        <caption>Drive time from the PG</caption>
-        <thead><tr><th scope="col">Place</th><th scope="col">Drive time</th></tr></thead>
-        <tbody>
-          {distances.map(([n, t]) => <tr><th scope="row">{n}</th><td>{t}</td></tr>)}
-        </tbody>
-      </table>
-      <p>Address: Ganga Nebula, B4, Mhada Colony, Viman Nagar, Pune, Maharashtra 411014.</p>
-    </section>
-
-    <section aria-labelledby="rating">
-      <h2 id="rating">Rating</h2>
-      <p>Rated 4.8 on Google, from 140 reviews.</p>
-    </section>
-
-    <section aria-labelledby="faqs">
-      <h2 id="faqs">Frequently asked questions</h2>
-      {faqs.map((f) => <Faq q={f.q} a={f.a} c={f.c} />)}
-    </section>
-
-    <section aria-labelledby="policies">
-      <h2 id="policies">Policies</h2>
-      <ul>
-        <li>Residents are 100% female. No males in the living areas; visitors, including family, are received in the common area only.</li>
-        <li>Meals: breakfast and dinner, home-cooked vegetarian, included</li>
-        <li>Meal timings: 7:30 to 9:00 am and 7:30 to 9:30 pm</li>
-        <li>Deposit: 1 month. Lock-in: 6 months. Notice period: 1 month.</li>
-        <li>Electricity: on actuals for every room type</li>
-        <li>Laundry: not included; self-service machines available</li>
-        <li>Parking: legal two-wheeler parking inside the society</li>
-        <li>WiFi: 100 Mbps</li>
-        <li>Power backup: in common areas</li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="callback">
-      <h2 id="callback">Request a callback</h2>
-      <CallbackForm property="Goodluck" owner="Naresh" />
-    </section>
-  </main>
-
-  <footer>
-    <p><strong>Goodluck Girls PG - Viman Nagar Branch</strong><br />
-    Ganga Nebula, B4, Mhada Colony, Viman Nagar, Pune, Maharashtra 411014<br />
-    <a href="tel:+918000580800">+91-80005-80800</a></p>
-  </footer>
-
-  <a class="btn cta-fixed" href={WA}>WhatsApp: Hi Housed Goodluck</a>
-</Base>
+<PropertyPage meta={meta} c={c} />

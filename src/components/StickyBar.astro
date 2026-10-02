@@ -1,0 +1,7 @@
+---
+const { wa, visit = '#visit', visitLabel = 'Book a visit' } = Astro.props;
+---
+<div class="cta-bar">
+  <a class="btn" href={wa}>WhatsApp us</a>
+  <a class="btn btn--ghost" href={visit}>{visitLabel}</a>
+</div>

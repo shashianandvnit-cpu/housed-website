@@ -1,0 +1,100 @@
+---
+// One template for both property pages, built from docs/design/kharadi-mobile-390.html and kharadi-desktop-1366.html.
+// Mobile and desktop share one DOM; .m-only / .d-only switch the few lines that differ at 1024px.
+import Base from '../layouts/Base.astro';
+import Gallery from './Gallery.astro';
+import Tiles from './Tiles.astro';
+import DriveCards from './DriveCards.astro';
+import Reviews from './Reviews.astro';
+import FaqRow from './FaqRow.astro';
+import CallbackForm from './CallbackForm.astro';
+import SiteFooter from './SiteFooter.astro';
+import StickyBar from './StickyBar.astro';
+import { gallery } from '../data/gallery.js';
+const { meta, c } = Astro.props;
+const n = gallery[c.key].length;
+const FIRST = 5;
+const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
+const star = '<path d="M12 2l3 7 7 .6-5.3 4.6L18.4 22 12 18.3 5.6 22l1.7-7.8L2 9.6 9 9z"/>';
+---
+<Base {...meta} wa={c.wa}>
+  <div class="top">
+    <section class="title" aria-labelledby="h1">
+      <h1 id="h1">{c.h1}<span class="d-only">{c.h1Wide}</span></h1>
+      <div class="sub m-only">{c.sub}</div>
+      <div class="rating m-only"><svg class="star" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" set:html={star} />{c.rating} <span>· {c.reviewCount} Google reviews</span></div>
+      <div class="addr d-only"><span>{c.addrShort}</span><span class="rating"><svg class="star" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" set:html={star} />{c.rating} <span>· {c.reviewCount} Google reviews</span></span></div>
+    </section>
+    <Gallery property={c.key} />
+  </div>
+
+  <div class="prices">
+    <div class="pc-row m-only">
+      {c.priceCards.map((p) => <div class="pc"><div class="l">{p.l}</div><div class="v">{p.v}</div><div class="n">{p.n}</div></div>)}
+    </div>
+    <div class="terms">{c.terms}</div>
+  </div>
+  <div class="cta-box m-only">
+    <a id="hero-cta" class="btn" href={c.wa}>WhatsApp</a>
+    <a class="btn btn--ghost" href="#visit">Book a visit</a>
+  </div>
+
+  <div class="grid">
+    <main id="main" tabindex="-1" class="col">
+      <section class="sec" aria-labelledby="inc">
+        <h2 id="inc">What is included</h2>
+        <Tiles items={c.tiles} />
+      </section>
+
+      <section class="sec sec--rooms" aria-labelledby="rooms">
+        <h2 id="rooms">Rooms<span class="d-only"> and prices</span></h2>
+        <ul class={`rooms${c.rooms.length === 3 ? ' rooms--3' : ''}`}>
+          {c.rooms.map((r) => (
+            <li class="room">
+              <img src={r.img} width={r.w} height={r.h} alt={r.alt} loading="lazy" decoding="async" />
+              <div class="b">
+                <h3>{r.name}</h3>
+                <div class="d">{r.desc}</div>
+                <div class="p">{r.price} <small>{r.unit}<span class="w">{r.unitWide}</span></small></div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="sec sec--drive" aria-labelledby="drive">
+        <h2 id="drive">Drive times<span class="d-only"> from the PG</span></h2>
+        <DriveCards origin={c.origin} items={c.drive} />
+      </section>
+
+      <Reviews property={c.key} />
+
+      <section class="sec faq" aria-labelledby="faqs" id="faq">
+        <h2 id="faqs">Questions people ask</h2>
+        <div class="faq-list">
+          {head.map((f, i) => <FaqRow q={f.q} a={f.a} open={i === 0} />)}
+          {rest.length > 0 && (
+            <details class="more">
+              <summary>See all {c.faqs.length} questions</summary>
+              <div>{rest.map((f) => <FaqRow q={f.q} a={f.a} />)}</div>
+            </details>
+          )}
+        </div>
+      </section>
+    </main>
+
+    <aside class="side" id="visit" aria-label="Prices and book a visit">
+      <div class="only-wide">
+        {c.sideRows.map((r) => <div class="srow"><span class="k">{r.k}</span><span class="v">{r.v}</span></div>)}
+        <div class="snote">{c.sideNote}</div>
+        <a class="btn" href={c.wa}>WhatsApp us</a>
+        <div class="hr"></div>
+      </div>
+      <h2><span class="m-only">Book a visit</span><span class="d-only or">Or book a visit</span></h2>
+      <CallbackForm property={c.form} owner="Naresh" wa={c.wa} />
+    </aside>
+  </div>
+
+  <SiteFooter />
+  <StickyBar wa={c.wa} />
+</Base>

@@ -1,0 +1,21 @@
+---
+import { places, phone } from '../data/site.js';
+const i = places.infinity, g = places.goodluck;
+---
+<footer class="foot">
+  <div class="col3">
+    <div class="n">{i.name}</div>
+    <address>{i.address}</address>
+    <div><a href="tel:+918000580800">{phone}</a> · <a href={i.page}>PG in Kharadi</a></div>
+  </div>
+  <div class="col3">
+    <div class="n">{g.name}</div>
+    <address>{g.address}</address>
+    <div><a href="tel:+918000580800">{phone}</a> · <a href={g.page}>Girls PG in Viman Nagar</a></div>
+  </div>
+  <div class="col3">
+    <div class="n">Housed app</div>
+    <div>Manage your stay on the Housed app: <a href="https://apps.apple.com/in/app/housed/id6702028353">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.crib.housed&hl=en_IN">Play Store</a></div>
+  </div>
+  <div class="more-links"><a href="/">Home</a><a href="/faq">FAQ</a><a href="/privacy">Privacy Policy</a></div>
+</footer>

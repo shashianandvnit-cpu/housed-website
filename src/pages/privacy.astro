@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+<Base
+  title="Privacy Policy | Housed"
+  description="What the Housed website collects when you send a callback request or tap WhatsApp, and why."
+  path="/privacy"
+  breadcrumb={[['Home', '/'], ['Privacy Policy', '/privacy']]}
+>
+  <section class="page-h">
+    <h1>Privacy Policy</h1>
+    <p>Last updated 2 October 2026.</p>
+  </section>
+  <main id="main" tabindex="-1">
+    <section class="prose" aria-labelledby="who">
+      <h2 id="who">Who we are</h2>
+      <p>Housed Property Solutions Private Limited offers rental accommodation through www.housed.co.in. This page covers the Housed Infinity (Kharadi) and Housed Goodluck (Viman Nagar) pages on this site.</p>
+    </section>
+
+    <section class="prose" aria-labelledby="form">
+      <h2 id="form">What the callback form collects</h2>
+      <ul>
+        <li>Your name, your phone number and your move-in timeline, as you type or select them.</li>
+        <li>Which property page you used (Infinity or Goodluck).</li>
+        <li>If you arrived from a Google ad, the ad click identifier, so that your enquiry can be matched to the ad.</li>
+      </ul>
+      <p>The form sends this to a Google Form owned by Housed, and the answers are stored in Google Sheets used by the Housed team.</p>
+    </section>
+
+    <section class="prose" aria-labelledby="why">
+      <h2 id="why">Why we use it</h2>
+      <p>We use these details to call or message you about your enquiry and to arrange a visit. By sending the form you agree that Housed may call or message you on the number you enter.</p>
+      <p>Contact details may be shared in hashed form with advertising platforms for measurement.</p>
+    </section>
+
+    <section class="prose" aria-labelledby="whatsapp">
+      <h2 id="whatsapp">WhatsApp</h2>
+      <p>The WhatsApp buttons open WhatsApp with a short pre-filled message. If you arrived from a Google ad, the message ends with a short reference code derived from the ad click. What you send after that is handled in WhatsApp under its own terms.</p>
+    </section>
+
+    <section class="prose" aria-labelledby="browser">
+      <h2 id="browser">In your browser</h2>
+      <p>To remember the ad click identifier while you move between pages, the site keeps it in your browser's session storage for that tab. It is cleared when you close the tab. The site sets no cookies of its own.</p>
+      <p>The site is hosted on Cloudflare, which also counts page views through its Web Analytics service.</p>
+    </section>
+
+    <section class="prose" aria-labelledby="age">
+      <h2 id="age">Age</h2>
+      <p>Our terms say that you must be at least 18 years old to use the services.</p>
+    </section>
+
+    <section class="prose" aria-labelledby="contact">
+      <h2 id="contact">Contact</h2>
+      <p>Questions about this page or your details: housed.india@gmail.com or 080005 80800.</p>
+    </section>
+  </main>
+  <SiteFooter />
+</Base>

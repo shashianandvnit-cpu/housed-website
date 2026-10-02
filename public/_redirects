@@ -1,10 +1,15 @@
 # Real routes and assets are listed first with 200 so the catch-all at the bottom
-# never swallows them. First match wins.
+# never swallows them. First match wins. Images are listed per file, NOT with /img/*:
+# a wildcard 200 makes every missing /img/ path return 200 with the home page.
+# Add a line here for each new file under public/img.
 / / 200
 /pg-in-kharadi /pg-in-kharadi 200
 /girls-pg-in-viman-nagar /girls-pg-in-viman-nagar 200
 /faq /faq 200
-/img/* /img/:splat 200
+/img/meals-placeholder.webp /img/meals-placeholder.webp 200
+/img/posts/infinity/exterior.jpg /img/posts/infinity/exterior.jpg 200
+/img/posts/infinity/room.jpg /img/posts/infinity/room.jpg 200
+/img/room-placeholder.webp /img/room-placeholder.webp 200
 /robots.txt /robots.txt 200
 /sitemap.xml /sitemap.xml 200
 /pg-in-kharadi/ /pg-in-kharadi 301

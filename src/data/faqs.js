@@ -57,7 +57,7 @@ export const vimanFaqs = [
   { t: 'prices', q: 'As of when are these prices valid?', a: 'The prices on this page are as of 2 October 2026. Message us on WhatsApp to confirm current availability.' },
   { t: 'booking', q: 'What is the Google rating of Housed Goodluck?', a: 'It is rated 4.6 on Google, from 171 reviews (as of 3 October 2026).' },
   { t: 'booking', q: 'How do I book or visit?', a: 'Message us on WhatsApp, or send the callback form on this page with your name, phone number and move-in timeline.' },
-  { x: true, t: 'commute', q: 'Where is Housed Goodluck in Viman Nagar?', a: 'Ganga Nebula, B4, Mhada Colony, Viman Nagar, Pune, Maharashtra 411014.' },
+  { x: true, t: 'commute', q: 'Where is Housed Goodluck located?', a: 'Ganga Nebula, B4, Mhada Colony, Viman Nagar, Pune, Maharashtra 411014.' },
   { x: true, t: 'booking', q: 'What phone number can I call for the Viman Nagar PG?', a: '+91-80005-80800, or message on WhatsApp.' },
   { x: true, t: 'policies', q: 'Are the rooms in Viman Nagar air-conditioned?', a: 'The Triple sharing price of ₹11,500 covers AC. Double and Single have AC in select rooms, and their prices start from ₹15,000 and ₹22,000.' },
   { x: true, t: 'prices', q: 'Is housekeeping included in the Viman Nagar rent?', a: 'Yes. Housekeeping is daily and included, along with meals and WiFi.' },

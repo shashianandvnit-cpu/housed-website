@@ -31,9 +31,9 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 >
   <header>
     <h1>Frequently asked questions</h1>
-    <p>Prices are as of 2 October 2026.</p>
+    <p>Answers on prices, food, security, commute, booking and policies for both PGs, grouped by topic under each PG. Prices are as of 2 October 2026.</p>
     <ul class="chips">
-      {prepared.map((g) => <li><a class="linkblock" href={`#${g.id}`}>{g.name}</a></li>)}
+      {prepared.map((g) => <li><a class="linkblock" href={`#${g.id}`}>{g.name.split(',')[0]}</a></li>)}
     </ul>
   </header>
   <main id="main" tabindex="-1">

@@ -17,7 +17,7 @@ const section = (title, sentences, list) => [
 const details = [
   section('About Housed Infinity, Kharadi', about.infinity, kharadiFaqs),
   section('About Housed Goodluck, Viman Nagar', about.goodluck, vimanFaqs),
-  '## Contact', '', 'Phone 080005 80800. WhatsApp: https://wa.me/918000580800', '',
+  '## Contact', '', 'Phone 080005 80800. Email housed.india@gmail.com. WhatsApp: https://wa.me/918000580800', '',
 ].join('\n');
 
 export default defineConfig({
@@ -37,6 +37,7 @@ export default defineConfig({
         privacy: 'Privacy Policy',
       },
       details,
+      email: 'housed.india@gmail.com',
       faqs,
       service: {
         type: 'Paying guest (PG) accommodation with meals',

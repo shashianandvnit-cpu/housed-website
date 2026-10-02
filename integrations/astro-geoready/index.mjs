@@ -16,6 +16,7 @@
  *   2. Links follow Astro's `trailingSlash` setting (upstream always appends "/", which would 301 on this site).
  *   3. The upstream promotional footer line in llms.txt is removed.
  *   4. The home page is listed first in each section.
+ *   6. `email` option: contact email in ai/summary.json.
  *   5. `details` option: markdown appended to llms.txt and also served as /llms-full.txt; service.json carries `capabilities`.
  *
  * Existing files are never overwritten (your hand-curated llms.txt wins);
@@ -90,12 +91,13 @@ function buildAiTxt({ siteName, siteUrl }) {
   ].join('\n');
 }
 
-function buildSummaryJson({ siteName, description, siteUrl, pages }) {
+function buildSummaryJson({ siteName, description, siteUrl, pages, email }) {
   return JSON.stringify(
     {
       name: siteName,
       description: description || undefined,
       url: siteUrl,
+      email: email || undefined,
       pages_count: pages.length,
       llms_txt: `${siteUrl}/llms.txt`,
       generated_by: 'astro-geoready',
@@ -164,6 +166,7 @@ export default function geoReady(options = {}) {
     faqs = [],
     service = null,
     details = '',
+    email = '',
     titles = {},
   } = options;
 
@@ -195,7 +198,7 @@ export default function geoReady(options = {}) {
         }
         const dirPath = fileURLToPath(dir);
         const name = siteName || new URL(siteUrl).hostname;
-        const ctx = { siteName: name, description, siteUrl, pages, maxPerSection, faqs, service, titles, trailingSlash, details };
+        const ctx = { siteName: name, description, siteUrl, pages, maxPerSection, faqs, service, titles, trailingSlash, details, email };
 
         if (llmsTxt) {
           const body = buildLlmsTxt(ctx);

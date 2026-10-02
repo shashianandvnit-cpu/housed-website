@@ -51,7 +51,7 @@ export default defineConfig({
         features: [
           'Breakfast and dinner included, vegetarian and home-cooked',
           'Deposit of one month',
-          'Lock-in of 3 months at Kharadi and 6 months at Viman Nagar',
+          'Lock-in of 3 months at both properties',
           'Housed Goodluck is women only',
         ],
       },

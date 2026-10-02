@@ -47,7 +47,7 @@ export const vimanFaqs = [
   { t: 'food', q: 'What are the meal timings?', a: 'Breakfast is 7:30 to 9:00 am and dinner is 7:30 to 9:30 pm.' },
   { t: 'security', q: 'What security does the property have?', a: 'Boom barrier, biometric entry, 24/7 CCTV and a guard on duty.' },
   { t: 'prices', q: 'What is the security deposit?', a: 'The deposit is one month.' },
-  { t: 'prices', q: 'Is there a lock-in period?', a: 'Yes. The lock-in is 6 months.' },
+  { t: 'prices', q: 'Is there a lock-in period?', a: 'Yes. The lock-in is 3 months.' },
   { t: 'policies', q: 'What is the notice period?', a: 'The notice period is one month.' },
   { t: 'commute', q: 'How far is the PG from Symbiosis and other places?', a: 'By drive: Symbiosis SCMS 3 min, Panchshil Tech Park 5 min, Phoenix Marketcity 7 min, the airport 7 min.' },
   { t: 'policies', q: 'What room types are available?', a: 'Single, double and triple sharing rooms. The Triple sharing price covers AC; AC in Double and Single is in select rooms.' },

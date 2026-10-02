@@ -13,7 +13,7 @@ export const about = {
     'Housed Goodluck is a girls-only PG in Viman Nagar, Pune, a ladies PG for working women and Symbiosis students.',
     'Triple sharing is ₹11,500 monthly, all-inclusive except electricity, while Double sharing starts from ₹15,000 and Single from ₹22,000.',
     'Breakfast and dinner are included, vegetarian and home-cooked, served from 7:30 to 9:00 am and from 7:30 to 9:30 pm.',
-    'The deposit is one month, the lock-in is six months, and visitors, including family, are received in the common area only.',
+    'The deposit is one month, the lock-in is three months, and visitors, including family, are received in the common area only.',
     'Symbiosis SCMS is 3 minutes away by drive, Panchshil Tech Park 5, Phoenix Marketcity 7 and the airport 7.',
     'To book or arrange a visit, message the PG on WhatsApp or send the callback form on this page.',
   ],

@@ -4,6 +4,8 @@ import Faq from '../components/Faq.astro';
 import CallbackForm from '../components/CallbackForm.astro';
 import AppLine from '../components/AppLine.astro';
 import Photo from '../components/Photo.astro';
+import Gallery from '../components/Gallery.astro';
+import DriveCards from '../components/DriveCards.astro';
 import Icon from '../components/Icon.astro';
 import Amenities from '../components/Amenities.astro';
 import Reviews from '../components/Reviews.astro';
@@ -38,11 +40,12 @@ const schema = {
   sameAs: ['https://share.google/ZfeVnkqIWoJon3Zoj'],
 };
 
-const distances = [
-  ['Symbiosis (SCMS, SLS, SID)', '2 min'],
-  ['Panchshil and Weikfield IT Park', '3 min'],
-  ['Phoenix Mall', '4 min'],
-  ['Ramwadi Metro Station', '5 min'],
+const origin = 'Ganga Nebula, B4, Mhada Colony, Viman Nagar, Pune, Maharashtra 411014';
+const drive = [
+  { name: 'Symbiosis SCMS', time: '3 min', query: 'Symbiosis SCMS, Viman Nagar, Pune' },
+  { name: 'Panchshil Tech Park', time: '5 min', query: 'Panchshil Tech Park, Viman Nagar, Pune' },
+  { name: 'Phoenix Marketcity', time: '7 min', query: 'Phoenix Marketcity, Viman Nagar, Pune' },
+  { name: 'Airport', time: '7 min', query: 'Pune International Airport, Lohegaon, Pune' },
 ];
 
 const faqs = vimanFaqs.filter((f) => !f.x);
@@ -57,14 +60,17 @@ const amenities = [
 ];
 ---
 <Base
+  wide
   title="Girls PG in Viman Nagar near Symbiosis, from ₹11,500 | Housed Goodluck"
   description="Female-only girls PG in Viman Nagar, Pune near Symbiosis. Triple sharing ₹11,500 all-inclusive except electricity, breakfast and dinner, 24/7 CCTV and a guard on duty."
   path="/girls-pg-in-viman-nagar"
   schema={schema}
 >
+  <div class="page">
+  <div class="content">
   <header>
     <h1>Girls PG in Viman Nagar near Symbiosis, from ₹11,500</h1>
-    <Photo base="/img/p/goodluck/hero" alt={ph.hero.alt} w={ph.hero.w} h={ph.hero.h} hero jpg eager />
+    <Gallery property="goodluck" />
     <div class="price-cards">
       <div class="card"><p class="ct">Triple sharing</p><p class="price">₹11,500</p><p class="note">All-inclusive except electricity (on actuals)</p></div>
       <div class="card"><p class="ct">Double and Single</p><p class="note">Double from <strong>₹15,000</strong></p><p class="note">Single from <strong>₹22,000</strong></p></div>
@@ -159,15 +165,8 @@ const amenities = [
 
     <section aria-labelledby="distances">
       <h2 id="distances">Distances</h2>
-      <div class="tablewrap">
-        <table>
-          <caption>Drive time from the PG</caption>
-          <thead><tr><th scope="col">Place</th><th scope="col">Drive time</th></tr></thead>
-          <tbody>
-            {distances.map(([n, t]) => <tr><th scope="row">{n}</th><td>{t}</td></tr>)}
-          </tbody>
-        </table>
-      </div>
+      <p class="note">Drive time from the PG, with directions.</p>
+      <DriveCards origin={origin} items={drive} />
       <p>Address: Ganga Nebula, B4, Mhada Colony, Viman Nagar, Pune, Maharashtra 411014.</p>
     </section>
 
@@ -194,11 +193,29 @@ const amenities = [
       </ul>
     </section>
 
+  </main>
+  </div>
+  <aside class="side" aria-label="Prices and callback">
+    <div class="only-wide">
+      <p class="side-title">Housed Goodluck: from ₹11,500</p>
+      <ul class="side-prices">
+        <li>Triple sharing ₹11,500, all-inclusive except electricity (on actuals)</li>
+        <li>Double from ₹15,000</li>
+        <li>Single from ₹22,000</li>
+      </ul>
+      <p class="note">Meals, WiFi and housekeeping included. Prices as of 2 October 2026.</p>
+      <div class="cta-row">
+        <a class="btn" href={WA}><Icon name="chat" />WhatsApp for availability</a>
+        <a class="btn btn--ghost" href="tel:+918000580800"><Icon name="phone" />Call</a>
+      </div>
+    </div>
     <section aria-labelledby="callback">
       <h2 id="callback">Request a callback</h2>
       <CallbackForm property="Goodluck" owner="Naresh" wa={WA} />
     </section>
-  </main>
+  </aside>
+  </div>
+
 
   <SiteFooter kind="goodluck" />
   <StickyBar wa={WA} price="₹11,500" />

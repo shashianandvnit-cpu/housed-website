@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import AppLine from '../components/AppLine.astro';
 import Icon from '../components/Icon.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import StickyHome from '../components/StickyHome.astro';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -37,7 +38,7 @@ const schema = {
         <li>EON Free Zone 6 min, WTC Kharadi 5 min by drive</li>
       </ul>
       <p><a class="linkblock" href="/pg-in-kharadi">PG in Kharadi: prices, FAQs and details</a></p>
-      <p class="cta-row"><a class="btn" href="https://wa.me/918000580800?text=Hi%20Housed%20Infinity"><Icon name="chat" />WhatsApp Housed Infinity</a></p>
+      <p class="cta-row"><a id="hero-cta" class="btn" href="https://wa.me/918000580800?text=Hi%20Housed%20Infinity"><Icon name="chat" />WhatsApp Housed Infinity</a></p>
       <address>
         Housed Infinity PG - Kharadi Branch<br />
         Pune Nagar Rd, near Chandan Marbles, Tulaja Bhawani Nagar, Kharadi, Pune 411014
@@ -50,7 +51,7 @@ const schema = {
         <li>100% female only</li>
         <li>Triple sharing ₹11,500 all-inclusive except electricity; Double and Single prices start from ₹15,000 and ₹22,000</li>
         <li>Breakfast and dinner, home-cooked vegetarian; boom barrier, biometric entry, 24/7 CCTV, guard on duty</li>
-        <li>Symbiosis (SCMS, SLS, SID) 2 min</li>
+        <li>Symbiosis SCMS 3 min</li>
       </ul>
       <p><a class="linkblock" href="/girls-pg-in-viman-nagar">Girls PG in Viman Nagar: prices, FAQs and details</a></p>
       <p class="cta-row"><a class="btn" href="https://wa.me/918000580800?text=Hi%20Housed%20Goodluck"><Icon name="chat" />WhatsApp Housed Goodluck</a></p>
@@ -68,4 +69,5 @@ const schema = {
   </main>
 
   <SiteFooter kind="both" />
+  <StickyHome />
 </Base>

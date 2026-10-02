@@ -4,6 +4,8 @@ import Faq from '../components/Faq.astro';
 import CallbackForm from '../components/CallbackForm.astro';
 import AppLine from '../components/AppLine.astro';
 import Photo from '../components/Photo.astro';
+import Gallery from '../components/Gallery.astro';
+import DriveCards from '../components/DriveCards.astro';
 import Icon from '../components/Icon.astro';
 import Amenities from '../components/Amenities.astro';
 import Reviews from '../components/Reviews.astro';
@@ -37,14 +39,15 @@ const schema = {
   sameAs: ['https://share.google/nxQCnBb3TogOykPN2'],
 };
 
-const distances = [
-  ['EON Free Zone (EON IT Park)', '6 min'],
-  ['WTC Kharadi', '5 min'],
-  ['Gera Commerzone', '5 min'],
-  ['BNY Mellon', '4 min'],
-  ['Barclays', '6 min'],
-  ['Synechron', '7 min'],
-  ['ZS Associates', '5 min'],
+const origin = 'Pune Nagar Rd, near Chandan Marbles, Tulaja Bhawani Nagar, Kharadi, Pune 411014';
+const drive = [
+  { name: 'EON IT Park', time: '6 min', query: 'EON Free Zone IT Park, Kharadi, Pune' },
+  { name: 'WTC Kharadi', time: '5 min', query: 'World Trade Center Kharadi, Pune' },
+  { name: 'Gera Commerzone', time: '5 min', query: 'Gera Commerzone, Kharadi, Pune' },
+  { name: 'BNY Mellon', time: '4 min', query: 'BNY Mellon, Kharadi, Pune' },
+  { name: 'Barclays', time: '6 min', query: 'Barclays, Kharadi, Pune' },
+  { name: 'Synechron', time: '7 min', query: 'Synechron, Kharadi, Pune' },
+  { name: 'ZS Associates', time: '5 min', query: 'ZS Associates, Pune' },
 ];
 
 const faqs = kharadiFaqs.filter((f) => !f.x);
@@ -59,14 +62,17 @@ const amenities = [
 ];
 ---
 <Base
+  wide
   title="PG in Kharadi near EON IT Park for Working Professionals, from ₹10,000 | Housed Infinity"
   description="PG in Kharadi, Pune near EON IT Park for working professionals. Single AC ₹17,000, Double AC ₹10,000 per person, meals included. 300 Mbps Airtel Fiber, 100% power backup."
   path="/pg-in-kharadi"
   schema={schema}
 >
+  <div class="page">
+  <div class="content">
   <header>
     <h1>PG in Kharadi near EON IT Park for working professionals, from ₹10,000</h1>
-    <Photo base="/img/p/infinity/hero" alt={ph.hero.alt} w={ph.hero.w} h={ph.hero.h} hero jpg eager />
+    <Gallery property="infinity" />
     <div class="price-cards">
       <div class="card"><p class="ct">Single AC</p><p class="price">₹17,000 <small>/ month</small></p><p class="note">Meals included</p></div>
       <div class="card"><p class="ct">Double AC</p><p class="price">₹10,000 <small>/ person</small></p><p class="note">Meals included. 2 people only</p></div>
@@ -147,15 +153,8 @@ const amenities = [
 
     <section aria-labelledby="distances">
       <h2 id="distances">Distance to offices</h2>
-      <div class="tablewrap">
-        <table>
-          <caption>Drive time from the PG</caption>
-          <thead><tr><th scope="col">Office</th><th scope="col">Drive time</th></tr></thead>
-          <tbody>
-            {distances.map(([n, t]) => <tr><th scope="row">{n}</th><td>{t}</td></tr>)}
-          </tbody>
-        </table>
-      </div>
+      <p class="note">Drive time from the PG, with directions.</p>
+      <DriveCards origin={origin} items={drive} />
       <p>Address: Pune Nagar Rd, near Chandan Marbles, Tulaja Bhawani Nagar, Kharadi, Pune 411014.</p>
     </section>
 
@@ -181,11 +180,28 @@ const amenities = [
       </ul>
     </section>
 
+  </main>
+  </div>
+  <aside class="side" aria-label="Prices and callback">
+    <div class="only-wide">
+      <p class="side-title">Housed Infinity: from ₹10,000</p>
+      <ul class="side-prices">
+        <li>Single AC ₹17,000 / month</li>
+        <li>Double AC ₹10,000 / person / month (2 people only)</li>
+      </ul>
+      <p class="note">Meals included. Prices as of 2 October 2026.</p>
+      <div class="cta-row">
+        <a class="btn" href={WA}><Icon name="chat" />WhatsApp for availability</a>
+        <a class="btn btn--ghost" href="tel:+918000580800"><Icon name="phone" />Call</a>
+      </div>
+    </div>
     <section aria-labelledby="callback">
       <h2 id="callback">Request a callback</h2>
       <CallbackForm property="Infinity" owner="CT Kharadi" wa={WA} />
     </section>
-  </main>
+  </aside>
+  </div>
+
 
   <SiteFooter kind="infinity" />
   <StickyBar wa={WA} price="₹10,000" />

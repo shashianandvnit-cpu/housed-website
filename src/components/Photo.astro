@@ -6,5 +6,5 @@ const fallback = jpg ? `${base}.jpg` : `${base}-800.webp`;
 ---
 <picture class={`photo ${hero ? 'photo--hero' : ''} ${cls}`}>
   <source type="image/webp" srcset={srcset} sizes={sizes} />
-  <img src={fallback} width={w} height={h} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding={eager ? 'sync' : 'async'} fetchpriority={eager ? 'high' : undefined} />
+  <img src={fallback} width={w} height={h} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding={eager ? 'sync' : 'async'} fetchpriority={eager ? 'high' : 'low'} />
 </picture>

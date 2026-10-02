@@ -1,5 +1,5 @@
 ---
-import { reviews, profiles } from '../data/reviews.js';
+import { reviews, profiles, capturedOn } from '../data/reviews.js';
 const { property, summary } = Astro.props;
 const list = reviews[property] ?? [];
 ---
@@ -12,5 +12,6 @@ const list = reviews[property] ?? [];
       <figcaption>{r.name}, {r.date}</figcaption>
     </figure>
   ))}
+  {list.length > 0 && <p class="note">Quotes and dates as shown on Google on {capturedOn}.</p>}
   <p><a class="linkblock" href={profiles[property]}>Read all reviews on Google</a></p>
 </section>

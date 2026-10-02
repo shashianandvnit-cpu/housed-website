@@ -1,0 +1,14 @@
+---
+// Drive-time cards with a Google Maps directions link. Links use place-name searches from the PG address.
+const { origin, items } = Astro.props; // items: [{ name, time, query }]
+const url = (q) => `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(q)}&travelmode=driving`;
+---
+<ul class="drive">
+  {items.map((d) => (
+    <li class="card">
+      <p class="ct">{d.name}</p>
+      <p class="price">{d.time}</p>
+      <a class="linkblock" href={url(d.query)} aria-label={`Directions to ${d.name}`}>Directions</a>
+    </li>
+  ))}
+</ul>

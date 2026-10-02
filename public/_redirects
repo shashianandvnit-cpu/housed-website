@@ -37,10 +37,10 @@
 /blog-post4 / 301
 /blog-post5 / 301
 
-# Other old Hostinger pages and ad display-URL paths
-/housed-rules / 301
+# Old policy pages go to /faq until a /terms page exists (D8). Other old Hostinger pages and ad display-URL paths
+/housed-rules /faq 301
 /pune-living-guide / 301
-/terms-and-conditions / 301
+/terms-and-conditions /faq 301
 /property-details-bliss-ful / 301
 /single-room-pg-contact-pune / 301
 /premium-pg-pune / 301

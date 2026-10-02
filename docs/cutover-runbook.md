@@ -68,8 +68,9 @@ Mail keeps working through a rollback because both zones carry the same MX.
 | /premium-pg-kharadi, /property-details-kharadi, /kharadi, /kharadi/*, /pg/eon-it-park, /ac_pg/kharadi | /pg-in-kharadi |
 | /property-details-viman-nagar, /premium-pg-viman-nagar, /viman-nagar, /viman-nagar/* | /girls-pg-in-viman-nagar |
 | /blog-post, /blog-post1 to /blog-post5 | / |
-| /housed-rules, /pune-living-guide, /terms-and-conditions, /property-details-bliss-ful, /single-room-pg-contact-pune, /premium-pg-pune, /single/sharing_ac, /single_at/15000 | / |
+| /terms-and-conditions, /housed-rules | /faq (a /terms page is D8; verbatim legacy text saved in docs/legacy/) |
+| /pune-living-guide, /property-details-bliss-ful, /single-room-pg-contact-pune, /premium-pg-pune, /single/sharing_ac, /single_at/15000 | / |
 | trailing-slash and `.html` variants of the real pages, `/index.html` | the clean path |
 | anything else | / |
 
-Judgment calls to review: `/pg/eon-it-park` goes to Kharadi (EON IT Park is in Kharadi) although your rule says "any kharadi path"; `/terms-and-conditions` and `/housed-rules` go to `/` so the new site has no terms or house-rules page; `/property-details-bliss-ful` goes to `/` because I could not tell which property it is.
+Judgment calls to review: `/pg/eon-it-park` goes to Kharadi (EON IT Park is in Kharadi) although your rule says "any kharadi path"; `/terms-and-conditions` and `/housed-rules` go to `/faq` until the D8 /terms page exists (legacy text saved under docs/legacy/); `/property-details-bliss-ful` goes to `/`: it is a legacy "Housed Blissful / Housed Glory" page that matches neither current property (see report).

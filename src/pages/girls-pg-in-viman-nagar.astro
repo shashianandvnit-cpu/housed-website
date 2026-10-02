@@ -12,7 +12,7 @@ const schema = {
   '@type': 'LodgingBusiness',
   name: 'Goodluck Girls PG - Viman Nagar Branch',
   url: 'https://www.housed.co.in/girls-pg-in-viman-nagar',
-  description: 'Female-only paying guest accommodation in Viman Nagar, Pune with home-cooked vegetarian meals included and 3-layer security.',
+  description: 'Female-only paying guest accommodation in Viman Nagar, Pune with breakfast and dinner included (home-cooked vegetarian), biometric entry, 24/7 CCTV and a guard on duty.',
   telephone: '+91-80005-80800',
   priceRange: '₹11,500+',
   address: {
@@ -25,7 +25,7 @@ const schema = {
   },
   amenityFeature: [
     { '@type': 'LocationFeatureSpecification', name: 'Home-cooked vegetarian meals included', value: true },
-    { '@type': 'LocationFeatureSpecification', name: '3-layer security: boom barrier, biometric, guard', value: true },
+    { '@type': 'LocationFeatureSpecification', name: 'Security: boom barrier, biometric entry, 24/7 CCTV, guard on duty', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'WiFi included', value: true },
   ],
   sameAs: ['https://share.google/ZfeVnkqIWoJon3Zoj'],
@@ -42,7 +42,7 @@ const faqs = vimanFaqs.filter((f) => !f.x);
 ---
 <Base
   title="Girls PG in Viman Nagar near Symbiosis, from ₹11,500 | Housed Goodluck"
-  description="Female-only girls PG in Viman Nagar, Pune near Symbiosis. Triple sharing ₹11,500 all-inclusive except electricity, vegetarian meals, 3-layer security."
+  description="Female-only girls PG in Viman Nagar, Pune near Symbiosis. Triple sharing ₹11,500 all-inclusive except electricity, breakfast and dinner, 24/7 CCTV and a guard on duty."
   path="/girls-pg-in-viman-nagar"
   schema={schema}
 >
@@ -51,7 +51,7 @@ const faqs = vimanFaqs.filter((f) => !f.x);
     <ul class="usp">
       <li>100% female only</li>
       <li>Home-cooked vegetarian meals included</li>
-      <li>3-layer security: boom barrier, biometric, guard</li>
+      <li>Boom barrier, biometric entry, 24/7 CCTV, guard on duty</li>
     </ul>
     <AppLine />
     <p><a class="btn" href={WA}>WhatsApp for availability</a></p>
@@ -74,16 +74,17 @@ const faqs = vimanFaqs.filter((f) => !f.x);
     <section aria-labelledby="inclusions">
       <h2 id="inclusions">What is included</h2>
       <ul>
-        <li>Meals: home-cooked vegetarian, daily</li>
+        <li>Meals: breakfast and dinner, home-cooked vegetarian (7:30 to 9:00 am and 7:30 to 9:30 pm)</li>
         <li>WiFi: 100 Mbps</li>
-        <li>Housekeeping</li>
+        <li>Housekeeping: daily</li>
+        <li>Security: Boom barrier, biometric entry, 24/7 CCTV and a guard on duty</li>
         <li>AC: included in Triple sharing; in select rooms for Double and Single</li>
       </ul>
     </section>
 
     <section aria-labelledby="security">
       <h2 id="security">Security</h2>
-      <p>3-layer security: boom barrier, biometric access and a guard on duty. Residents are 100% female only.</p>
+      <p>Boom barrier, biometric entry, 24/7 CCTV and a guard on duty. Residents are 100% female only.</p>
     </section>
 
     <section aria-labelledby="terms">
@@ -125,7 +126,7 @@ const faqs = vimanFaqs.filter((f) => !f.x);
       <h2 id="policies">Policies</h2>
       <ul>
         <li>Residents are 100% female. No males in the living areas; visitors, including family, are received in the common area only.</li>
-        <li>Food: home-cooked vegetarian, included daily</li>
+        <li>Meals: breakfast and dinner, home-cooked vegetarian, included</li>
         <li>Meal timings: 7:30 to 9:00 am and 7:30 to 9:30 pm</li>
         <li>Deposit: 1 month. Lock-in: 6 months. Notice period: 1 month.</li>
         <li>Electricity: on actuals for every room type</li>

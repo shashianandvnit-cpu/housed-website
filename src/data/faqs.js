@@ -16,6 +16,7 @@ export const kharadiFaqs = [
   { t: 'food', q: 'What are the meal timings?', a: 'Breakfast is 7:30 to 9:00 am and dinner is 7:30 to 9:30 pm.' },
   { t: 'policies', q: 'How fast is the WiFi? Can I work from the PG?', a: 'The PG has 300 Mbps Airtel Fiber, dedicated broadband with no throttling, so you can work from the PG.' },
   { t: 'policies', q: 'Is there power backup?', a: 'Yes. The PG has 100% power backup.' },
+  { t: 'policies', q: 'Is this a premium or luxury PG?', a: 'The rent includes breakfast and dinner (home-cooked vegetarian), daily housekeeping, maintenance, 300 Mbps Airtel Fiber WiFi, 100% power backup, AC rooms, and biometric entry with 24/7 CCTV and a security guard. Prices start at ₹10,000 per person per month for a Double AC room.' },
   { t: 'security', q: 'What security does the property have?', a: 'Biometric entry, 24/7 CCTV and a security guard.' },
   { t: 'prices', q: 'What is the security deposit?', a: 'The deposit is one month.' },
   { t: 'prices', q: 'Is there a lock-in period?', a: 'Yes. The lock-in is 3 months.' },
@@ -38,6 +39,7 @@ export const kharadiFaqs = [
 export const vimanFaqs = [
   { t: 'prices', q: 'What does a girls PG in Viman Nagar cost at Housed Goodluck?', a: 'Triple sharing is ₹11,500, all-inclusive except electricity, which is on actuals. Double sharing prices start from ₹15,000 and Single prices start from ₹22,000.' },
   { t: 'prices', q: 'What is included in the rent?', a: 'Breakfast and dinner (home-cooked vegetarian), WiFi and daily housekeeping are included. The Triple sharing price of ₹11,500 also covers AC. For Double and Single, AC is in select rooms.' },
+  { t: 'policies', q: 'Is this a premium or luxury PG?', a: 'The rent includes breakfast and dinner (home-cooked vegetarian), daily housekeeping and WiFi, and the Triple sharing price of ₹11,500 also covers AC. Security is a boom barrier, biometric entry, 24/7 CCTV and a guard on duty. Prices start at ₹11,500 per month.' },
   { t: 'prices', q: 'Is electricity charged separately?', a: 'Yes. Electricity is on actuals for every room type, including Triple sharing.' },
   { t: 'policies', q: 'Is this PG only for girls?', a: 'Yes. Housed Goodluck is 100% female only. No males, no co-ed.' },
   { t: 'policies', q: 'Who stays at Housed Goodluck?', a: 'Working women and Symbiosis students.' },

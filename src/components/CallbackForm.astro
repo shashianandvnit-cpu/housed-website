@@ -60,18 +60,60 @@ const ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeXKpGzK1s3wfLukQ2RsZ1K
       el.addEventListener('blur', function () { if (el.value !== '' || el.getAttribute('aria-invalid')) check(id); });
       el.addEventListener('input', function () { if (el.getAttribute('aria-invalid') === 'true') check(id); });
     });
-    function done(ok) {
-      clearTimeout(timer); pending = false; failed = !ok; btn.disabled = false; btn.textContent = 'Request a callback';
-      var wa = form.getAttribute('data-wa');
-      if (ok) {
-        form.reset();
-        msg.innerHTML = '<p>Thanks. We will call you back.</p><p><a class="btn btn--ghost" href="' + wa + '">Prefer an instant reply? WhatsApp us</a></p>';
-      } else {
-        msg.innerHTML = '<p>We could not confirm that your request went through.</p><p><a class="btn btn--ghost" href="' + wa + '">Please WhatsApp us instead</a></p>';
-      }
+    var LEAD_URL = 'https://housed-wa-webhook.shashianand-vnit.workers.dev/lead';
+    var wa = form.getAttribute('data-wa');
+    function val(name) { var el = form.elements[name]; return el ? String(el.value || '') : ''; }
+    function waLink(text) { return '<a class="btn btn--ghost" href="' + wa + '">' + text + '</a>'; }
+    function sent() {
+      form.reset();
+      msg.innerHTML = '<p>Thanks. We will call you back.</p><p>' + waLink('Prefer an instant reply? WhatsApp us') + '</p>';
     }
-    // A response that arrives after the 10-second fallback still counts as sent.
+    function failedMsg() { msg.innerHTML = '<p>Could not send. ' + waLink('WhatsApp us instead') + '</p>'; }
+    function reset() { clearTimeout(timer); pending = false; btn.disabled = false; btn.textContent = 'Request a callback'; }
+    // Fallback path, used only when fetch is unavailable: post the hidden Google Form through the iframe.
+    function done(ok) {
+      reset(); failed = !ok;
+      if (ok) sent(); else msg.innerHTML = '<p>We could not confirm that your request went through.</p><p>' + waLink('Please WhatsApp us instead') + '</p>';
+    }
     frame.addEventListener('load', function () { if (pending || failed) done(true); });
+    function fieldError(field) {
+      var map = { name: 'f-name', phone: 'f-phone' }, id = map[field];
+      if (!id) return false;
+      var el = document.getElementById(id), e = document.getElementById(rules[id][0]);
+      el.setAttribute('aria-invalid', 'true'); e.hidden = false; e.textContent = rules[id][2]; el.focus();
+      return true;
+    }
+    function sendJson(g) {
+      var ctl = window.AbortController ? new AbortController() : null;
+      timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+      var payload = {
+        name: document.getElementById('f-name').value.trim(),
+        phone: document.getElementById('f-phone').value.trim(),
+        property: val('entry.642090360'),
+        owner: val('entry.2042857620'),
+        lead_type: val('entry.1035839828'),
+        move_in: document.getElementById('f-move').value,
+        lead_source: val('entry.2046634026'),
+        gclid: g,
+        ctwa_clid: val('entry.1144445797')
+      };
+      fetch(LEAD_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload), credentials: 'omit', signal: ctl ? ctl.signal : undefined })
+        .then(function (r) {
+          if (r.status === 200) {
+            return r.json().then(function (j) { return j && j.ok === true; }, function () { return false; }).then(function (ok) { reset(); if (ok) sent(); else failedMsg(); });
+          }
+          if (r.status === 400) {
+            return r.json().catch(function () { return {}; }).then(function (j) {
+              reset();
+              if (!fieldError(j && j.error)) failedMsg();
+            });
+          }
+          reset();
+          if (r.status === 429) msg.innerHTML = '<p>Too many attempts, try ' + '<a href="' + wa + '">WhatsApp</a></p>';
+          else failedMsg();
+        })
+        .catch(function () { reset(); failedMsg(); });
+    }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (pending) return;
@@ -96,6 +138,7 @@ const ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeXKpGzK1s3wfLukQ2RsZ1K
       } catch (err) {}
       document.getElementById('f-gclid').value = g;
       pending = true; btn.disabled = true; btn.textContent = 'Sending…';
+      if (window.fetch) { sendJson(g); return; }
       timer = setTimeout(function () { done(false); }, 10000);
       form.submit();
     });

@@ -33,7 +33,7 @@ const ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeXKpGzK1s3wfLukQ2RsZ1K
   <p id="e-move" class="err" hidden></p>
   <p class="consent">By sending this form you agree that Housed may call or message you on the number you enter about your enquiry.</p>
   <a class="linkblock" href="/privacy">Privacy Policy</a>
-  <button class="btn" type="submit" id="f-submit">Request callback</button>
+  <button class="btn" type="submit" id="f-submit">Request a callback</button>
   <div id="form-msg" class="thanks" role="status"></div>
 </form>
 <script is:inline>
@@ -60,7 +60,7 @@ const ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeXKpGzK1s3wfLukQ2RsZ1K
       el.addEventListener('input', function () { if (el.getAttribute('aria-invalid') === 'true') check(id); });
     });
     function done(ok) {
-      clearTimeout(timer); pending = false; failed = !ok; btn.disabled = false; btn.textContent = 'Request callback';
+      clearTimeout(timer); pending = false; failed = !ok; btn.disabled = false; btn.textContent = 'Request a callback';
       var wa = form.getAttribute('data-wa');
       if (ok) {
         form.reset();

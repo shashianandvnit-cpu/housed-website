@@ -7,7 +7,6 @@ import { vimanFaqs } from '../data/faqs.js';
 
 const WA = 'https://wa.me/918000580800?text=Hi%20Housed%20Goodluck';
 
-// Street address and postal code are CONFIRM, so they are omitted from the schema rather than guessed.
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'LodgingBusiness',
@@ -18,8 +17,10 @@ const schema = {
   priceRange: '₹11,500+',
   address: {
     '@type': 'PostalAddress',
+    streetAddress: 'Ganga Nebula, B4, Mhada Colony',
     addressLocality: 'Viman Nagar, Pune',
     addressRegion: 'Maharashtra',
+    postalCode: '411014',
     addressCountry: 'IN',
   },
   amenityFeature: [
@@ -27,6 +28,7 @@ const schema = {
     { '@type': 'LocationFeatureSpecification', name: '3-layer security: boom barrier, biometric, guard', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'WiFi included', value: true },
   ],
+  sameAs: ['https://share.google/ZfeVnkqIWoJon3Zoj'],
 };
 
 const distances = [
@@ -106,7 +108,7 @@ const faqs = vimanFaqs.filter((f) => !f.x);
           {distances.map(([n, t]) => <tr><th scope="row">{n}</th><td>{t}</td></tr>)}
         </tbody>
       </table>
-      <p>Address: Viman Nagar, Pune. Street address: <span class="confirm">CONFIRM</span>.</p>
+      <p>Address: Ganga Nebula, B4, Mhada Colony, Viman Nagar, Pune, Maharashtra 411014.</p>
     </section>
 
     <section aria-labelledby="rating">
@@ -122,12 +124,11 @@ const faqs = vimanFaqs.filter((f) => !f.x);
     <section aria-labelledby="policies">
       <h2 id="policies">Policies</h2>
       <ul>
-        <li>Residents: female only, no males, no co-ed</li>
+        <li>Residents are 100% female. No males in the living areas; visitors, including family, are received in the common area only.</li>
         <li>Food: home-cooked vegetarian, included daily</li>
         <li>Meal timings: 7:30 to 9:00 am and 7:30 to 9:30 pm</li>
         <li>Deposit: 1 month. Lock-in: 6 months. Notice period: 1 month.</li>
         <li>Electricity: on actuals for every room type</li>
-        <li>Visitors: allowed in common areas only</li>
         <li>Laundry: not included; self-service machines available</li>
         <li>Parking: legal two-wheeler parking inside the society</li>
         <li>WiFi: 100 Mbps</li>
@@ -143,7 +144,7 @@ const faqs = vimanFaqs.filter((f) => !f.x);
 
   <footer>
     <p><strong>Goodluck Girls PG - Viman Nagar Branch</strong><br />
-    Viman Nagar, Pune. Street address: <span class="confirm">CONFIRM</span><br />
+    Ganga Nebula, B4, Mhada Colony, Viman Nagar, Pune, Maharashtra 411014<br />
     <a href="tel:+918000580800">+91-80005-80800</a></p>
   </footer>
 

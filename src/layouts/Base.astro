@@ -4,6 +4,8 @@ import '../styles/global.css';
 interface Props { title: string; description: string; path: string; noindex?: boolean; schema?: object }
 const { title, description, path, noindex = false, schema } = Astro.props;
 const canonical = new URL(path, Astro.site).toString();
+const current = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/\/$/, '') || '/';
+const nav = [['/', 'Home'], ['/pg-in-kharadi', 'Kharadi PG'], ['/girls-pg-in-viman-nagar', 'Viman Nagar PG'], ['/faq', 'FAQ']];
 ---
 <!doctype html>
 <html lang="en-IN">
@@ -16,15 +18,18 @@ const canonical = new URL(path, Astro.site).toString();
     <link rel="icon" href="data:," />
     {noindex && <meta name="robots" content="noindex" />}
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    <script is:inline>document.documentElement.className += ' js';</script>
   </head>
   <body>
-    <nav aria-label="Main">
-      <a href="/">Home</a>
-      <a href="/pg-in-kharadi">PG in Kharadi</a>
-      <a href="/girls-pg-in-viman-nagar">Girls PG in Viman Nagar</a>
-      <a href="/faq">FAQ</a>
-    </nav>
-    <slot />
+    <a class="skip" href="#main">Skip to main content</a>
+    <div class="wrap">
+      <nav aria-label="Main">
+        <ul>
+          {nav.map(([href, label]) => <li><a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a></li>)}
+        </ul>
+      </nav>
+      <slot />
+    </div>
     <script is:inline set:html={gclidRef} />
   </body>
 </html>

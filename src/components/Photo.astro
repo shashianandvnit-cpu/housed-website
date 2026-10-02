@@ -1,0 +1,10 @@
+---
+// <picture> with WebP sources and an optional JPEG fallback. hero = 800w + 1600w WebP; card = one 800w WebP.
+const { base, alt, w, h, hero = false, jpg = false, eager = false, sizes = '(min-width: 960px) 960px, 100vw', class: cls = '' } = Astro.props;
+const srcset = hero ? `${base}-800.webp 800w, ${base}-1600.webp 1600w` : `${base}-800.webp 800w`;
+const fallback = jpg ? `${base}.jpg` : `${base}-800.webp`;
+---
+<picture class={`photo ${hero ? 'photo--hero' : ''} ${cls}`}>
+  <source type="image/webp" srcset={srcset} sizes={sizes} />
+  <img src={fallback} width={w} height={h} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding={eager ? 'sync' : 'async'} fetchpriority={eager ? 'high' : undefined} />
+</picture>

@@ -3,6 +3,13 @@ import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import CallbackForm from '../components/CallbackForm.astro';
 import AppLine from '../components/AppLine.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import Amenities from '../components/Amenities.astro';
+import Reviews from '../components/Reviews.astro';
+import StickyBar from '../components/StickyBar.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { photos } from '../data/photos.js';
 import { kharadiFaqs } from '../data/faqs.js';
 
 const WA = 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity';
@@ -41,6 +48,15 @@ const distances = [
 ];
 
 const faqs = kharadiFaqs.filter((f) => !f.x);
+const ph = photos.infinity;
+const amenities = [
+  { icon: 'wifi', title: 'WiFi', text: '300 Mbps Airtel Fiber' },
+  { icon: 'power', title: 'Power backup', text: '100%' },
+  { icon: 'meals', title: 'Meals', text: 'Breakfast and dinner, home-cooked vegetarian (7:30 to 9:00 am and 7:30 to 9:30 pm), 100% pure veg, made in-house daily' },
+  { icon: 'security', title: 'Security', text: 'Biometric entry, 24/7 CCTV and a security guard' },
+  { icon: 'housekeeping', title: 'Housekeeping', text: 'Daily. Maintenance is included' },
+  { icon: 'ac', title: 'AC rooms', text: 'Single AC and Double Sharing AC' },
+];
 ---
 <Base
   title="PG in Kharadi near EON IT Park for Working Professionals, from ₹10,000 | Housed Infinity"
@@ -50,75 +66,105 @@ const faqs = kharadiFaqs.filter((f) => !f.x);
 >
   <header>
     <h1>PG in Kharadi near EON IT Park for working professionals, from ₹10,000</h1>
+    <Photo base="/img/p/infinity/hero" alt={ph.hero.alt} w={ph.hero.w} h={ph.hero.h} hero jpg eager />
+    <div class="price-cards">
+      <div class="card"><p class="ct">Single AC</p><p class="price">₹17,000 <small>/ month</small></p><p class="note">Meals included</p></div>
+      <div class="card"><p class="ct">Double AC</p><p class="price">₹10,000 <small>/ person</small></p><p class="note">Meals included. 2 people only</p></div>
+    </div>
+    <p class="note">Prices as of 2 October 2026.</p>
+    <div class="cta-row">
+      <a id="hero-cta" class="btn" href={WA}><Icon name="chat" />WhatsApp for availability</a>
+      <a class="btn btn--ghost" href="tel:+918000580800"><Icon name="phone" />Call</a>
+    </div>
     <ul class="usp">
       <li>300 Mbps Airtel Fiber</li>
       <li>100% power backup</li>
       <li>Pure veg home-cooked meals</li>
     </ul>
     <AppLine />
-    <p><a class="btn" href={WA}>WhatsApp for availability</a></p>
-    <img src="/img/room-placeholder.webp" width="800" height="500" alt="Placeholder for a Housed Infinity AC room in Kharadi" fetchpriority="high" />
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
+    <section aria-labelledby="rooms">
+      <h2 id="rooms">Rooms</h2>
+      <ul class="cards">
+        <li class="card">
+          <Photo base="/img/p/infinity/single" alt={ph.single.alt} w={ph.single.w} h={ph.single.h} />
+          <div class="body">
+            <h3>Single AC</h3>
+            <p class="price">₹17,000 <small>/ month</small></p>
+            <p>Private room, no roommates. Breakfast and dinner, WiFi, daily housekeeping, maintenance and security included. Electricity on actuals.</p>
+            <a class="btn btn--ghost" href={WA}><Icon name="chat" />Ask about Single AC</a>
+          </div>
+        </li>
+        <li class="card">
+          <Photo base="/img/p/infinity/double" alt={ph.double.alt} w={ph.double.w} h={ph.double.h} />
+          <div class="body">
+            <h3>Double Sharing AC</h3>
+            <p class="price">₹10,000 <small>/ person / month</small></p>
+            <p>2 people only. Breakfast and dinner, WiFi, daily housekeeping, maintenance and security included. Electricity on actuals.</p>
+            <a class="btn btn--ghost" href={WA}><Icon name="chat" />Ask about Double AC</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
     <section aria-labelledby="prices">
       <h2 id="prices">Prices (as of 2 October 2026)</h2>
-      <table>
-        <caption>Room prices, meals included</caption>
-        <thead><tr><th scope="col">Room</th><th scope="col">Price</th><th scope="col">Meals</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Single AC</th><td>₹17,000 per month</td><td>Included</td></tr>
-          <tr><th scope="row">Double AC (2 people only)</th><td>₹10,000 per person per month</td><td>Included</td></tr>
-        </tbody>
-      </table>
+      <div class="tablewrap">
+        <table>
+          <caption>Room prices, meals included</caption>
+          <thead><tr><th scope="col">Room</th><th scope="col">Price</th><th scope="col">Meals</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Single AC</th><td>₹17,000 per month</td><td>Included</td></tr>
+            <tr><th scope="row">Double AC (2 people only)</th><td>₹10,000 per person per month</td><td>Included</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cta-row"><a class="btn" href={WA}><Icon name="chat" />Check availability on WhatsApp</a></p>
     </section>
 
     <section aria-labelledby="inclusions">
       <h2 id="inclusions">What is included</h2>
-      <ul>
-        <li>Meals: breakfast and dinner, home-cooked vegetarian (7:30 to 9:00 am and 7:30 to 9:30 pm), 100% pure veg, made in-house daily</li>
-        <li>WiFi: 300 Mbps Airtel Fiber</li>
-        <li>Housekeeping: daily</li>
-        <li>Maintenance</li>
-        <li>Security: biometric entry, 24/7 CCTV and a security guard</li>
-        <li>100% power backup</li>
-      </ul>
-      <img src="/img/meals-placeholder.webp" width="800" height="500" alt="Placeholder for Housed Infinity home-cooked vegetarian meals" loading="lazy" />
+      <Amenities items={amenities} />
     </section>
 
     <section aria-labelledby="terms">
       <h2 id="terms">Deposit, lock-in and notice</h2>
-      <table>
-        <thead><tr><th scope="col">Term</th><th scope="col">Detail</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Deposit</th><td>1 month</td></tr>
-          <tr><th scope="row">Lock-in</th><td>3 months</td></tr>
-          <tr><th scope="row">Notice period</th><td>1 month</td></tr>
-          <tr><th scope="row">Electricity</th><td>On actuals</td></tr>
-        </tbody>
-      </table>
+      <div class="tablewrap">
+        <table>
+          <caption>Terms</caption>
+          <thead><tr><th scope="col">Term</th><th scope="col">Detail</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Deposit</th><td>1 month</td></tr>
+            <tr><th scope="row">Lock-in</th><td>3 months</td></tr>
+            <tr><th scope="row">Notice period</th><td>1 month</td></tr>
+            <tr><th scope="row">Electricity</th><td>On actuals</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section aria-labelledby="distances">
       <h2 id="distances">Distance to offices</h2>
-      <table>
-        <caption>Drive time from the PG</caption>
-        <thead><tr><th scope="col">Office</th><th scope="col">Drive time</th></tr></thead>
-        <tbody>
-          {distances.map(([n, t]) => <tr><th scope="row">{n}</th><td>{t ?? <span class="confirm">CONFIRM</span>}</td></tr>)}
-        </tbody>
-      </table>
+      <div class="tablewrap">
+        <table>
+          <caption>Drive time from the PG</caption>
+          <thead><tr><th scope="col">Office</th><th scope="col">Drive time</th></tr></thead>
+          <tbody>
+            {distances.map(([n, t]) => <tr><th scope="row">{n}</th><td>{t}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
       <p>Address: Pune Nagar Rd, near Chandan Marbles, Tulaja Bhawani Nagar, Kharadi, Pune 411014.</p>
     </section>
 
-    <section aria-labelledby="rating">
-      <h2 id="rating">Rating</h2>
-      <p>Rated 4.8 on Google by working professionals in Kharadi, Pune, from 50+ reviews.</p>
-    </section>
+    <Reviews property="infinity" summary="Rated 4.8 on Google by working professionals in Kharadi, Pune, from 50+ reviews." />
 
     <section aria-labelledby="faqs">
       <h2 id="faqs">Frequently asked questions</h2>
       {faqs.map((f) => <Faq q={f.q} a={f.a} c={f.c} />)}
+      <p class="cta-row"><a class="btn" href={WA}><Icon name="chat" />Still have a question? Ask on WhatsApp</a></p>
     </section>
 
     <section aria-labelledby="policies">
@@ -137,15 +183,10 @@ const faqs = kharadiFaqs.filter((f) => !f.x);
 
     <section aria-labelledby="callback">
       <h2 id="callback">Request a callback</h2>
-      <CallbackForm property="Infinity" owner="CT Kharadi" />
+      <CallbackForm property="Infinity" owner="CT Kharadi" wa={WA} />
     </section>
   </main>
 
-  <footer>
-    <p><strong>Housed Infinity PG - Kharadi Branch</strong><br />
-    Pune Nagar Rd, near Chandan Marbles, Tulaja Bhawani Nagar, Kharadi, Pune 411014<br />
-    <a href="tel:+918000580800">080005 80800</a></p>
-  </footer>
-
-  <a class="btn cta-fixed" href={WA}>WhatsApp: Hi Housed Infinity</a>
+  <SiteFooter kind="infinity" />
+  <StickyBar wa={WA} price="₹10,000" />
 </Base>

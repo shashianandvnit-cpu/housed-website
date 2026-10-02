@@ -1,38 +1,57 @@
 ---
 import Base from '../layouts/Base.astro';
-import Faq from '../components/Faq.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Icon from '../components/Icon.astro';
 import { topics, kharadiFaqs, vimanFaqs } from '../data/faqs.js';
 
 const groups = [
   { id: 'kharadi', name: 'Housed Infinity, Kharadi (unisex)', page: '/pg-in-kharadi', faqs: kharadiFaqs, wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity', cta: 'WhatsApp Housed Infinity' },
   { id: 'viman', name: 'Housed Goodluck, Viman Nagar (girls only)', page: '/girls-pg-in-viman-nagar', faqs: vimanFaqs, wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Goodluck', cta: 'WhatsApp Housed Goodluck' },
 ];
+// Render order is topic by topic; the first six questions of each property start open.
+const OPEN = 6;
+const prepared = groups.map((g) => {
+  let n = 0;
+  const sections = topics.map(([key, label]) => ({
+    key, label,
+    items: g.faqs.filter((f) => f.t === key).map((f) => ({ ...f, open: n++ < OPEN })),
+  })).filter((s) => s.items.length > 0);
+  return { ...g, sections };
+});
 ---
 <Base
   title="FAQ: Housed PG in Kharadi and Girls PG in Viman Nagar"
   description="Answers on prices, food, security, commute, booking and policies for Housed Infinity in Kharadi and Housed Goodluck in Viman Nagar, Pune."
   path="/faq"
 >
-  <main>
+  <header>
     <h1>Frequently asked questions</h1>
     <p>Prices are as of 2 October 2026.</p>
-    <ul>
-      {groups.map((g) => <li><a href={`#${g.id}`}>{g.name}</a></li>)}
+    <ul class="chips">
+      {prepared.map((g) => <li><a class="linkblock" href={`#${g.id}`}>{g.name}</a></li>)}
     </ul>
-    {groups.map((g) => (
+  </header>
+  <main id="main" tabindex="-1">
+    {prepared.map((g) => (
       <section aria-labelledby={g.id}>
         <h2 id={g.id}>{g.name}</h2>
-        <p><a href={g.page}>Full details and prices</a> · <a class="btn" href={g.wa}>{g.cta}</a></p>
-        {topics.map(([key, label]) => {
-          const items = g.faqs.filter((f) => f.t === key);
-          return items.length > 0 && (
-            <>
-              <h3>{label}</h3>
-              {items.map((f) => <Faq q={f.q} a={f.a} c={f.c} level={4} />)}
-            </>
-          );
-        })}
+        <ul class="chips">
+          {g.sections.map((s) => <li><a class="linkblock" href={`#${g.id}-${s.key}`}>{s.label}</a></li>)}
+        </ul>
+        <p class="cta-row"><a class="btn btn--ghost" href={g.page}>Full details and prices</a> <a class="btn" href={g.wa}><Icon name="chat" />{g.cta}</a></p>
+        {g.sections.map((s) => (
+          <>
+            <h3 id={`${g.id}-${s.key}`}>{s.label}</h3>
+            {s.items.map((f) => (
+              <details open={f.open}>
+                <summary><h4>{f.q}</h4></summary>
+                <p>{f.a}{f.c ? ' ' : ''}</p>
+              </details>
+            ))}
+          </>
+        ))}
       </section>
     ))}
   </main>
+  <SiteFooter kind="both" />
 </Base>

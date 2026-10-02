@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+const { items } = Astro.props; // [{ icon, title, text }]
+---
+<ul class="amenities">
+  {items.map((a) => (
+    <li><Icon name={a.icon} /><div><strong>{a.title}</strong><span class="t">{a.text}</span></div></li>
+  ))}
+</ul>

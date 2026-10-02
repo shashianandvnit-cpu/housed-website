@@ -1,21 +1,34 @@
 # Real routes and assets are listed first with 200 so the catch-all at the bottom
 # never swallows them. First match wins. Images are listed per file, NOT with /img/*:
 # a wildcard 200 makes every missing /img/ path return 200 with the home page.
-# Add a line here for each new file under public/img.
+# The image lines are generated from public/img by scripts/gen-redirects.mjs.
 / / 200
 /pg-in-kharadi /pg-in-kharadi 200
 /girls-pg-in-viman-nagar /girls-pg-in-viman-nagar 200
 /faq /faq 200
-/img/meals-placeholder.webp /img/meals-placeholder.webp 200
+/robots.txt /robots.txt 200
+/sitemap.xml /sitemap.xml 200
+/privacy /privacy 200
+/privacy/ /privacy 301
+/privacy.html /privacy 301
+# BEGIN generated: files under public/img (rewritten by scripts/gen-redirects.mjs on every build)
+/img/p/goodluck/double-800.webp /img/p/goodluck/double-800.webp 200
+/img/p/goodluck/hero-1600.webp /img/p/goodluck/hero-1600.webp 200
+/img/p/goodluck/hero-800.webp /img/p/goodluck/hero-800.webp 200
+/img/p/goodluck/hero.jpg /img/p/goodluck/hero.jpg 200
+/img/p/goodluck/single-800.webp /img/p/goodluck/single-800.webp 200
+/img/p/infinity/double-800.webp /img/p/infinity/double-800.webp 200
+/img/p/infinity/hero-1600.webp /img/p/infinity/hero-1600.webp 200
+/img/p/infinity/hero-800.webp /img/p/infinity/hero-800.webp 200
+/img/p/infinity/hero.jpg /img/p/infinity/hero.jpg 200
+/img/p/infinity/single-800.webp /img/p/infinity/single-800.webp 200
 /img/posts/goodluck/exterior.jpg /img/posts/goodluck/exterior.jpg 200
 /img/posts/goodluck/lounge.jpg /img/posts/goodluck/lounge.jpg 200
 /img/posts/goodluck/room.jpg /img/posts/goodluck/room.jpg 200
 /img/posts/infinity/entrance.jpg /img/posts/infinity/entrance.jpg 200
 /img/posts/infinity/exterior.jpg /img/posts/infinity/exterior.jpg 200
 /img/posts/infinity/room.jpg /img/posts/infinity/room.jpg 200
-/img/room-placeholder.webp /img/room-placeholder.webp 200
-/robots.txt /robots.txt 200
-/sitemap.xml /sitemap.xml 200
+# END generated
 /pg-in-kharadi/ /pg-in-kharadi 301
 /pg-in-kharadi.html /pg-in-kharadi 301
 /girls-pg-in-viman-nagar/ /girls-pg-in-viman-nagar 301

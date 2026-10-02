@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import AppLine from '../components/AppLine.astro';
+import Icon from '../components/Icon.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -23,10 +25,9 @@ const schema = {
   <header>
     <h1>Housed PG in Pune: Kharadi and Viman Nagar</h1>
     <p>Two PGs with meals included, prices as of 2 October 2026.</p>
-    <AppLine />
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section aria-labelledby="infinity">
       <h2 id="infinity">Housed Infinity, Kharadi: from ₹10,000</h2>
       <ul>
@@ -35,12 +36,11 @@ const schema = {
         <li>300 Mbps Airtel Fiber, 100% power backup, pure veg home-cooked meals</li>
         <li>EON Free Zone 6 min, WTC Kharadi 5 min by drive</li>
       </ul>
-      <p><a href="/pg-in-kharadi">PG in Kharadi: prices, FAQs and details</a></p>
-      <p><a class="btn" href="https://wa.me/918000580800?text=Hi%20Housed%20Infinity">WhatsApp Housed Infinity</a></p>
+      <p><a class="linkblock" href="/pg-in-kharadi">PG in Kharadi: prices, FAQs and details</a></p>
+      <p class="cta-row"><a class="btn" href="https://wa.me/918000580800?text=Hi%20Housed%20Infinity"><Icon name="chat" />WhatsApp Housed Infinity</a></p>
       <address>
         Housed Infinity PG - Kharadi Branch<br />
-        Pune Nagar Rd, near Chandan Marbles, Tulaja Bhawani Nagar, Kharadi, Pune 411014<br />
-        <a href="tel:+918000580800">080005 80800</a>
+        Pune Nagar Rd, near Chandan Marbles, Tulaja Bhawani Nagar, Kharadi, Pune 411014
       </address>
     </section>
 
@@ -52,18 +52,20 @@ const schema = {
         <li>Breakfast and dinner, home-cooked vegetarian; boom barrier, biometric entry, 24/7 CCTV, guard on duty</li>
         <li>Symbiosis (SCMS, SLS, SID) 2 min</li>
       </ul>
-      <p><a href="/girls-pg-in-viman-nagar">Girls PG in Viman Nagar: prices, FAQs and details</a></p>
-      <p><a class="btn" href="https://wa.me/918000580800?text=Hi%20Housed%20Goodluck">WhatsApp Housed Goodluck</a></p>
+      <p><a class="linkblock" href="/girls-pg-in-viman-nagar">Girls PG in Viman Nagar: prices, FAQs and details</a></p>
+      <p class="cta-row"><a class="btn" href="https://wa.me/918000580800?text=Hi%20Housed%20Goodluck"><Icon name="chat" />WhatsApp Housed Goodluck</a></p>
       <address>
         Goodluck Girls PG - Viman Nagar Branch<br />
-        Ganga Nebula, B4, Mhada Colony, Viman Nagar, Pune, Maharashtra 411014<br />
-        <a href="tel:+918000580800">+91-80005-80800</a>
+        Ganga Nebula, B4, Mhada Colony, Viman Nagar, Pune, Maharashtra 411014
       </address>
     </section>
 
     <section aria-labelledby="questions">
       <h2 id="questions">Questions</h2>
-      <p><a href="/faq">Read the FAQ for both PGs</a></p>
+      <p><a class="linkblock" href="/faq">Read the FAQ for both PGs</a></p>
+      <AppLine />
     </section>
   </main>
+
+  <SiteFooter kind="both" />
 </Base>

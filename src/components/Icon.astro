@@ -1,0 +1,5 @@
+---
+import { icons } from './icons.js';
+const { name } = Astro.props;
+---
+<span class="icon" aria-hidden="true" set:html={icons[name]} />

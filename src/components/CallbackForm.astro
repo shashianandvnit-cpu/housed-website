@@ -1,9 +1,13 @@
 ---
-const { property, owner } = Astro.props;
+const { property, owner, wa } = Astro.props;
 const ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeXKpGzK1s3wfLukQ2RsZ1K3Av8zmyS5erwzDrrg2r_d1x8wA/formResponse';
 ---
 <iframe name="gform_target" title="Form submission target" hidden></iframe>
-<form id="callback-form" action={ACTION} method="POST" target="gform_target">
+<div id="errsum" class="errsum" role="alert" tabindex="-1" hidden>
+  <p>Please fix the following:</p>
+  <ul id="errlist"></ul>
+</div>
+<form id="callback-form" action={ACTION} method="POST" target="gform_target" novalidate data-wa={wa}>
   <input type="hidden" name="entry.642090360" value={property} />
   <input type="hidden" name="entry.173879803" value="Other" />
   <input type="hidden" name="entry.2042857620" value={owner} />
@@ -11,29 +15,86 @@ const ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeXKpGzK1s3wfLukQ2RsZ1K
   <input type="hidden" name="entry.2046634026" value="website" />
   <input type="hidden" id="f-gclid" name="entry.645389533" value="" />
   <input type="hidden" name="entry.1144445797" value="" />
-  <label for="f-name">Name</label>
-  <input id="f-name" name="entry.1606928510" type="text" autocomplete="name" required />
-  <label for="f-phone">Phone</label>
-  <input id="f-phone" name="entry.1152094147" type="tel" autocomplete="tel" inputmode="tel" required />
-  <label for="f-move">Move-in timeline</label>
-  <select id="f-move" name="entry.800289173" required>
+  <label for="f-name">Name <span class="req">(required)</span></label>
+  <input id="f-name" name="entry.1606928510" type="text" autocomplete="name" required aria-describedby="e-name" />
+  <p id="e-name" class="err" hidden></p>
+  <label for="f-phone">Phone <span class="req">(required)</span></label>
+  <input id="f-phone" name="entry.1152094147" type="tel" autocomplete="tel" inputmode="tel" required pattern="(\+91[\s\-]?|91|0)?[6-9][0-9]{9}" aria-describedby="h-phone e-phone" />
+  <p id="h-phone" class="hint">10-digit mobile number, starting with 6, 7, 8 or 9.</p>
+  <p id="e-phone" class="err" hidden></p>
+  <label for="f-move">Move-in timeline <span class="req">(required)</span></label>
+  <select id="f-move" name="entry.800289173" required aria-describedby="e-move">
     <option value="">Select</option>
     <option>Immediately</option>
     <option>Within 7 days</option>
     <option>Within 15 days</option>
     <option>Just exploring</option>
   </select>
-  <button type="submit">Request callback</button>
-  <p id="form-msg" class="small" role="status"></p>
+  <p id="e-move" class="err" hidden></p>
+  <p class="consent">By sending this form you agree that Housed may call or message you on the number you enter about your enquiry.</p>
+  <a class="linkblock" href="/privacy">Privacy Policy</a>
+  <button class="btn" type="submit" id="f-submit">Request callback</button>
+  <div id="form-msg" class="thanks" role="status"></div>
 </form>
 <script is:inline>
-  document.getElementById('callback-form').addEventListener('submit', function () {
-    var g = '';
-    try {
-      var s = window.sessionStorage;
-      if (s.getItem('housed_clid_type') === 'gclid') g = s.getItem('housed_gclid') || '';
-    } catch (e) {}
-    document.getElementById('f-gclid').value = g;
-    document.getElementById('form-msg').textContent = 'Thanks. We will call you back.';
-  });
+  (function () {
+    var form = document.getElementById('callback-form'), frame = document.querySelector('iframe[name=gform_target]');
+    var btn = document.getElementById('f-submit'), msg = document.getElementById('form-msg');
+    var sum = document.getElementById('errsum'), list = document.getElementById('errlist');
+    var pending = false, timer = null;
+    var rules = {
+      'f-name': ['e-name', function (v) { return v.trim().length >= 2; }, 'Enter your name.'],
+      'f-phone': ['e-phone', function (v) { return /^(\+91|91|0)?[6-9][0-9]{9}$/.test(v.replace(/[\s\-]/g, '')); }, 'Enter a 10-digit mobile number starting with 6, 7, 8 or 9.'],
+      'f-move': ['e-move', function (v) { return v !== ''; }, 'Choose when you plan to move in.']
+    };
+    function check(id) {
+      var r = rules[id], el = document.getElementById(id), e = document.getElementById(r[0]), ok = r[1](el.value);
+      el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      e.hidden = ok; e.textContent = ok ? '' : r[2];
+      return ok;
+    }
+    Object.keys(rules).forEach(function (id) {
+      var el = document.getElementById(id);
+      el.addEventListener('blur', function () { if (el.value !== '' || el.getAttribute('aria-invalid')) check(id); });
+      el.addEventListener('input', function () { if (el.getAttribute('aria-invalid') === 'true') check(id); });
+    });
+    function done(ok) {
+      clearTimeout(timer); pending = false; btn.disabled = false; btn.textContent = 'Request callback';
+      var wa = form.getAttribute('data-wa');
+      if (ok) {
+        form.reset();
+        msg.innerHTML = '<p>Thanks. We will call you back.</p><p><a class="btn btn--ghost" href="' + wa + '">Prefer an instant reply? WhatsApp us</a></p>';
+      } else {
+        msg.innerHTML = '<p>We could not confirm that your request went through.</p><p><a class="btn btn--ghost" href="' + wa + '">Please WhatsApp us instead</a></p>';
+      }
+    }
+    frame.addEventListener('load', function () { if (pending) done(true); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (pending) return;
+      msg.textContent = '';
+      var bad = Object.keys(rules).filter(function (id) { return !check(id); });
+      if (bad.length) {
+        list.innerHTML = '';
+        bad.forEach(function (id) {
+          var li = document.createElement('li'), a = document.createElement('a');
+          a.href = '#' + id; a.textContent = rules[id][2];
+          a.addEventListener('click', function (ev) { ev.preventDefault(); document.getElementById(id).focus(); });
+          li.appendChild(a); list.appendChild(li);
+        });
+        sum.hidden = false; sum.focus();
+        return;
+      }
+      sum.hidden = true;
+      var g = '';
+      try {
+        var s = window.sessionStorage;
+        if (s.getItem('housed_clid_type') === 'gclid') g = s.getItem('housed_gclid') || '';
+      } catch (err) {}
+      document.getElementById('f-gclid').value = g;
+      pending = true; btn.disabled = true; btn.textContent = 'Sending…';
+      timer = setTimeout(function () { done(false); }, 10000);
+      form.submit();
+    });
+  })();
 </script>

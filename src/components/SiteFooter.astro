@@ -1,0 +1,22 @@
+---
+const { kind = 'both' } = Astro.props;
+const WA_I = 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity';
+const WA_G = 'https://wa.me/918000580800?text=Hi%20Housed%20Goodluck';
+---
+<footer>
+  {kind === 'infinity' && (
+    <p><strong>Housed Infinity PG - Kharadi Branch</strong></p>
+    <address>Pune Nagar Rd, near Chandan Marbles, Tulaja Bhawani Nagar, Kharadi, Pune 411014</address>
+  )}
+  {kind === 'goodluck' && (
+    <p><strong>Goodluck Girls PG - Viman Nagar Branch</strong></p>
+    <address>Ganga Nebula, B4, Mhada Colony, Viman Nagar, Pune, Maharashtra 411014</address>
+  )}
+  <ul class="flinks">
+    <li><a href="tel:+918000580800">Call 080005 80800</a></li>
+    {(kind === 'infinity' || kind === 'both') && <li><a href={WA_I}>WhatsApp Housed Infinity</a></li>}
+    {(kind === 'goodluck' || kind === 'both') && <li><a href={WA_G}>WhatsApp Housed Goodluck</a></li>}
+    <li><a href="/faq">FAQ</a></li>
+    <li><a href="/privacy">Privacy Policy</a></li>
+  </ul>
+</footer>

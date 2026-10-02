@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+const { wa, price } = Astro.props;
+---
+<div class="cta-bar">
+  <div class="inner">
+    <a class="btn" href={wa}><Icon name="chat" />Chat on WhatsApp · from {price}</a>
+    <a class="btn btn--ghost" href="tel:+918000580800"><Icon name="phone" />Call</a>
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    var t = document.getElementById('hero-cta'), b = document.querySelector('.cta-bar');
+    if (!b) return;
+    if (t && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { b.classList.toggle('show', !e[0].isIntersecting); }).observe(t);
+    } else { b.classList.add('show'); }
+  })();
+</script>

@@ -7,15 +7,15 @@ export const gallery = {
    "w": 800,
    "h": 543,
    "hw": 1600,
-   "hh": 1086
+   "hh": 1085
   },
   {
    "id": "07_room",
    "alt": "Room with a bed, ceiling fan, wall AC, TV and curtains, yellow wall",
    "w": 800,
-   "h": 992,
+   "h": 600,
    "hw": 1600,
-   "hh": 1983
+   "hh": 1984
   },
   {
    "id": "03_room",
@@ -23,7 +23,7 @@ export const gallery = {
    "w": 800,
    "h": 543,
    "hw": 1600,
-   "hh": 1086
+   "hh": 1085
   },
   {
    "id": "05_room",
@@ -31,23 +31,23 @@ export const gallery = {
    "w": 800,
    "h": 543,
    "hw": 1600,
-   "hh": 1086
+   "hh": 1085
   },
   {
    "id": "11_room",
    "alt": "Room with a large bed and a single bed on a blue floor",
    "w": 800,
-   "h": 992,
+   "h": 600,
    "hw": 1600,
-   "hh": 1983
+   "hh": 1984
   },
   {
    "id": "02_exterior",
    "alt": "Building exterior with the red vertical slat feature and the Infinity PG sign",
    "w": 800,
-   "h": 992,
+   "h": 600,
    "hw": 1600,
-   "hh": 1983
+   "hh": 1984
   },
   {
    "id": "08_exterior",
@@ -55,31 +55,31 @@ export const gallery = {
    "w": 800,
    "h": 543,
    "hw": 1600,
-   "hh": 1086
+   "hh": 1085
   },
   {
    "id": "04_bathroom",
    "alt": "Bathroom with patterned wall tiles, western toilet and wall-mounted shower head",
    "w": 800,
-   "h": 992,
+   "h": 600,
    "hw": 1600,
-   "hh": 1983
+   "hh": 1984
   },
   {
    "id": "09_bathroom",
    "alt": "Bathroom with washbasin, marble-look wall tiles and a notice on the door",
    "w": 800,
-   "h": 992,
+   "h": 600,
    "hw": 1600,
-   "hh": 1983
+   "hh": 1984
   },
   {
    "id": "13_bathroom",
    "alt": "Bathroom with shower head, window and western toilet",
    "w": 800,
-   "h": 992,
+   "h": 600,
    "hw": 1600,
-   "hh": 1983
+   "hh": 1984
   }
  ],
  "goodluck": [
@@ -89,7 +89,7 @@ export const gallery = {
    "w": 800,
    "h": 457,
    "hw": 1600,
-   "hh": 914
+   "hh": 915
   },
   {
    "id": "13_room",
@@ -97,7 +97,7 @@ export const gallery = {
    "w": 800,
    "h": 457,
    "hw": 1600,
-   "hh": 914
+   "hh": 915
   },
   {
    "id": "03_room",
@@ -105,7 +105,7 @@ export const gallery = {
    "w": 800,
    "h": 457,
    "hw": 1600,
-   "hh": 914
+   "hh": 915
   },
   {
    "id": "14_common-area",
@@ -113,7 +113,7 @@ export const gallery = {
    "w": 800,
    "h": 457,
    "hw": 1600,
-   "hh": 914
+   "hh": 915
   },
   {
    "id": "10_common-area",
@@ -129,7 +129,7 @@ export const gallery = {
    "w": 800,
    "h": 457,
    "hw": 1600,
-   "hh": 914
+   "hh": 915
   },
   {
    "id": "04_common-area",
@@ -159,7 +159,7 @@ export const gallery = {
    "id": "11_bathroom",
    "alt": "Bathroom with washbasin, marble-look tiles and a western toilet",
    "w": 800,
-   "h": 1096,
+   "h": 600,
    "hw": 1600,
    "hh": 2193
   }

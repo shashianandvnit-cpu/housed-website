@@ -7,11 +7,12 @@ const p = places[property];
 ---
 <section class="sec sec--reviews" aria-labelledby="rating">
   <h2 id="rating">Residents say</h2>
+  <p class="rating"><span class="st" aria-hidden="true">★</span>{p.rating} <span>· {p.reviewCount} Google reviews</span></p>
   <div class="reviews">
     {list.map((r) => (
       <figure class="review">
+        <figcaption><span class="av" aria-hidden="true">{r.name.trim().charAt(0).toUpperCase()}</span><span class="who">{r.name}<small>Google review</small></span></figcaption>
         <blockquote>“{r.quote}”</blockquote>
-        <figcaption>{r.name} · Google review</figcaption>
       </figure>
     ))}
   </div>

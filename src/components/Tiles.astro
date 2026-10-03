@@ -1,23 +1,12 @@
 ---
-// "What is included" tiles. Icons are the reference file's inline SVGs. m / d are the mobile and desktop labels.
+// "What is included" tiles, Phosphor regular icons. m / d are the mobile and desktop labels.
+import Icon from './Icon.astro';
 const { items } = Astro.props; // [{ icon, m, d?, mobileOnly? }]
-const paths = {
-  wifi: '<path d="M2 9a16 16 0 0 1 20 0"/><path d="M5 12.5a11 11 0 0 1 14 0"/><path d="M8.5 16a6 6 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>',
-  ac: '<path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/>',
-  meals: '<path d="M4 13h16l-1.5 8h-13z"/><path d="M12 13V4M8 7l4-3 4 3"/>',
-  housekeeping: '<path d="M4 20L16 8l3 3L7 23z"/><path d="M14 6l4-4 4 4-4 4"/>',
-  power: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
-  security: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
-  laundry: '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 7h2"/>',
-  parking: '<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-8h5l3 8M10 9l-1-3h3"/>',
-  maintenance: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
-  app: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
-};
 ---
 <ul class="tiles">
   {items.map((t) => (
     <li class={`tile${t.mobileOnly ? ' m-only' : ''}`}>
-      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" set:html={paths[t.icon]} />
+      <Icon name={t.icon} />
       {t.d ? <span><span class="m-only">{t.m}</span><span class="d-only">{t.d}</span></span> : <span>{t.m}</span>}
     </li>
   ))}

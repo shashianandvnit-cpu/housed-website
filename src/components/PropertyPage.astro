@@ -19,15 +19,14 @@ const preload = { href: `${firstBase}-800.webp`, srcset: variants(firstBase), si
 const n = gallery[c.key].length;
 const FIRST = 5;
 const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
-const star = '<path d="M12 2l3 7 7 .6-5.3 4.6L18.4 22 12 18.3 5.6 22l1.7-7.8L2 9.6 9 9z"/>';
 ---
 <Base {...meta} wa={c.wa} preload={preload}>
   <div class="top">
     <section class="title" aria-labelledby="h1">
       <h1 id="h1">{c.h1}<span class="d-only">{c.h1Wide}</span></h1>
       <div class="sub m-only">{c.sub}</div>
-      <div class="rating m-only"><svg class="star" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" set:html={star} />{c.rating} <span>· {c.reviewCount} Google reviews</span></div>
-      <div class="addr d-only"><span>{c.addrShort}</span><span class="rating"><svg class="star" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" set:html={star} />{c.rating} <span>· {c.reviewCount} Google reviews</span></span></div>
+      <div class="rating m-only"><span class="st" aria-hidden="true">★</span>{c.rating} <span>· {c.reviewCount} Google reviews</span></div>
+      <div class="addr d-only"><span>{c.addrShort}</span><span class="rating"><span class="st" aria-hidden="true">★</span>{c.rating} <span>· {c.reviewCount} Google reviews</span></span></div>
     </section>
     <Gallery property={c.key} />
   </div>

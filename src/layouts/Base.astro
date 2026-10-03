@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import gclidRef from '../scripts/gclid-ref.js?raw';
 import '../styles/global.css';
 import { SITE, sameAs } from '../data/site.js';
@@ -84,7 +85,7 @@ if (breadcrumb) {
           </ul>
         </nav>
         <a class="hd-wa" href={wa}>
-          <svg class="m-only" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l1.6-4.2A8 8 0 1 1 8.6 18.4z"/><path d="M9 10c.3 1.6 1.4 2.9 3 3.3l1.3-1.1 1.9.9"/></svg>
+          <span class="m-only"><Icon name="whatsapp" /></span>
           <span class="m-only">WhatsApp</span><span class="d-only">WhatsApp +91 80005 80800</span>
         </a>
       </div>

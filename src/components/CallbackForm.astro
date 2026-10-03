@@ -93,7 +93,7 @@ const ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeXKpGzK1s3wfLukQ2RsZ1K
       } catch (err) {}
       return out;
     }
-    function sendJson(g) {
+    function sendJson(g, gb, wb) {
       var ctl = window.AbortController ? new AbortController() : null;
       timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
       var payload = {
@@ -105,6 +105,8 @@ const ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeXKpGzK1s3wfLukQ2RsZ1K
         move_in: document.getElementById('f-move').value,
         lead_source: val('entry.2046634026'),
         gclid: g,
+        gbraid: gb,
+        wbraid: wb,
         ctwa_clid: val('entry.1144445797')
       };
       fetch(LEAD_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload), credentials: 'omit', signal: ctl ? ctl.signal : undefined })
@@ -141,15 +143,16 @@ const ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeXKpGzK1s3wfLukQ2RsZ1K
         return;
       }
       sum.hidden = true;
-      var g = '';
+      // gclid-ref.js keeps one click id per tab and its type; each type goes in its own field.
+      var g = '', gb = '', wb = '';
       try {
-        var s = window.sessionStorage;
-        if (s.getItem('housed_clid_type') === 'gclid') g = s.getItem('housed_gclid') || '';
+        var s = window.sessionStorage, t = s.getItem('housed_clid_type'), id = s.getItem('housed_gclid') || '';
+        if (t === 'gclid') g = id; else if (t === 'gbraid') gb = id; else if (t === 'wbraid') wb = id;
       } catch (err) {}
       document.getElementById('f-gclid').value = g;
       form.elements['entry.2046634026'].value = leadSource();
       pending = true; btn.disabled = true; btn.textContent = 'Sending…';
-      if (window.fetch) { sendJson(g); return; }
+      if (window.fetch) { sendJson(g, gb, wb); return; }
       timer = setTimeout(function () { done(false); }, 10000);
       form.submit();
     });

@@ -6,10 +6,10 @@
     for (j = 0; j < 3 && !gclid; j++) { gclid = (q.get(P[j]) || '').replace(/[^\w-]/g, ''); type = gclid ? P[j] : ''; }
   } catch (e) { gclid = ''; }
   // Campaign attribution: utm_campaign and utm_term are kept for the tab session when present on landing.
-  // Only letters, digits, space, _ - . and + survive, so the value cannot carry the | or = delimiters; 100 characters at most.
+  // Only letters, digits, space, _ - . and + survive, so the value cannot carry the | or = delimiters; 80 characters at most each, so lead_source (website|utm_campaign=...|utm_term=...) stays under the Worker's 200-character cap.
   if (s) try {
     ['utm_campaign', 'utm_term'].forEach(function (k) {
-      var v = ((q && q.get(k)) || '').replace(/[^\w .+-]/g, '').trim().slice(0, 100);
+      var v = ((q && q.get(k)) || '').replace(/[^\w .+-]/g, '').trim().slice(0, 80);
       if (v) s.setItem('housed_' + k, v);
     });
   } catch (e) {}

@@ -60,7 +60,7 @@ const ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeXKpGzK1s3wfLukQ2RsZ1K
       el.addEventListener('blur', function () { if (el.value !== '' || el.getAttribute('aria-invalid')) check(id); });
       el.addEventListener('input', function () { if (el.getAttribute('aria-invalid') === 'true') check(id); });
     });
-    var LEAD_URL = 'https://housed-wa-webhook.shashianand-vnit.workers.dev/lead';
+    var LEAD_URL = 'https://api.housed.co.in/lead';
     var wa = form.getAttribute('data-wa');
     function val(name) { var el = form.elements[name]; return el ? String(el.value || '') : ''; }
     function waLink(text) { return '<a class="btn btn--ghost" href="' + wa + '">' + text + '</a>'; }

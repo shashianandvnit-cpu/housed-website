@@ -71,6 +71,11 @@ const star = '<path d="M12 2l3 7 7 .6-5.3 4.6L18.4 22 12 18.3 5.6 22l1.7-7.8L2 9
         <DriveCards origin={c.origin} items={c.drive} />
       </section>
 
+      <section class="sec" aria-labelledby="suits">
+        <h2 id="suits">Who it suits and where it is</h2>
+        <p class="lead">{c.suits}</p>
+      </section>
+
       <Reviews property={c.key} />
 
       <section class="sec faq" aria-labelledby="faqs" id="faq">

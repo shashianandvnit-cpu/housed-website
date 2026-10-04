@@ -1,11 +1,12 @@
 // Quotes are verbatim from the Google profiles, supplied by the operator (third Goodluck quote chosen from the profile).
+// The third Infinity quote has one sentence removed (a relative date, "Moved in 2 months ago."), marked with ….
 // Dates are as Google showed them on capturedOn; they are relative and will age.
 export const capturedOn = '2 October 2026';
 export const reviews = {
   infinity: [
     { name: 'Anjali', date: '6 weeks ago', quote: "Good overall living experience." },
     { name: 'Abhi', date: '6 weeks ago', quote: "Really liked staying there. Water and food facilities were good. Would recommend others for the stay." },
-    { name: 'satyaranjan', date: '12 weeks ago', quote: "The staff here are actually helpful not the kind that ignores you until there's a problem. Quick to respond and decent to talk to. Good PG near EON IT Park Kharadi. Moved in 2 months ago. The room was clean on day one and stays that way. I've stayed at 3 PGs before this this is the most well-maintained. First time living away from home and I was worried about food. Housed Infinity solved that completely. Dal, sabzi, proper roti exactly what I needed." },
+    { name: 'satyaranjan', date: '12 weeks ago', quote: "The staff here are actually helpful not the kind that ignores you until there's a problem. Quick to respond and decent to talk to. Good PG near EON IT Park Kharadi. … The room was clean on day one and stays that way. I've stayed at 3 PGs before this this is the most well-maintained. First time living away from home and I was worried about food. Housed Infinity solved that completely. Dal, sabzi, proper roti exactly what I needed." },
   ],
   goodluck: [
     { name: 'Pranjal', date: '3 weeks ago', quote: "This is the best PG to stay in Viman Nagar. Safety feels like home and quality of food is good with proper cleaning. Housekeeping is regular. Staff is very friendly." },

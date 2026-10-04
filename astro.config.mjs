@@ -29,7 +29,7 @@ export default defineConfig({
     geoReady({
       siteName: 'Housed',
       description:
-        'Housed runs two PGs in Pune: Housed Infinity in Kharadi for working men and women, and Housed Goodluck in Viman Nagar for women only. Meals are included.',
+        'Housed runs two PGs in Pune: Housed Infinity in Kharadi for working professionals, and Housed Goodluck in Viman Nagar for women only. Meals are included.',
       titles: {
         'pg-in-kharadi': 'PG in Kharadi near EON IT Park: Housed Infinity, from ₹10,000',
         'girls-pg-in-viman-nagar': 'Girls PG in Viman Nagar near Symbiosis: Housed Goodluck, from ₹11,500',

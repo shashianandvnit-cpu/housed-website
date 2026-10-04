@@ -83,15 +83,13 @@ const ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeXKpGzK1s3wfLukQ2RsZ1K
       el.setAttribute('aria-invalid', 'true'); e.hidden = false; e.textContent = rules[id][2]; el.focus();
       return true;
     }
-    // "website", or "website|utm_campaign=<id>|utm_term=<keyword>" when the landing carried those parameters.
-    function leadSource() {
-      var out = 'website';
-      try {
-        var c = window.sessionStorage.getItem('housed_utm_campaign'), t = window.sessionStorage.getItem('housed_utm_term');
-        if (c) out += '|utm_campaign=' + c;
-        if (t) out += '|utm_term=' + t;
-      } catch (err) {}
-      return out;
+    // The ad click record kept by gclid-ref.js (30 days in localStorage): click id by type, utm_campaign, utm_term.
+    function attribution() {
+      try { return (window.housedAttr && window.housedAttr()) || {}; } catch (err) { return {}; }
+    }
+    // "website", or "website|utm_campaign=<id>|utm_term=<keyword>" when the ad landing carried those parameters.
+    function leadSource(a) {
+      return 'website' + (a.utm_campaign ? '|utm_campaign=' + a.utm_campaign : '') + (a.utm_term ? '|utm_term=' + a.utm_term : '');
     }
     function sendJson(g, gb, wb) {
       var ctl = window.AbortController ? new AbortController() : null;
@@ -143,14 +141,10 @@ const ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeXKpGzK1s3wfLukQ2RsZ1K
         return;
       }
       sum.hidden = true;
-      // gclid-ref.js keeps one click id per tab and its type; each type goes in its own field.
-      var g = '', gb = '', wb = '';
-      try {
-        var s = window.sessionStorage, t = s.getItem('housed_clid_type'), id = s.getItem('housed_gclid') || '';
-        if (t === 'gclid') g = id; else if (t === 'gbraid') gb = id; else if (t === 'wbraid') wb = id;
-      } catch (err) {}
+      // One click id at most, each type in its own field.
+      var a = attribution(), g = a.gclid || '', gb = a.gbraid || '', wb = a.wbraid || '';
       document.getElementById('f-gclid').value = g;
-      form.elements['entry.2046634026'].value = leadSource();
+      form.elements['entry.2046634026'].value = leadSource(a);
       pending = true; btn.disabled = true; btn.textContent = 'Sending…';
       if (window.fetch) { sendJson(g, gb, wb); return; }
       timer = setTimeout(function () { done(false); }, 10000);

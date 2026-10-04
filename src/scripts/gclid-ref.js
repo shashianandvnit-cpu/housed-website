@@ -1,27 +1,50 @@
 (function () {
-  var K = 'housed_gclid', T = 'housed_clid_type', R = 'housed_ref', gclid = '', type = '', ref, s, q, j, P = ['gclid', 'gbraid', 'wbraid'];
-  try { s = window.sessionStorage; } catch (e) { s = null; }
+  // Ad attribution for the callback form and the WhatsApp links. One record per browser, in localStorage, kept for
+  // 30 days from the ad click: the click id (first of gclid, gbraid, wbraid), its type, the 6-character ref that is
+  // appended to WhatsApp links, and utm_campaign / utm_term. The form reads it through window.housedAttr().
+  var K = 'housed_gclid', T = 'housed_clid_type', R = 'housed_ref', C = 'housed_utm_campaign', M = 'housed_utm_term', X = 'housed_exp';
+  var TTL = 30 * 24 * 60 * 60 * 1000, P = ['gclid', 'gbraid', 'wbraid'], now = Date.now();
+  var s, q, j, id = '', type = '', ref = '', campaign = '', term = '';
+  try { s = window.localStorage; s.getItem(X); } catch (e) { s = null; }
+  function get(k) { try { return (s && s.getItem(k)) || ''; } catch (e) { return ''; } }
+  function put(k, v) { try { if (v) s.setItem(k, v); else s.removeItem(k); } catch (e) {} }
+  function live() { return Number(get(X)) > Date.now(); }
+  // utm values: only letters, digits, space, _ - . and + survive, so they cannot carry the | or = delimiters of
+  // lead_source; 80 characters at most each, so lead_source stays under the Worker's 200-character cap.
+  function clean(v) { return (v || '').replace(/[^\w .+-]/g, '').trim().slice(0, 80); }
+  function hash(v) {
+    var h = 2166136261, i, out = '', A = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+    for (i = 0; i < v.length; i++) h = Math.imul(h ^ v.charCodeAt(i), 16777619) >>> 0;
+    h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b) >>> 0; h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35) >>> 0; h ^= h >>> 16;
+    for (i = 0; i < 6; i++) out += A[(h >>> (i * 5)) & 31];
+    return out;
+  }
+  if (s && !live()) [K, T, R, C, M, X].forEach(function (k) { put(k, ''); });
   try {
     q = new URLSearchParams(location.search);
-    for (j = 0; j < 3 && !gclid; j++) { gclid = (q.get(P[j]) || '').replace(/[^\w-]/g, ''); type = gclid ? P[j] : ''; }
-  } catch (e) { gclid = ''; }
-  // Campaign attribution: utm_campaign and utm_term are kept for the tab session when present on landing.
-  // Only letters, digits, space, _ - . and + survive, so the value cannot carry the | or = delimiters; 80 characters at most each, so lead_source (website|utm_campaign=...|utm_term=...) stays under the Worker's 200-character cap.
-  if (s) try {
-    ['utm_campaign', 'utm_term'].forEach(function (k) {
-      var v = ((q && q.get(k)) || '').replace(/[^\w .+-]/g, '').trim().slice(0, 80);
-      if (v) s.setItem('housed_' + k, v);
-    });
-  } catch (e) {}
-  if (gclid) {
-    var h = 2166136261, i, A = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
-    for (i = 0; i < gclid.length; i++) h = Math.imul(h ^ gclid.charCodeAt(i), 16777619) >>> 0;
-    h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b) >>> 0; h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35) >>> 0; h ^= h >>> 16;
-    for (ref = '', i = 0; i < 6; i++) ref += A[(h >>> (i * 5)) & 31];
-    if (s) try { s.setItem(K, gclid); s.setItem(T, type); s.setItem(R, ref); } catch (e) {}
-  } else if (s) {
-    try { ref = s.getItem(R) || ''; } catch (e) { ref = ''; }
+    for (j = 0; j < 3 && !id; j++) { id = (q.get(P[j]) || '').replace(/[^\w-]/g, ''); type = id ? P[j] : ''; }
+    campaign = clean(q.get('utm_campaign')); term = clean(q.get('utm_term'));
+  } catch (e) { id = ''; type = ''; }
+  if (id) {
+    // A new click replaces the whole record, campaign values included, and starts its own 30 days.
+    ref = hash(id);
+    put(K, id); put(T, type); put(R, ref); put(C, campaign); put(M, term); put(X, String(now + TTL));
+    if (get(K) !== id) s = null; // storage refused the write: serve this page from memory
+  } else {
+    // Campaign values without a click id are kept too, but never lengthen the life of an earlier click.
+    if (campaign) put(C, campaign);
+    if (term) put(M, term);
+    if ((campaign || term) && !get(X)) put(X, String(now + TTL));
+    ref = get(R);
   }
+  window.housedAttr = function () {
+    var o = { gclid: '', gbraid: '', wbraid: '', utm_campaign: '', utm_term: '' }, t = s ? get(T) : type;
+    if (s && !live()) return o;
+    if (t === 'gclid' || t === 'gbraid' || t === 'wbraid') o[t] = s ? get(K) : id;
+    o.utm_campaign = s ? get(C) : campaign;
+    o.utm_term = s ? get(M) : term;
+    return o;
+  };
   if (!ref) return;
   function tag() {
     var links = document.querySelectorAll('a[href*="wa.me/"]'), n, u, t;

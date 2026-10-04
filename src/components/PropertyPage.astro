@@ -18,7 +18,11 @@ const firstBase = `/img/g/${c.key}/${first.id}`;
 const preload = { href: `${firstBase}-800.webp`, srcset: variants(firstBase), sizes: '(min-width: 1024px) 45vw, 100vw' };
 const n = gallery[c.key].length;
 // Room cards use gallery photos by id, so their size and alt text always come from gallery.js.
-const rooms = c.rooms.map((r) => ({ ...r, img: gallery[c.key].find((g) => g.id === r.photo), base: `/img/g/${c.key}/${r.photo}` }));
+const rooms = c.rooms.map((r) => {
+  const img = gallery[c.key].find((g) => g.id === r.photo);
+  if (!img) throw new Error(`Room "${r.name}": photo "${r.photo}" is not in gallery.js for ${c.key}`);
+  return { ...r, img, base: `/img/g/${c.key}/${r.photo}` };
+});
 const FIRST = 5;
 const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
 ---

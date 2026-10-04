@@ -27,14 +27,14 @@
   } catch (e) { id = ''; type = ''; }
   if (id) {
     // A new click replaces the whole record, campaign values included, and starts its own 30 days.
+    // The same id again (a reload or a bookmark of the landing URL) changes nothing, so the 30 days run from the click.
     ref = hash(id);
-    put(K, id); put(T, type); put(R, ref); put(C, campaign); put(M, term); put(X, String(now + TTL));
+    if (get(K) !== id) { put(K, id); put(T, type); put(R, ref); put(C, campaign); put(M, term); put(X, String(now + TTL)); }
     if (get(K) !== id) s = null; // storage refused the write: serve this page from memory
   } else {
-    // Campaign values without a click id are kept too, but never lengthen the life of an earlier click.
-    if (campaign) put(C, campaign);
-    if (term) put(M, term);
-    if ((campaign || term) && !get(X)) put(X, String(now + TTL));
+    // A tagged landing without a click id: ignored while a click id is stored (its campaign values belong to that
+    // click); otherwise the pair is replaced as a unit and gets its own 30 days.
+    if ((campaign || term) && !get(K)) { put(C, campaign); put(M, term); put(X, String(now + TTL)); }
     ref = get(R);
   }
   window.housedAttr = function () {

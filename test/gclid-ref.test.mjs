@@ -92,9 +92,25 @@ test('utm values are cleaned and capped at 80 characters, with or without a clic
   assert.equal(visit({ store: v.store, now: T0 + 31 * DAY }).attr().utm_campaign, '');
 });
 
-test('a utm-only landing does not lengthen the life of an earlier click id', () => {
-  const first = visit({ search: '?gclid=G1' });
-  visit({ search: '?utm_campaign=999', store: first.store, now: T0 + 20 * DAY });
+test('while a click id is stored, a utm-only landing changes nothing', () => {
+  const first = visit({ search: '?gclid=G1&utm_campaign=111&utm_term=pg%20kharadi' });
+  const tagged = visit({ search: '?utm_campaign=999', store: first.store, now: T0 + 20 * DAY });
+  assert.deepEqual(tagged.attr(), { gclid: 'G1', gbraid: '', wbraid: '', utm_campaign: '111', utm_term: 'pg kharadi' });
+  assert.equal(visit({ store: first.store, now: T0 + 31 * DAY }).attr().gclid, '', 'and it does not lengthen the click id');
+});
+
+test('without a click id, a tagged landing replaces the campaign pair as a unit and starts its own 30 days', () => {
+  const first = visit({ search: '?utm_campaign=111&utm_term=old%20term' });
+  const second = visit({ search: '?utm_campaign=222', store: first.store, now: T0 + 10 * DAY });
+  assert.deepEqual(second.attr(), { gclid: '', gbraid: '', wbraid: '', utm_campaign: '222', utm_term: '' });
+  assert.equal(visit({ store: first.store, now: T0 + 39 * DAY }).attr().utm_campaign, '222');
+  assert.equal(visit({ store: first.store, now: T0 + 41 * DAY }).attr().utm_campaign, '');
+});
+
+test('reloading the landing URL does not restart the 30 days', () => {
+  const first = visit({ search: '?gclid=G1&utm_campaign=111' });
+  const again = visit({ search: '?gclid=G1&utm_campaign=111', store: first.store, now: T0 + 25 * DAY });
+  assert.equal(again.attr().gclid, 'G1');
   assert.equal(visit({ store: first.store, now: T0 + 31 * DAY }).attr().gclid, '');
 });
 

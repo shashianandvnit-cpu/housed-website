@@ -20,7 +20,7 @@ const section = (title, sentences, list) => [
 const details = [
   section('About Housed Infinity, Kharadi', about.infinity, kharadiFaqs),
   section('About Housed Goodluck, Viman Nagar', about.goodluck, vimanFaqs),
-  ...Object.values(landmarks).map((l) => section(l.h1, [`${l.intro} ${l.parentLabel} page.`, ...l.distances.map((d) => `${d.name}: about ${d.km} km by road, ${d.time} by drive${d.via ? `, along ${d.via}` : ''}.`)], l.faqs)),
+  ...Object.values(landmarks).map((l) => section(l.h1, [`${l.intro} ${l.parentLabel} page.`, ...l.distances.map((d) => `${d.name}: about ${d.km} km by road, ${d.time} by drive.`)], l.faqs)),
   '## Contact', '', 'Phone 080005 80800. Email housed.india@gmail.com. WhatsApp: https://wa.me/918000580800', '',
 ].join('\n');
 

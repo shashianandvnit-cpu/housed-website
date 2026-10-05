@@ -13,12 +13,12 @@ export const places = {
   infinity: {
     name: 'Housed Infinity PG - Kharadi Branch', short: 'Housed Infinity', page: '/pg-in-kharadi',
     address: 'Pune - Nagar Rd, near Chandan Marbles, Tulaja Bhawani Nagar, Kharadi, Pune, Maharashtra 411014',
-    rating: '4.6', reviewCount: '55', wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity',
+    rating: '4.6', reviewCount: '55', wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity', maps: 'https://share.google/t31MghNS1W03l5l4L',
   },
   goodluck: {
     name: 'Goodluck Girls PG - Viman Nagar Branch', short: 'Housed Goodluck', page: '/girls-pg-in-viman-nagar',
     address: 'Ganga Nebula, B4, Mhada Colony, Viman Nagar, Pune, Maharashtra 411014',
-    rating: '4.6', reviewCount: '171', wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Goodluck',
+    rating: '4.6', reviewCount: '171', wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Goodluck', maps: 'https://share.google/ZfeVnkqIWoJon3Zoj',
   },
 };
 

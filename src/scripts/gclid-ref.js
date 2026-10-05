@@ -46,7 +46,21 @@
     return o;
   };
   if (!ref) return;
+  // The click counter links carry the stored click id too: ping=".../c?k=wa&p=home" becomes ".../c?k=wa&p=home&cid=<id>".
+  function pings() {
+    var a = window.housedAttr(), cid = a.gclid || a.gbraid || a.wbraid, links = document.querySelectorAll('a[ping]'), n, u;
+    if (!cid) return;
+    for (n = 0; n < links.length; n++) {
+      try {
+        u = new URL(links[n].getAttribute('ping'));
+        if (u.hostname !== 'api.housed.co.in') continue;
+        u.searchParams.set('cid', cid);
+        links[n].setAttribute('ping', u.toString());
+      } catch (e) {}
+    }
+  }
   function tag() {
+    pings();
     var links = document.querySelectorAll('a[href*="wa.me/"]'), n, u, t;
     for (n = 0; n < links.length; n++) {
       try {

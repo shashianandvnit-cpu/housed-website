@@ -8,6 +8,8 @@ const code = fs.readFileSync(new URL('../src/scripts/gclid-ref.js', import.meta.
 const DAY = 24 * 60 * 60 * 1000;
 const T0 = 1_790_000_000_000;
 const WA = 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity';
+const PING_WA = 'https://api.housed.co.in/c?k=wa&p=home';
+const PING_CALL = 'https://api.housed.co.in/c?k=call&p=pg-in-kharadi';
 
 function makeStore() {
   const m = new Map();
@@ -17,6 +19,7 @@ function makeStore() {
 // One page load. `store` is the browser's localStorage and survives between calls; `storage: 'blocked'` makes it throw.
 function visit({ search = '', store = makeStore(), now = T0, storage = 'ok' } = {}) {
   const anchors = [{ href: WA }, { href: 'https://www.housed.co.in/faq' }];
+  const pingers = [PING_WA, PING_CALL, 'https://example.com/c?k=wa&p=home'].map((p) => ({ ping: p, getAttribute(n) { return this[n]; }, setAttribute(n, v) { this[n] = v; } }));
   const session = makeStore();
   const window = { sessionStorage: session };
   if (storage === 'ok') window.localStorage = store;
@@ -24,10 +27,10 @@ function visit({ search = '', store = makeStore(), now = T0, storage = 'ok' } = 
   const clock = { now };
   const sandbox = {
     window, location: { search }, URLSearchParams, URL, Math, Date: { now: () => clock.now },
-    document: { readyState: 'complete', addEventListener() {}, querySelectorAll: () => anchors.filter((a) => a.href.includes('wa.me/')) },
+    document: { readyState: 'complete', addEventListener() {}, querySelectorAll: (sel) => (sel === 'a[ping]' ? pingers : anchors.filter((a) => a.href.includes('wa.me/'))) },
   };
   vm.runInNewContext(code, sandbox);
-  return { store, session, clock, wa: anchors[0].href, attr: () => ({ ...window.housedAttr() }) }; // copied into this realm so deepEqual compares plain objects
+  return { store, session, clock, wa: anchors[0].href, pings: () => pingers.map((p) => p.ping), attr: () => ({ ...window.housedAttr() }) }; // copied into this realm so deepEqual compares plain objects
 }
 
 test('a gclid landing stores the id, its type and the ref under the same keys, in localStorage', () => {
@@ -129,4 +132,17 @@ test('with storage blocked the landing page still tags WhatsApp and feeds the fo
   const v = visit({ search: '?gclid=WEBTEST06&utm_campaign=123', storage: 'blocked' });
   assert.equal(v.wa, WA + '%20Ref%20G-H3YDWK');
   assert.deepEqual(v.attr(), { gclid: 'WEBTEST06', gbraid: '', wbraid: '', utm_campaign: '123', utm_term: '' });
+});
+
+test('every counter ping gets &cid=<stored click id>, and only that host', () => {
+  const v = visit({ search: '?gclid=WEBTEST06' });
+  assert.deepEqual(v.pings(), [PING_WA + '&cid=WEBTEST06', PING_CALL + '&cid=WEBTEST06', 'https://example.com/c?k=wa&p=home']);
+  assert.deepEqual(visit({ search: '?gbraid=GB1' }).pings().slice(0, 1), [PING_WA + '&cid=GB1']);
+});
+
+test('a return visit inside 30 days still tags the pings; with no stored click they stay as built', () => {
+  const first = visit({ search: '?gclid=G1' });
+  assert.equal(visit({ store: first.store, now: T0 + 29 * DAY }).pings()[0], PING_WA + '&cid=G1');
+  assert.deepEqual(visit().pings(), [PING_WA, PING_CALL, 'https://example.com/c?k=wa&p=home']);
+  assert.equal(visit({ store: first.store, now: T0 + 31 * DAY }).pings()[0], PING_WA);
 });

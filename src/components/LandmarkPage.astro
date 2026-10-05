@@ -11,13 +11,15 @@ import { offers } from '../data/offers.js';
 import { landmarks } from '../data/landmarks.js';
 const { which } = Astro.props;
 const l = landmarks[which], place = places[l.key], o = offers[l.key];
+const wa = `https://wa.me/918000580800?text=${encodeURIComponent(l.waText)}`;
+const faqs = [...l.faqs, ...(l.parentFaqs ?? [])];
 const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
 const faqSchema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: l.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 ---
-<Base title={l.title} description={l.description} path={l.path} wa={place.wa} schema={faqSchema}
+<Base title={l.title} description={l.description} path={l.path} wa={wa} schema={faqSchema}
   breadcrumb={[['Home', '/'], [l.parentLabel, l.parent], [l.short, l.path]]}>
   <section class="page-h">
     <h1>{l.h1}</h1>
@@ -28,9 +30,22 @@ const faqSchema = {
       <h2 id="dist">How far, and the route</h2>
       <p>Road distances are measured from the PG's pin on Google Maps. Drive times are the ones on the PG page.</p>
       <ul>
-        {l.distances.map((d) => <li><strong>{d.name}:</strong> about {d.km} km by road, {d.time} by drive{d.via && `, along ${d.via}`}.</li>)}
+        {l.distances.map((d) => <li><strong>{d.name}:</strong> about {d.km} km by road, {d.time} by drive.</li>)}
       </ul>
     </section>
+
+    {l.trust && (
+      <section class="prose" aria-labelledby="parents">
+        <h2 id="parents">For parents</h2>
+        <ul>
+          {l.trust.map((t) => <li>{t}</li>)}
+        </ul>
+        <h3>Parents ask</h3>
+        <div class="faq-list">
+          {l.parentFaqs.map((f) => <FaqRow q={f.q} a={f.a} level={4} />)}
+        </div>
+      </section>
+    )}
 
     <section class="sec" aria-labelledby="near">
       <h2 id="near">{l.nearHead}</h2>
@@ -44,7 +59,7 @@ const faqSchema = {
       {o.rows.map((r) => <div class="srow"><span class="k">{r.k}</span><span class="v">{r.v}</span></div>)}
       <p class="terms">{o.note}</p>
       <p class="cta-row">
-        <a class="btn" href={place.wa} ping={waPing}>WhatsApp us</a>
+        <a class="btn" href={wa} ping={waPing}>WhatsApp us</a>
         <a class="btn btn--ghost" href="tel:+918000580800" ping={callPing}>Call 080005 80800</a>
       </p>
       <p><a href={l.parent}>Rooms, photos and reviews: {l.parentLabel}</a> · <a href="/">Home</a></p>
@@ -56,7 +71,13 @@ const faqSchema = {
         {l.faqs.map((f, i) => <FaqRow q={f.q} a={f.a} open={i === 0} />)}
       </div>
     </section>
+    <section class="prose" aria-label="About this PG">
+      <p>{l.summary}</p>
+      <address>
+        <a href="tel:+918000580800" ping={callPing}>+91 80005 80800</a> · {place.address} · <a href={place.maps}>Google Maps</a>
+      </address>
+    </section>
   </main>
   <SiteFooter />
-  <StickyBar wa={place.wa} tel="tel:+918000580800" visit={l.parent} visitLabel="See the PG" />
+  <StickyBar wa={wa} tel="tel:+918000580800" visit={l.parent} visitLabel="See the PG" />
 </Base>

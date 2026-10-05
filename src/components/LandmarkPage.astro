@@ -34,6 +34,13 @@ const faqSchema = {
       </ul>
     </section>
 
+    {l.companies && (
+      <section class="prose" aria-labelledby="cos">
+        <h2 id="cos">Companies in EON IT Park and EON Free Zone</h2>
+        <p>Companies with offices at EON IT Park and EON Free Zone in Kharadi include {l.companies.slice(0, -1).join(', ')} and {l.companies.at(-1)}. The list is not complete.</p>
+      </section>
+    )}
+
     {l.trust && (
       <section class="prose" aria-labelledby="parents">
         <h2 id="parents">For parents</h2>

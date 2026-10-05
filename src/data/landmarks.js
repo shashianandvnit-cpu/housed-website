@@ -16,6 +16,7 @@ export const landmarks = {
     waText: 'Hi, I am enquiring about Housed Infinity near EON IT Park. Please share availability.',
     summary: 'Housed Infinity is a PG for working professionals in Tulja Bhavani Nagar, Kharadi, 6 minutes by drive from EON IT Park. It has Single AC rooms at ₹17,000, Single non-AC rooms at ₹14,000 and Double Sharing AC rooms at ₹10,000 per person, per month, with meals included and electricity on actuals.',
     intro: 'Housed Infinity is a PG for working professionals in Tulja Bhavani Nagar, Kharadi, 6 minutes by drive from EON IT Park. This page gives the distances, the route and the offices around it. Rooms, photos and reviews are on the',
+    companies: ['Allianz', 'Axtria', 'Citco', 'CitiusTech', 'Eaton', 'Euronet Worldwide', 'KION India', 'Mphasis', 'SG Analytics', 'Synechron', 'Veradigm', 'Virtusa', 'XPO'],
     nearHead: 'Offices around Kharadi',
     nearNote: 'Zensar, International Tech Park (ITPP) and the Kharadi bypass are in the same part of Kharadi; message us on WhatsApp for the drive time to any of them.',
     distances: [
@@ -26,6 +27,7 @@ export const landmarks = {
     faqs: [
       { q: 'Is there a PG near EON IT Park?', a: 'Yes. Housed Infinity is a PG for working professionals in Tulja Bhavani Nagar, Kharadi, 6 minutes by drive and about 2.3 km by road from EON IT Park.' },
       { q: 'How far is the PG from EON IT Park, WTC Kharadi and Gera Commerzone?', a: 'By road from the PG: EON IT Park about 2.3 km (6 min by drive), WTC Kharadi about 2.0 km (5 min) and Gera Commerzone about 2.1 km (5 min).' },
+      { q: 'Which companies are in EON IT Park and EON Free Zone?', a: 'Companies with offices at EON IT Park and EON Free Zone in Kharadi include Allianz, Axtria, Citco, CitiusTech, Eaton, Euronet Worldwide, KION India, Mphasis, SG Analytics, Synechron, Veradigm, Virtusa and XPO. The list is not complete.' },
       { q: 'Which other offices are near the PG?', a: 'By drive: BNY Mellon 4 min, Barclays 6 min, Synechron 7 min and ZS Associates 5 min. Zensar, ITPP and the Kharadi bypass are in the same part of Kharadi; message us on WhatsApp for the drive time.' },
       { q: 'What does the PG near EON IT Park cost?', a: answer(kharadiFaqs, 'What does a PG in Kharadi cost') },
       { q: 'Are meals included?', a: 'Yes. Breakfast and dinner, home-cooked vegetarian, are included in the rent.' },

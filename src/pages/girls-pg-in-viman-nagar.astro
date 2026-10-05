@@ -2,6 +2,7 @@
 import PropertyPage from '../components/PropertyPage.astro';
 import { vimanFaqs } from '../data/faqs.js';
 import { places } from '../data/site.js';
+import { offers } from '../data/offers.js';
 
 const place = places.goodluck;
 const schema = {
@@ -48,11 +49,8 @@ const c = {
   sub: 'Housed Goodluck · girls only · 3 min to Symbiosis SCMS',
   addrShort: 'Ganga Nebula, B4, Mhada Colony, Viman Nagar',
   rating: place.rating, reviewCount: place.reviewCount, origin: place.address,
-  priceCards: [
-    { l: 'Triple sharing', v: '₹11,500', n: 'per month, electricity on actuals' },
-    { l: 'Double sharing, from', v: '₹15,000', n: 'Single from ₹22,000, meals included' },
-  ],
-  terms: '1-month deposit · 3-month lock-in · 1-month notice · electricity on actuals · no brokerage · ₹1,000 pre-booking fee, adjusted against rent',
+  priceCards: offers.goodluck.priceCards,
+  terms: offers.goodluck.terms,
   tiles: [
     { icon: 'wifi', m: '100 Mbps WiFi' },
     { icon: 'ac', m: 'AC in Triple, select rooms' },
@@ -74,14 +72,9 @@ const c = {
     { name: 'Single', photo: '03_room',
       desc: 'Breakfast and dinner, WiFi and daily housekeeping included. AC in select rooms.', price: '₹22,000', unit: 'prices start from, per month', unitWide: '' },
   ],
-  drive: [
-    { name: 'Symbiosis SCMS', time: '3 min', query: 'Symbiosis SCMS, Viman Nagar, Pune' },
-    { name: 'Panchshil Tech Park', time: '5 min', query: 'Panchshil Tech Park, Viman Nagar, Pune' },
-    { name: 'Phoenix Marketcity', time: '7 min', query: 'Phoenix Marketcity, Viman Nagar, Pune' },
-    { name: 'Airport', time: '7 min', query: 'Pune International Airport, Lohegaon, Pune' },
-  ],
-  sideRows: [{ k: 'Triple sharing', v: '₹11,500' }, { k: 'Double from', v: '₹15,000' }, { k: 'Single from', v: '₹22,000' }],
-  sideNote: 'Per month. Electricity on actuals; meals, WiFi and housekeeping included. 1-month deposit, 3-month lock-in. ₹1,000 pre-booking fee, adjusted against rent.',
+  drive: offers.goodluck.drive,
+  sideRows: offers.goodluck.rows,
+  sideNote: offers.goodluck.note,
 };
 ---
 <PropertyPage meta={meta} c={c} />

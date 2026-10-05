@@ -2,6 +2,7 @@
 import PropertyPage from '../components/PropertyPage.astro';
 import { kharadiFaqs } from '../data/faqs.js';
 import { places } from '../data/site.js';
+import { offers } from '../data/offers.js';
 
 const place = places.infinity;
 const schema = {
@@ -55,12 +56,8 @@ const c = {
   sub: 'Housed Infinity · working professionals · 6 min to EON, 5 min to WTC',
   addrShort: 'Pune - Nagar Rd, near Chandan Marbles, Kharadi',
   rating: place.rating, reviewCount: place.reviewCount, origin: place.address,
-  priceCards: [
-    { l: 'Single AC', v: '₹17,000', n: 'per month, meals included' },
-    { l: 'Double AC', v: '₹10,000', n: 'per person, meals included' },
-    { l: 'Single non-AC', v: '₹14,000', n: 'per month, meals included' },
-  ],
-  terms: 'Direct owner, fully furnished, immediate move-in · 1-month deposit · 3-month lock-in · 1-month notice · electricity on actuals · no brokerage · ₹1,000 pre-booking fee, adjusted against rent',
+  priceCards: offers.infinity.priceCards,
+  terms: offers.infinity.terms,
   tiles: [
     { icon: 'wifi', m: '300 Mbps WiFi' },
     { icon: 'ac', m: 'AC rooms' },
@@ -80,17 +77,9 @@ const c = {
     { name: 'Double sharing AC', photo: '03_room',
       desc: '2 people only. Meals, WiFi, daily housekeeping, maintenance and security included.', price: '₹10,000', unit: 'per person per month', unitWide: ', meals included' },
   ],
-  drive: [
-    { name: 'EON IT Park', time: '6 min', query: 'EON Free Zone IT Park, Kharadi, Pune' },
-    { name: 'WTC Kharadi', time: '5 min', query: 'World Trade Center Kharadi, Pune' },
-    { name: 'Gera Commerzone', time: '5 min', query: 'Gera Commerzone, Kharadi, Pune' },
-    { name: 'BNY Mellon', time: '4 min', query: 'BNY Mellon, Kharadi, Pune' },
-    { name: 'Barclays', time: '6 min', query: 'Barclays, Kharadi, Pune' },
-    { name: 'Synechron', time: '7 min', query: 'Synechron, Kharadi, Pune' },
-    { name: 'ZS Associates', time: '5 min', query: 'ZS Associates, Pune' },
-  ],
-  sideRows: [{ k: 'Single AC', v: '₹17,000' }, { k: 'Single non-AC, meals included', v: '₹14,000' }, { k: 'Double AC, per person', v: '₹10,000' }],
-  sideNote: 'Per month, meals included. Electricity on actuals. 1-month deposit, 3-month lock-in. ₹1,000 pre-booking fee, adjusted against rent.',
+  drive: offers.infinity.drive,
+  sideRows: offers.infinity.rows,
+  sideNote: offers.infinity.note,
 };
 ---
 <PropertyPage meta={meta} c={c} />

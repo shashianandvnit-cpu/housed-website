@@ -44,8 +44,9 @@ export default defineConfig({
         provider: 'Housed',
         offers: [
           { property: 'Housed Infinity, Kharadi', room: 'Single AC', price: '₹17,000 per month' },
+          { property: 'Housed Infinity, Kharadi', room: 'Single non-AC', price: '₹14,000 per month' },
           { property: 'Housed Infinity, Kharadi', room: 'Double Sharing AC (2 people only)', price: '₹10,000 per person per month' },
-          { property: 'Housed Goodluck, Viman Nagar', room: 'Triple sharing', price: '₹11,500 per month, all-inclusive except electricity' },
+          { property: 'Housed Goodluck, Viman Nagar', room: 'Triple sharing', price: '₹11,500 per month, electricity on actuals' },
           { property: 'Housed Goodluck, Viman Nagar', room: 'Double sharing', price: 'from ₹15,000 per month' },
           { property: 'Housed Goodluck, Viman Nagar', room: 'Single', price: 'from ₹22,000 per month' },
         ],

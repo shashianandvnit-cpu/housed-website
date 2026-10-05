@@ -102,6 +102,7 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
         {c.sideRows.map((r) => <div class="srow"><span class="k">{r.k}</span><span class="v">{r.v}</span></div>)}
         <div class="snote">{c.sideNote}</div>
         <a class="btn" href={c.wa}>WhatsApp us</a>
+        <a class="btn btn--ghost" href="tel:+918000580800">Call 080005 80800</a>
         <div class="hr"></div>
       </div>
       <h2><span class="m-only">Book a visit</span><span class="d-only or">Or book a visit</span></h2>
@@ -110,5 +111,5 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
   </div>
 
   <SiteFooter />
-  <StickyBar wa={c.wa} />
+  <StickyBar wa={c.wa} tel="tel:+918000580800" />
 </Base>

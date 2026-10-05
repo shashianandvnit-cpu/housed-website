@@ -1,7 +1,8 @@
 ---
-const { wa, visit = '#visit', visitLabel = 'Book a visit' } = Astro.props;
+const { wa, tel, visit = '#visit', visitLabel = 'Book a visit' } = Astro.props;
 ---
 <div class="cta-bar">
   <a class="btn" href={wa}>WhatsApp us</a>
+  {tel && <a class="btn btn--ghost btn--call" href={tel} aria-label="Call 080005 80800">Call</a>}
   <a class="btn btn--ghost" href={visit}>{visitLabel}</a>
 </div>

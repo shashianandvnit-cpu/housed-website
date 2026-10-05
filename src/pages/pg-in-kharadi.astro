@@ -9,7 +9,7 @@ const schema = {
   '@type': 'LodgingBusiness',
   name: 'Housed Infinity PG - Kharadi Branch',
   url: 'https://www.housed.co.in/pg-in-kharadi',
-  description: 'Paying guest accommodation in Kharadi, Pune with air-conditioned single and double sharing rooms and 300 Mbps Airtel Fiber WiFi.',
+  description: 'Paying guest accommodation in Kharadi, Pune with Single AC, Single non-AC and Double Sharing AC rooms and 300 Mbps Airtel Fiber WiFi.',
   telephone: '080005 80800',
   priceRange: '₹10,000 to ₹17,000',
   address: {
@@ -24,6 +24,14 @@ const schema = {
     { '@type': 'LocationFeatureSpecification', name: 'Free WiFi (300 Mbps Airtel Fiber)', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'Air-conditioned rooms', value: true },
   ],
+  makesOffer: [
+    ['Single AC room', '17000'],
+    ['Single non-AC room', '14000'],
+    ['Double Sharing AC room, per person', '10000'],
+  ].map(([name, price]) => ({
+    '@type': 'Offer', name,
+    priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'INR', unitText: 'MONTH' },
+  })),
   sameAs: ['https://share.google/nxQCnBb3TogOykPN2'],
 };
 
@@ -36,7 +44,7 @@ const faqSchema = {
 };
 const meta = {
   title: 'PG in Kharadi near EON IT Park for Working Professionals, from ₹10,000 | Housed Infinity',
-  description: 'PG in Kharadi with food: private room and single sharing with AC, near EON IT Park, EON Free Zone, Gera Commerzone and WTC, for working professionals.',
+  description: 'PG in Kharadi with food: single room with or without AC and double sharing with AC, near EON IT Park, Gera Commerzone and WTC, for working professionals.',
   path: '/pg-in-kharadi',
   schema: [schema, faqSchema],
   breadcrumb: [['Home', '/'], ['PG in Kharadi', '/pg-in-kharadi']],
@@ -50,8 +58,9 @@ const c = {
   priceCards: [
     { l: 'Single AC', v: '₹17,000', n: 'per month, meals included' },
     { l: 'Double AC', v: '₹10,000', n: 'per person, meals included' },
+    { l: 'Single non-AC', v: '₹14,000', n: 'per month' },
   ],
-  terms: '1-month deposit · 3-month lock-in · 1-month notice · electricity on actuals · no brokerage · ₹1,000 pre-booking fee, adjusted against rent',
+  terms: 'Direct owner, fully furnished, immediate move-in · 1-month deposit · 3-month lock-in · 1-month notice · electricity on actuals · no brokerage · ₹1,000 pre-booking fee, adjusted against rent',
   tiles: [
     { icon: 'wifi', m: '300 Mbps WiFi' },
     { icon: 'ac', m: 'AC rooms' },
@@ -63,7 +72,7 @@ const c = {
     { icon: 'parking', m: 'Parking on the road at the gate' },
     { icon: 'app', m: 'Housed app', mobileOnly: true },
   ],
-  suits: 'Housed Infinity is a PG in Kharadi with food: breakfast and dinner are included in the rent. It suits working professionals who want a private room or single sharing with AC, or a Double Sharing AC room for two people. The PG is near EON IT Park and EON Free Zone at 6 minutes by drive, and near Gera Commerzone and WTC Kharadi at 5 minutes each. It sits in Tulja Bhavani Nagar on Pune Nagar Road, in the same part of Kharadi as ITPP, Zensar and the Kharadi bypass.',
+  suits: 'Housed Infinity is a PG in Kharadi with food: breakfast and dinner are included in the rent. It suits working professionals who want a private single room, with AC at ₹17,000 or without AC at ₹14,000, or a Double Sharing AC room for two people. The PG is near EON IT Park and EON Free Zone at 6 minutes by drive, and near Gera Commerzone and WTC Kharadi at 5 minutes each. It sits in Tulja Bhavani Nagar on Pune Nagar Road, in the same part of Kharadi as ITPP, Zensar and the Kharadi bypass.',
   roomSizes: '(min-width: 1024px) 400px, 110px',
   rooms: [
     { name: 'Single AC room', photo: '07_room',
@@ -80,8 +89,8 @@ const c = {
     { name: 'Synechron', time: '7 min', query: 'Synechron, Kharadi, Pune' },
     { name: 'ZS Associates', time: '5 min', query: 'ZS Associates, Pune' },
   ],
-  sideRows: [{ k: 'Single AC', v: '₹17,000' }, { k: 'Double AC, per person', v: '₹10,000' }],
-  sideNote: 'Per month, meals included. 1-month deposit, 3-month lock-in. ₹1,000 pre-booking fee, adjusted against rent.',
+  sideRows: [{ k: 'Single AC', v: '₹17,000' }, { k: 'Single non-AC', v: '₹14,000' }, { k: 'Double AC, per person', v: '₹10,000' }],
+  sideNote: 'Per month, meals included. Electricity on actuals. 1-month deposit, 3-month lock-in. ₹1,000 pre-booking fee, adjusted against rent.',
 };
 ---
 <PropertyPage meta={meta} c={c} />

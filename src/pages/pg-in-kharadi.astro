@@ -25,11 +25,11 @@ const schema = {
     { '@type': 'LocationFeatureSpecification', name: 'Air-conditioned rooms', value: true },
   ],
   makesOffer: [
-    ['Single AC room', '17000'],
-    ['Single non-AC room', '14000'],
-    ['Double Sharing AC room, per person', '10000'],
-  ].map(([name, price]) => ({
-    '@type': 'Offer', name,
+    ['Single AC room', '17000', 'per month'],
+    ['Single non-AC room', '14000', 'per month'],
+    ['Double Sharing AC room, per person', '10000', 'per month'],
+  ].map(([name, price, per]) => ({
+    '@type': 'Offer', name, description: `${name}: ₹${Number(price).toLocaleString('en-IN')} ${per}, meals included`,
     priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'INR', unitText: 'MONTH' },
   })),
   sameAs: ['https://share.google/nxQCnBb3TogOykPN2'],
@@ -58,7 +58,7 @@ const c = {
   priceCards: [
     { l: 'Single AC', v: '₹17,000', n: 'per month, meals included' },
     { l: 'Double AC', v: '₹10,000', n: 'per person, meals included' },
-    { l: 'Single non-AC', v: '₹14,000', n: 'per month' },
+    { l: 'Single non-AC', v: '₹14,000', n: 'per month, meals included' },
   ],
   terms: 'Direct owner, fully furnished, immediate move-in · 1-month deposit · 3-month lock-in · 1-month notice · electricity on actuals · no brokerage · ₹1,000 pre-booking fee, adjusted against rent',
   tiles: [
@@ -89,7 +89,7 @@ const c = {
     { name: 'Synechron', time: '7 min', query: 'Synechron, Kharadi, Pune' },
     { name: 'ZS Associates', time: '5 min', query: 'ZS Associates, Pune' },
   ],
-  sideRows: [{ k: 'Single AC', v: '₹17,000' }, { k: 'Single non-AC', v: '₹14,000' }, { k: 'Double AC, per person', v: '₹10,000' }],
+  sideRows: [{ k: 'Single AC', v: '₹17,000' }, { k: 'Single non-AC, meals included', v: '₹14,000' }, { k: 'Double AC, per person', v: '₹10,000' }],
   sideNote: 'Per month, meals included. Electricity on actuals. 1-month deposit, 3-month lock-in. ₹1,000 pre-booking fee, adjusted against rent.',
 };
 ---

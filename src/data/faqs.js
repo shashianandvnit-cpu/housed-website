@@ -10,7 +10,7 @@ export const topics = [
 ];
 
 export const kharadiFaqs = [
-  { t: 'prices', q: 'What does a PG in Kharadi cost at Housed Infinity?', a: 'A Single AC room is ₹17,000 per month and a Single non-AC room is ₹14,000 per month. A Double Sharing AC room is ₹10,000 per person per month. Meals are included. Electricity is charged on actuals.' },
+  { t: 'prices', q: 'What does a PG in Kharadi cost at Housed Infinity?', a: 'A Single AC room is ₹17,000 per month and a Single non-AC room is ₹14,000 per month. A Double Sharing AC room is ₹10,000 per person per month. Meals are included in all three. Electricity is charged on actuals.' },
   { t: 'prices', q: 'What is included in the rent?', a: 'Breakfast and dinner (home-cooked vegetarian), WiFi, daily housekeeping, maintenance and security are included. Electricity is charged on actuals.' },
   { t: 'food', q: 'Is the food vegetarian?', a: 'Yes. Breakfast and dinner are 100% pure vegetarian and home-cooked, made in-house daily. No eggs and no meat.' },
   { t: 'food', q: 'What are the meal timings?', a: 'Breakfast is 7:30 to 9:00 am and dinner is 7:30 to 9:30 pm.' },

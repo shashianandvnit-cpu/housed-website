@@ -1,7 +1,7 @@
 /* Housed tokens and layout. One file, every page. Layout from docs/design/kharadi-*.html; colours Radix; sizes fluid. */
 @font-face{font-family:Manrope;src:url(/fonts/manrope.woff2) format('woff2');font-weight:500 800;font-style:normal;font-display:swap}
-@font-face{font-family:"Manrope Fallback";src:local(Arial),local("Liberation Sans"),local(Arimo);font-weight:500;size-adjust:106.14%;ascent-override:100.43%;descent-override:28.26%;line-gap-override:0%}
-@font-face{font-family:"Manrope Fallback";src:local("Arial Bold"),local(Arial-BoldMT),local("Liberation Sans Bold"),local("Arimo Bold");font-weight:600 800;size-adjust:102.3%;ascent-override:104.2%;descent-override:29.3%;line-gap-override:0%}
+@font-face{font-family:"Manrope Fallback";src:local(Arial),local("Liberation Sans"),local(Arimo);font-weight:500;size-adjust:103%;ascent-override:103.5%;descent-override:29.1%;line-gap-override:0%}
+@font-face{font-family:"Manrope Fallback";src:local("Arial Bold"),local(Arial-BoldMT),local("Liberation Sans Bold"),local("Arimo Bold");font-weight:600 800;size-adjust:99.7%;ascent-override:106.9%;descent-override:30.1%;line-gap-override:0%}
 :root{
   /* Radix Colors 3.0.0 light scales (steps used) */
   --teal-3:#e0f8f3;--teal-12:#0d3d38;

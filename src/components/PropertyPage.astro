@@ -25,6 +25,10 @@ const rooms = c.rooms.map((r) => {
   if (!img) throw new Error(`Room "${r.name}": photo "${r.photo}" is not in gallery.js for ${c.key}`);
   return { ...r, img, base: `/img/g/${c.key}/${r.photo}` };
 });
+const mapAlt = {
+  infinity: 'Map of Housed Infinity PG in Kharadi, with the road routes to EON IT Park and WTC Kharadi. © OpenStreetMap contributors.',
+  goodluck: 'Map of Housed Goodluck in Viman Nagar, with the road route to Symbiosis SCMS. © OpenStreetMap contributors.'
+}[c.key];
 const FIRST = 5;
 const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
 ---
@@ -88,6 +92,12 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
         <h2 id="suits">Who it suits and where it is</h2>
         <p class="lead">{c.suits}</p>
         <p class="lead"><a href={c.landmark.href}>{c.landmark.label}</a></p>
+        {mapAlt && (
+          <figure class="map">
+            {/* Below the fold: lazy, async decode, low priority, no preload, and a fixed 2:1 box so it cannot shift the layout or compete for LCP. */}
+            <img src={`/img/map/${c.key}.webp`} width="800" height="400" loading="lazy" decoding="async" fetchpriority="low" alt={mapAlt} />
+          </figure>
+        )}
       </section>
 
       <Reviews property={c.key} />

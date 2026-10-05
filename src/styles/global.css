@@ -1,5 +1,7 @@
 /* Housed tokens and layout. One file, every page. Layout from docs/design/kharadi-*.html; colours Radix; sizes fluid. */
 @font-face{font-family:Manrope;src:url(/fonts/manrope.woff2) format('woff2');font-weight:500 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Manrope Fallback";src:local(Arial),local("Liberation Sans"),local(Arimo);font-weight:500;size-adjust:106.14%;ascent-override:100.43%;descent-override:28.26%;line-gap-override:0%}
+@font-face{font-family:"Manrope Fallback";src:local("Arial Bold"),local(Arial-BoldMT),local("Liberation Sans Bold"),local("Arimo Bold");font-weight:600 800;size-adjust:102.3%;ascent-override:104.2%;descent-override:29.3%;line-gap-override:0%}
 :root{
   /* Radix Colors 3.0.0 light scales (steps used) */
   --teal-3:#e0f8f3;--teal-12:#0d3d38;
@@ -15,7 +17,7 @@
   --r-input:8px;--r-btn:10px;--r-card:12px;--r-tile:14px;--r-panel:16px;--r-chip:999px;
   --shadow-bar:0 -6px 16px rgba(31,45,92,.08);--shadow-aside:0 10px 30px rgba(31,45,92,.08);--shadow-card:0 4px 14px rgba(31,45,92,.12);--shadow-lift:0 8px 22px rgba(31,45,92,.14);
   --gx:20px;--section-gap:28px;
-  --font:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font:Manrope,"Manrope Fallback",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 @media (min-width:1024px){:root{--gx:64px}}
 *{box-sizing:border-box}

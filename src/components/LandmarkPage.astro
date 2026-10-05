@@ -32,7 +32,7 @@ const faqSchema = {
       </ul>
     </section>
 
-    <section class="prose" aria-labelledby="near">
+    <section class="sec" aria-labelledby="near">
       <h2 id="near">{l.nearHead}</h2>
       <p>By drive from the PG:</p>
       <DriveCards origin={place.address} items={o.drive} />
@@ -43,7 +43,6 @@ const faqSchema = {
       <h2 id="stay">Rooms and prices</h2>
       {o.rows.map((r) => <div class="srow"><span class="k">{r.k}</span><span class="v">{r.v}</span></div>)}
       <p class="terms">{o.note}</p>
-      <p class="terms">{o.terms}</p>
       <p class="cta-row">
         <a class="btn" href={place.wa} ping={waPing}>WhatsApp us</a>
         <a class="btn btn--ghost" href="tel:+918000580800" ping={callPing}>Call 080005 80800</a>

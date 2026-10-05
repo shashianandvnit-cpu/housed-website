@@ -6,6 +6,8 @@
 /pg-in-kharadi /pg-in-kharadi 200
 /girls-pg-in-viman-nagar /girls-pg-in-viman-nagar 200
 /faq /faq 200
+/pg-near-eon-it-park /pg-near-eon-it-park 200
+/pg-near-symbiosis-viman-nagar /pg-near-symbiosis-viman-nagar 200
 /robots.txt /robots.txt 200
 /sitemap.xml /sitemap.xml 200
 /privacy /privacy 200
@@ -132,6 +134,10 @@
 /faq/ /faq 301
 /faq.html /faq 301
 /index.html / 301
+/pg-near-eon-it-park/ /pg-near-eon-it-park 301
+/pg-near-eon-it-park.html /pg-near-eon-it-park 301
+/pg-near-symbiosis-viman-nagar/ /pg-near-symbiosis-viman-nagar 301
+/pg-near-symbiosis-viman-nagar.html /pg-near-symbiosis-viman-nagar 301
 
 # Kharadi
 /premium-pg-kharadi /pg-in-kharadi 301
@@ -173,6 +179,8 @@
 /pune-living-guide / 301
 /pune-living-guide/ / 301
 /terms-and-conditions /terms 301
+/policies /terms 301
+/policies/ /terms 301
 /terms-and-conditions/ /terms 301
 /property-details-bliss-ful / 301
 /property-details-bliss-ful/ / 301

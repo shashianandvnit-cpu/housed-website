@@ -2,11 +2,14 @@ import { defineConfig } from 'astro/config';
 import geoReady from './integrations/astro-geoready/index.mjs';
 import { kharadiFaqs, vimanFaqs } from './src/data/faqs.js';
 import { about } from './src/data/about.js';
+import { landmarks } from './src/data/landmarks.js';
 
 // Questions for /ai/faq.json come from the same data as the visible FAQs, prefixed with the property.
 const faqs = [
   ...kharadiFaqs.filter((f) => !f.x).map((f) => ({ q: `Housed Infinity, Kharadi: ${f.q}`, a: f.a })),
   ...vimanFaqs.filter((f) => !f.x).map((f) => ({ q: `Housed Goodluck, Viman Nagar: ${f.q}`, a: f.a })),
+  ...landmarks.infinity.faqs.map((f) => ({ q: `PG near EON IT Park: ${f.q}`, a: f.a })),
+  ...landmarks.goodluck.faqs.map((f) => ({ q: `PG near Symbiosis, Viman Nagar: ${f.q}`, a: f.a })),
 ];
 
 // Long-form body of llms.txt, from the same data the pages render: About sentences and every visible FAQ.
@@ -17,6 +20,7 @@ const section = (title, sentences, list) => [
 const details = [
   section('About Housed Infinity, Kharadi', about.infinity, kharadiFaqs),
   section('About Housed Goodluck, Viman Nagar', about.goodluck, vimanFaqs),
+  ...Object.values(landmarks).map((l) => section(l.h1, [`${l.intro} ${l.parentLabel} page.`, ...l.distances.map((d) => `${d.name}: about ${d.km} km by road, ${d.time} by drive${d.via ? `, along ${d.via}` : ''}.`)], l.faqs)),
   '## Contact', '', 'Phone 080005 80800. Email housed.india@gmail.com. WhatsApp: https://wa.me/918000580800', '',
 ].join('\n');
 
@@ -32,6 +36,8 @@ export default defineConfig({
         'Housed runs two PGs in Pune: Housed Infinity in Kharadi for working professionals, and Housed Goodluck in Viman Nagar for women only. Meals are included.',
       titles: {
         'pg-in-kharadi': 'PG in Kharadi near EON IT Park: Housed Infinity, from ₹10,000',
+        'pg-near-eon-it-park': 'PG near EON IT Park, Kharadi: Housed Infinity, 6 min by drive',
+        'pg-near-symbiosis-viman-nagar': 'Girls PG near Symbiosis, Viman Nagar: Housed Goodluck, 3 min by drive',
         'girls-pg-in-viman-nagar': 'Girls PG in Viman Nagar near Symbiosis: Housed Goodluck, from ₹11,500',
         faq: 'FAQ: both PGs, by topic',
         privacy: 'Privacy Policy',

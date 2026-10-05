@@ -81,6 +81,7 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
       <section class="sec" aria-labelledby="suits">
         <h2 id="suits">Who it suits and where it is</h2>
         <p class="lead">{c.suits}</p>
+        <p class="lead"><a href={c.landmark.href}>{c.landmark.label}</a></p>
       </section>
 
       <Reviews property={c.key} />

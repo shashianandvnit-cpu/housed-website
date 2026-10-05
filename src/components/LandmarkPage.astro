@@ -1,0 +1,63 @@
+---
+// A short page for one landmark search ("PG near EON IT Park"): distances and route, what is nearby, the offer as on the property
+// page, an FAQ with FAQPage data, and links to and from the property page. Built from the existing classes only.
+import Base from '../layouts/Base.astro';
+import DriveCards from './DriveCards.astro';
+import FaqRow from './FaqRow.astro';
+import SiteFooter from './SiteFooter.astro';
+import StickyBar from './StickyBar.astro';
+import { places, ping } from '../data/site.js';
+import { offers } from '../data/offers.js';
+import { landmarks } from '../data/landmarks.js';
+const { which } = Astro.props;
+const l = landmarks[which], place = places[l.key], o = offers[l.key];
+const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
+const faqSchema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: l.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base title={l.title} description={l.description} path={l.path} wa={place.wa} schema={faqSchema}
+  breadcrumb={[['Home', '/'], [l.parentLabel, l.parent], [l.short, l.path]]}>
+  <section class="page-h">
+    <h1>{l.h1}</h1>
+    <p>{l.intro} <a href={l.parent}>{l.parentLabel}</a> page.</p>
+  </section>
+  <main id="main" tabindex="-1">
+    <section class="prose" aria-labelledby="dist">
+      <h2 id="dist">How far, and the route</h2>
+      <p>Road distances are measured from the PG's pin on Google Maps. Drive times are the ones on the PG page.</p>
+      <ul>
+        {l.distances.map((d) => <li><strong>{d.name}:</strong> about {d.km} km by road, {d.time} by drive{d.via && `, along ${d.via}`}.</li>)}
+      </ul>
+    </section>
+
+    <section class="prose" aria-labelledby="near">
+      <h2 id="near">{l.nearHead}</h2>
+      <p>By drive from the PG:</p>
+      <DriveCards origin={place.address} items={o.drive} />
+      <p>{l.nearNote}</p>
+    </section>
+
+    <section class="prose" aria-labelledby="stay">
+      <h2 id="stay">Rooms and prices</h2>
+      {o.rows.map((r) => <div class="srow"><span class="k">{r.k}</span><span class="v">{r.v}</span></div>)}
+      <p class="terms">{o.note}</p>
+      <p class="terms">{o.terms}</p>
+      <p class="cta-row">
+        <a class="btn" href={place.wa} ping={waPing}>WhatsApp us</a>
+        <a class="btn btn--ghost" href="tel:+918000580800" ping={callPing}>Call 080005 80800</a>
+      </p>
+      <p><a href={l.parent}>Rooms, photos and reviews: {l.parentLabel}</a> · <a href="/">Home</a></p>
+    </section>
+
+    <section class="sec faq" aria-labelledby="faqs">
+      <h2 id="faqs">Questions about this PG</h2>
+      <div class="faq-list">
+        {l.faqs.map((f, i) => <FaqRow q={f.q} a={f.a} open={i === 0} />)}
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+  <StickyBar wa={place.wa} tel="tel:+918000580800" visit={l.parent} visitLabel="See the PG" />
+</Base>

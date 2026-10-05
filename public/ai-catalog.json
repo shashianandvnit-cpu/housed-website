@@ -44,6 +44,30 @@
       ]
     },
     {
+      "identifier": "urn:air:housed.co.in:page:pg-near-eon-it-park",
+      "displayName": "PG near EON IT Park, Kharadi: Housed Infinity",
+      "type": "text/html",
+      "url": "https://www.housed.co.in/pg-near-eon-it-park",
+      "description": "Housed Infinity is 6 min by drive and about 2.3 km by road from EON IT Park in Kharadi: the route, nearby offices, Single AC ₹17,000, Single non-AC ₹14,000 and Double Sharing AC ₹10,000 per person per month, meals included.",
+      "representativeQueries": [
+        "PG near EON IT Park",
+        "how far is Housed Infinity from EON IT Park",
+        "PG near WTC Kharadi and Gera Commerzone"
+      ]
+    },
+    {
+      "identifier": "urn:air:housed.co.in:page:pg-near-symbiosis-viman-nagar",
+      "displayName": "Girls PG near Symbiosis, Viman Nagar: Housed Goodluck",
+      "type": "text/html",
+      "url": "https://www.housed.co.in/pg-near-symbiosis-viman-nagar",
+      "description": "Housed Goodluck, a girls-only PG, is 3 min by drive and about 0.9 km by road from Symbiosis SCMS in Viman Nagar: the route, Phoenix Marketcity and the airport nearby, Triple sharing ₹11,500, Double from ₹15,000, Single from ₹22,000, meals included.",
+      "representativeQueries": [
+        "girls PG near Symbiosis Viman Nagar",
+        "how far is Housed Goodluck from Symbiosis SCMS",
+        "ladies PG near Phoenix Marketcity Viman Nagar"
+      ]
+    },
+    {
       "identifier": "urn:air:housed.co.in:page:faq",
       "displayName": "FAQ for both PGs",
       "type": "text/html",

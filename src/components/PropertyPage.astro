@@ -44,6 +44,12 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
       {c.priceCards.map((p) => <div class="pc"><div class="l">{p.l}</div><div class="v">{p.v}</div><div class="n">{p.n}</div></div>)}
     </div>
     <div class="terms">{c.terms}</div>
+    {c.trust && (
+      <div class="terms">
+        <strong>For parents</strong>
+        <ul style="padding-left:20px">{c.trust.map((t) => <li>{t}</li>)}</ul>
+      </div>
+    )}
   </div>
   <div class="cta-box m-only">
     <a id="hero-cta" class="btn" href={c.wa} ping={waPing}>WhatsApp</a>

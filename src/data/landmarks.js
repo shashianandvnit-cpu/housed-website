@@ -1,6 +1,15 @@
 // Landmark pages: one per property, written from facts already on the property page plus road distances measured from the
 // listing pins on Google Maps (the pins are in mktg/rank/config.json). Drive times are the ones the property page gives.
-import { kharadiFaqs, vimanFaqs } from './faqs.js';
+import { kharadiFaqs, vimanFaqs, parentFaqs } from './faqs.js';
+// The six facts the operator confirmed for parents; shown on the Goodluck landmark page and the Goodluck property page.
+export const trust = [
+  'Biometric entry',
+  'Boom barrier at the gate',
+  '24-hour female security guard',
+  'In-house pure vegetarian kitchen with Jain options',
+  'Wardens fluent in English, Hindi and Marathi',
+  'Night curfew with parent-approved visitor rules',
+];
 const answer = (list, start) => list.find((f) => f.q.startsWith(start)).a;
 
 export const landmarks = {
@@ -46,20 +55,8 @@ export const landmarks = {
     h1: 'Girls PG near Symbiosis, Viman Nagar',
     waText: 'Hi, I am enquiring about Goodluck Girls PG near Symbiosis. Please share availability.',
     summary: 'Housed Goodluck is a girls-only PG for working women and Symbiosis students in Mhada Colony, Viman Nagar, 3 minutes by drive from Symbiosis SCMS. It has Triple sharing at ₹11,500, Double sharing from ₹15,000 and Single from ₹22,000 per month, with breakfast and dinner included and electricity on actuals.',
-    trust: [
-      'Biometric entry',
-      'Boom barrier at the gate',
-      '24-hour female security guard',
-      'In-house pure vegetarian kitchen with Jain options',
-      'Wardens fluent in English, Hindi and Marathi',
-      'Night curfew with parent-approved visitor rules',
-    ],
-    parentFaqs: [
-      { q: 'Is the PG safe for my daughter?', a: 'Entry is by biometric, there is a boom barrier at the gate and a female security guard is on duty 24 hours.' },
-      { q: 'Which languages do the wardens speak?', a: 'The wardens are fluent in English, Hindi and Marathi.' },
-      { q: 'Is there a curfew, and who can visit?', a: 'There is a night curfew, with visitor rules approved by parents. Residents are 100% female, and visitors, including family, are received in the common area only.' },
-      { q: 'What food is served?', a: 'The kitchen is in-house and pure vegetarian, with Jain options. Breakfast and dinner are included: breakfast 7:30 to 9:00 am and dinner 7:30 to 9:30 pm.' },
-    ],
+    trust,
+    parentFaqs,
     intro: 'Housed Goodluck is a girls-only PG for working women and Symbiosis students in Mhada Colony, Viman Nagar, 3 minutes by drive from Symbiosis SCMS. This page gives the distances, the route and what is nearby. Rooms, photos and reviews are on the',
     nearHead: 'Around Viman Nagar',
     nearNote: 'Panchshil Tech Park is an office park, Phoenix Marketcity a mall, and the airport is Pune International Airport at Lohegaon.',

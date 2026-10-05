@@ -3,6 +3,7 @@ import PropertyPage from '../components/PropertyPage.astro';
 import { vimanFaqs } from '../data/faqs.js';
 import { places } from '../data/site.js';
 import { offers } from '../data/offers.js';
+import { trust } from '../data/landmarks.js';
 
 const place = places.goodluck;
 const schema = {
@@ -51,6 +52,7 @@ const c = {
   rating: place.rating, reviewCount: place.reviewCount, origin: place.address,
   priceCards: offers.goodluck.priceCards,
   terms: offers.goodluck.terms,
+  trust,
   tiles: [
     { icon: 'wifi', m: '100 Mbps WiFi' },
     { icon: 'ac', m: 'AC in Triple, select rooms' },

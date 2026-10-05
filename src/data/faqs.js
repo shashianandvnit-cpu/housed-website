@@ -37,12 +37,21 @@ export const kharadiFaqs = [
   { x: true, t: 'booking', q: 'What phone number can I call for the Kharadi PG?', a: '080005 80800, or message on WhatsApp.' },
 ];
 
+// Questions parents ask about Housed Goodluck, answered from the six facts the operator confirmed plus facts already on the page.
+export const parentFaqs = [
+  { t: 'security', q: 'Is the PG safe for my daughter?', a: 'Entry is by biometric, there is a boom barrier at the gate and a female security guard is on duty 24 hours.' },
+  { t: 'policies', q: 'Which languages do the wardens speak?', a: 'The wardens are fluent in English, Hindi and Marathi.' },
+  { t: 'policies', q: 'Is there a curfew, and who can visit?', a: 'There is a night curfew, with visitor rules approved by parents. Residents are 100% female, and visitors, including family, are received in the common area only.' },
+  { t: 'food', q: 'What food is served?', a: 'The kitchen is in-house and pure vegetarian, with Jain options. Breakfast and dinner are included: breakfast 7:30 to 9:00 am and dinner 7:30 to 9:30 pm.' },
+];
+
 export const vimanFaqs = [
   { t: 'prices', q: 'What does a girls PG in Viman Nagar cost at Housed Goodluck?', a: 'Triple sharing is ₹11,500 per month, and electricity is on actuals. Double sharing prices start from ₹15,000 and Single prices start from ₹22,000.' },
   { t: 'prices', q: 'What is included in the rent?', a: 'Breakfast and dinner (home-cooked vegetarian), WiFi and daily housekeeping are included. The Triple sharing price of ₹11,500 also covers AC. For Double and Single, AC is in select rooms.' },
   { t: 'policies', q: 'Is this a premium or luxury PG?', a: 'The rent includes breakfast and dinner (home-cooked vegetarian), daily housekeeping and WiFi, and the Triple sharing price of ₹11,500 also covers AC. Security is a boom barrier, biometric entry, 24/7 CCTV and a guard on duty. Prices start at ₹11,500 per month.' },
   { t: 'prices', q: 'Is electricity charged separately?', a: 'Yes. Electricity is on actuals for every room type, including Triple sharing.' },
   { t: 'policies', q: 'Is this PG only for girls?', a: 'Yes. Housed Goodluck is 100% female only. No males, no co-ed.' },
+  ...parentFaqs,
   { t: 'policies', q: 'Who stays at Housed Goodluck?', a: 'Working women and Symbiosis students.' },
   { t: 'food', q: 'Is food included, and is it vegetarian?', a: 'Yes. Breakfast and dinner, home-cooked vegetarian, are included.' },
   { t: 'food', q: 'What are the meal timings?', a: 'Breakfast is 7:30 to 9:00 am and dinner is 7:30 to 9:30 pm.' },

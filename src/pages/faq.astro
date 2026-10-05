@@ -4,6 +4,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import FaqRow from '../components/FaqRow.astro';
 import StickyHome from '../components/StickyHome.astro';
 import { topics, kharadiFaqs, vimanFaqs } from '../data/faqs.js';
+import { ping } from '../data/site.js';
 
 const groups = [
   { id: 'kharadi', name: 'Housed Infinity, Kharadi', page: '/pg-in-kharadi', faqs: kharadiFaqs, wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity', cta: 'WhatsApp Infinity' },
@@ -44,7 +45,7 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
         <ul class="chips">
           {g.sections.map((s) => <li><a href={`#${g.id}-${s.key}`}>{s.label}</a></li>)}
         </ul>
-        <p class="cta-row"><a class="btn btn--ghost" href={g.page}>Full details and prices</a> <a class="btn" href={g.wa}>{g.cta}</a></p>
+        <p class="cta-row"><a class="btn btn--ghost" href={g.page}>Full details and prices</a> <a class="btn" href={g.wa} ping={ping('wa', Astro.url.pathname)}>{g.cta}</a></p>
         {g.sections.map((s) => (
           <>
             <h3 id={`${g.id}-${s.key}`}>{s.label}</h3>

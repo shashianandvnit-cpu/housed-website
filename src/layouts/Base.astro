@@ -2,7 +2,7 @@
 import Icon from '../components/Icon.astro';
 import gclidRef from '../scripts/gclid-ref.js?raw';
 import '../styles/global.css';
-import { SITE, sameAs } from '../data/site.js';
+import { SITE, sameAs, ping } from '../data/site.js';
 interface Props { title: string; description: string; path: string; noindex?: boolean; schema?: object | object[]; breadcrumb?: [string, string][]; wide?: boolean; wa?: string; preload?: { href: string; srcset: string; sizes: string } }
 const { title, description, path, noindex = false, schema, breadcrumb, wide = false, wa = 'https://wa.me/918000580800?text=Hi%20Housed', preload } = Astro.props;
 const canonical = new URL(path, Astro.site).toString();
@@ -84,7 +84,7 @@ if (breadcrumb) {
             {nav.map(([href, label]) => <li><a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a></li>)}
           </ul>
         </nav>
-        <a class="hd-wa" href={wa}>
+        <a class="hd-wa" href={wa} ping={ping('wa', Astro.url.pathname)}>
           <span class="m-only"><Icon name="whatsapp" /></span>
           <span class="m-only">WhatsApp</span><span class="d-only">WhatsApp +91 80005 80800</span>
         </a>

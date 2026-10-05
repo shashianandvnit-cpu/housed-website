@@ -21,3 +21,10 @@ export const places = {
     rating: '4.6', reviewCount: '171', wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Goodluck',
   },
 };
+
+// Click counter for WhatsApp and Call links: the ping attribute makes the browser POST to this URL when the link is clicked, with no script.
+// k is wa or call; p is the page slug (home for the front page).
+export const ping = (k, pathname) => {
+  const p = pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '').replace(/^\/+|\/+$/g, '') || 'home';
+  return `https://api.housed.co.in/c?k=${k}&p=${encodeURIComponent(p)}`;
+};

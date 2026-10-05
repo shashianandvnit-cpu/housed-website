@@ -1,4 +1,7 @@
+---
+import { ping } from '../data/site.js';
+---
 <div class="cta-bar">
-  <a class="btn" href="https://wa.me/918000580800?text=Hi%20Housed%20Infinity" aria-label="WhatsApp Housed Infinity, Kharadi">WhatsApp Kharadi</a>
-  <a class="btn btn--ghost" href="https://wa.me/918000580800?text=Hi%20Housed%20Goodluck" aria-label="WhatsApp Housed Goodluck, Viman Nagar">WhatsApp Viman</a>
+  <a class="btn" href="https://wa.me/918000580800?text=Hi%20Housed%20Infinity" ping={ping('wa', Astro.url.pathname)} aria-label="WhatsApp Housed Infinity, Kharadi">WhatsApp Kharadi</a>
+  <a class="btn btn--ghost" href="https://wa.me/918000580800?text=Hi%20Housed%20Goodluck" ping={ping('wa', Astro.url.pathname)} aria-label="WhatsApp Housed Goodluck, Viman Nagar">WhatsApp Viman</a>
 </div>

@@ -1,30 +1,37 @@
 // The places each PG's commute card shows, in the order the card numbers them. lat and lng are the coordinates of the Google Maps place
-// (the place URL's !3d/!4d pair, resolved 7 Oct 2026; fid is Google's place id). km and min are the road distance and the drive time from the
-// PG's own Google Maps pin, computed once from the OSRM driving router by `node scripts/compute-commute.mjs --write`, not at every build:
-// min is the OSRM duration (a car, light traffic) rounded to the minute, never below 1, km is the road distance to one decimal.
+// (the place URL's !3d/!4d pair, resolved 7 Oct 2026; fid is Google's place id). km is the road distance from the PG's own Google Maps pin,
+// osrmSec the free-flow drive time in whole seconds from the OSRM driving router, both computed once by `node scripts/compute-commute.mjs --write`
+// (not at every build). min is the published drive time: ceil(osrmSec / 60 x commuteMeta.trafficFactor), except where `locked` is set, which keeps
+// the operator's own figure (EON IT Park 6 min, WTC Kharadi 5 min) whatever OSRM says.
+export const commuteMeta = {
+  trafficFactor: 1.6,
+  rounding: 'up to the whole minute',
+  source: 'OSRM driving router (OpenStreetMap data), free-flow duration x trafficFactor, 7 Oct 2026; EON IT Park and WTC Kharadi are locked operator values',
+  caveat: 'typical daytime traffic',
+};
 export const commute = {
   infinity: {
     origin: { lat: 18.565598, lng: 73.945164, fid: '0x3bc2c345f8a20873:0xfb8985a584ac7c59' },
     places: [
-      { id: 'eon-it-park', name: 'EON IT Park', lat: 18.5510613, lng: 73.9508552, fid: '0x3bc2c3c50999945d:0xf045ba636617a089', km: 2.3, min: 5 },
-      { id: 'wtc-kharadi', name: 'WTC Kharadi', lat: 18.5522991, lng: 73.9480975, fid: '0x3bc2c3c4e6d47d57:0x1498d250fd70ddd8', km: 2, min: 3 },
-      { id: 'itpp', name: 'ITPP', lat: 18.5615918, lng: 73.9552464, fid: '0x3bc2c376ec6af44f:0xd3ee9968f2453572', km: 1.4, min: 3 },
-      { id: 'gera-commerzone', name: 'Gera Commerzone', lat: 18.5548527, lng: 73.955664, fid: '0x3bc2c3c6c3495fa3:0x303d334d329f0d1c', km: 2.1, min: 3 },
-      { id: 'panchshil-business-hub', name: 'Panchshil Business Hub', lat: 18.5562366, lng: 73.9442003, fid: '0x3bc2c3f6ef7a3541:0x322a2b4241270dc8', km: 1.7, min: 3 },
-      { id: 'bny', name: 'BNY', lat: 18.5560617, lng: 73.9385339, fid: '0x3bc2c30034b6cc25:0x6a8a892382201652', km: 1.8, min: 2 },
-      { id: 'ap4-tech-park', name: 'AP4 Tech Park', lat: 18.5699892, lng: 73.9527223, fid: '0x3bc2c3c7e02e3799:0xc1aa4e3df444023', km: 2.9, min: 4 },
+      { id: 'eon-it-park', locked: true, name: 'EON IT Park', lat: 18.5510613, lng: 73.9508552, fid: '0x3bc2c3c50999945d:0xf045ba636617a089', km: 2.3, osrmSec: 325, min: 6 },
+      { id: 'wtc-kharadi', locked: true, name: 'WTC Kharadi', lat: 18.5522991, lng: 73.9480975, fid: '0x3bc2c3c4e6d47d57:0x1498d250fd70ddd8', km: 2, osrmSec: 196, min: 5 },
+      { id: 'itpp', name: 'ITPP', lat: 18.5615918, lng: 73.9552464, fid: '0x3bc2c376ec6af44f:0xd3ee9968f2453572', km: 1.4, osrmSec: 151, min: 5 },
+      { id: 'gera-commerzone', name: 'Gera Commerzone', lat: 18.5548527, lng: 73.955664, fid: '0x3bc2c3c6c3495fa3:0x303d334d329f0d1c', km: 2.1, osrmSec: 199, min: 6 },
+      { id: 'panchshil-business-hub', name: 'Panchshil Business Hub', lat: 18.5562366, lng: 73.9442003, fid: '0x3bc2c3f6ef7a3541:0x322a2b4241270dc8', km: 1.7, osrmSec: 167, min: 5 },
+      { id: 'bny', name: 'BNY', lat: 18.5560617, lng: 73.9385339, fid: '0x3bc2c30034b6cc25:0x6a8a892382201652', km: 1.8, osrmSec: 109, min: 3 },
+      { id: 'ap4-tech-park', name: 'AP4 Tech Park', lat: 18.5699892, lng: 73.9527223, fid: '0x3bc2c3c7e02e3799:0xc1aa4e3df444023', km: 2.9, osrmSec: 237, min: 7 },
     ],
   },
   goodluck: {
     origin: { lat: 18.568389, lng: 73.909735, fid: '0x3bc2c15074484a9f:0x4cc0bcc0303bee4f' },
     places: [
-      { id: 'symbiosis-law-school', name: 'Symbiosis Law School', lat: 18.5753371, lng: 73.9084427, fid: '0x3bc2c1342c81afc5:0xdb604c5136e9b23d', km: 1.3, min: 2 },
-      { id: 'symbiosis-scmc', name: 'Symbiosis Centre for Media and Communication', lat: 18.5659599, lng: 73.9076713, fid: '0x3bc2c1399c414ac7:0x50cfe7733d76d5f2', km: 0.7, min: 1 },
-      { id: 'poloroche-business-avenue', name: 'Poloroche Business Avenue', lat: 18.5751114, lng: 73.9070101, fid: '0x3bc2c10fedf507b5:0xb193a86f6a7a960d', km: 1.3, min: 2 },
-      { id: 'sky-one-corporate-park', name: 'Sky One Corporate Park', lat: 18.5755029, lng: 73.9029142, fid: '0x3bc2c15c22b80979:0x98aa4d6fe4d0ba97', km: 1.8, min: 3 },
-      { id: 'weikfield-it-citi-info-park', name: 'Weikfield IT Citi Info Park', lat: 18.5606939, lng: 73.9111814, fid: '0x3bc2c13f120b95d9:0xbfdde2f42e221a78', km: 1.8, min: 3 },
-      { id: 'solitaire-business-hub', name: 'Solitaire Business Hub', lat: 18.5630066, lng: 73.914696, fid: '0x3bc2c1a9d17181d1:0xa43b5ca862fdefd7', km: 1.2, min: 3 },
-      { id: 'panchshil-business-park-tower-b', name: 'Panchshil Business Park Tower B', lat: 18.5646307, lng: 73.9144107, fid: '0x3bc2c1988efbe595:0xcafad9c23028ed8a', km: 1.1, min: 2 },
+      { id: 'symbiosis-law-school', name: 'Symbiosis Law School', lat: 18.5753371, lng: 73.9084427, fid: '0x3bc2c1342c81afc5:0xdb604c5136e9b23d', km: 1.3, osrmSec: 122, min: 4 },
+      { id: 'symbiosis-scmc', name: 'Symbiosis Centre for Media and Communication', lat: 18.5659599, lng: 73.9076713, fid: '0x3bc2c1399c414ac7:0x50cfe7733d76d5f2', km: 0.7, osrmSec: 81, min: 3 },
+      { id: 'poloroche-business-avenue', name: 'Poloroche Business Avenue', lat: 18.5751114, lng: 73.9070101, fid: '0x3bc2c10fedf507b5:0xb193a86f6a7a960d', km: 1.3, osrmSec: 124, min: 4 },
+      { id: 'sky-one-corporate-park', name: 'Sky One Corporate Park', lat: 18.5755029, lng: 73.9029142, fid: '0x3bc2c15c22b80979:0x98aa4d6fe4d0ba97', km: 1.8, osrmSec: 183, min: 5 },
+      { id: 'weikfield-it-citi-info-park', name: 'Weikfield IT Citi Info Park', lat: 18.5606939, lng: 73.9111814, fid: '0x3bc2c13f120b95d9:0xbfdde2f42e221a78', km: 1.8, osrmSec: 183, min: 5 },
+      { id: 'solitaire-business-hub', name: 'Solitaire Business Hub', lat: 18.5630066, lng: 73.914696, fid: '0x3bc2c1a9d17181d1:0xa43b5ca862fdefd7', km: 1.2, osrmSec: 151, min: 5 },
+      { id: 'panchshil-business-park-tower-b', name: 'Panchshil Business Park Tower B', lat: 18.5646307, lng: 73.9144107, fid: '0x3bc2c1988efbe595:0xcafad9c23028ed8a', km: 1.1, osrmSec: 143, min: 4 },
     ],
   },
 };
@@ -38,7 +45,7 @@ export const directionsUrl = (key, p) => {
   return `https://www.google.com/maps/dir/?api=1&origin=${o.lat},${o.lng}&destination=${p.lat},${p.lng}&travelmode=driving`;
 };
 /** The Google Static Maps image for a PG's card: 600x300 at scale 2 (a 1200x600 image), the PG pin in teal (H), the places as numbered pins.
- *  The key comes from GOOGLE_MAPS_API_KEY at build time; without it there is no image (the card still lists every place). */
+ *  The key comes from MAPS_STATIC_KEY at build time; without it there is no image (the card still lists every place). */
 export const staticMapUrl = (key, apiKey) => {
   if (!apiKey) return '';
   const { origin, places } = commute[key];
@@ -57,8 +64,8 @@ const joinAnd = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')
 export const placeOf = (key, id) => at(key, id);
 /** "2.3 km" with one decimal, always. */
 export const km = (p) => `${p.km.toFixed(1)} km`;
-/** The caveat that goes wherever drive times are listed: they are a car in light traffic. */
-export const DRIVE_NOTE = 'Drive times are for a car in light traffic and take longer at rush hour.';
+/** The caveat that goes wherever drive times are listed. */
+export const DRIVE_NOTE = `Drive times are for ${commuteMeta.caveat}.`;
 /** "EON IT Park 5 min, WTC Kharadi 3 min, ..." for the PG's whole list, in card order. */
 export const faqDrive = (key, ids) => commute[key].places.filter((p) => !ids || ids.includes(p.id)).map((p) => `${p.name} ${p.min} min`).join(', ');
 /** "EON IT Park is 5 minutes away by drive, WTC Kharadi 3, ..." for the About paragraph. */

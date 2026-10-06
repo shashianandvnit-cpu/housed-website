@@ -1,9 +1,11 @@
-// Computes the road distance (km, one decimal) and drive time (minutes, rounded, never below 1) from each PG's Google Maps pin to each place in
-// src/data/landmarks.js, using the public OSRM driving router (OpenStreetMap data, a car, light traffic). Run by hand, not at build:
+// Computes, from each PG's Google Maps pin to each place in src/data/landmarks.js, the road distance (km, one decimal) and the drive time with the
+// public OSRM driving router (OpenStreetMap data, a car, free flow). The published drive time is not the free-flow time: it is
+// min = ceil(free-flow minutes x commuteMeta.trafficFactor), computed from the stored whole seconds, and a place marked `locked` keeps its stored min (an operator-given value).
+// Run by hand, not at build:
 //   node scripts/compute-commute.mjs           prints a table, changes nothing
-//   node scripts/compute-commute.mjs --write   rewrites km and min in src/data/landmarks.js
+//   node scripts/compute-commute.mjs --write   rewrites km, osrmSec and min in src/data/landmarks.js
 import fs from 'node:fs';
-import { commute } from '../src/data/landmarks.js';
+import { commute, commuteMeta } from '../src/data/landmarks.js';
 const FILE = new URL('../src/data/landmarks.js', import.meta.url);
 let src = fs.readFileSync(FILE, 'utf8');
 const write = process.argv.includes('--write');
@@ -13,12 +15,13 @@ for (const [key, { origin, places }] of Object.entries(commute)) {
     const res = await fetch(url, { headers: { 'user-agent': 'housed-commute-card/1.0 (+https://www.housed.co.in; run by hand)' } });
     const r = (await res.json()).routes?.[0];
     if (!r) throw new Error(`no route for ${key} ${p.id}`);
-    const km = Math.round(r.distance / 100) / 10, min = Math.max(1, Math.round(r.duration / 60));
-    console.log(`${key.padEnd(9)} ${p.name.padEnd(46)} ${String(km).padStart(5)} km ${String(min).padStart(3)} min   (was ${p.km} km, ${p.min} min)`);
+    const km = Math.round(r.distance / 100) / 10, osrmSec = Math.round(r.duration);
+    const min = p.locked ? p.min : Math.max(1, Math.ceil(Number(((osrmSec / 60) * commuteMeta.trafficFactor).toFixed(6))));
+    console.log(`${key.padEnd(9)} ${p.name.padEnd(46)} ${String(km).padStart(5)} km  free flow ${String(osrmSec).padStart(4)} s  published ${String(min).padStart(3)} min${p.locked ? ' (locked)' : ''}   (was ${p.km} km, ${p.min} min)`);
     if (write) {
-      const re = new RegExp(`(id: '${p.id}'[^\\n]*?km: )[0-9.]+(, min: )[0-9]+`);
+      const re = new RegExp(`(id: '${p.id}'[^\\n]*?km: )[0-9.]+(, osrmSec: )[0-9]+(, min: )[0-9]+`);
       if (!re.test(src)) throw new Error(`cannot find the line for ${p.id}`);
-      src = src.replace(re, `$1${km}$2${min}`);
+      src = src.replace(re, `$1${km}$2${osrmSec}$3${min}`);
     }
     await new Promise((s) => setTimeout(s, 400));
   }

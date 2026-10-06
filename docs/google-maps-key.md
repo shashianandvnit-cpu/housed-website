@@ -1,7 +1,7 @@
 # Google Maps API key for the commute card (operator steps)
 
 The commute card on both property pages and both landmark pages shows one Google Static Maps image. The image URL is built at build time from the
-environment variable `GOOGLE_MAPS_API_KEY` and ends up in the page HTML, so the key is public by design; its restrictions are what protect it.
+environment variable `MAPS_STATIC_KEY` and ends up in the page HTML, so the key is public by design; its restrictions are what protect it.
 Without the variable the site still builds: the cards show their rows and no map image, and the build prints a warning.
 
 ## One-time setup in the Google Cloud Console
@@ -19,11 +19,17 @@ Without the variable the site still builds: the cards show their rows and no map
 ## Building with the key
 ```bash
 cd ~/HousedPG/website
-GOOGLE_MAPS_API_KEY='the-key' npm run build      # or put GOOGLE_MAPS_API_KEY=... in .env (gitignored) once
+MAPS_STATIC_KEY='the-key' npm run build      # or put MAPS_STATIC_KEY=... in .env (gitignored) once
 npx wrangler pages deploy dist --project-name housed-site --branch <branch or main>
 ```
 Never commit the key. The image tag sends `Referer: https://www.housed.co.in/` (origin only, `referrerpolicy="origin"`), which is what the website
 restriction matches.
+
+## The Cloudflare variable does not reach a local build
+`MAPS_STATIC_KEY` set in the Pages project's Environment variables (Settings, Environment variables) is only injected into builds that Cloudflare itself runs
+(Git-connected projects) and into Functions at run time. This project is deployed by `wrangler pages deploy dist` from a build made on the Mac, so the
+variable has to be present on the Mac when `npm run build` runs: `.env` in the repo (gitignored) or exported in the shell. A secret-type Cloudflare variable
+cannot be read back, so a copy of the key has to be kept somewhere you can paste it from.
 
 ## Checking it works
 Open a property page, DevTools, Network: exactly one request to `maps.googleapis.com/maps/api/staticmap`, status 200, type image, and it loads

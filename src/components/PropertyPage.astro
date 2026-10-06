@@ -47,7 +47,7 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
     {c.trust && (
       <div class="terms">
         <strong>For parents</strong>
-        <ul style="padding-left:20px">{c.trust.map((t) => <li>{t}</li>)}</ul>
+        <ul>{c.trust.map((t) => <li>{t}</li>)}</ul>
       </div>
     )}
   </div>
@@ -63,7 +63,7 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
         <Tiles items={c.tiles} />
       </section>
 
-      <section class="sec sec--rooms" aria-labelledby="rooms">
+      <section class="sec dark" aria-labelledby="rooms">
         <h2 id="rooms">Rooms<span class="d-only"> and prices</span></h2>
         <ul class={`rooms${rooms.length === 3 ? ' rooms--3' : ''}`}>
           {rooms.map((r) => (
@@ -85,6 +85,7 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
         <h2 id="suits">Who it suits and where it is</h2>
         <p class="lead">{c.suits}</p>
         <p class="lead"><a href={c.landmark.href}>{c.landmark.label}</a></p>
+        {c.ac && <p class="lead"><a href={c.ac.href}>{c.ac.label}</a></p>}
       </section>
 
       <Reviews property={c.key} />

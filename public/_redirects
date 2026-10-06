@@ -4,6 +4,7 @@
 # The image lines are generated from public/img by scripts/gen-redirects.mjs.
 / / 200
 /pg-in-kharadi /pg-in-kharadi 200
+/ac-pg-in-kharadi /ac-pg-in-kharadi 200
 /girls-pg-in-viman-nagar /girls-pg-in-viman-nagar 200
 /faq /faq 200
 /pg-near-eon-it-park /pg-near-eon-it-park 200
@@ -27,7 +28,9 @@
 /privacy.html /privacy 301
 # BEGIN generated: files under public/img (rewritten by scripts/gen-redirects.mjs on every build)
 /fonts/OFL-Manrope.txt /fonts/OFL-Manrope.txt 200
+/fonts/OFL-Newsreader.txt /fonts/OFL-Newsreader.txt 200
 /fonts/manrope.woff2 /fonts/manrope.woff2 200
+/fonts/newsreader-400.woff2 /fonts/newsreader-400.woff2 200
 /img/brand/icon-16.png /img/brand/icon-16.png 200
 /img/brand/icon-180.png /img/brand/icon-180.png 200
 /img/brand/icon-32.png /img/brand/icon-32.png 200
@@ -129,6 +132,8 @@
 # END generated
 /pg-in-kharadi/ /pg-in-kharadi 301
 /pg-in-kharadi.html /pg-in-kharadi 301
+/ac-pg-in-kharadi/ /ac-pg-in-kharadi 301
+/ac-pg-in-kharadi.html /ac-pg-in-kharadi 301
 /girls-pg-in-viman-nagar/ /girls-pg-in-viman-nagar 301
 /girls-pg-in-viman-nagar.html /girls-pg-in-viman-nagar 301
 /faq/ /faq 301

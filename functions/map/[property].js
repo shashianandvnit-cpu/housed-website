@@ -2,7 +2,7 @@
 // from the MAPS_STATIC_KEY secret and Referer https://www.housed.co.in/ (what the key's website restriction matches), and the image is kept at the
 // edge for 30 days, so Google is called about once per property per month, not once per visitor. The browser only ever talks to this site, and the
 // key never leaves the Worker: it is not in the page, the response, the error bodies or the logs.
-import { commute, staticMapUrl } from '../../src/data/landmarks.js';
+import { commute, staticMapUrl, mapVersion } from '../../src/data/landmarks.js';
 
 export const MAX_AGE = 2592000; // 30 days
 export const CACHE_CONTROL = `public, max-age=${MAX_AGE}, stale-while-revalidate=86400`;
@@ -20,8 +20,9 @@ export async function serveMap({ request, params, env, cache, fetchImpl = fetch,
   if (!m || !Object.hasOwn(commute, m[1])) return fail(404, 'Not found');
   const property = m[1];
 
-  // The cache key is the bare path: a query string must not mint new entries, each one would be a paid Google call.
-  const cacheKey = new Request(new URL(`/map/${property}.png`, request.url).href);
+  // The cache key is the path plus the map's own fingerprint, never the visitor's query string, which must not mint entries (each would be a paid
+  // Google call). A changed landmark or pin colour changes the fingerprint, so the old image is not served for the rest of its 30 days.
+  const cacheKey = new Request(new URL(`/map/${property}.png?v=${mapVersion(property)}`, request.url).href);
   const hit = await cache?.match(cacheKey);
   if (hit) return hit;
 

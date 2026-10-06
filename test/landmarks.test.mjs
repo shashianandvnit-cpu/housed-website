@@ -1,7 +1,7 @@
 // The commute data and the helpers that build the card's links and the Static Maps URL.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { commute, commuteMeta, minutes, directionsUrl, staticMapUrl, km, faqDrive, aboutDrive, DRIVE_NOTE } from '../src/data/landmarks.js';
+import { commute, commuteMeta, minutes, directionsUrl, staticMapUrl, mapVersion, km, faqDrive, aboutDrive, DRIVE_NOTE } from '../src/data/landmarks.js';
 
 test('each PG has seven places, unique ids, real coordinates near Pune, a Google place id, a distance and a whole drive time of at least 1 minute', () => {
   for (const [key, { origin, places }] of Object.entries(commute)) {
@@ -40,7 +40,7 @@ test('the Static Maps URL: 600x300 at scale 2, the PG pin in teal, the places as
   const markers = q.getAll('markers');
   assert.equal(markers.length, 8);
   assert.match(markers[0], /^color:0x0E7C7B\|size:mid\|label:H\|18\.568389,73\.909735$/);
-  markers.slice(1).forEach((m, i) => assert.match(m, new RegExp(`^color:0x1f2d5c\\|size:mid\\|label:${i + 1}\\|`)));
+  markers.slice(1).forEach((m, i) => assert.match(m, new RegExp(`^color:0x1d1d1f\\|size:mid\\|label:${i + 1}\\|`)));
   assert.ok(u.href.length < 8192, 'under the Static Maps URL limit');
 });
 
@@ -64,4 +64,22 @@ test('drive times: EON IT Park 6 and WTC Kharadi 5 are locked; the other twelve 
     assert.equal(p.min, Math.max(1, Math.ceil(Number(((p.osrmSec / 60) * commuteMeta.trafficFactor).toFixed(6)))), `${p.id}: ${p.osrmSec} s x 1.6 rounded up`);
     assert.ok(p.min >= Math.ceil(p.osrmSec / 60), `${p.id} is never below the free-flow time`);
   }
+});
+
+test('mapVersion is stable, differs per property, and changes when a place moves', () => {
+  assert.equal(mapVersion('infinity'), mapVersion('infinity'));
+  assert.notEqual(mapVersion('infinity'), mapVersion('goodluck'));
+  assert.match(mapVersion('infinity'), /^[0-9a-z]{4,8}$/);
+  const p = commute.infinity.places[0], lat = p.lat;
+  const before = mapVersion('infinity');
+  p.lat = lat + 0.001;
+  try { assert.notEqual(mapVersion('infinity'), before); } finally { p.lat = lat; }
+  assert.equal(mapVersion('infinity'), before);
+});
+
+test('landmark pins are near-black, the property pin is teal (no navy)', () => {
+  const m = new URL(staticMapUrl('infinity', 'k')).searchParams.getAll('markers');
+  assert.match(m[0], /^color:0x0E7C7B\|size:mid\|label:H\|/);
+  for (const x of m.slice(1)) assert.match(x, /^color:0x1d1d1f\|/);
+  assert.ok(!staticMapUrl('goodluck', 'k').includes('1f2d5c'));
 });

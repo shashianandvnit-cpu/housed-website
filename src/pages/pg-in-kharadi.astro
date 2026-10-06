@@ -72,14 +72,10 @@ const c = {
     { icon: 'app', m: 'Housed app', mobileOnly: true },
   ],
   landmark: { href: '/pg-near-eon-it-park', label: 'Commute to EON IT Park and six more offices: PG near EON IT Park' },
+  ac: { href: '/ac-pg-in-kharadi', label: 'Single AC and Double Sharing AC rooms: AC PG in Kharadi' },
   suits: `Housed Infinity is a PG in Kharadi with food: breakfast and dinner are included in the rent. It suits working professionals who want a private single room, with AC at ₹17,000 or without AC at ₹14,000, or a Double Sharing AC room for two people. The PG is near EON IT Park and EON Free Zone at ${eon.min} minutes by drive, and near WTC Kharadi at ${wtc.min}, Gera Commerzone at ${gera.min} and ITPP at ${itpp.min}. It sits in Tulja Bhavani Nagar on Pune Nagar Road, in the same part of Kharadi as ITPP, Zensar and the Kharadi bypass.`,
   roomSizes: '(min-width: 1024px) 400px, 110px',
-  rooms: [
-    { name: 'Single AC room', photo: '07_room',
-      desc: 'Private room, no roommates. Meals, WiFi, daily housekeeping, maintenance and security included.', price: '₹17,000', unit: 'per month', unitWide: ', meals included' },
-    { name: 'Double sharing AC', photo: '03_room',
-      desc: '2 people only. Meals, WiFi, daily housekeeping, maintenance and security included.', price: '₹10,000', unit: 'per person per month', unitWide: ', meals included' },
-  ],
+  rooms: offers.infinity.rooms,
   sideRows: offers.infinity.rows,
   sideNote: offers.infinity.note,
 };

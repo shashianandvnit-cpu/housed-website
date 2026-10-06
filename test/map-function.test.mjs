@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { serveMap, onRequestGet, CACHE_CONTROL, MAX_AGE } from '../functions/map/[property].js';
+import { mapVersion } from '../src/data/landmarks.js';
 
 const KEY = 'SECRET-KEY-do-not-leak';
 const PNG = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 1, 2, 3]);
@@ -71,7 +72,7 @@ test('a query string does not mint a new cache entry or a new Google call', asyn
   await Promise.all(pending);
   await serveMap({ request: req('/map/infinity.png?b=2'), params: { property: 'infinity.png' }, env: { MAPS_STATIC_KEY: KEY }, ...o });
   assert.equal(calls.length, 1);
-  assert.deepEqual([...cache.m.keys()], [`${origin}/map/infinity.png`]);
+  assert.deepEqual([...cache.m.keys()], [`${origin}/map/infinity.png?v=${mapVersion('infinity')}`]);
 });
 
 test('unknown properties are a 404 and never reach Google or the cache', async () => {

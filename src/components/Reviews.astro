@@ -5,7 +5,7 @@ const { property } = Astro.props;
 const list = reviews[property] ?? [];
 const p = places[property];
 ---
-<section class="sec sec--reviews" aria-labelledby="rating">
+<section class="sec sec--reviews alt" aria-labelledby="rating">
   <h2 id="rating">Residents say</h2>
   <p class="rating"><span class="st" aria-hidden="true">★</span>{p.rating} <span>· {p.reviewCount} Google reviews</span></p>
   <div class="reviews">

@@ -34,11 +34,11 @@ const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
     <h1>Frequently asked questions</h1>
     <p>Answers on prices, food, security, commute, booking and policies for both PGs, grouped by topic under each PG.</p>
     <p>For the full terms and the house rules, read the <a href="/terms">Terms</a> and the <a href="/rules">House rules</a>.</p>
-    <ul class="chips" style="margin-top:8px">
+    <ul class="chips">
       {prepared.map((g) => <li><a href={`#${g.id}`}>{g.name.split(',')[0]}</a></li>)}
     </ul>
   </section>
-  <main id="main" tabindex="-1">
+  <main id="main" tabindex="-1" class="stripe">
     {prepared.map((g) => (
       <section class="fgroup" aria-labelledby={g.id}>
         <h2 id={g.id}>{g.name}</h2>

@@ -53,10 +53,18 @@ export const staticMapUrl = (key, apiKey) => {
     'size=600x300', 'scale=2', 'maptype=roadmap', 'language=en', 'region=IN',
     'style=feature:poi|visibility:off', 'style=feature:transit|visibility:off',
     `markers=${encodeURIComponent(`color:0x0E7C7B|size:mid|label:H|${origin.lat},${origin.lng}`)}`,
-    ...places.map((p, i) => `markers=${encodeURIComponent(`color:0x1f2d5c|size:mid|label:${i + 1}|${p.lat},${p.lng}`)}`),
+    ...places.map((p, i) => `markers=${encodeURIComponent(`color:0x1d1d1f|size:mid|label:${i + 1}|${p.lat},${p.lng}`)}`),
     `key=${encodeURIComponent(apiKey)}`,
   ];
   return `https://maps.googleapis.com/maps/api/staticmap?${q.join('&')}`;
+};
+
+/** A short fingerprint of the map as Google is asked for it (places, pins, style; not the key). It rides on the image URL and keys the edge cache,
+ *  so changing a landmark or a pin colour gives a new URL instead of waiting out 30 days of cache. */
+export const mapVersion = (key) => {
+  let h = 0x811c9dc5;
+  for (const ch of staticMapUrl(key, 'k')) { h ^= ch.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(36);
 };
 
 const joinAnd = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);

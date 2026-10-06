@@ -4,6 +4,7 @@
 // URN identifiers, exactly one of url/data, 2-5 representativeQueries).
 import fs from 'node:fs';
 import { placeOf, km } from '../src/data/landmarks.js';
+import { acPage } from '../src/data/ac-page.js';
 const eon = placeOf('infinity', 'eon-it-park'), law = placeOf('goodluck', 'symbiosis-law-school'), scmc = placeOf('goodluck', 'symbiosis-scmc');
 import path from 'node:path';
 
@@ -23,6 +24,9 @@ const catalog = {
     entry('page', 'pg-in-kharadi', 'PG in Kharadi near EON IT Park: Housed Infinity', 'text/html', '/pg-in-kharadi',
       'Housed Infinity, a PG in Kharadi for working professionals: Single AC ₹17,000, Single non-AC ₹14,000 and Double Sharing AC ₹10,000 per person per month, all three with meals included, electricity on actuals, 300 Mbps WiFi, 100% power backup.',
       ['PG in Kharadi near EON IT Park', 'PG for working professionals in Kharadi', 'Single AC PG in Kharadi price', 'PG near WTC Kharadi']),
+    entry('page', 'ac-pg-in-kharadi', 'AC PG in Kharadi near EON IT Park: Housed Infinity', 'text/html', '/ac-pg-in-kharadi',
+      acPage.description,
+      ['AC PG in Kharadi', 'single AC room PG Kharadi price', 'double sharing AC PG near EON IT Park']),
     entry('page', 'girls-pg-in-viman-nagar', 'Girls PG in Viman Nagar near Symbiosis: Housed Goodluck', 'text/html', '/girls-pg-in-viman-nagar',
       'Housed Goodluck, a girls-only PG in Viman Nagar: Triple sharing ₹11,500 per month with electricity on actuals, Double from ₹15,000, Single from ₹22,000, meals included, boom barrier, biometric entry, 24/7 CCTV and a guard on duty.',
       ['girls PG in Viman Nagar', 'ladies PG near Symbiosis Viman Nagar', 'women only PG Viman Nagar price']),

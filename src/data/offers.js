@@ -8,6 +8,13 @@ export const offers = {
     ],
     rows: [{ k: 'Single AC', v: '₹17,000' }, { k: 'Single non-AC, meals included', v: '₹14,000' }, { k: 'Double AC, per person', v: '₹10,000' }],
     note: 'Per month, meals included. Electricity on actuals. 1-month deposit, 3-month lock-in. ₹1,000 pre-booking fee, adjusted against rent.',
+    // The two room cards with a photo (gallery.js id), shared by the Kharadi page and the AC page.
+    rooms: [
+      { name: 'Single AC room', photo: '07_room',
+        desc: 'Private room, no roommates. Meals, WiFi, daily housekeeping, maintenance and security included.', price: '₹17,000', unit: 'per month', unitWide: ', meals included' },
+      { name: 'Double sharing AC', photo: '03_room',
+        desc: '2 people only. Meals, WiFi, daily housekeeping, maintenance and security included.', price: '₹10,000', unit: 'per person per month', unitWide: ', meals included' },
+    ],
     terms: 'Direct owner, fully furnished, immediate move-in · 1-month deposit · 3-month lock-in · 1-month notice · electricity on actuals · no brokerage · ₹1,000 pre-booking fee, adjusted against rent',
   },
   goodluck: {

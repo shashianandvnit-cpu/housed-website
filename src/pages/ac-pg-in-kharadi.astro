@@ -1,0 +1,95 @@
+---
+// /ac-pg-in-kharadi: the AC rooms of Housed Infinity. Copy and structured data from src/data/ac-page.js.
+import Base from '../layouts/Base.astro';
+import CommuteCard from '../components/CommuteCard.astro';
+import FaqRow from '../components/FaqRow.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import StickyBar from '../components/StickyBar.astro';
+import { acPage as a, acPlaceSchema } from '../data/ac-page.js';
+import { gallery } from '../data/gallery.js';
+import { offers } from '../data/offers.js';
+import { places, ping } from '../data/site.js';
+const place = places.infinity;
+const wa = `https://wa.me/918000580800?text=${encodeURIComponent(a.waText)}`;
+const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
+const variants = (base) => [400, 800, 1200].map((w) => `${base}-${w}.webp ${w}w`).join(', ');
+const rooms = offers.infinity.rooms.map((r) => {
+  const img = gallery.infinity.find((g) => g.id === r.photo);
+  if (!img) throw new Error(`Room "${r.name}": photo "${r.photo}" is not in gallery.js`);
+  return { ...r, img, base: `/img/g/infinity/${r.photo}` };
+});
+const faqSchema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: a.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base title={a.title} description={a.description} path={a.path} wa={wa} schema={[acPlaceSchema(), faqSchema]}
+  breadcrumb={[['Home', '/'], [a.parentLabel, a.parent], [a.short, a.path]]}>
+  <section class="page-h">
+    <h1>{a.h1}</h1>
+    <p>{a.intro}</p>
+    <p class="cta-row">
+      <a class="btn" href={wa} ping={waPing}>WhatsApp us</a>
+      <a class="btn btn--ghost" href="tel:+918000580800" ping={callPing}>Call 080005 80800</a>
+    </p>
+  </section>
+  <main id="main" tabindex="-1">
+    <section class="sec dark" aria-labelledby="rooms">
+      <h2 id="rooms">The two AC rooms</h2>
+      <ul class="rooms">
+        {rooms.map((r) => (
+          <li class="room">
+            <img src={`${r.base}-800.webp`} srcset={variants(r.base)} sizes="(min-width: 1024px) 40vw, 110px" width={r.img.w} height={r.img.h} alt={r.img.alt} loading="lazy" decoding="async" />
+            <div class="b">
+              <h3>{r.name}</h3>
+              <div class="d">{r.desc}</div>
+              <div class="p">{r.price} <small>{r.unit}<span class="w">{r.unitWide}</span></small></div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="prose" aria-labelledby="meaning">
+      <h2 id="meaning">{a.meaning.heading}</h2>
+      <ul>
+        {a.meaning.items.map((i) => <li>{i.t}{i.link && <> (<a href={i.link[0]}>{i.link[1]}</a>)</>}</li>)}
+      </ul>
+    </section>
+
+    <section class="prose alt" aria-labelledby="whom">
+      <h2 id="whom">{a.whom.heading}</h2>
+      {a.whom.rows.map((r) => (
+        <div class="whom">
+          <div class="srow"><span class="k">{r.k}</span><span class="v">{r.v}</span></div>
+          <p>{r.t}</p>
+        </div>
+      ))}
+      <p class="terms">{a.whom.note}</p>
+    </section>
+
+    <section class="prose" aria-labelledby="meals">
+      <h2 id="meals">{a.meals.heading}</h2>
+      <p>{a.meals.text}</p>
+    </section>
+
+    <CommuteCard which="infinity" />
+
+    <section class="sec faq" aria-labelledby="faqs">
+      <h2 id="faqs">Questions about AC rooms in Kharadi</h2>
+      <div class="faq-list">
+        {a.faqs.map((f, i) => <FaqRow q={f.q} a={f.a} open={i === 0} />)}
+      </div>
+    </section>
+
+    <section class="prose alt" aria-label="About this PG">
+      <p>{a.summary}</p>
+      <p><a href={a.parent}>Rooms, photos and reviews: {a.parentLabel}</a> · <a href="/pg-near-eon-it-park">PG near EON IT Park</a> · <a href="/">Home</a></p>
+      <address>
+        <a href="tel:+918000580800" ping={callPing}>+91 80005 80800</a> · {place.address} · <a href={place.maps}>Google Maps</a>
+      </address>
+    </section>
+  </main>
+  <SiteFooter />
+  <StickyBar wa={wa} tel="tel:+918000580800" visit={a.parent} visitLabel="See the PG" />
+</Base>

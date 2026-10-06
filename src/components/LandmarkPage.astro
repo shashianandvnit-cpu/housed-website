@@ -34,7 +34,7 @@ const faqSchema = {
     )}
 
     {l.companies && (
-      <section class="prose" aria-labelledby="cos">
+      <section class="prose alt" aria-labelledby="cos">
         <h2 id="cos">Companies in EON IT Park and EON Free Zone</h2>
         <p>Companies with offices at EON IT Park and EON Free Zone in Kharadi include {l.companies.slice(0, -1).join(', ')} and {l.companies.at(-1)}. The list is not complete.</p>
       </section>
@@ -53,7 +53,7 @@ const faqSchema = {
       </section>
     )}
 
-    <section class="prose" aria-labelledby="stay">
+    <section class="prose dark" aria-labelledby="stay">
       <h2 id="stay">Rooms and prices</h2>
       {o.rows.map((r) => <div class="srow"><span class="k">{r.k}</span><span class="v">{r.v}</span></div>)}
       <p class="terms">{o.note}</p>
@@ -70,7 +70,7 @@ const faqSchema = {
         {l.faqs.map((f, i) => <FaqRow q={f.q} a={f.a} open={i === 0} />)}
       </div>
     </section>
-    <section class="prose" aria-label="About this PG">
+    <section class="prose alt" aria-label="About this PG">
       <p>{l.summary}</p>
       <address>
         <a href="tel:+918000580800" ping={callPing}>+91 80005 80800</a> · {place.address} · <a href={place.maps}>Google Maps</a>

@@ -29,7 +29,7 @@ const i = places.infinity, g = places.goodluck;
       <article class="pcard">
         <img src="/img/g/infinity/01_room-800.webp" srcset="/img/g/infinity/01_room-400.webp 400w, /img/g/infinity/01_room-800.webp 800w, /img/g/infinity/01_room-1200.webp 1200w" sizes="(min-width: 768px) 46vw, 100vw" width="800" height="543" alt="Single bed with printed bedspread, desk and chair against a yellow wall" fetchpriority="high" />
         <div class="b">
-          <h2><a href={i.page} style="color:inherit;text-decoration:none">Housed Infinity, Kharadi</a></h2>
+          <h2><a href={i.page}>Housed Infinity, Kharadi</a></h2>
           <p class="d">PG for working professionals near EON IT Park, meals included. Rated {i.rating} on Google from {i.reviewCount} reviews.</p>
           <div class="pr"><div><b>₹17,000</b><span>Single AC, per month</span></div><div><b>₹10,000</b><span>Double AC, per person</span></div><div><b>₹14,000</b><span>Single non-AC, per month, meals included</span></div></div>
           <a class="btn" href={i.wa} ping={ping('wa', Astro.url.pathname)} aria-label="WhatsApp Housed Infinity, Kharadi">WhatsApp</a>
@@ -38,7 +38,7 @@ const i = places.infinity, g = places.goodluck;
       <article class="pcard">
         <img src="/img/g/goodluck/06_room-800.webp" srcset="/img/g/goodluck/06_room-400.webp 400w, /img/g/goodluck/06_room-800.webp 800w, /img/g/goodluck/06_room-1200.webp 1200w" sizes="(min-width: 768px) 46vw, 100vw" loading="lazy" decoding="async" width="800" height="457" alt="Room with two single beds, window curtains and wardrobes" />
         <div class="b">
-          <h2><a href={g.page} style="color:inherit;text-decoration:none">Housed Goodluck, Viman Nagar</a></h2>
+          <h2><a href={g.page}>Housed Goodluck, Viman Nagar</a></h2>
           <p class="d">Girls-only PG near Symbiosis, meals included. Rated {g.rating} on Google from {g.reviewCount} reviews.</p>
           <div class="pr"><div><b>₹11,500</b><span>Triple sharing, per month</span></div><div><b>₹15,000</b><span>Double from, per month</span></div></div>
           <a class="btn" href={g.wa} ping={ping('wa', Astro.url.pathname)} aria-label="WhatsApp Housed Goodluck, Viman Nagar">WhatsApp</a>
@@ -46,7 +46,7 @@ const i = places.infinity, g = places.goodluck;
       </article>
     </div>
 
-    <section class="prose" aria-labelledby="about-pgs">
+    <section class="prose alt" aria-labelledby="about-pgs">
       <h2 id="about-pgs">About the two PGs</h2>
       <h3>Infinity in Kharadi</h3>
       {about.infinity.map((t) => <p>{t}</p>)}
@@ -58,9 +58,9 @@ const i = places.infinity, g = places.goodluck;
 
     <section class="sec faq" aria-labelledby="questions">
       <h2 id="questions">Questions people ask</h2>
-      <h3 class="muted" style="font-size:15px">Kharadi</h3>
+      <h3>Kharadi</h3>
       <div class="faq-list">{kFaqs.map((f, k) => <FaqRow q={f.q} a={f.a} level={4} open={k === 0} />)}</div>
-      <h3 class="muted" style="font-size:15px;margin-top:12px">Viman Nagar</h3>
+      <h3>Viman Nagar</h3>
       <div class="faq-list">{vFaqs.map((f) => <FaqRow q={f.q} a={f.a} level={4} />)}</div>
       <a class="linkblock" href="/faq">Read the full FAQ for both PGs</a>
     </section>

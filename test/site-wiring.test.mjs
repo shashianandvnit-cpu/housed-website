@@ -1,0 +1,55 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+const read = (f) => fs.readFileSync(f, 'utf8');
+// Every page under src/pages except the 404 is a route that must be in the sitemap and have its own 200 and its two 301 lines.
+const routes = fs.readdirSync('src/pages').filter((f) => f.endsWith('.astro') && f !== '404.astro').map((f) => (f === 'index.astro' ? '/' : `/${f.replace('.astro', '')}`));
+
+test('there are ten routes, including the new AC page', () => {
+  assert.equal(routes.length, 10);
+  assert.ok(routes.includes('/ac-pg-in-kharadi'));
+});
+
+test('every route is in the sitemap', () => {
+  const sm = read('public/sitemap.xml');
+  for (const r of routes) assert.ok(sm.includes(`<loc>https://www.housed.co.in${r === '/' ? '/' : r}</loc>`), `${r} missing from sitemap.xml`);
+});
+
+test('every route has a 200 line; the property, landmark, AC and FAQ pages also redirect /x/ and /x.html', () => {
+  const lines = new Set(read('public/_redirects').split('\n').map((l) => l.trim().replace(/\s+/g, ' ')));
+  for (const r of routes) {
+    assert.ok(lines.has(`${r} ${r} 200`), `${r} has no 200 line`);
+    if (r === '/') { assert.ok(lines.has('/index.html / 301')); continue; }
+    if (!['/pg-in-kharadi', '/ac-pg-in-kharadi', '/girls-pg-in-viman-nagar', '/faq', '/pg-near-eon-it-park', '/pg-near-symbiosis-viman-nagar'].includes(r)) continue; // the others have no variants today
+    assert.ok(lines.has(`${r}/ ${r} 301`), `${r}/ has no 301`);
+    assert.ok(lines.has(`${r}.html ${r} 301`), `${r}.html has no 301`);
+  }
+});
+
+test('the fonts the stylesheet names are in public/fonts and listed in _redirects', () => {
+  const css = read('src/styles/global.css');
+  const urls = [...css.matchAll(/url\((\/fonts\/[^)]+)\)/g)].map((m) => m[1]);
+  assert.deepEqual(urls.sort(), ['/fonts/manrope.woff2', '/fonts/newsreader-400.woff2']);
+  const red = read('public/_redirects');
+  for (const u of urls) { assert.ok(fs.existsSync(`public${u}`), u); assert.ok(red.includes(`${u} ${u} 200`), u); }
+  assert.ok(fs.statSync('public/fonts/newsreader-400.woff2').size < 20000);
+  assert.ok(fs.existsSync('public/fonts/OFL-Newsreader.txt'));
+});
+
+test('the navigation and the footer link to the AC page and both landmark pages', () => {
+  const base = read('src/layouts/Base.astro'), foot = read('src/components/SiteFooter.astro');
+  for (const h of ['/pg-in-kharadi', '/ac-pg-in-kharadi', '/girls-pg-in-viman-nagar', '/pg-near-eon-it-park', '/pg-near-symbiosis-viman-nagar', '/faq']) assert.ok(base.includes(`'${h}'`), `nav: ${h}`);
+  for (const h of ['/ac-pg-in-kharadi', '/pg-near-eon-it-park', '/pg-near-symbiosis-viman-nagar']) assert.ok(foot.includes(`href="${h}"`), `footer: ${h}`);
+});
+
+test('the Kharadi page links to the AC page', () => {
+  assert.match(read('src/pages/pg-in-kharadi.astro'), /href: '\/ac-pg-in-kharadi'/);
+});
+
+test('the generated catalog and the stylesheet have no navy, cream or coral', () => {
+  const cat = JSON.parse(read('public/ai-catalog.json'));
+  assert.ok(cat.entries.some((e) => e.url.endsWith('/ac-pg-in-kharadi')));
+  const css = read('src/styles/global.css').toLowerCase();
+  for (const bad of ['1f2d5c', 'f5efe', 'faf3e', 'ff6b6b', 'e1e9ff', '#fff7c2']) assert.ok(!css.includes(bad), bad);
+});

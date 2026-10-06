@@ -8,7 +8,7 @@ const { title, description, path, noindex = false, schema, breadcrumb, wide = fa
 const canonical = new URL(path, Astro.site).toString();
 const current = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/\/$/, '') || '/';
 const ogImage = new URL('/img/brand/og.png', Astro.site).toString();
-const nav = [['/pg-in-kharadi', 'Kharadi'], ['/girls-pg-in-viman-nagar', 'Viman Nagar'], ['/faq', 'FAQ']];
+const nav = [['/pg-in-kharadi', 'Kharadi'], ['/ac-pg-in-kharadi', 'AC PG'], ['/girls-pg-in-viman-nagar', 'Viman Nagar'], ['/pg-near-eon-it-park', 'Near EON IT Park'], ['/pg-near-symbiosis-viman-nagar', 'Near Symbiosis'], ['/faq', 'FAQ']];
 
 // Site-wide structured data on every page: Organization and WebSite. Page-specific blocks come from the page.
 const organization = {
@@ -51,6 +51,7 @@ if (breadcrumb) {
     <link rel="ai-catalog" href="/ai-catalog.json" />
     {preload && <link rel="preload" as="image" href={preload.href} imagesrcset={preload.srcset} imagesizes={preload.sizes} fetchpriority="high" />}
     <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="16x16" href="/img/brand/icon-16.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/img/brand/icon-32.png" />
@@ -79,15 +80,23 @@ if (breadcrumb) {
     <div class="wrap">
       <div class="hd">
         <a class="brand" href="/" aria-label="Housed, home"><img src="/img/brand/logo.svg" width="145" height="26" alt="Housed" /></a>
-        <nav class="d-only" aria-label="Main">
+        <nav aria-label="Main">
           <ul>
             {nav.map(([href, label]) => <li><a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a></li>)}
           </ul>
         </nav>
         <a class="hd-wa" href={wa} ping={ping('wa', Astro.url.pathname)}>
           <span class="m-only"><Icon name="whatsapp" /></span>
-          <span class="m-only">WhatsApp</span><span class="d-only">WhatsApp +91 80005 80800</span>
+          <span class="m-only t">WhatsApp</span><span class="d-only">WhatsApp +91 80005 80800</span>
         </a>
+        <details class="menu">
+          <summary aria-label="Menu"></summary>
+          <nav aria-label="Menu">
+            <ul>
+              {nav.map(([href, label]) => <li><a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a></li>)}
+            </ul>
+          </nav>
+        </details>
       </div>
       <slot />
     </div>

@@ -31,6 +31,7 @@ test('a known property builds the Static Maps URL from the landmarks data and ca
   assert.equal(u.searchParams.get('scale'), '2');
   assert.equal(u.searchParams.getAll('markers').length, 8); // the PG plus seven places
   assert.equal(calls[0].init.headers.Referer, 'https://www.housed.co.in/');
+  assert.equal(calls[0].init.redirect, 'manual'); // workerd accepts only follow or manual; a redirect then reads as a non-OK status
   assert.deepEqual(new Uint8Array(await res.arrayBuffer()), PNG);
 });
 
@@ -97,6 +98,11 @@ test('Google errors are a 502 without the key, the URL or Google\'s body, and ar
       assert.ok(logs.length && logs.every((l) => !l.includes(KEY) && !l.includes('maps.googleapis.com')), 'log leaks');
     } finally { console.error = realErr; }
   }
+});
+
+test('a redirect from Google is a 502, not followed', async () => {
+  const res = await run('infinity.png', { fetchImpl: async () => new Response(null, { status: 302, headers: { Location: 'https://example.com/x.png', 'Content-Type': 'image/png' } }) });
+  assert.equal(res.status, 502);
 });
 
 test('a 200 that is not an image (an HTML or JSON error page) is a 502', async () => {

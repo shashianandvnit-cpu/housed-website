@@ -30,7 +30,7 @@ export async function serveMap({ request, params, env, cache, fetchImpl = fetch,
 
   let upstream;
   try {
-    upstream = await fetchImpl(staticMapUrl(property, apiKey), { headers: { Referer: REFERER, Accept: 'image/png,image/*' }, redirect: 'error' });
+    upstream = await fetchImpl(staticMapUrl(property, apiKey), { headers: { Referer: REFERER, Accept: 'image/png,image/*' }, redirect: 'manual' });
   } catch {
     // The error text of a failed fetch can carry the URL, key included, so it is never logged or returned.
     console.error(`map ${property}: Google request failed`);

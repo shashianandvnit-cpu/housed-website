@@ -7,6 +7,9 @@ import vm from 'node:vm';
 const form = fs.readFileSync(new URL('../src/scripts/wa-form.js', import.meta.url), 'utf8');
 const gclid = fs.readFileSync(new URL('../src/scripts/gclid-ref.js', import.meta.url), 'utf8');
 const T0 = 1_790_000_000_000;
+// The page's clock: 6 Oct 2026, 15:00 local time of the machine running the tests, so "today" is 2026-10-06 whatever the time zone.
+const NOW = new Date(2026, 9, 6, 15, 0, 0).getTime();
+class FakeDate extends Date { constructor(...a) { super(...(a.length ? a : [NOW])); } static now() { return NOW; } }
 const PAGE_LINK = 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity';
 
 function makeStore() {
@@ -15,7 +18,7 @@ function makeStore() {
 }
 function el(value = '') {
   const l = {};
-  return { value, tagName: 'INPUT', addEventListener(t, f) { (l[t] ||= []).push(f); }, fire(t, e = {}) { (l[t] || []).forEach((f) => f({ target: this, ...e })); } };
+  return { value, tagName: 'INPUT', attrs: {}, setAttribute(k, v) { this.attrs[k] = v; }, addEventListener(t, f) { (l[t] ||= []).push(f); }, fire(t, e = {}) { (l[t] || []).forEach((f) => f({ target: this, ...e })); } };
 }
 // One page load with the form on it. `search` is the landing query, `store` the browser's localStorage.
 function visit({ search = '', store = makeStore(), fields = {}, scripts = [gclid, form] } = {}) {
@@ -26,7 +29,7 @@ function visit({ search = '', store = makeStore(), fields = {}, scripts = [gclid
   };
   const window = { localStorage: store };
   const sandbox = {
-    window, location: { search }, URLSearchParams, URL, Math, Date, encodeURIComponent,
+    window, location: { search }, URLSearchParams, URL, Math, Date: FakeDate, encodeURIComponent,
     document: { readyState: 'complete', addEventListener() {}, getElementById: (id) => els[id] || null, querySelectorAll: () => [] },
   };
   for (const code of scripts) vm.runInNewContext(code, sandbox);
@@ -90,4 +93,18 @@ test('with storage blocked the message still builds, and without gclid-ref.js th
 test('nothing happens on a page without the form', () => {
   const sandbox = { window: {}, document: { getElementById: () => null } };
   assert.doesNotThrow(() => vm.runInNewContext(form, sandbox));
+});
+
+test('on load both date fields get min = today; the static page has none (the no-JavaScript fallback)', () => {
+  const v = visit();
+  assert.equal(v.els['w-move'].attrs.min, '2026-10-06');
+  assert.equal(v.els['w-visit'].attrs.min, '2026-10-06');
+  assert.equal(v.els['w-name'].attrs.min, undefined);
+  assert.equal(visit({ scripts: [] }).els['w-move'].attrs.min, undefined, 'without the script nothing sets min');
+});
+
+test('a date before today is left out of the message; today and later are kept', () => {
+  assert.equal(visit({ fields: { move: '2026-10-05', visit: '2026-10-05' } }).press(), 'Hi. Interested in Housed Infinity, Kharadi.');
+  assert.equal(visit({ fields: { move: '2026-10-06', visit: '2026-10-07' } }).press(), 'Hi. Interested in Housed Infinity, Kharadi. Move-in: 6 Oct 2026. Visit: 7 Oct 2026.');
+  assert.equal(visit({ fields: { move: '2025-12-31', visit: '2026-11-01' } }).press(), 'Hi. Interested in Housed Infinity, Kharadi. Visit: 1 Nov 2026.');
 });

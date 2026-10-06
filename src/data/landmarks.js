@@ -1,79 +1,68 @@
-// Landmark pages: one per property, written from facts already on the property page plus road distances measured from the
-// listing pins on Google Maps (the pins are in mktg/rank/config.json). Drive times are the ones the property page gives.
-import { kharadiFaqs, vimanFaqs, parentFaqs } from './faqs.js';
-// The six facts the operator confirmed for parents; shown on the Goodluck landmark page and the Goodluck property page.
-export const trust = [
-  'Biometric entry',
-  'Boom barrier at the gate',
-  '24-hour female security guard',
-  'In-house pure vegetarian kitchen with Jain options',
-  'Wardens fluent in English, Hindi and Marathi',
-  'Night curfew with parent-approved visitor rules',
-];
-const answer = (list, start) => list.find((f) => f.q.startsWith(start)).a;
-
-export const landmarks = {
+// The places each PG's commute card shows, in the order the card numbers them. lat and lng are the coordinates of the Google Maps place
+// (the place URL's !3d/!4d pair, resolved 7 Oct 2026; fid is Google's place id). km and min are the road distance and the drive time from the
+// PG's own Google Maps pin, computed once from the OSRM driving router by `node scripts/compute-commute.mjs --write`, not at every build:
+// min is the OSRM duration (a car, light traffic) rounded to the minute, never below 1, km is the road distance to one decimal.
+export const commute = {
   infinity: {
-    key: 'infinity',
-    path: '/pg-near-eon-it-park',
-    parent: '/pg-in-kharadi',
-    parentLabel: 'PG in Kharadi',
-    short: 'PG near EON IT Park',
-    title: 'PG near EON IT Park, Kharadi: 6 min by drive | Housed Infinity',
-    description: 'PG for working professionals 6 min by drive from EON IT Park, Kharadi: about 2.3 km by road, the route, nearby offices, prices, meals included.',
-    h1: 'PG near EON IT Park, Kharadi',
-    waText: 'Hi, I am enquiring about Housed Infinity near EON IT Park. Please share availability.',
-    summary: 'Housed Infinity is a PG for working professionals in Tulja Bhavani Nagar, Kharadi, 6 minutes by drive from EON IT Park. It has Single AC rooms at ₹17,000, Single non-AC rooms at ₹14,000 and Double Sharing AC rooms at ₹10,000 per person, per month, with meals included and electricity on actuals.',
-    intro: 'Housed Infinity is a PG for working professionals in Tulja Bhavani Nagar, Kharadi, 6 minutes by drive from EON IT Park. This page gives the distances, the route and the offices around it. Rooms, photos and reviews are on the',
-    companies: ['Allianz', 'Axtria', 'Citco', 'CitiusTech', 'Eaton', 'Euronet Worldwide', 'KION India', 'Mphasis', 'SG Analytics', 'Synechron', 'Veradigm', 'Virtusa', 'XPO'],
-    nearHead: 'Offices around Kharadi',
-    nearNote: 'Zensar, International Tech Park (ITPP) and the Kharadi bypass are in the same part of Kharadi; message us on WhatsApp for the drive time to any of them.',
-    distances: [
-      { name: 'EON IT Park', km: '2.3', time: '6 min' },
-      { name: 'WTC Kharadi', km: '2.0', time: '5 min' },
-      { name: 'Gera Commerzone', km: '2.1', time: '5 min' },
-    ],
-    faqs: [
-      { q: 'Is there a PG near EON IT Park?', a: 'Yes. Housed Infinity is a PG for working professionals in Tulja Bhavani Nagar, Kharadi, 6 minutes by drive and about 2.3 km by road from EON IT Park.' },
-      { q: 'How far is the PG from EON IT Park, WTC Kharadi and Gera Commerzone?', a: 'By road from the PG: EON IT Park about 2.3 km (6 min by drive), WTC Kharadi about 2.0 km (5 min) and Gera Commerzone about 2.1 km (5 min).' },
-      { q: 'Which companies are in EON IT Park and EON Free Zone?', a: 'Companies with offices at EON IT Park and EON Free Zone in Kharadi include Allianz, Axtria, Citco, CitiusTech, Eaton, Euronet Worldwide, KION India, Mphasis, SG Analytics, Synechron, Veradigm, Virtusa and XPO. The list is not complete.' },
-      { q: 'Which other offices are near the PG?', a: 'By drive: BNY Mellon 4 min, Barclays 6 min, Synechron 7 min and ZS Associates 5 min. Zensar, ITPP and the Kharadi bypass are in the same part of Kharadi; message us on WhatsApp for the drive time.' },
-      { q: 'What does the PG near EON IT Park cost?', a: answer(kharadiFaqs, 'What does a PG in Kharadi cost') },
-      { q: 'Are meals included?', a: 'Yes. Breakfast and dinner, home-cooked vegetarian, are included in the rent.' },
-      { q: 'Who can stay at this PG?', a: answer(kharadiFaqs, 'Who can stay') },
-      { q: 'How do I book or visit?', a: 'Message us on WhatsApp or call 080005 80800, or use the WhatsApp form on the PG in Kharadi page: add your name and your move-in and visit dates, and it opens WhatsApp with your message ready to send.' },
+    origin: { lat: 18.565598, lng: 73.945164, fid: '0x3bc2c345f8a20873:0xfb8985a584ac7c59' },
+    places: [
+      { id: 'eon-it-park', name: 'EON IT Park', lat: 18.5510613, lng: 73.9508552, fid: '0x3bc2c3c50999945d:0xf045ba636617a089', km: 2.3, min: 5 },
+      { id: 'wtc-kharadi', name: 'WTC Kharadi', lat: 18.5522991, lng: 73.9480975, fid: '0x3bc2c3c4e6d47d57:0x1498d250fd70ddd8', km: 2, min: 3 },
+      { id: 'itpp', name: 'ITPP', lat: 18.5615918, lng: 73.9552464, fid: '0x3bc2c376ec6af44f:0xd3ee9968f2453572', km: 1.4, min: 3 },
+      { id: 'gera-commerzone', name: 'Gera Commerzone', lat: 18.5548527, lng: 73.955664, fid: '0x3bc2c3c6c3495fa3:0x303d334d329f0d1c', km: 2.1, min: 3 },
+      { id: 'panchshil-business-hub', name: 'Panchshil Business Hub', lat: 18.5562366, lng: 73.9442003, fid: '0x3bc2c3f6ef7a3541:0x322a2b4241270dc8', km: 1.7, min: 3 },
+      { id: 'bny', name: 'BNY', lat: 18.5560617, lng: 73.9385339, fid: '0x3bc2c30034b6cc25:0x6a8a892382201652', km: 1.8, min: 2 },
+      { id: 'ap4-tech-park', name: 'AP4 Tech Park', lat: 18.5699892, lng: 73.9527223, fid: '0x3bc2c3c7e02e3799:0xc1aa4e3df444023', km: 2.9, min: 4 },
     ],
   },
   goodluck: {
-    key: 'goodluck',
-    path: '/pg-near-symbiosis-viman-nagar',
-    parent: '/girls-pg-in-viman-nagar',
-    parentLabel: 'Girls PG in Viman Nagar',
-    short: 'PG near Symbiosis, Viman Nagar',
-    title: 'Girls PG near Symbiosis, Viman Nagar: 3 min by drive | Housed Goodluck',
-    description: 'Girls-only PG 3 min by drive from Symbiosis SCMS in Viman Nagar, about 0.9 km by road: the route, Phoenix Marketcity and the airport nearby, prices, meals included.',
-    h1: 'Girls PG near Symbiosis, Viman Nagar',
-    waText: 'Hi, I am enquiring about Goodluck Girls PG near Symbiosis. Please share availability.',
-    summary: 'Housed Goodluck is a girls-only PG for working women and Symbiosis students in Mhada Colony, Viman Nagar, 3 minutes by drive from Symbiosis SCMS. It has Triple sharing at ₹11,500, Double sharing from ₹15,000 and Single from ₹22,000 per month, with breakfast and dinner included and electricity on actuals.',
-    trust,
-    parentFaqs,
-    intro: 'Housed Goodluck is a girls-only PG for working women and Symbiosis students in Mhada Colony, Viman Nagar, 3 minutes by drive from Symbiosis SCMS. This page gives the distances, the route and what is nearby. Rooms, photos and reviews are on the',
-    nearHead: 'Around Viman Nagar',
-    nearNote: 'Panchshil Tech Park is an office park, Phoenix Marketcity a mall, and the airport is Pune International Airport at Lohegaon.',
-    distances: [
-      { name: 'Symbiosis SCMS', km: '0.9', time: '3 min' },
-      { name: 'Phoenix Marketcity', km: '1.4', time: '7 min' },
-      { name: 'Pune airport', km: '1.8', time: '7 min' },
-    ],
-    faqs: [
-      { q: 'Is there a girls PG near Symbiosis in Viman Nagar?', a: 'Yes. Housed Goodluck is a girls-only PG for working women and Symbiosis students in Mhada Colony, Viman Nagar, 3 minutes by drive and about 0.9 km by road from Symbiosis SCMS.' },
-      { q: 'How far is the PG from Symbiosis SCMS?', a: 'About 0.9 km by road, 3 min by drive.' },
-      { q: 'What else is near the PG?', a: 'By drive: Panchshil Tech Park 5 min, Phoenix Marketcity 7 min and the airport 7 min. By road from the PG, Phoenix Marketcity is about 1.4 km and the airport about 1.8 km.' },
-      { q: 'What does the girls PG near Symbiosis cost?', a: answer(vimanFaqs, 'What does a girls PG') },
-      { q: 'Is food included?', a: 'Yes. Breakfast and dinner, home-cooked vegetarian, are included.' },
-      { q: 'Is this PG only for girls?', a: answer(vimanFaqs, 'Is this PG only for girls') },
-      { q: 'Who stays at Housed Goodluck?', a: answer(vimanFaqs, 'Who stays') },
-      { q: 'How do I book or visit?', a: 'Message us on WhatsApp or call 080005 80800, or use the WhatsApp form on the Girls PG in Viman Nagar page: add your name and your move-in and visit dates, and it opens WhatsApp with your message ready to send.' },
+    origin: { lat: 18.568389, lng: 73.909735, fid: '0x3bc2c15074484a9f:0x4cc0bcc0303bee4f' },
+    places: [
+      { id: 'symbiosis-law-school', name: 'Symbiosis Law School', lat: 18.5753371, lng: 73.9084427, fid: '0x3bc2c1342c81afc5:0xdb604c5136e9b23d', km: 1.3, min: 2 },
+      { id: 'symbiosis-scmc', name: 'Symbiosis Centre for Media and Communication', lat: 18.5659599, lng: 73.9076713, fid: '0x3bc2c1399c414ac7:0x50cfe7733d76d5f2', km: 0.7, min: 1 },
+      { id: 'poloroche-business-avenue', name: 'Poloroche Business Avenue', lat: 18.5751114, lng: 73.9070101, fid: '0x3bc2c10fedf507b5:0xb193a86f6a7a960d', km: 1.3, min: 2 },
+      { id: 'sky-one-corporate-park', name: 'Sky One Corporate Park', lat: 18.5755029, lng: 73.9029142, fid: '0x3bc2c15c22b80979:0x98aa4d6fe4d0ba97', km: 1.8, min: 3 },
+      { id: 'weikfield-it-citi-info-park', name: 'Weikfield IT Citi Info Park', lat: 18.5606939, lng: 73.9111814, fid: '0x3bc2c13f120b95d9:0xbfdde2f42e221a78', km: 1.8, min: 3 },
+      { id: 'solitaire-business-hub', name: 'Solitaire Business Hub', lat: 18.5630066, lng: 73.914696, fid: '0x3bc2c1a9d17181d1:0xa43b5ca862fdefd7', km: 1.2, min: 3 },
+      { id: 'panchshil-business-park-tower-b', name: 'Panchshil Business Park Tower B', lat: 18.5646307, lng: 73.9144107, fid: '0x3bc2c1988efbe595:0xcafad9c23028ed8a', km: 1.1, min: 2 },
     ],
   },
+};
+
+const at = (key, id) => commute[key].places.find((p) => p.id === id);
+/** "5 min" for a place on a PG's card. */
+export const minutes = (key, id) => `${at(key, id).min} min`;
+/** Google Maps directions from the PG's pin to the place; opens the Maps app on a phone. */
+export const directionsUrl = (key, p) => {
+  const o = commute[key].origin;
+  return `https://www.google.com/maps/dir/?api=1&origin=${o.lat},${o.lng}&destination=${p.lat},${p.lng}&travelmode=driving`;
+};
+/** The Google Static Maps image for a PG's card: 600x300 at scale 2 (a 1200x600 image), the PG pin in teal (H), the places as numbered pins.
+ *  The key comes from GOOGLE_MAPS_API_KEY at build time; without it there is no image (the card still lists every place). */
+export const staticMapUrl = (key, apiKey) => {
+  if (!apiKey) return '';
+  const { origin, places } = commute[key];
+  const q = [
+    'size=600x300', 'scale=2', 'maptype=roadmap', 'language=en', 'region=IN',
+    'style=feature:poi|visibility:off', 'style=feature:transit|visibility:off',
+    `markers=${encodeURIComponent(`color:0x0E7C7B|size:mid|label:H|${origin.lat},${origin.lng}`)}`,
+    ...places.map((p, i) => `markers=${encodeURIComponent(`color:0x1f2d5c|size:mid|label:${i + 1}|${p.lat},${p.lng}`)}`),
+    `key=${encodeURIComponent(apiKey)}`,
+  ];
+  return `https://maps.googleapis.com/maps/api/staticmap?${q.join('&')}`;
+};
+
+const joinAnd = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
+/** One place of a PG, by id. */
+export const placeOf = (key, id) => at(key, id);
+/** "2.3 km" with one decimal, always. */
+export const km = (p) => `${p.km.toFixed(1)} km`;
+/** The caveat that goes wherever drive times are listed: they are a car in light traffic. */
+export const DRIVE_NOTE = 'Drive times are for a car in light traffic and take longer at rush hour.';
+/** "EON IT Park 5 min, WTC Kharadi 3 min, ..." for the PG's whole list, in card order. */
+export const faqDrive = (key, ids) => commute[key].places.filter((p) => !ids || ids.includes(p.id)).map((p) => `${p.name} ${p.min} min`).join(', ');
+/** "EON IT Park is 5 minutes away by drive, WTC Kharadi 3, ..." for the About paragraph. */
+export const aboutDrive = (key) => {
+  const [f, ...rest] = commute[key].places;
+  return `${f.name} is ${f.min} minutes away by drive, ${joinAnd(rest.map((p) => `${p.name} ${p.min}`))}.`;
 };

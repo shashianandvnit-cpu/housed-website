@@ -125,7 +125,7 @@ main>section:nth-of-type(even){background:var(--surface);--rule:var(--sand-6);--
 .sec{padding:24px var(--gx) 28px;display:flex;flex-direction:column;gap:14px}
 .sec h2,.prose h2,.fgroup h2{font-size:var(--f-h2);font-weight:800}
 .sec h2::after,.prose h2::after,.fgroup h2::after{content:"";display:block;width:40px;height:3px;margin-top:8px;border-radius:2px;background:var(--accent)}
-.sec--rooms,.sec--drive,.sec--reviews{gap:12px}
+.sec--rooms,.sec--commute,.sec--reviews{gap:12px}
 .map img{display:block;width:100%;height:auto;border-radius:12px}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;padding:0}
 .tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;background:var(--surface);border-radius:var(--r-card);text-align:center;font-size:var(--f-s);font-weight:600}
@@ -139,9 +139,13 @@ main>section:nth-of-type(even){background:var(--surface);--rule:var(--sand-6);--
 .room .p{font-weight:800;font-size:16px}
 .room .p small{font-size:var(--f-s);font-weight:500;color:var(--muted)}
 .room .p .w{display:none}
-.drive{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;list-style:none;padding:0}
-.drive a{display:flex;justify-content:space-between;gap:8px;min-height:44px;padding:12px;background:var(--ground);border:1px solid var(--rule);border-radius:var(--r-btn);text-decoration:none;color:var(--text);font-size:var(--f-n)}
-.drive strong{white-space:nowrap}
+.commute{list-style:none;padding:0;display:flex;flex-direction:column}
+.commute a{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 0;border-top:1px solid var(--rule);text-decoration:none;color:var(--text)}
+.commute li:last-child a{border-bottom:1px solid var(--rule)}
+.commute .n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:var(--f-n);font-weight:700}
+.commute .nm{flex:1;min-width:0;font-weight:600}
+.commute .t{flex:none;white-space:nowrap;color:var(--muted);font-size:var(--f-n)}
+.commute strong{color:var(--text)}
 .reviews{display:flex;flex-direction:column;gap:10px}
 .review{margin:0;padding:14px;background:var(--surface);border-radius:var(--r-card);font-size:var(--f-m);line-height:1.5}
 .review blockquote{margin:0}
@@ -211,8 +215,6 @@ details.more .faq-list{border-top:0}
   .room .d{font-size:var(--f-m);line-height:1.5}
   .room .p{font-size:24px;letter-spacing:-.5px}
   .room .p .w{display:inline}
-  .drive{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  .drive a{padding:14px 16px;border-radius:var(--r-card)}
   .reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
   .review{padding:16px;line-height:1.55}
   .faq{gap:6px}
@@ -279,13 +281,14 @@ details.more .faq-list{border-top:0}
   a:hover{color:var(--accent-hover)}
   .btn:hover{background:var(--accent-hover);color:#fff}
   .btn--ghost:hover,.chips a:hover{background:var(--surface);color:var(--text)}
-  .drive a:hover{background:var(--surface);color:var(--text)}
+  .commute a:hover{background:var(--surface)}
 }
 .btn:active{background:var(--accent-hover);transform:scale(.98)}
-.btn--ghost:active,.drive a:active,.chips a:active{background:var(--rule);color:var(--text)}
+.btn--ghost:active,.chips a:active{background:var(--rule);color:var(--text)}
+.commute a:active{background:var(--surface)}
 /* hover lift only on elements that are links or buttons, where hover exists and motion is allowed; reduced motion keeps the focus rings and nothing moves */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .pcard,.drive a,.chips a,.btn{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease,color .2s ease}
-  .pcard:hover,.drive a:hover,.chips a:hover,.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+  .pcard,.chips a,.btn{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease,color .2s ease}
+  .pcard:hover,.chips a:hover,.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

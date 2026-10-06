@@ -2,13 +2,13 @@
 // A short page for one landmark search ("PG near EON IT Park"): distances and route, what is nearby, the offer as on the property
 // page, an FAQ with FAQPage data, and links to and from the property page. Built from the existing classes only.
 import Base from '../layouts/Base.astro';
-import DriveCards from './DriveCards.astro';
+import CommuteCard from './CommuteCard.astro';
 import FaqRow from './FaqRow.astro';
 import SiteFooter from './SiteFooter.astro';
 import StickyBar from './StickyBar.astro';
 import { places, ping } from '../data/site.js';
 import { offers } from '../data/offers.js';
-import { landmarks } from '../data/landmarks.js';
+import { landmarks } from '../data/landmark-pages.js';
 const { which } = Astro.props;
 const l = landmarks[which], place = places[l.key], o = offers[l.key];
 const wa = `https://wa.me/918000580800?text=${encodeURIComponent(l.waText)}`;
@@ -26,16 +26,12 @@ const faqSchema = {
     <p>{l.intro} <a href={l.parent}>{l.parentLabel}</a> page.</p>
   </section>
   <main id="main" tabindex="-1">
-    <section class="prose" aria-labelledby="dist">
-      <h2 id="dist">How far, and the route</h2>
-      <p>Road distances are measured from the PG's pin on Google Maps. Drive times are the ones on the PG page.</p>
-      <ul>
-        {l.distances.map((d) => <li><strong>{d.name}:</strong> about {d.km} km by road, {d.time} by drive.</li>)}
-      </ul>
-      <a class="map" href={place.maps}>
-        <img src={`/img/map/${l.key}.webp`} width={place.map.w} height={place.map.h} loading="lazy" decoding="async" fetchpriority="low" alt={`${place.map.alt} Opens Google Maps.`} />
-      </a>
-    </section>
+    <CommuteCard which={l.key} />
+    {l.nearNote && (
+      <section class="prose" aria-label="Also nearby">
+        <p>{l.nearNote}</p>
+      </section>
+    )}
 
     {l.companies && (
       <section class="prose" aria-labelledby="cos">
@@ -56,13 +52,6 @@ const faqSchema = {
         </div>
       </section>
     )}
-
-    <section class="sec" aria-labelledby="near">
-      <h2 id="near">{l.nearHead}</h2>
-      <p>By drive from the PG:</p>
-      <DriveCards origin={place.address} items={o.drive} />
-      <p>{l.nearNote}</p>
-    </section>
 
     <section class="prose" aria-labelledby="stay">
       <h2 id="stay">Rooms and prices</h2>

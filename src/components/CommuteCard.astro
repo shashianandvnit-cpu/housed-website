@@ -1,0 +1,28 @@
+---
+// The commute card: a Google Static Maps image (the PG pin in teal, the places as numbered pins), then one row per place with its drive time
+// and distance, each row a link to Google Maps directions. Data and the image URL come from src/data/landmarks.js; the key from the
+// GOOGLE_MAPS_API_KEY environment variable at build time (restricted to https://www.housed.co.in/* in the Cloud Console, see docs/google-maps-key.md).
+// Without the key the card is built without the image and the rows still show.
+import { commute, directionsUrl, staticMapUrl, km, DRIVE_NOTE } from '../data/landmarks.js';
+import { places } from '../data/site.js';
+const { which } = Astro.props;
+const stops = commute[which].places, pg = places[which];
+const apiKey = process.env.GOOGLE_MAPS_API_KEY ?? import.meta.env.GOOGLE_MAPS_API_KEY;
+const src = staticMapUrl(which, apiKey);
+if (!src && !globalThis.__mapKeyWarned) { globalThis.__mapKeyWarned = true; console.warn('[commute card] GOOGLE_MAPS_API_KEY is not set: the card is built without its map image'); }
+---
+<section class="sec sec--commute" aria-labelledby="commute">
+  <h2 id="commute">Commute from the PG</h2>
+  {src && (
+    <a class="map" href={pg.maps}>
+      {/* Below the fold: lazy, async decode, low priority; width and height fix the 2:1 box so it cannot shift the layout or compete for LCP. */}
+      <img src={src} width="600" height="300" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="origin" alt={`Map of ${pg.short} and the ${stops.length} places in the list below, numbered 1 to ${stops.length}. Opens the PG in Google Maps.`} />
+    </a>
+  )}
+  <ol class="commute">
+    {stops.map((p, i) => (
+      <li><a href={directionsUrl(which, p)} aria-label={`${p.name}, ${p.min} minutes by drive, ${km(p)}. Directions in Google Maps.`}><span class="n" aria-hidden="true">{i + 1}</span><span class="nm">{p.name}</span><span class="t"><strong>{p.min} min</strong> · {km(p)}</span></a></li>
+    ))}
+  </ol>
+  <p class="note">{DRIVE_NOTE} Distances are by road from the PG. Tap a row for directions in Google Maps.</p>
+</section>

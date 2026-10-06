@@ -3,7 +3,9 @@ import PropertyPage from '../components/PropertyPage.astro';
 import { vimanFaqs } from '../data/faqs.js';
 import { places } from '../data/site.js';
 import { offers } from '../data/offers.js';
-import { trust } from '../data/landmarks.js';
+import { trust } from '../data/landmark-pages.js';
+import { placeOf } from '../data/landmarks.js';
+const law = placeOf('goodluck', 'symbiosis-law-school'), scmc = placeOf('goodluck', 'symbiosis-scmc'), sky = placeOf('goodluck', 'sky-one-corporate-park');
 
 const place = places.goodluck;
 const schema = {
@@ -39,7 +41,7 @@ const faqSchema = {
 };
 const meta = {
   title: 'Girls PG in Viman Nagar near Symbiosis, from ₹11,500 | Housed Goodluck',
-  description: 'Ladies PG in Viman Nagar for working women, near Symbiosis, Phoenix Marketcity and the airport. Triple sharing ₹11,500, meals included, 24/7 CCTV.',
+  description: 'Ladies PG in Viman Nagar for working women, near Symbiosis and the Viman Nagar tech parks. Triple sharing ₹11,500, meals included, 24/7 CCTV.',
   path: '/girls-pg-in-viman-nagar',
   schema: [schema, faqSchema],
   breadcrumb: [['Home', '/'], ['Girls PG in Viman Nagar', '/girls-pg-in-viman-nagar']],
@@ -47,7 +49,7 @@ const meta = {
 const c = {
   key: 'goodluck', wa: place.wa, faqs,
   h1: 'Girls PG in Viman Nagar near Symbiosis', h1Wide: ', for working women and Symbiosis students',
-  sub: 'Housed Goodluck · girls only · 3 min to Symbiosis SCMS',
+  sub: `Housed Goodluck · girls only · ${law.min} min to Symbiosis Law School`,
   addrShort: 'Ganga Nebula, B4, Mhada Colony, Viman Nagar',
   rating: place.rating, reviewCount: place.reviewCount, origin: place.address,
   priceCards: offers.goodluck.priceCards,
@@ -64,8 +66,8 @@ const c = {
     { icon: 'parking', m: 'Two-wheeler parking' },
     { icon: 'app', m: 'Housed app', mobileOnly: true },
   ],
-  landmark: { href: '/pg-near-symbiosis-viman-nagar', label: 'Distances and the route to Symbiosis SCMS: girls PG near Symbiosis' },
-  suits: 'Housed Goodluck is a ladies PG in Viman Nagar, a girls-only PG for working women and Symbiosis students, with breakfast and dinner included. Triple sharing is ₹11,500 with electricity on actuals; Double sharing starts from ₹15,000 and Single from ₹22,000. It is near Symbiosis SCMS at 3 minutes by drive, Panchshil Tech Park at 5, Phoenix Marketcity at 7 and the Pune airport at 7. Residents are 100% female, with a boom barrier, biometric entry, 24/7 CCTV and a guard on duty.',
+  landmark: { href: '/pg-near-symbiosis-viman-nagar', label: 'Commute to Symbiosis Law School and six more places: girls PG near Symbiosis' },
+  suits: `Housed Goodluck is a ladies PG in Viman Nagar, a girls-only PG for working women and Symbiosis students, with breakfast and dinner included. Triple sharing is ₹11,500 with electricity on actuals; Double sharing starts from ₹15,000 and Single from ₹22,000. It is near Symbiosis Law School at ${law.min} minutes by drive, the Symbiosis Centre for Media and Communication at ${scmc.min} and Sky One Corporate Park at ${sky.min}. Residents are 100% female, with a boom barrier, biometric entry, 24/7 CCTV and a guard on duty.`,
   roomSizes: '(min-width: 1024px) 270px, 110px',
   rooms: [
     { name: 'Triple sharing', photo: '06_room',
@@ -75,7 +77,6 @@ const c = {
     { name: 'Single', photo: '03_room',
       desc: 'Breakfast and dinner, WiFi and daily housekeeping included. AC in select rooms.', price: '₹22,000', unit: 'prices start from, per month', unitWide: '' },
   ],
-  drive: offers.goodluck.drive,
   sideRows: offers.goodluck.rows,
   sideNote: offers.goodluck.note,
 };

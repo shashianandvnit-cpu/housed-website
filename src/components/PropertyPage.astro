@@ -4,7 +4,7 @@
 import Base from '../layouts/Base.astro';
 import Gallery from './Gallery.astro';
 import Tiles from './Tiles.astro';
-import DriveCards from './DriveCards.astro';
+import CommuteCard from './CommuteCard.astro';
 import Reviews from './Reviews.astro';
 import FaqRow from './FaqRow.astro';
 import WhatsAppForm from './WhatsAppForm.astro';
@@ -25,7 +25,6 @@ const rooms = c.rooms.map((r) => {
   if (!img) throw new Error(`Room "${r.name}": photo "${r.photo}" is not in gallery.js for ${c.key}`);
   return { ...r, img, base: `/img/g/${c.key}/${r.photo}` };
 });
-const map = places[c.key].map;
 const FIRST = 5;
 const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
 ---
@@ -80,19 +79,12 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
         </ul>
       </section>
 
-      <section class="sec sec--drive" aria-labelledby="drive">
-        <h2 id="drive">Drive times<span class="d-only"> from the PG</span></h2>
-        <DriveCards origin={c.origin} items={c.drive} />
-      </section>
+      <CommuteCard which={c.key} />
 
       <section class="sec" aria-labelledby="suits">
         <h2 id="suits">Who it suits and where it is</h2>
         <p class="lead">{c.suits}</p>
         <p class="lead"><a href={c.landmark.href}>{c.landmark.label}</a></p>
-        <div class="map">
-          {/* Below the fold: lazy, async decode, low priority, no preload, and width and height set from the file, so it cannot shift the layout or compete for LCP. */}
-          <img src={`/img/map/${c.key}.webp`} width={map.w} height={map.h} loading="lazy" decoding="async" fetchpriority="low" alt={map.alt} />
-        </div>
       </section>
 
       <Reviews property={c.key} />

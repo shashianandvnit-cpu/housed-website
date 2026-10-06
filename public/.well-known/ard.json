@@ -84,10 +84,10 @@
       "displayName": "Privacy Policy",
       "type": "text/html",
       "url": "https://www.housed.co.in/privacy",
-      "description": "What the Housed website collects when you send a callback request or tap WhatsApp, and why.",
+      "description": "What the Housed website collects when you tap WhatsApp or Call, and why.",
       "representativeQueries": [
         "Housed website privacy policy",
-        "what data does the Housed callback form collect"
+        "what data does the Housed WhatsApp form collect"
       ]
     },
     {

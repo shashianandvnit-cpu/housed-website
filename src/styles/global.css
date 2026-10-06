@@ -171,25 +171,13 @@ details.more[open]>summary{display:none}
 details.more .faq-list{border-top:0}
 
 /* book a visit: dark panel on mobile, sticky card on desktop */
-.side{margin:var(--section-gap) var(--gx) 0;padding:18px;background:var(--navy);color:#fff;border-radius:var(--r-panel);display:flex;flex-direction:column;gap:12px;--lab:var(--on-navy);--field:var(--field-dark);--e:var(--err-dark)}
+.side{margin:var(--section-gap) var(--gx) 0;padding:18px;background:var(--navy);color:#fff;border-radius:var(--r-panel);display:flex;flex-direction:column;gap:12px;--lab:var(--on-navy);--field:var(--field-dark)}
 .side h2{font-size:var(--f-h2);font-weight:800}
 .side .intro{font-size:var(--f-n);color:var(--on-navy)}
-.side form{display:flex;flex-direction:column;gap:12px}
+.waf{display:flex;flex-direction:column;gap:12px}
 .side label{margin-bottom:-6px;font-size:var(--f-s);font-weight:700;color:var(--lab)}
 .side input,.side select{height:44px;width:100%;border-radius:var(--r-input);border:1px solid var(--field);padding:0 12px;font:inherit;font-size:max(16px,var(--f-b));background:#fff;color:var(--text)}
-.side input[aria-invalid=true],.side select[aria-invalid=true]{border:2px solid var(--e)}
-.side .hint{font-size:var(--f-s);color:var(--lab)}
-.side .err{font-size:var(--f-s);font-weight:700;color:var(--e)}
-.side .errsum{border:2px solid var(--e);border-radius:var(--r-card);padding:12px;color:#fff}
-.side .errsum p{font-weight:700;margin:0 0 4px}
-.side .errsum ul{margin:0;padding-left:20px}
-.side .errsum a{color:#fff}
-.side .req{font-weight:500}
-.side form .btn{width:100%;font-weight:800}
-.side .consent{font-size:var(--f-s);color:var(--lab)}
-.side form .linkblock{font-size:var(--f-s);min-height:44px;padding-block:10px;margin-block:-10px;color:var(--on-navy-2)}
-.side .thanks{font-size:var(--f-m)}
-.side .thanks p{margin:0 0 8px}
+.waf .btn{width:100%;font-weight:800}
 .side .only-wide{display:none}
 .srow{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .srow .k{font-size:var(--f-m);font-weight:600;color:var(--muted)}
@@ -198,14 +186,11 @@ details.more .faq-list{border-top:0}
 .hr{height:1px;background:var(--rule)}
 .side .only-wide .btn{width:100%;font-weight:800}
 @media (min-width:1024px){
-  .side{--lab:var(--muted);--field:var(--field-light);--e:var(--err);margin:0;position:sticky;top:24px;gap:14px;padding:22px;background:var(--ground);color:var(--text);border:1px solid var(--rule);border-radius:var(--r-panel);box-shadow:var(--shadow-aside)}
+  .side{--lab:var(--muted);--field:var(--field-light);margin:0;position:sticky;top:24px;gap:14px;padding:22px;background:var(--ground);color:var(--text);border:1px solid var(--rule);border-radius:var(--r-panel);box-shadow:var(--shadow-aside)}
   .side .only-wide{display:flex;flex-direction:column;gap:14px}
   .side .intro{display:none}
-  .side form .btn{background:var(--ground);color:var(--text);border:1.5px solid var(--text)}
-  .side form .btn:hover{background:var(--surface)}
-  .side .consent,.side form .linkblock{color:var(--muted);font-size:11px}
-  .side .errsum{color:var(--text)}
-  .side .errsum a{color:var(--err)}
+  .waf .btn{background:var(--ground);color:var(--text);border:1.5px solid var(--text)}
+  .waf .btn:hover{background:var(--surface)}
 }
 
 /* property layout */

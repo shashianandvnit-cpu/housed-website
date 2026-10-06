@@ -4,7 +4,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 ---
 <Base
   title="Privacy Policy | Housed"
-  description="What the Housed website collects when you send a callback request or tap WhatsApp, and why."
+  description="What the Housed website collects when you tap WhatsApp or Call, and why."
   path="/privacy"
   breadcrumb={[['Home', '/'], ['Privacy Policy', '/privacy']]}
 >
@@ -18,40 +18,21 @@ import SiteFooter from '../components/SiteFooter.astro';
       <p>Housed Property Solutions offers rental accommodation through www.housed.co.in. This page covers the Housed Infinity (Kharadi) and Housed Goodluck (Viman Nagar) pages on this site.</p>
     </section>
 
-    <section class="prose" aria-labelledby="form">
-      <h2 id="form">What the callback form collects</h2>
-      <ul>
-        <li>Your name, your phone number and your move-in timeline, as you type or select them.</li>
-        <li>Which property page you used (Infinity or Goodluck).</li>
-        <li>If you arrived from a Google ad, the ad click identifier (gclid, gbraid or wbraid), and the campaign and keyword values (utm_campaign and utm_term) in the link, so that your enquiry can be matched to the ad.</li>
-      </ul>
-    </section>
-
-    <section class="prose" aria-labelledby="flow">
-      <h2 id="flow">Where the form sends it</h2>
-      <p>The form sends these details to a Housed server at api.housed.co.in, which runs on Cloudflare. The server passes them to a Google Form owned by Housed, and the answers are stored in Google Sheets used by the Housed team.</p>
-      <p>The server keeps a record of each request for 90 days, so that enquiries can be checked against the sheet. The record holds the last four digits of the phone number, the form choices, the ad click identifier, the country the request came from and whether it was saved. It does not hold your name, your full phone number or your IP address.</p>
-      <p>To limit abuse, the server counts the requests from each IP address for up to one hour.</p>
-      <p>If the Google Form cannot be reached, the server sends your name, phone number and enquiry to the Housed team as a Telegram message, so that they can still contact you, and keeps the phone number for one hour so that the alert is not sent twice.</p>
-      <p>A browser that cannot make this request sends the form straight to the Google Form.</p>
-    </section>
-
-    <section class="prose" aria-labelledby="why">
-      <h2 id="why">Why we use it</h2>
-      <p>We use these details to call or message you about your enquiry and to arrange a visit. By sending the form you agree that Housed may call or message you on the number you enter.</p>
+    <section class="prose" aria-labelledby="ads">
+      <h2 id="ads">Advertising measurement</h2>
       <p>Contact details may be shared in hashed form with advertising platforms for measurement.</p>
       <p>If you book a visit, your phone number may be shared with Google in hashed form to measure our advertising.</p>
     </section>
 
     <section class="prose" aria-labelledby="whatsapp">
       <h2 id="whatsapp">WhatsApp</h2>
-      <p>The WhatsApp buttons open WhatsApp with a short pre-filled message. If you arrived from a Google ad, the message ends with a short reference code derived from the ad click. What you send after that is handled in WhatsApp under its own terms.</p>
+      <p>The WhatsApp buttons and the WhatsApp form on the property pages open WhatsApp with a short pre-filled message; what you type into the form is put into that message in your browser and is not sent to this site. If you arrived from a Google ad, the message ends with a short reference code derived from the ad click. What you send after that is handled in WhatsApp under its own terms.</p>
       <p>Taps on the WhatsApp and Call buttons are counted per page; no name, phone number or message is stored, and if you arrived from a Google ad the count keeps the ad click identifier for 90 days.</p>
     </section>
 
     <section class="prose" aria-labelledby="browser">
       <h2 id="browser">In your browser</h2>
-      <p>If you arrive from an ad, the site keeps the ad click identifier and the campaign and keyword values in your browser's local storage for up to 30 days from that click, so that an enquiry you send on a later visit can still be matched to the ad. After 30 days they are no longer used, and they are deleted the next time you open the site. Your browser may delete them sooner, and you can remove them at any time by clearing this site's data. The site sets no cookies of its own.</p>
+      <p>If you arrive from an ad, the site keeps the ad click identifier and the campaign and keyword values in your browser's local storage for up to 30 days from that click, so that a WhatsApp message you send on a later visit can still be matched to the ad. After 30 days they are no longer used, and they are deleted the next time you open the site. Your browser may delete them sooner, and you can remove them at any time by clearing this site's data. The site sets no cookies of its own.</p>
       <p>The site is hosted on Cloudflare, which also counts page views through its Web Analytics service.</p>
     </section>
 

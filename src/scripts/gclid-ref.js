@@ -1,7 +1,7 @@
 (function () {
-  // Ad attribution for the callback form and the WhatsApp links. One record per browser, in localStorage, kept for
+  // Ad attribution for the WhatsApp links and form. One record per browser, in localStorage, kept for
   // 30 days from the ad click: the click id (first of gclid, gbraid, wbraid), its type, the 6-character ref that is
-  // appended to WhatsApp links, and utm_campaign / utm_term. The form reads it through window.housedAttr().
+  // appended to WhatsApp links, and utm_campaign / utm_term. The click counter reads the id through window.housedAttr() and the WhatsApp form reads the ref through window.housedRef().
   var K = 'housed_gclid', T = 'housed_clid_type', R = 'housed_ref', C = 'housed_utm_campaign', M = 'housed_utm_term', X = 'housed_exp';
   var TTL = 30 * 24 * 60 * 60 * 1000, P = ['gclid', 'gbraid', 'wbraid'], now = Date.now();
   var s, q, j, id = '', type = '', ref = '', campaign = '', term = '';
@@ -45,6 +45,7 @@
     o.utm_term = s ? get(M) : term;
     return o;
   };
+  window.housedRef = function () { return ref && !(s && !live()) ? 'G-' + ref : ''; };
   if (!ref) return;
   // The click counter links carry the stored click id too: ping=".../c?k=wa&p=home" becomes ".../c?k=wa&p=home&cid=<id>".
   function pings() {

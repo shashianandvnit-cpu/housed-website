@@ -41,7 +41,7 @@ export const landmarks = {
       { q: 'What does the PG near EON IT Park cost?', a: answer(kharadiFaqs, 'What does a PG in Kharadi cost') },
       { q: 'Are meals included?', a: 'Yes. Breakfast and dinner, home-cooked vegetarian, are included in the rent.' },
       { q: 'Who can stay at this PG?', a: answer(kharadiFaqs, 'Who can stay') },
-      { q: 'How do I book or visit?', a: 'Message us on WhatsApp or call 080005 80800, or send the callback form on the PG in Kharadi page with your name, phone number and move-in timeline.' },
+      { q: 'How do I book or visit?', a: 'Message us on WhatsApp or call 080005 80800, or use the WhatsApp form on the PG in Kharadi page: add your name and your move-in and visit dates, and it opens WhatsApp with your message ready to send.' },
     ],
   },
   goodluck: {
@@ -73,7 +73,7 @@ export const landmarks = {
       { q: 'Is food included?', a: 'Yes. Breakfast and dinner, home-cooked vegetarian, are included.' },
       { q: 'Is this PG only for girls?', a: answer(vimanFaqs, 'Is this PG only for girls') },
       { q: 'Who stays at Housed Goodluck?', a: answer(vimanFaqs, 'Who stays') },
-      { q: 'How do I book or visit?', a: 'Message us on WhatsApp or call 080005 80800, or send the callback form on the Girls PG in Viman Nagar page with your name, phone number and move-in timeline.' },
+      { q: 'How do I book or visit?', a: 'Message us on WhatsApp or call 080005 80800, or use the WhatsApp form on the Girls PG in Viman Nagar page: add your name and your move-in and visit dates, and it opens WhatsApp with your message ready to send.' },
     ],
   },
 };

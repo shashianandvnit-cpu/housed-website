@@ -86,6 +86,7 @@ export const gallery = {
  "goodluck": [
   {
    "id": "06_room",
+   "avif": true,
    "alt": "Room with two single beds, window curtains and wardrobes",
    "w": 800,
    "h": 457,

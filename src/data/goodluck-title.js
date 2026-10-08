@@ -1,5 +1,5 @@
-// The Goodluck page's title, description and H1: as they were live (7 Oct), the pair requested ("PG in Viman Nagar for Women", used since 9 Oct) and one alternative that keeps "girls PG" in the title.
-// To switch to the alternative, make `goodluckHead` at the bottom `{ ...goodluckTitleH1.proposed, title: goodluckTitleH1.alternative.title }`.
+// The Goodluck page's title, description and H1: as they were live (7 Oct), the pair requested ("PG in Viman Nagar for Women") and one alternative that keeps "girls PG" in the title.
+// Since 9 Oct `goodluckHead` is the requested H1 and description with the alternative title ("Girls PG" kept); to use the requested title instead, make it `goodluckTitleH1.proposed`.
 import { offers } from './offers.js';
 
 const triple = offers.goodluck.rows.find((r) => r.k === 'Triple sharing').v;
@@ -30,4 +30,4 @@ export const goodluckTitleH1 = {
 };
 
 /** What the Goodluck page, the llms files and the catalog use. */
-export const goodluckHead = goodluckTitleH1.proposed;
+export const goodluckHead = { ...goodluckTitleH1.proposed, title: goodluckTitleH1.alternative.title };

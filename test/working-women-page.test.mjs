@@ -10,16 +10,18 @@ import { vimanFaqs } from '../src/data/faqs.js';
 
 const text = (o) => JSON.stringify(o);
 
-test('Goodluck title, description and H1 are the requested pair, with the price read from offers.js', () => {
+test('Goodluck title keeps "Girls PG" (the alternative), the H1 is "PG in Viman Nagar for Women", price read from offers.js', () => {
   const triple = offers.goodluck.rows.find((r) => r.k === 'Triple sharing').v;
-  assert.equal(goodluckHead.title, `PG in Viman Nagar for Women, from ${triple} | Housed Goodluck`);
+  assert.equal(goodluckHead.title, `PG in Viman Nagar for Women: Girls PG near Symbiosis, from ${triple} | Housed Goodluck`);
+  assert.equal(goodluckHead.title, goodluckTitleH1.alternative.title);
   assert.equal(goodluckHead.h1, 'PG in Viman Nagar for Women');
   assert.match(goodluckHead.h1Wide, /near Symbiosis/);
-  assert.match(goodluckHead.description, new RegExp(triple.replace('₹', '₹')));
+  assert.match(goodluckHead.description, new RegExp(triple));
   assert.match(goodluckHead.description, /girls only/);
   assert.match(goodluckHead.description, /24\/7 CCTV/);
-  assert.ok(goodluckHead.title.length <= 75, `title is ${goodluckHead.title.length} characters`);
-  assert.ok(goodluckTitleH1.alternative.title.includes('Girls PG near Symbiosis'), 'the alternative stays available');
+  assert.ok(goodluckHead.title.startsWith('PG in Viman Nagar for Women'), 'the requested words lead the title');
+  assert.ok(/Girls PG/.test(goodluckHead.title), 'the literal "Girls PG" stays in the title');
+  assert.ok(goodluckHead.title.length <= 90, `title is ${goodluckHead.title.length} characters`);
 });
 
 test('every price on the working-women page is a price in offers.js', () => {

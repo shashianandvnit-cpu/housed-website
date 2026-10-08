@@ -32,6 +32,12 @@ test('only the first photo is eager and carries the AVIF source; every other gal
   assert.match(g, /getAttribute\('src'\) \|\| el\.getAttribute\('data-src'\)/);
 });
 
+test('the hero decodes off the main thread (decoding=async): a sync AVIF decode is a long task on a slow phone', () => {
+  const g = read('src/components/Gallery.astro');
+  assert.match(g, /loading="eager" decoding="async" fetchpriority="high"/);
+  assert.ok(!/decoding="sync"/.test(g));
+});
+
 test('the property page holds its room photos and the map, runs the release script once, and preloads the hero with its type', () => {
   const p = read('src/components/PropertyPage.astro');
   assert.match(p, /<img data-src=\{`\$\{r\.base\}-800\.webp`\}/);

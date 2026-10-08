@@ -6,6 +6,7 @@
 /pg-in-kharadi /pg-in-kharadi 200
 /ac-pg-in-kharadi /ac-pg-in-kharadi 200
 /girls-pg-in-viman-nagar /girls-pg-in-viman-nagar 200
+/working-women-pg-viman-nagar /working-women-pg-viman-nagar 200
 /faq /faq 200
 /pg-near-eon-it-park /pg-near-eon-it-park 200
 /pg-near-symbiosis-viman-nagar /pg-near-symbiosis-viman-nagar 200
@@ -79,9 +80,12 @@
 /img/g/goodluck/14_common-area-1600.webp /img/g/goodluck/14_common-area-1600.webp 200
 /img/g/goodluck/14_common-area-400.webp /img/g/goodluck/14_common-area-400.webp 200
 /img/g/goodluck/14_common-area-800.webp /img/g/goodluck/14_common-area-800.webp 200
+/img/g/infinity/01_room-1200.avif /img/g/infinity/01_room-1200.avif 200
 /img/g/infinity/01_room-1200.webp /img/g/infinity/01_room-1200.webp 200
 /img/g/infinity/01_room-1600.webp /img/g/infinity/01_room-1600.webp 200
+/img/g/infinity/01_room-400.avif /img/g/infinity/01_room-400.avif 200
 /img/g/infinity/01_room-400.webp /img/g/infinity/01_room-400.webp 200
+/img/g/infinity/01_room-800.avif /img/g/infinity/01_room-800.avif 200
 /img/g/infinity/01_room-800.webp /img/g/infinity/01_room-800.webp 200
 /img/g/infinity/02_exterior-1200.webp /img/g/infinity/02_exterior-1200.webp 200
 /img/g/infinity/02_exterior-1600.webp /img/g/infinity/02_exterior-1600.webp 200
@@ -134,6 +138,8 @@
 /pg-in-kharadi.html /pg-in-kharadi 301
 /ac-pg-in-kharadi/ /ac-pg-in-kharadi 301
 /ac-pg-in-kharadi.html /ac-pg-in-kharadi 301
+/working-women-pg-viman-nagar/ /working-women-pg-viman-nagar 301
+/working-women-pg-viman-nagar.html /working-women-pg-viman-nagar 301
 /girls-pg-in-viman-nagar/ /girls-pg-in-viman-nagar 301
 /girls-pg-in-viman-nagar.html /girls-pg-in-viman-nagar 301
 /faq/ /faq 301

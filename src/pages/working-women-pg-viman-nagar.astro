@@ -1,0 +1,77 @@
+---
+// /working-women-pg-viman-nagar: Housed Goodluck for working women. Copy and structured data from src/data/working-women-page.js.
+import Base from '../layouts/Base.astro';
+import CommuteCard from '../components/CommuteCard.astro';
+import FaqRow from '../components/FaqRow.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import StickyBar from '../components/StickyBar.astro';
+import { workingWomenPage as w, workingWomenPlaceSchema } from '../data/working-women-page.js';
+import { places, ping } from '../data/site.js';
+const place = places.goodluck;
+const wa = `https://wa.me/918000580800?text=${encodeURIComponent(w.waText)}`;
+const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
+const faqSchema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: w.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base title={w.title} description={w.description} path={w.path} wa={wa} schema={[workingWomenPlaceSchema(), faqSchema]}
+  breadcrumb={[['Home', '/'], [w.parentLabel, w.parent], [w.short, w.path]]}>
+  <section class="page-h">
+    <h1>{w.h1}<span class="d-only">{w.h1Wide}</span></h1>
+    <p>{w.intro}</p>
+    <p class="cta-row">
+      <a class="btn" href={wa} ping={waPing}>WhatsApp us</a>
+      <a class="btn btn--ghost" href="tel:+918000580800" ping={callPing}>Call 080005 80800</a>
+    </p>
+  </section>
+  <main id="main" tabindex="-1">
+    <section class="prose" aria-labelledby="whom">
+      <h2 id="whom">{w.whom.heading}</h2>
+      <ul>
+        {w.whom.items.map((i) => <li>{i.t}{i.link && <> (<a href={i.link[0]}>{i.link[1]}</a>)</>}</li>)}
+      </ul>
+    </section>
+
+    <section class="prose alt" aria-labelledby="safety">
+      <h2 id="safety">{w.safety.heading}</h2>
+      <ul>
+        {w.safety.items.map((i) => <li>{i.t}{i.link && <> (<a href={i.link[0]}>{i.link[1]}</a>)</>}</li>)}
+      </ul>
+    </section>
+
+    <section class="prose" aria-labelledby="meals">
+      <h2 id="meals">{w.meals.heading}</h2>
+      <p>{w.meals.text}</p>
+    </section>
+
+    <section class="prose dark" aria-labelledby="rent">
+      <h2 id="rent">{w.rent.heading}</h2>
+      {w.rent.rows.map((r) => <div class="srow"><span class="k">{r.k}</span><span class="v">{r.v}</span></div>)}
+      <p class="terms">{w.rent.note}</p>
+      <p class="cta-row">
+        <a class="btn" href={wa} ping={waPing}>WhatsApp us</a>
+        <a class="btn btn--ghost" href="tel:+918000580800" ping={callPing}>Call 080005 80800</a>
+      </p>
+    </section>
+
+    <CommuteCard which="goodluck" />
+
+    <section class="sec faq" aria-labelledby="faqs">
+      <h2 id="faqs">Questions from working women and their parents</h2>
+      <div class="faq-list">
+        {w.faqs.map((f, i) => <FaqRow q={f.q} a={f.a} open={i === 0} />)}
+      </div>
+    </section>
+
+    <section class="prose alt" aria-label="About this PG">
+      <p>{w.summary}</p>
+      <p><a href={w.parent}>Rooms, photos and reviews: {w.parentLabel}</a> · <a href="/pg-near-symbiosis-viman-nagar">PG near Symbiosis</a> · <a href="/">Home</a></p>
+      <address>
+        <a href="tel:+918000580800" ping={callPing}>+91 80005 80800</a> · {place.address} · <a href={place.maps}>Google Maps</a>
+      </address>
+    </section>
+  </main>
+  <SiteFooter />
+  <StickyBar wa={wa} tel="tel:+918000580800" visit={w.parent} visitLabel="See the PG" />
+</Base>

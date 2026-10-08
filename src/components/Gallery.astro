@@ -9,17 +9,28 @@ const n = items.length;
 ---
 <section class="gallery" aria-label="Photos" data-count={n}>
   <div class="g-strip" id="g-strip">
-    {items.map((im, i) => (
-      <button type="button" class="g-item" data-i={i} aria-label={`Open photo ${i + 1} of ${n}`}>
-        <img
-          src={`${dir}/${im.id}-800.webp`}
-          srcset={`${dir}/${im.id}-400.webp 400w, ${dir}/${im.id}-800.webp 800w, ${dir}/${im.id}-1200.webp 1200w`}
-          sizes={i === 0 ? '(min-width: 1024px) 45vw, 100vw' : '(min-width: 1024px) 22vw, 100vw'}
-          width={im.w} height={im.h} alt={im.alt}
-          {...(i === 0 ? { loading: 'eager', decoding: 'sync', fetchpriority: 'high' } : { loading: 'lazy' })}
-        />
-      </button>
-    ))}
+    {items.map((im, i) => {
+      const base = `${dir}/${im.id}`;
+      const srcset = `${base}-400.webp 400w, ${base}-800.webp 800w, ${base}-1200.webp 1200w`;
+      const sizes = i === 0 ? '(min-width: 1024px) 45vw, 100vw' : '(min-width: 1024px) 22vw, 100vw';
+      const avifset = `${base}-400.avif 400w, ${base}-800.avif 800w, ${base}-1200.avif 1200w`;
+      return (
+        <button type="button" class="g-item" data-i={i} aria-label={`Open photo ${i + 1} of ${n}`}>
+          {i === 0 ? (
+            <picture>
+              {im.avif && <source type="image/avif" srcset={avifset} sizes={sizes} />}
+              <img src={`${base}-800.webp`} srcset={srcset} sizes={sizes} width={im.w} height={im.h} alt={im.alt} loading="eager" decoding="sync" fetchpriority="high" />
+            </picture>
+          ) : (
+            <>
+              {/* Held until the page has loaded (src/scripts/defer-images.js), so the first photo has the connection to itself. */}
+              <img data-src={`${base}-800.webp`} data-srcset={srcset} sizes={sizes} width={im.w} height={im.h} alt={im.alt} loading="lazy" decoding="async" />
+              <noscript><img src={`${base}-800.webp`} srcset={srcset} sizes={sizes} width={im.w} height={im.h} alt={im.alt} loading="lazy" /></noscript>
+            </>
+          )}
+        </button>
+      );
+    })}
   </div>
   <p class="g-counter" id="g-counter" role="status" aria-live="polite">1 / {n}</p>
   <button type="button" class="btn btn--ghost g-all" id="g-all">View all {n} photos</button>
@@ -48,7 +59,7 @@ const n = items.length;
     strip.addEventListener('scroll', function () { counter.textContent = (stripIndex() + 1) + ' / ' + n; }, { passive: true });
     function show(i) {
       cur = (i + n) % n; var el = items[cur].querySelector('img');
-      img.src = el.getAttribute('src').replace('-800.webp', '-1600.webp'); img.alt = el.alt; alt.textContent = el.alt; cnt.textContent = (cur + 1) + ' / ' + n;
+      img.src = (el.getAttribute('src') || el.getAttribute('data-src')).replace('-800.webp', '-1600.webp'); img.alt = el.alt; alt.textContent = el.alt; cnt.textContent = (cur + 1) + ' / ' + n;
     }
     function open(i) { show(i); if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', ''); document.getElementById('lb-close').focus(); }
     items.forEach(function (b, i) { b.addEventListener('click', function () { open(i); }); });

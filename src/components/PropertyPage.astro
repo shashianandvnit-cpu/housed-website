@@ -10,6 +10,7 @@ import FaqRow from './FaqRow.astro';
 import WhatsAppForm from './WhatsAppForm.astro';
 import SiteFooter from './SiteFooter.astro';
 import StickyBar from './StickyBar.astro';
+import deferImages from '../scripts/defer-images.js?raw';
 import { gallery } from '../data/gallery.js';
 import { ping, places } from '../data/site.js';
 const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
@@ -17,7 +18,11 @@ const { meta, c } = Astro.props;
 const variants = (base) => [400, 800, 1200].map((w) => `${base}-${w}.webp ${w}w`).join(', ');
 const first = gallery[c.key][0];
 const firstBase = `/img/g/${c.key}/${first.id}`;
-const preload = { href: `${firstBase}-800.webp`, srcset: variants(firstBase), sizes: '(min-width: 1024px) 45vw, 100vw' };
+// The first photo is the LCP element: AVIF where the gallery has it (smaller), WebP otherwise; the preload names its type so a browser without AVIF fetches nothing twice.
+const avifVariants = (base) => [400, 800, 1200].map((w) => `${base}-${w}.avif ${w}w`).join(', ');
+const preload = first.avif
+  ? { href: `${firstBase}-800.avif`, srcset: avifVariants(firstBase), sizes: '(min-width: 1024px) 45vw, 100vw', type: 'image/avif' }
+  : { href: `${firstBase}-800.webp`, srcset: variants(firstBase), sizes: '(min-width: 1024px) 45vw, 100vw' };
 const n = gallery[c.key].length;
 // Room cards use gallery photos by id, so their size and alt text always come from gallery.js.
 const rooms = c.rooms.map((r) => {
@@ -68,7 +73,9 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
         <ul class={`rooms${rooms.length === 3 ? ' rooms--3' : ''}`}>
           {rooms.map((r) => (
             <li class="room">
-              <img src={`${r.base}-800.webp`} srcset={variants(r.base)} sizes={c.roomSizes} width={r.img.w} height={r.img.h} alt={r.img.alt} loading="lazy" decoding="async" />
+              {/* Held until the page has loaded (src/scripts/defer-images.js); a noscript copy keeps the photo for visitors without JavaScript. */}
+              <img data-src={`${r.base}-800.webp`} data-srcset={variants(r.base)} sizes={c.roomSizes} width={r.img.w} height={r.img.h} alt={r.img.alt} loading="lazy" decoding="async" />
+              <noscript><img src={`${r.base}-800.webp`} srcset={variants(r.base)} sizes={c.roomSizes} width={r.img.w} height={r.img.h} alt={r.img.alt} loading="lazy" /></noscript>
               <div class="b">
                 <h3>{r.name}</h3>
                 <div class="d">{r.desc}</div>
@@ -79,13 +86,13 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
         </ul>
       </section>
 
-      <CommuteCard which={c.key} />
+      <CommuteCard which={c.key} defer />
 
       <section class="sec" aria-labelledby="suits">
         <h2 id="suits">Who it suits and where it is</h2>
         <p class="lead">{c.suits}</p>
         <p class="lead"><a href={c.landmark.href}>{c.landmark.label}</a></p>
-        {c.ac && <p class="lead"><a href={c.ac.href}>{c.ac.label}</a></p>}
+        {c.more && <p class="lead"><a href={c.more.href}>{c.more.label}</a></p>}
       </section>
 
       <Reviews property={c.key} />
@@ -118,5 +125,6 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
   </div>
 
   <SiteFooter />
+  <script is:inline set:html={deferImages} />
   <StickyBar wa={c.wa} tel="tel:+918000580800" />
 </Base>

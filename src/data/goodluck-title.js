@@ -1,6 +1,6 @@
-// DRAFT for the operator's decision (branch goodluck-1, 8 Oct 2026). DATA ONLY: nothing imports this file; src/pages/girls-pg-in-viman-nagar.astro is unchanged.
-// The Goodluck page's title and H1 as they are live, the pair requested ("PG in Viman Nagar for Women"), and one alternative that keeps the words "girls PG" in the title.
-import { offers } from '../../offers.js';
+// The Goodluck page's title, description and H1: as they were live (7 Oct), the pair requested ("PG in Viman Nagar for Women", used since 9 Oct) and one alternative that keeps "girls PG" in the title.
+// To switch to the alternative, make `goodluckHead` at the bottom `{ ...goodluckTitleH1.proposed, title: goodluckTitleH1.alternative.title }`.
+import { offers } from './offers.js';
 
 const triple = offers.goodluck.rows.find((r) => r.k === 'Triple sharing').v;
 
@@ -28,3 +28,6 @@ export const goodluckTitleH1 = {
     'Not measurable before it is live: whether the change moves any rank. The rank watcher (Tuesday and Friday 07:00) already tracks `girls pg in viman nagar`; `pg in viman nagar` and the other eleven are in the 7 Oct one-off read and would need adding to the watcher to follow them.',
   ],
 };
+
+/** What the Goodluck page, the llms files and the catalog use. */
+export const goodluckHead = goodluckTitleH1.proposed;

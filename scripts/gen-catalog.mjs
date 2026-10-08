@@ -5,6 +5,8 @@
 import fs from 'node:fs';
 import { placeOf, km } from '../src/data/landmarks.js';
 import { acPage } from '../src/data/ac-page.js';
+import { workingWomenPage } from '../src/data/working-women-page.js';
+import { goodluckHead } from '../src/data/goodluck-title.js';
 const eon = placeOf('infinity', 'eon-it-park'), law = placeOf('goodluck', 'symbiosis-law-school'), scmc = placeOf('goodluck', 'symbiosis-scmc');
 import path from 'node:path';
 
@@ -27,9 +29,12 @@ const catalog = {
     entry('page', 'ac-pg-in-kharadi', 'AC PG in Kharadi near EON IT Park: Housed Infinity', 'text/html', '/ac-pg-in-kharadi',
       acPage.description,
       ['AC PG in Kharadi', 'single AC room PG Kharadi price', 'double sharing AC PG near EON IT Park']),
-    entry('page', 'girls-pg-in-viman-nagar', 'Girls PG in Viman Nagar near Symbiosis: Housed Goodluck', 'text/html', '/girls-pg-in-viman-nagar',
+    entry('page', 'girls-pg-in-viman-nagar', 'PG in Viman Nagar for Women: Housed Goodluck', 'text/html', '/girls-pg-in-viman-nagar',
       'Housed Goodluck, a girls-only PG in Viman Nagar: Triple sharing ₹11,500 per month with electricity on actuals, Double from ₹15,000, Single from ₹22,000, meals included, boom barrier, biometric entry, 24/7 CCTV and a guard on duty.',
       ['girls PG in Viman Nagar', 'ladies PG near Symbiosis Viman Nagar', 'women only PG Viman Nagar price']),
+    entry('page', 'working-women-pg-viman-nagar', 'Working Women PG in Viman Nagar: Housed Goodluck', 'text/html', '/working-women-pg-viman-nagar',
+      workingWomenPage.description,
+      ['working women PG in Viman Nagar', 'PG for working women near Sky One Corporate Park', 'girls only PG near Weikfield IT Citi Info Park']),
     entry('page', 'pg-near-eon-it-park', 'PG near EON IT Park, Kharadi: Housed Infinity', 'text/html', '/pg-near-eon-it-park',
       `Housed Infinity is ${eon.min} min by drive and about ${km(eon)} by road from EON IT Park in Kharadi, with drive times to seven offices and tech parks: Single AC ₹17,000, Single non-AC ₹14,000 and Double Sharing AC ₹10,000 per person per month, meals included.`,
       ['PG near EON IT Park', 'how far is Housed Infinity from EON IT Park', 'PG near WTC Kharadi and Gera Commerzone']),

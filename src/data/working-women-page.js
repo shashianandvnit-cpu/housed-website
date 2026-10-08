@@ -1,11 +1,10 @@
-// DRAFT for the operator's decision (branch goodluck-1, 8 Oct 2026). DATA ONLY: nothing imports this file, no page exists at /working-women-pg-viman-nagar, nothing is deployed.
-// Same shape as ../../ac-page.js, so a later build is one new .astro page that reads this object. Every sentence restates a fact already published on the Goodluck page, the FAQ,
-// the rules or the commute card; prices and drive times are READ from offers.js, landmarks.js and faqs.js, never retyped. Not stated, because the site does not publish it:
-// the curfew time, the number of rooms, the age of residents, any claim about other PGs.
-import { placeOf, faqDrive, DRIVE_NOTE } from '../../landmarks.js';
-import { offers } from '../../offers.js';
-import { vimanFaqs } from '../../faqs.js';
-import { places, SITE } from '../../site.js';
+// /working-women-pg-viman-nagar: who Housed Goodluck is for, safety and visitors, meals, rent, the Viman Nagar tech-park commute and an FAQ. Same shape as ac-page.js. Every sentence
+// restates a fact already published on the Goodluck page, the FAQ, the rules or the commute card; prices and drive times are READ from offers.js, landmarks.js and faqs.js, never retyped.
+// Not stated, because the site does not publish it: the curfew time, the number of rooms, the age of residents, any claim about other PGs. (Drafted 8 Oct on branch goodluck-1, built 9 Oct.)
+import { placeOf, faqDrive, DRIVE_NOTE, commute } from './landmarks.js';
+import { offers } from './offers.js';
+import { vimanFaqs } from './faqs.js';
+import { places, SITE } from './site.js';
 
 const TECH = ['poloroche-business-avenue', 'sky-one-corporate-park', 'weikfield-it-citi-info-park', 'solitaire-business-hub', 'panchshil-business-park-tower-b'];
 const sky = placeOf('goodluck', 'sky-one-corporate-park');
@@ -82,6 +81,7 @@ export const workingWomenPlaceSchema = () => ({
   description: workingWomenPage.description,
   telephone: '+91-80005-80800',
   address: { '@type': 'PostalAddress', streetAddress: 'Ganga Nebula, B4, Mhada Colony, Viman Nagar', addressLocality: 'Pune', addressRegion: 'Maharashtra', postalCode: '411014', addressCountry: 'IN' },
+  geo: { '@type': 'GeoCoordinates', latitude: commute.goodluck.origin.lat, longitude: commute.goodluck.origin.lng },
   hasMap: places.goodluck.maps,
   containedInPlace: { '@type': 'City', name: 'Pune' },
   amenityFeature: [

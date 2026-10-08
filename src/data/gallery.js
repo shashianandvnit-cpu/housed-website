@@ -3,6 +3,7 @@ export const gallery = {
  "infinity": [
   {
    "id": "01_room",
+   "avif": true,
    "alt": "Single bed with printed bedspread, desk and chair against a yellow wall",
    "w": 800,
    "h": 543,

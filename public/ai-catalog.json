@@ -45,7 +45,7 @@
     },
     {
       "identifier": "urn:air:housed.co.in:page:girls-pg-in-viman-nagar",
-      "displayName": "Girls PG in Viman Nagar near Symbiosis: Housed Goodluck",
+      "displayName": "PG in Viman Nagar for Women: Housed Goodluck",
       "type": "text/html",
       "url": "https://www.housed.co.in/girls-pg-in-viman-nagar",
       "description": "Housed Goodluck, a girls-only PG in Viman Nagar: Triple sharing ₹11,500 per month with electricity on actuals, Double from ₹15,000, Single from ₹22,000, meals included, boom barrier, biometric entry, 24/7 CCTV and a guard on duty.",
@@ -53,6 +53,18 @@
         "girls PG in Viman Nagar",
         "ladies PG near Symbiosis Viman Nagar",
         "women only PG Viman Nagar price"
+      ]
+    },
+    {
+      "identifier": "urn:air:housed.co.in:page:working-women-pg-viman-nagar",
+      "displayName": "Working Women PG in Viman Nagar: Housed Goodluck",
+      "type": "text/html",
+      "url": "https://www.housed.co.in/working-women-pg-viman-nagar",
+      "description": "PG in Viman Nagar for working women: girls only, breakfast and dinner included, biometric entry and a guard on duty. Triple sharing ₹11,500, 5 min by drive from Sky One Corporate Park.",
+      "representativeQueries": [
+        "working women PG in Viman Nagar",
+        "PG for working women near Sky One Corporate Park",
+        "girls only PG near Weikfield IT Citi Info Park"
       ]
     },
     {

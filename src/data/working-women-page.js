@@ -1,6 +1,6 @@
 // /working-women-pg-viman-nagar: who Housed Goodluck is for, safety and visitors, meals, rent, the Viman Nagar tech-park commute and an FAQ. Same shape as ac-page.js. Every sentence
 // restates a fact already published on the Goodluck page, the FAQ, the rules or the commute card; prices and drive times are READ from offers.js, landmarks.js and faqs.js, never retyped.
-// Not stated, because the site does not publish it: the curfew time, the number of rooms, the age of residents, any claim about other PGs. (Drafted 8 Oct on branch goodluck-1, built 9 Oct.)
+// Not stated, because the site does not publish it: the curfew time, the number of rooms, the age of residents, any claim about other PGs. (Drafted 8 Oct on branch goodluck-1, built 8 Oct.)
 import { placeOf, faqDrive, DRIVE_NOTE, commute } from './landmarks.js';
 import { offers } from './offers.js';
 import { vimanFaqs } from './faqs.js';

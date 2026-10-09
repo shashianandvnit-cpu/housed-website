@@ -1,7 +1,7 @@
 // The commute data and the helpers that build the card's links and the Static Maps URL.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { commute, commuteMeta, minutes, directionsUrl, staticMapUrl, mapVersion, km, faqDrive, aboutDrive, DRIVE_NOTE } from '../src/data/landmarks.js';
+import { commute, commuteMeta, placeOf, minutes, directionsUrl, staticMapUrl, mapVersion, km, faqDrive, aboutDrive, DRIVE_NOTE } from '../src/data/landmarks.js';
 
 test('each PG has seven places, unique ids, real coordinates near Pune, a Google place id, a distance and a whole drive time of at least 1 minute', () => {
   for (const [key, { origin, places }] of Object.entries(commute)) {
@@ -12,14 +12,15 @@ test('each PG has seven places, unique ids, real coordinates near Pune, a Google
     for (const p of places) {
       assert.match(p.fid, /^0x[0-9a-f]+:0x[0-9a-f]+$/, p.id);
       assert.ok(Number.isInteger(p.min) && p.min >= 1 && p.min <= 30, `${p.id} minutes ${p.min}`);
-      assert.ok(Number.isInteger(p.osrmSec) && p.osrmSec > 30, `${p.id} keeps its OSRM free-flow seconds`);
+      if (key === 'goodluck') assert.ok(Number.isInteger(p.osrmSec) && p.osrmSec > 30, `${p.id} keeps its OSRM free-flow seconds`);
+      else assert.ok(p.csv, `${p.id} names the CSV row its numbers come from`);
       assert.ok(p.km > 0 && p.km < 10 && Math.round(p.km * 10) === p.km * 10, `${p.id} km ${p.km} has one decimal`);
     }
   }
 });
 
 test('the places are the ones the card names, in the order it numbers them', () => {
-  assert.deepEqual(commute.infinity.places.map((p) => p.name), ['EON IT Park', 'WTC Kharadi', 'ITPP', 'Gera Commerzone', 'Panchshil Business Hub', 'BNY', 'AP4 Tech Park']);
+  assert.deepEqual(commute.infinity.places.map((p) => p.name), ['EON IT Park', 'City Vista', 'Panchshil Business Hub', 'WTC Kharadi', 'Global Business Hub', 'ITPP', 'BNY']);
   assert.deepEqual(commute.goodluck.places.map((p) => p.name), ['Symbiosis Law School', 'Symbiosis Centre for Media and Communication', 'Poloroche Business Avenue', 'Sky One Corporate Park', 'Weikfield IT Citi Info Park', 'Solitaire Business Hub', 'Panchshil Business Park Tower B']);
 });
 
@@ -47,19 +48,18 @@ test('the Static Maps URL: 600x300 at scale 2, the PG pin in teal, the places as
 test('copy helpers read the same data: minutes, km, the FAQ list and the About sentence', () => {
   assert.equal(minutes('infinity', 'eon-it-park'), `${commute.infinity.places[0].min} min`);
   assert.equal(km({ km: 2 }), '2.0 km');
-  assert.equal(faqDrive('infinity', ['bny']), `BNY ${commute.infinity.places[5].min} min`);
+  assert.equal(faqDrive('infinity', ['bny']), `BNY ${placeOf('infinity', 'bny').min} min`);
   assert.match(aboutDrive('goodluck'), /^Symbiosis Law School is \d+ minutes away by drive, Symbiosis Centre for Media and Communication \d+, .* and Panchshil Business Park Tower B \d+\.$/);
   assert.equal(DRIVE_NOTE, 'Drive times are for typical daytime traffic.');
 });
 
-test('drive times: EON IT Park 6 and WTC Kharadi 5 are locked; the other twelve are the free-flow OSRM time x 1.6, rounded up; factor and source are in the file', () => {
+test('Goodluck drive times: the free-flow OSRM time x 1.6, rounded up; factor and source are in the file (Kharadi comes from the CSV, see commute-csv.test.mjs)', () => {
   assert.equal(commuteMeta.trafficFactor, 1.6);
-  assert.match(commuteMeta.source, /OSRM/); assert.match(commuteMeta.source, /locked operator values/);
-  const places = Object.values(commute).flatMap((c) => c.places), locked = places.filter((p) => p.locked);
-  assert.deepEqual(locked.map((p) => [p.id, p.min]), [['eon-it-park', 6], ['wtc-kharadi', 5]]);
-  const others = places.filter((p) => !p.locked);
-  assert.equal(others.length, 12);
-  for (const p of others) {
+  assert.match(commuteMeta.sources.goodluck, /OSRM/);
+  const places = commute.goodluck.places;
+  assert.equal(places.length, 7);
+  for (const p of places) {
+    assert.ok(!p.locked, `${p.id} is not hand-set`);
     assert.ok(Number.isInteger(p.osrmSec) && p.osrmSec > 30, `${p.id} has its free-flow seconds`);
     assert.equal(p.min, Math.max(1, Math.ceil(Number(((p.osrmSec / 60) * commuteMeta.trafficFactor).toFixed(6)))), `${p.id}: ${p.osrmSec} s x 1.6 rounded up`);
     assert.ok(p.min >= Math.ceil(p.osrmSec / 60), `${p.id} is never below the free-flow time`);

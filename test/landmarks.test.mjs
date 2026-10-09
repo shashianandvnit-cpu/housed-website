@@ -1,7 +1,7 @@
 // The commute data and the helpers that build the card's links and the Static Maps URL.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { commute, commuteMeta, placeOf, minutes, directionsUrl, staticMapUrl, mapVersion, km, faqDrive, aboutDrive, DRIVE_NOTE } from '../src/data/landmarks.js';
+import { commute, commuteMeta, placeOf, minutes, directionsUrl, staticMapUrl, mapVersion, km, faqDrive, aboutDrive, driveNote } from '../src/data/landmarks.js';
 
 test('each PG has seven places, unique ids, real coordinates near Pune, a Google place id, a distance and a whole drive time of at least 1 minute', () => {
   for (const [key, { origin, places }] of Object.entries(commute)) {
@@ -20,7 +20,7 @@ test('each PG has seven places, unique ids, real coordinates near Pune, a Google
 });
 
 test('the places are the ones the card names, in the order it numbers them', () => {
-  assert.deepEqual(commute.infinity.places.map((p) => p.name), ['EON IT Park', 'City Vista', 'Panchshil Business Hub', 'WTC Kharadi', 'Global Business Hub', 'ITPP', 'BNY']);
+  assert.deepEqual(commute.infinity.places.map((p) => p.name), ['EON IT Park', 'City Vista', 'Panchshil Business Hub', 'WTC Kharadi', 'Global Business Hub', 'ITPP', 'Gera Commerzone']);
   assert.deepEqual(commute.goodluck.places.map((p) => p.name), ['Symbiosis Law School', 'Symbiosis Centre for Media and Communication', 'Poloroche Business Avenue', 'Sky One Corporate Park', 'Weikfield IT Citi Info Park', 'Solitaire Business Hub', 'Panchshil Business Park Tower B']);
 });
 
@@ -48,9 +48,10 @@ test('the Static Maps URL: 600x300 at scale 2, the PG pin in teal, the places as
 test('copy helpers read the same data: minutes, km, the FAQ list and the About sentence', () => {
   assert.equal(minutes('infinity', 'eon-it-park'), `${commute.infinity.places[0].min} min`);
   assert.equal(km({ km: 2 }), '2.0 km');
-  assert.equal(faqDrive('infinity', ['bny']), `BNY ${placeOf('infinity', 'bny').min} min`);
+  assert.equal(faqDrive('infinity', ['gera-commerzone']), `Gera Commerzone ${placeOf('infinity', 'gera-commerzone').min} min`);
   assert.match(aboutDrive('goodluck'), /^Symbiosis Law School is \d+ minutes away by drive, Symbiosis Centre for Media and Communication \d+, .* and Panchshil Business Park Tower B \d+\.$/);
-  assert.equal(DRIVE_NOTE, 'Drive times are for typical daytime traffic.');
+  assert.equal(driveNote('goodluck'), 'Drive times are for typical daytime traffic.');
+  assert.equal(driveNote('infinity'), 'Drive times by Google Maps at weekday 9 am.');
 });
 
 test('Goodluck drive times: the free-flow OSRM time x 1.6, rounded up; factor and source are in the file (Kharadi comes from the CSV, see commute-csv.test.mjs)', () => {

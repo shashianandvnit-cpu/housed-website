@@ -5,7 +5,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { commute, commuteMeta, faqDrive, aboutDrive, DRIVE_NOTE } from '../src/data/landmarks.js';
+import { commute, commuteMeta, faqDrive, aboutDrive, driveNote } from '../src/data/landmarks.js';
+import { kharadiFaqs, vimanFaqs } from '../src/data/faqs.js';
 
 const CSV = 'src/data/sources/Infinity_nearby_offices_2026-10-09.csv';
 // An independent, five-line reader (the script has its own): header, then company,building,drive minutes,km,walk minutes.
@@ -36,40 +37,61 @@ test('every Kharadi place is a CSV row, and its minutes and km are that row\'s, 
   assert.equal(new Set(places.map((p) => p.csv)).size, places.length, 'no CSV row used twice');
 });
 
-test('the card has at most seven places: EON first, then the nearest by CSV drive time then km; the farthest candidates are the ones left off', () => {
+test('the card has at most seven places: EON first, then the nearest by CSV drive time then km; BNY is off (operator, 10 Oct) and Gera Commerzone is 7th with its CSV numbers', () => {
   assert.ok(places.length <= 7);
+  assert.equal(places.length, 7);
   assert.equal(places[0].id, 'eon-it-park', 'EON IT Park leads (the headline place of the Kharadi pages)');
   const rest = places.slice(1).map((p) => byCompany.get(p.csv));
   const sorted = [...rest].sort((a, b) => a.min - b.min || a.km - b.km);
   assert.deepEqual(rest.map((r) => r.company), sorted.map((r) => r.company), 'in order of proximity');
-  // candidates: what was on the card and is in the CSV, plus the offices named for adding
+  assert.ok(!places.some((p) => p.id === 'bny' || p.csv === 'BNY' || p.name === 'BNY'), 'BNY is not on the card');
+  const gera = places[6], row = byCompany.get('Gera Commerzone');
+  assert.equal(gera.id, 'gera-commerzone', 'Gera Commerzone is 7th');
+  assert.equal(gera.csv, 'Gera Commerzone');
+  assert.deepEqual([gera.min, gera.km], [row.min, row.km], 'with the CSV row\'s minutes and km');
+  assert.match(row.building, /^Gera Commerzone/, 'the CSV row names the building and does not flag it unconfirmed');
+  assert.ok(!/not confirmed|Maps listing|confirm it is/.test(row.building));
+  // candidates: what was on the card and is in the CSV, plus the offices named for adding. Left off: Barclays (the farthest) and BNY (taken off by the operator, not by distance).
   const candidates = ['EON IT Park', 'World Trade Center Pune', 'International Tech Park Pune (ITPP)', 'Gera Commerzone', 'Panchshil Business Hub', 'BNY', 'City Vista', 'Global Business Hub', 'Barclays'].map((c) => byCompany.get(c));
   const onCard = new Set(places.map((p) => p.csv));
   const left = candidates.filter((c) => !onCard.has(c.company));
-  const farthestKept = Math.max(...candidates.filter((c) => onCard.has(c.company) && c.company !== 'EON IT Park').map((c) => c.min));
-  for (const c of left) assert.ok(c.min >= farthestKept, `${c.company} (${c.min} min) is left off but is nearer than something kept (${farthestKept} min)`);
-  assert.deepEqual(left.map((c) => c.company).sort(), ['Barclays', 'Gera Commerzone']);
+  assert.deepEqual(left.map((c) => c.company).sort(), ['BNY', 'Barclays']);
+  const farthestKept = Math.max(...places.slice(1).map((p) => p.min));
+  assert.ok(byCompany.get('Barclays').min >= farthestKept, 'Barclays is left off because it is the farthest');
   assert.ok(![...onCard].includes('AP4 Tech Park'), 'AP4 Tech Park is not in the CSV, so it cannot be on the card');
 });
 
-test('the data file carries the source line for Kharadi, and Goodluck keeps its own', () => {
+test('the data file carries the source line for Kharadi, and Goodluck keeps its own wording', () => {
   assert.equal(commuteMeta.sources.infinity, 'Google Maps, weekday 9 am, checked 9 Oct 2026');
   assert.match(commuteMeta.sources.goodluck, /OSRM/);
   assert.ok(!/locked operator values/.test(JSON.stringify(commuteMeta)), 'the hand-set EON and WTC values are gone');
 });
 
+test('the Kharadi caveat names the source (weekday 9 am); Goodluck keeps "typical daytime traffic"', () => {
+  assert.equal(driveNote('infinity'), 'Drive times by Google Maps at weekday 9 am.');
+  assert.equal(driveNote('goodluck'), 'Drive times are for typical daytime traffic.');
+  assert.ok(!/typical daytime traffic/.test(driveNote('infinity')));
+  const kharadi = kharadiFaqs.find((f) => f.q.startsWith('How far is the PG from EON IT Park and other offices'));
+  assert.ok(kharadi.a.endsWith(driveNote('infinity')), 'the Kharadi FAQ answer ends with the Kharadi caveat');
+  assert.ok(!/typical daytime traffic/.test(kharadi.a));
+  const viman = vimanFaqs.find((f) => f.q.startsWith('How far is the PG from Symbiosis and other places'));
+  assert.ok(viman.a.endsWith('Drive times are for typical daytime traffic.'), 'the Goodluck FAQ answer is unchanged');
+});
+
 test('copy that reads the Kharadi data follows the CSV (FAQ list, About sentence) and cites no place that is not on the card', () => {
   const list = faqDrive('infinity');
   for (const p of places) assert.ok(list.includes(`${p.name} ${p.min} min`), p.name);
-  assert.ok(!/Gera|AP4/.test(list));
+  assert.ok(list.includes('Gera Commerzone 9 min'));
+  assert.ok(!/BNY|AP4/.test(list), 'no BNY or AP4 in the FAQ list');
+  assert.ok(!/BNY|AP4/.test(aboutDrive('infinity')), 'no BNY or AP4 in the About sentence');
   assert.match(aboutDrive('infinity'), /^EON IT Park is 8 minutes away by drive, /);
-  assert.equal(DRIVE_NOTE, 'Drive times are for typical daytime traffic.');
+  assert.match(aboutDrive('infinity'), / and Gera Commerzone 9\.$/);
 });
 
 test('no source file still points at a place that left the card', () => {
   const dirs = ['src', 'scripts'];
   const hits = [];
-  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (/\.(js|mjs|astro)$/.test(e.name)) { const t = fs.readFileSync(f, 'utf8'); if (/placeOf\([^)]*'(gera-commerzone|ap4-tech-park)'|'gera-commerzone'|'ap4-tech-park'/.test(t)) hits.push(f); } });
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (/\.(js|mjs|astro)$/.test(e.name)) { const t = fs.readFileSync(f, 'utf8'); if (/placeOf\([^)]*'(bny|ap4-tech-park)'|'bny'|'ap4-tech-park'/.test(t)) hits.push(f); } });
   dirs.forEach(walk);
   assert.deepEqual(hits, []);
 });
@@ -80,7 +102,7 @@ test('scripts/commute-from-csv.mjs: --write puts the CSV numbers into landmarks.
   const file = path.join(tmp, 'landmarks.js');
   let src = fs.readFileSync('src/data/landmarks.js', 'utf8');
   const wrong = (_m, a, b) => `${a}99${b}99`; // km 99, min 99
-  src = src.replace(/(id: 'city-vista'[^\n]*?km: )[0-9.]+(, min: )[0-9]+/, wrong).replace(/(id: 'bny'[^\n]*?km: )[0-9.]+(, min: )[0-9]+/, wrong);
+  src = src.replace(/(id: 'city-vista'[^\n]*?km: )[0-9.]+(, min: )[0-9]+/, wrong).replace(/(id: 'gera-commerzone'[^\n]*?km: )[0-9.]+(, min: )[0-9]+/, wrong);
   fs.writeFileSync(file, src);
   const bad = spawnSync('node', ['scripts/commute-from-csv.mjs', '--file', file], { encoding: 'utf8' });
   assert.equal(bad.status, 1, 'the check fails on wrong numbers');
@@ -91,7 +113,7 @@ test('scripts/commute-from-csv.mjs: --write puts the CSV numbers into landmarks.
   assert.equal(ok.status, 0, ok.stdout + ok.stderr);
   const fixed = fs.readFileSync(file, 'utf8');
   assert.match(fixed, /id: 'city-vista'[^\n]*km: 1\.5, min: 4 \}/);
-  assert.match(fixed, /id: 'bny'[^\n]*km: 2, min: 7 \}/);
+  assert.match(fixed, /id: 'gera-commerzone'[^\n]*km: 2\.6, min: 9 \}/);
   assert.equal(fs.readFileSync('src/data/landmarks.js', 'utf8'), realBefore, 'the real file was not touched by a run on the copy');
   // the real file passes the check
   const real = spawnSync('node', ['scripts/commute-from-csv.mjs'], { encoding: 'utf8' });

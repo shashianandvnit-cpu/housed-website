@@ -1,6 +1,6 @@
 // /ac-pg-in-kharadi: what AC means at Housed Infinity, which room is for whom, meals, the EON commute and an FAQ. Every sentence restates a fact that is
 // already published on the Kharadi page, the FAQ, the Terms or the House rules; the prices and drive times are read from offers.js and landmarks.js.
-import { placeOf, faqDrive, DRIVE_NOTE, commute } from './landmarks.js';
+import { placeOf, faqDrive, driveNote, commute } from './landmarks.js';
 import { offers } from './offers.js';
 import { kharadiFaqs } from './faqs.js';
 import { places, SITE } from './site.js';
@@ -58,7 +58,7 @@ export const acPage = {
     { q: 'Does the AC run when the power goes?', a: 'The PG has 100% power backup. When power runs on generator backup, use of ACs, geysers, washing machines and lifts is restricted, and management may switch them off temporarily to save backup power.' },
     { q: 'Who is the Double Sharing AC room for?', a: `It is for 2 people only, at ${doubleAc} per person per month. Housed Infinity is open to all working professionals.` },
     { q: 'Is the food vegetarian?', a: kfaq('Is the food vegetarian?').a },
-    { q: 'How far is the PG from EON IT Park?', a: `By drive: ${faqDrive('infinity')}. ${DRIVE_NOTE}` },
+    { q: 'How far is the PG from EON IT Park?', a: `By drive: ${faqDrive('infinity')}. ${driveNote('infinity')}` },
     kfaq('How do I book or visit?'),
   ],
   summary: `Housed Infinity is a PG for working professionals in Tulja Bhavani Nagar, Kharadi, ${eon.min} minutes by drive from EON IT Park. It has Single AC rooms at ${singleAc}, Single non-AC rooms at ${singleNon} and Double Sharing AC rooms at ${doubleAc} per person, per month, with meals included and electricity on actuals.`,

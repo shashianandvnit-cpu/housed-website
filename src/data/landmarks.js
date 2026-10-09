@@ -1,9 +1,11 @@
 // The places each PG's commute card shows, in the order the card numbers them. lat and lng are the coordinates of the Google Maps place
-// (the place URL's !3d/!4d pair, resolved 7 Oct 2026, City Vista and Global Business Hub 10 Oct 2026; fid is Google's place id).
+// (the place URL's !3d/!4d pair, resolved 7 Oct 2026, City Vista, Global Business Hub and Gera Commerzone 10 Oct 2026; fid is Google's place id; Gera is the
+// listing the CSV names, "Gera Commerzone, A-3, Vitthal Nagar", not the earlier "Gera Commerzone Kharadi" pin).
 // Kharadi (infinity): `min` and `km` are the Google Maps drive minutes (weekday 9 am, midpoint of Google's range) and distance in the CSV named by
 // commuteMeta.csv.infinity; each place names its row in `csv`, and `node scripts/commute-from-csv.mjs --write` copies the two numbers from that row. Nothing
 // else supplies or adjusts a Kharadi number. The card is EON IT Park first (the Kharadi pages' headline place), then the nearest offices by CSV drive time
-// and km, at most seven; Gera Commerzone (9 min) and Barclays (10 min) are the nearest ones left off, AP4 Tech Park is not in the CSV.
+// and km, at most seven. Left off: Barclays (10 min, the farthest candidate), BNY (7 min; its CSV row is an unconfirmed building, taken off by the operator on
+// 10 Oct, Gera Commerzone is in its place) and AP4 Tech Park (not in the CSV).
 // Goodluck: `km` is the road distance from the PG's pin and `osrmSec` the free-flow drive time in whole seconds from the OSRM driving router, both computed
 // once by `node scripts/compute-commute.mjs --write` (not at every build); `min` is ceil(osrmSec / 60 x commuteMeta.trafficFactor).
 export const commuteMeta = {
@@ -14,7 +16,11 @@ export const commuteMeta = {
     infinity: 'Google Maps, weekday 9 am, checked 9 Oct 2026',
     goodluck: 'OSRM driving router (OpenStreetMap data), free-flow duration x trafficFactor, 7 Oct 2026',
   },
-  caveat: 'typical daytime traffic',
+  // The line shown with drive times, per PG (the card, the FAQ answers, llms.txt and the ai files all read it through driveNote).
+  notes: {
+    infinity: 'Drive times by Google Maps at weekday 9 am.',
+    goodluck: 'Drive times are for typical daytime traffic.',
+  },
 };
 export const commute = {
   infinity: {
@@ -26,7 +32,7 @@ export const commute = {
       { id: 'wtc-kharadi', csv: 'World Trade Center Pune', name: 'WTC Kharadi', lat: 18.5522991, lng: 73.9480975, fid: '0x3bc2c3c4e6d47d57:0x1498d250fd70ddd8', km: 1.8, min: 5 },
       { id: 'global-business-hub', csv: 'Global Business Hub', name: 'Global Business Hub', lat: 18.5535698, lng: 73.9493916, fid: '0x3bc2c3c4ea36a8f7:0xf585434dc33ce581', km: 1.9, min: 5 },
       { id: 'itpp', csv: 'International Tech Park Pune (ITPP)', name: 'ITPP', lat: 18.5615918, lng: 73.9552464, fid: '0x3bc2c376ec6af44f:0xd3ee9968f2453572', km: 1.8, min: 7 },
-      { id: 'bny', csv: 'BNY', name: 'BNY', lat: 18.5560617, lng: 73.9385339, fid: '0x3bc2c30034b6cc25:0x6a8a892382201652', km: 2, min: 7 },
+      { id: 'gera-commerzone', csv: 'Gera Commerzone', name: 'Gera Commerzone', lat: 18.5523548, lng: 73.961224, fid: '0x3bc2c3b5a1d11fcd:0x76ba15c95f631978', km: 2.6, min: 9 },
     ],
   },
   goodluck: {
@@ -79,8 +85,10 @@ const joinAnd = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')
 export const placeOf = (key, id) => at(key, id);
 /** "2.3 km" with one decimal, always. */
 export const km = (p) => `${p.km.toFixed(1)} km`;
-/** The caveat that goes wherever drive times are listed. */
-export const DRIVE_NOTE = `Drive times are for ${commuteMeta.caveat}.`;
+/** The line that goes wherever a PG's drive times are listed: Kharadi names its source (Google Maps, weekday 9 am), Goodluck keeps its own wording. */
+export const driveNote = (key) => commuteMeta.notes[key];
+/** Goodluck's line, kept for the Goodluck draft file that still imports it. Use driveNote(key) for anything new. */
+export const DRIVE_NOTE = commuteMeta.notes.goodluck;
 /** "EON IT Park 5 min, WTC Kharadi 3 min, ..." for the PG's whole list, in card order. */
 export const faqDrive = (key, ids) => commute[key].places.filter((p) => !ids || ids.includes(p.id)).map((p) => `${p.name} ${p.min} min`).join(', ');
 /** "EON IT Park is 5 minutes away by drive, WTC Kharadi 3, ..." for the About paragraph. */

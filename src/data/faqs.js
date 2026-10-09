@@ -1,6 +1,6 @@
 // a: answer text, or null for a bare CONFIRM. c: true appends a visible CONFIRM after the text (none in use now).
 // x: true = shown on /faq only, not on the property page.
-import { faqDrive, placeOf, DRIVE_NOTE } from './landmarks.js';
+import { faqDrive, placeOf, driveNote } from './landmarks.js';
 
 export const topics = [
   ['prices', 'Prices'],
@@ -25,7 +25,7 @@ export const kharadiFaqs = [
   { t: 'prices', q: 'Is there a booking fee?', a: 'Yes. There is a one-time pre-booking fee of ₹1,000. It is non-refundable if you cancel or do not move in on the date you gave, and it is adjusted against your first month\'s rent when you move in.' },
   { t: 'policies', q: 'What is the notice period?', a: 'The notice period is one month.' },
   { t: 'prices', q: 'Is electricity charged separately?', a: 'Yes. Electricity is charged on actuals.' },
-  { t: 'commute', q: 'How far is the PG from EON IT Park and other offices?', a: `By drive: ${faqDrive('infinity')}. ${DRIVE_NOTE}` },
+  { t: 'commute', q: 'How far is the PG from EON IT Park and other offices?', a: `By drive: ${faqDrive('infinity')}. ${driveNote('infinity')}` },
   { t: 'policies', q: 'What is the room sharing like?', a: 'The Single AC and Single non-AC rooms are private, with no roommates. The Double Sharing AC room is for 2 people only.' },
   { t: 'policies', q: 'Are visitors allowed?', a: 'Visitors are allowed in common areas only.' },
   { t: 'policies', q: 'Is laundry available?', a: 'Laundry is not included.' },
@@ -62,7 +62,7 @@ export const vimanFaqs = [
   { t: 'prices', q: 'Is there a lock-in period?', a: 'Yes. The lock-in is 3 months.' },
   { t: 'prices', q: 'Is there a booking fee?', a: 'Yes. There is a one-time pre-booking fee of ₹1,000. It is non-refundable if you cancel or do not move in on the date you gave, and it is adjusted against your first month\'s rent when you move in.' },
   { t: 'policies', q: 'What is the notice period?', a: 'The notice period is one month.' },
-  { t: 'commute', q: 'How far is the PG from Symbiosis and other places?', a: `By drive: ${faqDrive('goodluck')}. ${DRIVE_NOTE}` },
+  { t: 'commute', q: 'How far is the PG from Symbiosis and other places?', a: `By drive: ${faqDrive('goodluck')}. ${driveNote('goodluck')}` },
   { t: 'policies', q: 'What room types are available?', a: 'Single, double and triple sharing rooms. The Triple sharing price covers AC; AC in Double and Single is in select rooms.' },
   { t: 'policies', q: 'Are visitors allowed?', a: 'Residents are 100% female. No males in the living areas; visitors, including family, are received in the common area only.' },
   { t: 'policies', q: 'Is laundry available?', a: 'Laundry is not included. Self-service machines are available.' },
@@ -74,5 +74,5 @@ export const vimanFaqs = [
   { x: true, t: 'booking', q: 'What phone number can I call for the Viman Nagar PG?', a: '+91-80005-80800, or message on WhatsApp.' },
   { x: true, t: 'policies', q: 'Are the rooms in Viman Nagar air-conditioned?', a: 'The Triple sharing price of ₹11,500 covers AC. Double and Single have AC in select rooms, and their prices start from ₹15,000 and ₹22,000.' },
   { x: true, t: 'prices', q: 'Is housekeeping included in the Viman Nagar rent?', a: 'Yes. Housekeeping is daily and included, along with meals and WiFi.' },
-  { x: true, t: 'commute', q: 'How far is Symbiosis from the Viman Nagar PG?', a: `By drive, the Symbiosis Centre for Media and Communication is ${placeOf('goodluck', 'symbiosis-scmc').min} min away and Symbiosis Law School ${placeOf('goodluck', 'symbiosis-law-school').min} min. ${DRIVE_NOTE}` },
+  { x: true, t: 'commute', q: 'How far is Symbiosis from the Viman Nagar PG?', a: `By drive, the Symbiosis Centre for Media and Communication is ${placeOf('goodluck', 'symbiosis-scmc').min} min away and Symbiosis Law School ${placeOf('goodluck', 'symbiosis-law-school').min} min. ${driveNote('goodluck')}` },
 ];

@@ -1,7 +1,7 @@
 // /working-women-pg-viman-nagar: who Housed Goodluck is for, safety and visitors, meals, rent, the Viman Nagar tech-park commute and an FAQ. Same shape as ac-page.js. Every sentence
 // restates a fact already published on the Goodluck page, the FAQ, the rules or the commute card; prices and drive times are READ from offers.js, landmarks.js and faqs.js, never retyped.
 // Not stated, because the site does not publish it: the curfew time, the number of rooms, the age of residents, any claim about other PGs. (Drafted 8 Oct on branch goodluck-1, built 8 Oct.)
-import { placeOf, faqDrive, DRIVE_NOTE, commute } from './landmarks.js';
+import { placeOf, faqDrive, driveNote, commute } from './landmarks.js';
 import { offers } from './offers.js';
 import { vimanFaqs } from './faqs.js';
 import { places, SITE } from './site.js';
@@ -52,7 +52,7 @@ export const workingWomenPage = {
     heading: 'Home-cooked vegetarian meals, included',
     text: 'Breakfast and dinner are included in the rent: home-cooked vegetarian from the in-house kitchen, with Jain options. Breakfast is 7:30 to 9:00 am and dinner is 7:30 to 9:30 pm.',
   },
-  commuteLead: `By drive from the PG: ${faqDrive('goodluck', TECH)}. ${DRIVE_NOTE}`,
+  commuteLead: `By drive from the PG: ${faqDrive('goodluck', TECH)}. ${driveNote('goodluck')}`,
   rent: { heading: `Rent, per month`, rows: offers.goodluck.rows, note: offers.goodluck.note, terms: offers.goodluck.terms },
   faqs: [
     vfaq('Who stays at Housed Goodluck'),
@@ -63,7 +63,7 @@ export const workingWomenPage = {
     vfaq('What does a girls PG in Viman Nagar cost'),
     vfaq('What is included in the rent'),
     vfaq('Is electricity charged separately'),
-    { q: 'How far is the PG from the Viman Nagar tech parks?', a: `By drive: ${faqDrive('goodluck', TECH)}. ${DRIVE_NOTE}` },
+    { q: 'How far is the PG from the Viman Nagar tech parks?', a: `By drive: ${faqDrive('goodluck', TECH)}. ${driveNote('goodluck')}` },
     vfaq('What is the security deposit'),
     vfaq('Is there a lock-in period'),
     vfaq('How do I book or visit'),

@@ -17,10 +17,10 @@ const rows = fs.readFileSync(CSV, 'utf8').trim().split('\n').slice(1).map((l) =>
 const byCompany = new Map(rows.map((r) => [r.company, r]));
 const places = commute.infinity.places;
 
-test('the CSV is in the repo, names its columns, and has the 23 offices', () => {
+test('the CSV is in the repo, names its columns, and has the 24 offices', () => {
   assert.equal(fs.readFileSync(CSV, 'utf8').split('\n')[0], 'company,building or park,drive minutes,km,walk minutes');
-  assert.equal(rows.length, 23);
-  assert.equal(byCompany.size, 23, 'company names are unique');
+  assert.equal(rows.length, 24);
+  assert.equal(byCompany.size, 24, 'company names are unique');
   assert.equal(commuteMeta.csv.infinity, CSV);
 });
 
@@ -79,7 +79,8 @@ test('scripts/commute-from-csv.mjs: --write puts the CSV numbers into landmarks.
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'csv-'));
   const file = path.join(tmp, 'landmarks.js');
   let src = fs.readFileSync('src/data/landmarks.js', 'utf8');
-  src = src.replace(/(id: 'city-vista'[^\n]*?km: )[0-9.]+(, min: )[0-9]+/, '$199$2$299').replace(/(id: 'bny'[^\n]*?km: )[0-9.]+(, min: )[0-9]+/, '$199$2$299');
+  const wrong = (_m, a, b) => `${a}99${b}99`; // km 99, min 99
+  src = src.replace(/(id: 'city-vista'[^\n]*?km: )[0-9.]+(, min: )[0-9]+/, wrong).replace(/(id: 'bny'[^\n]*?km: )[0-9.]+(, min: )[0-9]+/, wrong);
   fs.writeFileSync(file, src);
   const bad = spawnSync('node', ['scripts/commute-from-csv.mjs', '--file', file], { encoding: 'utf8' });
   assert.equal(bad.status, 1, 'the check fails on wrong numbers');

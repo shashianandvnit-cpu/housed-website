@@ -1,5 +1,5 @@
 // Computes, from each PG's Google Maps pin to each place in src/data/landmarks.js, the road distance (km, one decimal) and the drive time with the
-// public OSRM driving router (OpenStreetMap data, a car, free flow). The published drive time is not the free-flow time: it is
+// public OSRM driving router (Goodluck only: Kharadi's numbers come from a CSV, see scripts/commute-from-csv.mjs) (OpenStreetMap data, a car, free flow). The published drive time is not the free-flow time: it is
 // min = ceil(free-flow minutes x commuteMeta.trafficFactor), computed from the stored whole seconds, and a place marked `locked` keeps its stored min (an operator-given value).
 // Run by hand, not at build:
 //   node scripts/compute-commute.mjs           prints a table, changes nothing
@@ -10,6 +10,7 @@ const FILE = new URL('../src/data/landmarks.js', import.meta.url);
 let src = fs.readFileSync(FILE, 'utf8');
 const write = process.argv.includes('--write');
 for (const [key, { origin, places }] of Object.entries(commute)) {
+  if (commuteMeta.csv?.[key]) { console.log(`${key}: numbers come from ${commuteMeta.csv[key]} (node scripts/commute-from-csv.mjs), skipped here`); continue; }
   for (const p of places) {
     const url = `https://router.project-osrm.org/route/v1/driving/${origin.lng},${origin.lat};${p.lng},${p.lat}?overview=false`;
     const res = await fetch(url, { headers: { 'user-agent': 'housed-commute-card/1.0 (+https://www.housed.co.in; run by hand)' } });

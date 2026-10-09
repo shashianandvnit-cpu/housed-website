@@ -2,7 +2,7 @@
 // the commute data in landmarks.js, so the page, the FAQ and the card always agree.
 import { kharadiFaqs, vimanFaqs, parentFaqs } from './faqs.js';
 import { placeOf, km, DRIVE_NOTE, faqDrive } from './landmarks.js';
-const eon = placeOf('infinity', 'eon-it-park'), wtc = placeOf('infinity', 'wtc-kharadi'), gera = placeOf('infinity', 'gera-commerzone');
+const eon = placeOf('infinity', 'eon-it-park'), wtc = placeOf('infinity', 'wtc-kharadi'), itpp = placeOf('infinity', 'itpp');
 const law = placeOf('goodluck', 'symbiosis-law-school'), scmc = placeOf('goodluck', 'symbiosis-scmc');
 // The six facts the operator confirmed for parents; shown on the Goodluck landmark page and the Goodluck property page.
 export const trust = [
@@ -32,9 +32,9 @@ export const landmarks = {
     nearNote: 'Zensar and the Kharadi bypass are in the same part of Kharadi; message us on WhatsApp for the drive time to either.',
     faqs: [
       { q: 'Is there a PG near EON IT Park?', a: `Yes. Housed Infinity is a PG for working professionals in Tulja Bhavani Nagar, Kharadi, ${eon.min} minutes by drive and about ${km(eon)} by road from EON IT Park.` },
-      { q: 'How far is the PG from EON IT Park, WTC Kharadi and Gera Commerzone?', a: `By road from the PG: EON IT Park about ${km(eon)} (${eon.min} min by drive), WTC Kharadi about ${km(wtc)} (${wtc.min} min) and Gera Commerzone about ${km(gera)} (${gera.min} min). ${DRIVE_NOTE}` },
+      { q: 'How far is the PG from EON IT Park, WTC Kharadi and ITPP?', a: `By road from the PG: EON IT Park about ${km(eon)} (${eon.min} min by drive), WTC Kharadi about ${km(wtc)} (${wtc.min} min) and ITPP about ${km(itpp)} (${itpp.min} min). ${DRIVE_NOTE}` },
       { q: 'Which companies are in EON IT Park and EON Free Zone?', a: 'Companies with offices at EON IT Park and EON Free Zone in Kharadi include Allianz, Axtria, Citco, CitiusTech, Eaton, Euronet Worldwide, KION India, Mphasis, SG Analytics, Synechron, Veradigm, Virtusa and XPO. The list is not complete.' },
-      { q: 'Which other offices are near the PG?', a: `By drive: ${faqDrive('infinity', ['itpp', 'panchshil-business-hub', 'bny', 'ap4-tech-park'])}. Zensar and the Kharadi bypass are in the same part of Kharadi; message us on WhatsApp for the drive time to either.` },
+      { q: 'Which other offices are near the PG?', a: `By drive: ${faqDrive('infinity', ['city-vista', 'panchshil-business-hub', 'global-business-hub', 'bny'])}. Zensar and the Kharadi bypass are in the same part of Kharadi; message us on WhatsApp for the drive time to either.` },
       { q: 'What does the PG near EON IT Park cost?', a: answer(kharadiFaqs, 'What does a PG in Kharadi cost') },
       { q: 'Are meals included?', a: 'Yes. Breakfast and dinner, home-cooked vegetarian, are included in the rent.' },
       { q: 'Who can stay at this PG?', a: answer(kharadiFaqs, 'Who can stay') },

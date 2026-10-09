@@ -1,25 +1,32 @@
 // The places each PG's commute card shows, in the order the card numbers them. lat and lng are the coordinates of the Google Maps place
-// (the place URL's !3d/!4d pair, resolved 7 Oct 2026; fid is Google's place id). km is the road distance from the PG's own Google Maps pin,
-// osrmSec the free-flow drive time in whole seconds from the OSRM driving router, both computed once by `node scripts/compute-commute.mjs --write`
-// (not at every build). min is the published drive time: ceil(osrmSec / 60 x commuteMeta.trafficFactor), except where `locked` is set, which keeps
-// the operator's own figure (EON IT Park 6 min, WTC Kharadi 5 min) whatever OSRM says.
+// (the place URL's !3d/!4d pair, resolved 7 Oct 2026, City Vista and Global Business Hub 10 Oct 2026; fid is Google's place id).
+// Kharadi (infinity): `min` and `km` are the Google Maps drive minutes (weekday 9 am, midpoint of Google's range) and distance in the CSV named by
+// commuteMeta.csv.infinity; each place names its row in `csv`, and `node scripts/commute-from-csv.mjs --write` copies the two numbers from that row. Nothing
+// else supplies or adjusts a Kharadi number. The card is EON IT Park first (the Kharadi pages' headline place), then the nearest offices by CSV drive time
+// and km, at most seven; Gera Commerzone (9 min) and Barclays (10 min) are the nearest ones left off, AP4 Tech Park is not in the CSV.
+// Goodluck: `km` is the road distance from the PG's pin and `osrmSec` the free-flow drive time in whole seconds from the OSRM driving router, both computed
+// once by `node scripts/compute-commute.mjs --write` (not at every build); `min` is ceil(osrmSec / 60 x commuteMeta.trafficFactor).
 export const commuteMeta = {
-  trafficFactor: 1.6,
-  rounding: 'up to the whole minute',
-  source: 'OSRM driving router (OpenStreetMap data), free-flow duration x trafficFactor, 7 Oct 2026; EON IT Park and WTC Kharadi are locked operator values',
+  trafficFactor: 1.6, // Goodluck only
+  rounding: 'up to the whole minute', // Goodluck only
+  csv: { infinity: 'src/data/sources/Infinity_nearby_offices_2026-10-09.csv' },
+  sources: {
+    infinity: 'Google Maps, weekday 9 am, checked 9 Oct 2026',
+    goodluck: 'OSRM driving router (OpenStreetMap data), free-flow duration x trafficFactor, 7 Oct 2026',
+  },
   caveat: 'typical daytime traffic',
 };
 export const commute = {
   infinity: {
     origin: { lat: 18.565598, lng: 73.945164, fid: '0x3bc2c345f8a20873:0xfb8985a584ac7c59' },
     places: [
-      { id: 'eon-it-park', locked: true, name: 'EON IT Park', lat: 18.5510613, lng: 73.9508552, fid: '0x3bc2c3c50999945d:0xf045ba636617a089', km: 2.3, osrmSec: 325, min: 6 },
-      { id: 'wtc-kharadi', locked: true, name: 'WTC Kharadi', lat: 18.5522991, lng: 73.9480975, fid: '0x3bc2c3c4e6d47d57:0x1498d250fd70ddd8', km: 2, osrmSec: 196, min: 5 },
-      { id: 'itpp', name: 'ITPP', lat: 18.5615918, lng: 73.9552464, fid: '0x3bc2c376ec6af44f:0xd3ee9968f2453572', km: 1.4, osrmSec: 151, min: 5 },
-      { id: 'gera-commerzone', name: 'Gera Commerzone', lat: 18.5548527, lng: 73.955664, fid: '0x3bc2c3c6c3495fa3:0x303d334d329f0d1c', km: 2.1, osrmSec: 199, min: 6 },
-      { id: 'panchshil-business-hub', name: 'Panchshil Business Hub', lat: 18.5562366, lng: 73.9442003, fid: '0x3bc2c3f6ef7a3541:0x322a2b4241270dc8', km: 1.7, osrmSec: 167, min: 5 },
-      { id: 'bny', name: 'BNY', lat: 18.5560617, lng: 73.9385339, fid: '0x3bc2c30034b6cc25:0x6a8a892382201652', km: 1.8, osrmSec: 109, min: 3 },
-      { id: 'ap4-tech-park', name: 'AP4 Tech Park', lat: 18.5699892, lng: 73.9527223, fid: '0x3bc2c3c7e02e3799:0xc1aa4e3df444023', km: 2.9, osrmSec: 237, min: 7 },
+      { id: 'eon-it-park', csv: 'EON IT Park', name: 'EON IT Park', lat: 18.5510613, lng: 73.9508552, fid: '0x3bc2c3c50999945d:0xf045ba636617a089', km: 2.3, min: 8 },
+      { id: 'city-vista', csv: 'City Vista', name: 'City Vista', lat: 18.5613519, lng: 73.9448264, fid: '0x3bc2c390adb64e07:0x7a3379b70dfb3894', km: 1.5, min: 4 },
+      { id: 'panchshil-business-hub', csv: 'Panchshil Business Hub', name: 'Panchshil Business Hub', lat: 18.5562366, lng: 73.9442003, fid: '0x3bc2c3f6ef7a3541:0x322a2b4241270dc8', km: 1.6, min: 4 },
+      { id: 'wtc-kharadi', csv: 'World Trade Center Pune', name: 'WTC Kharadi', lat: 18.5522991, lng: 73.9480975, fid: '0x3bc2c3c4e6d47d57:0x1498d250fd70ddd8', km: 1.8, min: 5 },
+      { id: 'global-business-hub', csv: 'Global Business Hub', name: 'Global Business Hub', lat: 18.5535698, lng: 73.9493916, fid: '0x3bc2c3c4ea36a8f7:0xf585434dc33ce581', km: 1.9, min: 5 },
+      { id: 'itpp', csv: 'International Tech Park Pune (ITPP)', name: 'ITPP', lat: 18.5615918, lng: 73.9552464, fid: '0x3bc2c376ec6af44f:0xd3ee9968f2453572', km: 1.8, min: 7 },
+      { id: 'bny', csv: 'BNY', name: 'BNY', lat: 18.5560617, lng: 73.9385339, fid: '0x3bc2c30034b6cc25:0x6a8a892382201652', km: 2, min: 7 },
     ],
   },
   goodluck: {

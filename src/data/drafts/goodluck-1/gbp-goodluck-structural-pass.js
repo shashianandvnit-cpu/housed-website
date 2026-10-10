@@ -8,7 +8,7 @@ import { placeOf, DRIVE_NOTE } from '../../landmarks.js';
 const row = (k) => offers.goodluck.rows.find((r) => r.k === k).v;
 const triple = row('Triple sharing'), dbl = row('Double from'), single = row('Single from');
 const scmc = placeOf('goodluck', 'symbiosis-scmc'), law = placeOf('goodluck', 'symbiosis-law-school');
-const RENT_INCLUDES = 'Breakfast and dinner (home-cooked vegetarian), WiFi and daily housekeeping are included; electricity is on actuals.';
+const RENT_INCLUDES = 'Breakfast and dinner (pure veg, cooked in our own kitchen), WiFi and daily housekeeping are included; electricity is on actuals.';
 
 export const gbpGoodluckPass = {
   profile: 'Goodluck Girls PG - Viman Nagar Branch',
@@ -36,9 +36,9 @@ export const gbpGoodluckPass = {
     { name: 'Working Women PG Viman Nagar', price: triple, priceNote: 'from, per month', desc: `For working women: breakfast and dinner included, WiFi 100 Mbps, daily housekeeping. Triple sharing ${triple}, Double from ${dbl}, Single from ${single}. Electricity on actuals.` },
     { name: 'PG near Symbiosis Viman Nagar', price: triple, priceNote: 'from, per month', desc: `By drive: Symbiosis Centre for Media and Communication ${scmc.min} min, Symbiosis Law School ${law.min} min. ${DRIVE_NOTE} ${RENT_INCLUDES}` },
     { name: 'PG near Symbiosis Law School', price: triple, priceNote: 'from, per month', desc: `Symbiosis Law School is ${law.min} min away by drive. ${DRIVE_NOTE} Girls only; breakfast and dinner included.` },
-    { name: 'Veg PG Viman Nagar', price: triple, priceNote: 'from, per month', desc: 'The kitchen is in-house and pure vegetarian, with Jain options. Breakfast 7:30 to 9:00 am and dinner 7:30 to 9:30 pm are included in the rent.' },
-    { name: 'AC PG Viman Nagar', price: triple, priceNote: 'Triple sharing, AC covered, per month', desc: `The Triple sharing price of ${triple} covers AC. Double (from ${dbl}) and Single (from ${single}) have AC in select rooms. Meals, WiFi and daily housekeeping included.` },
-    { name: 'Single Room PG Viman Nagar', price: single, priceNote: 'from, per month', desc: `Single room from ${single} a month, AC in select rooms. Breakfast and dinner, WiFi and daily housekeeping included; electricity on actuals.` },
+    { name: 'Veg PG Viman Nagar', price: triple, priceNote: 'from, per month', desc: 'Pure veg, cooked in our own kitchen, with Jain options. Breakfast 7:30 to 9:00 am and dinner 7:30 to 9:30 pm are included in the rent.' },
+    { name: 'AC PG Viman Nagar', price: triple, priceNote: 'from, per month, without AC', desc: `AC is available on request at an extra charge. The prices shown (Triple sharing ${triple}, Double from ${dbl}, Single from ${single}) are without AC. Meals, WiFi and daily housekeeping included.` },
+    { name: 'Single Room PG Viman Nagar', price: single, priceNote: 'from, per month', desc: `Single room from ${single} a month. Breakfast and dinner, WiFi and daily housekeeping included; electricity on actuals.` },
     { name: 'PG near Phoenix Mall Viman Nagar', price: triple, priceNote: 'from, per month', desc: `Girls-only PG in Viman Nagar. ${RENT_INCLUDES}`, needs: "No drive time to Phoenix Marketcity on the site yet: add the place to landmarks.js with scripts/compute-commute.mjs, then add 'N min by drive' here." },
     { name: 'PG near Pune Airport', price: triple, priceNote: 'from, per month', desc: `Girls-only PG in Viman Nagar. ${RENT_INCLUDES}`, needs: "No drive time to Pune Airport on the site yet (the airport is where Goodluck is not in the top 20 on any point): add it to landmarks.js first; do not state a time before." },
     { name: 'Female PG Viman Nagar', price: triple, priceNote: 'from, per month', desc: `Women only: residents are 100% female. ${RENT_INCLUDES}` },

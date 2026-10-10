@@ -84,7 +84,7 @@ export const landmarks = {
       { q: 'How far is the PG from the Symbiosis campuses?', a: `By road from the PG: the Symbiosis Centre for Media and Communication about ${km(scmc)} (${scmc.min} min by drive) and Symbiosis Law School about ${km(law)} (${law.min} min). ${driveNote('goodluck')}` },
       { q: 'What else is near the PG?', a: `By drive: ${faqDrive('goodluck', ['poloroche-business-avenue', 'sky-one-corporate-park', 'weikfield-it-citi-info-park', 'solitaire-business-hub', 'panchshil-business-park-tower-b'])}.` },
       { q: 'What does the girls PG near Symbiosis cost?', a: answer(vimanFaqs, 'What does a girls PG') },
-      { q: 'Is food included?', a: 'Yes. Breakfast and dinner, home-cooked vegetarian, are included.' },
+      { q: 'Is food included?', a: 'Yes. Breakfast and dinner, pure veg and cooked in our own kitchen, are included.' },
       { q: 'Is this PG only for girls?', a: answer(vimanFaqs, 'Is this PG only for girls') },
       { q: 'Who stays at Housed Goodluck?', a: answer(vimanFaqs, 'Who stays') },
       { q: 'How do I book or visit?', a: 'Message us on WhatsApp or call 080005 80800, or use the WhatsApp form on this page: add your name and your move-in and visit dates, and it opens WhatsApp with your message ready to send.' },

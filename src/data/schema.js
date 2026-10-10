@@ -32,11 +32,11 @@ const FACTS = {
     // The map link and the old second share link (nxQCnB...) resolve to the same Google listing (kgmid /g/11yskvlcy5, checked 10 Oct 2026); one link is kept.
   },
   goodluck: {
-    description: 'Female-only paying guest accommodation in Viman Nagar, Pune with breakfast and dinner included (home-cooked vegetarian), biometric entry, 24/7 CCTV and a guard on duty.',
+    description: 'Female-only paying guest accommodation in Viman Nagar, Pune with breakfast and dinner included (pure veg, cooked in our own kitchen), biometric entry, 24/7 CCTV and a guard on duty.',
     priceRange: '₹11,500+',
     streetAddress: 'Ganga Nebula, B4, Mhada Colony, Viman Nagar',
     amenityFeature: [
-      { '@type': 'LocationFeatureSpecification', name: 'Home-cooked vegetarian meals included', value: true },
+      { '@type': 'LocationFeatureSpecification', name: 'Pure veg meals, cooked in our own kitchen, included', value: true },
       { '@type': 'LocationFeatureSpecification', name: 'Security: boom barrier, biometric entry, 24/7 CCTV, guard on duty', value: true },
       { '@type': 'LocationFeatureSpecification', name: 'WiFi included', value: true },
     ],

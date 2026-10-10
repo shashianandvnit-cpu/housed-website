@@ -7,6 +7,13 @@ const NOISE = /^(\d+ \/ \d+|WhatsApp( us)?( Call [\d ]+| Book a visit)?|Call [\d
 const BLOCK = /<\/?(?:div|p|ul|ol|section|aside|main|details|summary|address|figure|figcaption|tr|td|th|table|br)\b[^>]*>/g;
 
 /** offset: heading depth added to the page's own (the H1 becomes level 1 + offset) so a page nests under the llms-full.txt sections. */
+/** DC2 for an FAQ list: drop a question that is about curfew or visitors; drop those sentences from an answer; drop the item if nothing is left. */
+export const withoutDc2 = (faqs) => faqs.flatMap((f) => {
+  if (DC2.test(f.q)) return [];
+  const a = f.a.split(/(?<=[.!?])\s+/).filter((s) => !DC2.test(s)).join(' ');
+  return a ? [{ ...f, a }] : [];
+});
+
 export const pageMarkdown = (html, offset = 1) => {
   let h = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<noscript[\s\S]*?<\/noscript>|<!--[\s\S]*?-->/g, '');
   const i = h.indexOf('<h1'), j = h.indexOf('<footer');

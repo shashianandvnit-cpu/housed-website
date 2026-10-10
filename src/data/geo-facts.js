@@ -35,6 +35,7 @@ export const propertiesMarkdown = () => ['## Properties', '', ...['infinity', 'g
     `- For: ${FOR[key]}`,
     `- Prices: ${prices}`,
     `- Meals: ${MEALS[key]}`,
+    ...(key === 'goodluck' ? ['- AC: available on request at an extra charge; the listed prices are without AC.'] : []),
     '- Deposit: one month. Lock-in: 3 months.',
     `- By drive: ${aboutDrive(key)}`,
     '',

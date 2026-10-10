@@ -39,7 +39,7 @@ export const workingWomenPage = {
     heading: 'Who it is for',
     items: [
       { t: 'Housed Goodluck is 100% female only. No males, no co-ed. Working women and Symbiosis students stay here.' },
-      { t: `The rent covers breakfast and dinner, WiFi and daily housekeeping. Triple sharing at ${triple} also covers AC; Double and Single have AC in select rooms.` },
+      { t: `The rent covers breakfast and dinner, WiFi and daily housekeeping. AC is available on request at an extra charge; the listed prices are without AC.` },
       { t: 'The kitchen is in-house and pure vegetarian, with Jain options.' },
     ],
   },
@@ -52,8 +52,8 @@ export const workingWomenPage = {
     ],
   },
   meals: {
-    heading: 'Home-cooked vegetarian meals, included',
-    text: 'Breakfast and dinner are included in the rent: home-cooked vegetarian from the in-house kitchen, with Jain options. Breakfast is 7:30 to 9:00 am and dinner is 7:30 to 9:30 pm.',
+    heading: 'Pure veg meals, cooked in our own kitchen, included',
+    text: 'Breakfast and dinner are included in the rent: pure veg, cooked in our own kitchen, with Jain options. Breakfast is 7:30 to 9:00 am and dinner is 7:30 to 9:30 pm.',
   },
   commuteLead: `By drive from the PG: ${faqDrive('goodluck', TECH)}. ${driveNote('goodluck')}`,
   rent: { heading: `Rent, per month`, rows: offers.goodluck.rows, note: offers.goodluck.note, terms: offers.goodluck.terms },
@@ -71,5 +71,5 @@ export const workingWomenPage = {
     vfaq('Is there a lock-in period'),
     vfaq('How do I book or visit'),
   ],
-  summary: `Housed Goodluck is a girls-only PG for working women and Symbiosis students at Ganga Nebula, Mhada Colony, Viman Nagar, Pune ${places.goodluck.address.slice(-6)}. Triple sharing is ${triple}, Double sharing from ${dbl} and Single from ${single} per month, with breakfast and dinner included (home-cooked vegetarian). Sky One Corporate Park is ${sky.min} minutes by drive and Symbiosis Law School ${law.min}.`,
+  summary: `Housed Goodluck is a girls-only PG for working women and Symbiosis students at Ganga Nebula, Mhada Colony, Viman Nagar, Pune ${places.goodluck.address.slice(-6)}. Triple sharing is ${triple}, Double sharing from ${dbl} and Single from ${single} per month, with breakfast and dinner included (pure veg, cooked in our own kitchen). Sky One Corporate Park is ${sky.min} minutes by drive and Symbiosis Law School ${law.min}.`,
 };

@@ -10,17 +10,17 @@ import { acPage } from './src/data/ac-page.js';
 import { workingWomenPage } from './src/data/working-women-page.js';
 import { goodluckHead } from './src/data/goodluck-title.js';
 import { properties, propertiesMarkdown } from './src/data/geo-facts.js';
-import { pageMarkdown } from './scripts/page-text.mjs';
+import { pageMarkdown, withoutDc2 } from './scripts/page-text.mjs';
 
-// Questions for /ai/faq.json come from the same data as the visible FAQs, prefixed with the property.
-const faqs = [
+// Questions for /ai/faq.json come from the same data as the visible FAQs, prefixed with the property; curfew and visiting rules are left out (DC2).
+const faqs = withoutDc2([
   ...kharadiFaqs.filter((f) => !f.x).map((f) => ({ q: `Housed Infinity, Kharadi: ${f.q}`, a: f.a })),
   ...vimanFaqs.filter((f) => !f.x).map((f) => ({ q: `Housed Goodluck, Viman Nagar: ${f.q}`, a: f.a })),
   ...acPage.faqs.map((f) => ({ q: `AC PG in Kharadi: ${f.q}`, a: f.a })),
   ...workingWomenPage.faqs.map((f) => ({ q: `Working women PG in Viman Nagar: ${f.q}`, a: f.a })),
   ...landmarks.infinity.faqs.map((f) => ({ q: `PG near EON IT Park: ${f.q}`, a: f.a })),
   ...landmarks.goodluck.faqs.map((f) => ({ q: `PG near Symbiosis, Viman Nagar: ${f.q}`, a: f.a })),
-];
+]);
 
 // llms.txt is the short file: the page index, each property's address, coordinates, rating, prices and meals, and the contact line (src/data/geo-facts.js).
 // llms-full.txt is the long file: the same properties block, then the full text of the money pages, taken from the pages as built (scripts/page-text.mjs).

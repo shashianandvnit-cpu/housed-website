@@ -498,3 +498,57 @@ test('GE12: /single-room-pg-contact-pune is one 301 to /pg-in-kharadi', () => {
   assert.ok(lines.includes('/single-room-pg-contact-pune/ /pg-in-kharadi 301'));
   assert.equal(lines.filter((l) => l.startsWith('/single-room-pg-contact-pune ') || l.startsWith('/single-room-pg-contact-pune/ ')).length, 2);
 });
+
+// ---- geo-2026-10-10 amendments: DC2 in ai/faq.json, Goodluck food wording, pg sub line, WB9 (AC at Goodluck is an extra-charge option) ----
+const GOODLUCK_PAGES = ['girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-symbiosis-viman-nagar'];
+const sentencesOf = (t) => t.split(/(?<=[.!?])\s+/);
+
+test('DC2: ai/faq.json carries no curfew, visitor or visiting-rule question or answer, and still carries the other questions', () => {
+  const faq = JSON.parse(fileText('ai/faq.json'));
+  assert.ok(faq.questions.length > 60, `${faq.questions.length} questions`);
+  assert.ok(!/curfew|visitor|visiting rule/i.test(fileText('ai/faq.json')));
+  assert.ok(faq.questions.some((x) => /room sharing like/i.test(x.question)), 'a question whose answer only had a visitor sentence stays, without that sentence');
+  assert.ok(faq.questions.some((x) => /safe for my daughter/i.test(x.question)));
+});
+
+test('Goodluck food is worded "pure veg, cooked in our own kitchen" on every Goodluck page, FAQ and AI file; "home-cooked" stays on the Kharadi pages only', () => {
+  for (const p of GOODLUCK_PAGES) {
+    assert.ok(!/home-cooked|home cooked/i.test(text(html[p])), `${p} says home-cooked`);
+    assert.match(text(html[p]), /pure veg, cooked in our own kitchen/i, p);
+  }
+  const faq = JSON.parse(fileText('ai/faq.json')).questions.filter((x) => /^Housed Goodluck/.test(x.question) || /Viman Nagar/.test(x.question));
+  assert.ok(faq.length > 10);
+  for (const x of faq) assert.ok(!/home-cooked/i.test(x.answer), x.question);
+  for (const n of nodes('girls-pg-in-viman-nagar').filter((x) => x['@id'] === ID.goodluck && x.description)) assert.ok(!/home-cooked/i.test(JSON.stringify(n)), 'schema');
+  // the Goodluck FAQ answers on the home and FAQ pages
+  for (const p of ['index', 'faq']) assert.match(text(html[p]), /Yes\. Breakfast and dinner, pure veg and cooked in our own kitchen, are included\./);
+});
+
+test('/pg-in-kharadi sub line is "Housed Infinity · working professionals · 6 min to EON IT Park" and the first WTC mention stays the long form', () => {
+  const sub = decode(html['pg-in-kharadi'].match(/<div class="sub m-only">([^<]*)<\/div>/)[1]);
+  assert.equal(sub, 'Housed Infinity · working professionals · 6 min to EON IT Park');
+  const t = text(html['pg-in-kharadi']), i = t.indexOf('WTC');
+  assert.equal(t.slice(i - 'World Trade Center ('.length, i + 'WTC) Kharadi'.length), 'World Trade Center (WTC) Kharadi');
+});
+
+test('WB9: at Goodluck, AC is an optional extra-charge upgrade on request; no sentence on a Goodluck page, FAQ or AI file says or implies a price includes AC; no upgrade price is stated', () => {
+  const FORBID = [/covers AC/i, /also covers AC/i, /AC in (Triple|select)/i, /AC is in select/i, /AC, WiFi/i, /AC covered/i, /\bAC\b[^.]*\bincluded\b/i, /included[^.]*\bAC\b/i, /select rooms/i];
+  const goodluckSentences = [];
+  for (const p of GOODLUCK_PAGES) goodluckSentences.push(...pageSentences(html[p]).map((x) => [p, x]));
+  const faq = JSON.parse(fileText('ai/faq.json')).questions.filter((x) => /^Housed Goodluck|Viman Nagar/.test(x.question));
+  for (const x of faq) goodluckSentences.push(['ai/faq.json', x.question], ...sentencesOf(x.answer).map((y) => ['ai/faq.json', y]));
+  const home = pageSentences(html.index).filter((x) => /goodluck|triple sharing|viman nagar/.test(x));
+  home.forEach((x) => goodluckSentences.push(['index', x]));
+  const fq = pageSentences(html.faq).filter((x) => /triple sharing|goodluck|double and single/.test(x));
+  fq.forEach((x) => goodluckSentences.push(['faq', x]));
+  for (const f of ['llms.txt', 'llms-full.txt']) {
+    const t = fileText(f), i = t.indexOf('### Housed Goodluck, Viman Nagar'), end = t.indexOf('\n## ', i);
+    sentencesOf(t.slice(i, end)).forEach((x) => goodluckSentences.push([f, x]));
+  }
+  for (const [where, sent] of goodluckSentences) for (const re of FORBID) assert.ok(!re.test(sent), `${where}: "${sent}" matches ${re}`);
+  for (const [where, sent] of goodluckSentences) if (/extra charge/i.test(sent)) assert.ok(!/₹/.test(sent), `${where}: an upgrade price in "${sent}"`);
+  assert.match(text(html['girls-pg-in-viman-nagar']), /AC on request, extra charge/);
+  assert.match(text(html['working-women-pg-viman-nagar']), /AC is available on request at an extra charge; the listed prices are without AC\./);
+  assert.match(fileText('ai/faq.json'), /AC is available on request at an extra charge/);
+  assert.match(fileText('llms.txt'), /AC: available on request at an extra charge; the listed prices are without AC\./);
+});

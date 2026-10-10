@@ -6,7 +6,7 @@
 import { commute, directionsUrl, km, mapVersion, driveNote } from '../data/landmarks.js';
 import { places } from '../data/site.js';
 // defer: on the property pages the map is held until the page has loaded (src/scripts/defer-images.js); elsewhere it loads lazily as before.
-const { which, band = 'alt', defer = false } = Astro.props;
+const { which, band = 'alt', defer = false, note } = Astro.props; // note: replaces the closing line when a page words it itself
 const stops = commute[which].places, pg = places[which];
 const mapSrc = `/map/${which}.png?v=${mapVersion(which)}`;
 const mapAlt = `Map of ${pg.short} and the ${stops.length} places in the list below, numbered 1 to ${stops.length}. Opens the PG in Google Maps.`;
@@ -29,5 +29,5 @@ const mapAlt = `Map of ${pg.short} and the ${stops.length} places in the list be
       <li><a href={directionsUrl(which, p)} aria-label={`${p.name}, ${p.min} minutes by drive, ${km(p)}. Directions in Google Maps.`}><span class="n" aria-hidden="true">{i + 1}</span><span class="nm">{p.name}</span><span class="t"><strong>{p.min} min</strong> · {km(p)}</span></a></li>
     ))}
   </ol>
-  <p class="note">{driveNote(which)} Distances are by road from the PG. Tap a row for directions in Google Maps.</p>
+  <p class="note">{note ?? `${driveNote(which)} Distances are by road from the PG. Tap a row for directions in Google Maps.`}</p>
 </section>

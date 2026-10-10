@@ -1,7 +1,6 @@
 ---
 // /ac-pg-in-kharadi: the AC rooms of Housed Infinity. Copy and structured data from src/data/ac-page.js.
 import Base from '../layouts/Base.astro';
-import CommuteCard from '../components/CommuteCard.astro';
 import FaqRow from '../components/FaqRow.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import StickyBar from '../components/StickyBar.astro';
@@ -19,7 +18,7 @@ const variants = (base) => [400, 800, 1200].map((w) => `${base}-${w}.webp ${w}w`
 const rooms = offers.infinity.rooms.map((r) => {
   const img = gallery.infinity.find((g) => g.id === r.photo);
   if (!img) throw new Error(`Room "${r.name}": photo "${r.photo}" is not in gallery.js`);
-  return { ...r, img, base: `/img/g/infinity/${r.photo}` };
+  return { ...r, desc: a.roomDesc[r.name] ?? r.desc, img, base: `/img/g/infinity/${r.photo}` };
 });
 const faqSchema = faqPage(a.faqs, ['infinity']);
 ---
@@ -45,7 +44,7 @@ const faqSchema = faqPage(a.faqs, ['infinity']);
             <div class="b">
               <h3>{r.name}</h3>
               <div class="d">{r.desc}</div>
-              <div class="p">{r.price} <small>{r.unit}<span class="w">{r.unitWide}</span></small></div>
+              <div class="p">{r.price} <small>{r.unit}</small></div>
             </div>
           </li>
         ))}
@@ -83,7 +82,10 @@ const faqSchema = faqPage(a.faqs, ['infinity']);
       <p>{a.meals.text}</p>
     </section>
 
-    <CommuteCard which="infinity" />
+    <section class="prose" aria-labelledby="commute">
+      <h2 id="commute">{a.commute.heading}</h2>
+      <p>{a.commute.text} <a href={a.commute.link[0]}>{a.commute.link[1]}</a> page.</p>
+    </section>
 
     <aside class="side" id="visit" aria-labelledby="book">
       <h2 id="book">Book a visit</h2>
@@ -100,9 +102,6 @@ const faqSchema = faqPage(a.faqs, ['infinity']);
     <section class="prose alt" aria-label="About this PG">
       <p>{a.summary}</p>
       <p><a href={a.parent}>Rooms, photos and reviews: {a.parentLabel}</a> · <a href="/pg-near-eon-it-park">PG near EON IT Park</a> · <a href="/">Home</a></p>
-      <address>
-        <a href="tel:+918000580800" ping={callPing}>+91 80005 80800</a> · {place.address} · <a href={place.maps}>Google Maps</a>
-      </address>
     </section>
   </main>
   <SiteFooter />

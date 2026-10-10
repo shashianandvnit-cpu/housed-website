@@ -29,7 +29,13 @@ const faqSchema = faqPage(faqs, [l.key]);
     <p>{l.intro} <a href={l.parent}>{l.parentLabel}</a> page.</p>
   </section>
   <main id="main" tabindex="-1">
-    <CommuteCard which={l.key} />
+    <CommuteCard which={l.key} note={l.cardNote} />
+    {l.bands && (
+      <section class="prose" aria-labelledby="bands">
+        <h2 id="bands">{l.bands.heading}</h2>
+        {l.bands.paragraphs.map((t) => <p>{t}</p>)}
+      </section>
+    )}
     {l.nearNote && (
       <section class="prose" aria-label="Also nearby">
         <p>{l.nearNote}</p>
@@ -49,6 +55,7 @@ const faqSchema = faqPage(faqs, [l.key]);
       </section>
     )}
 
+    {l.rooms !== false && (
     <section class="prose dark" aria-labelledby="stay">
       <h2 id="stay">Rooms and prices</h2>
       {o.rows.map((r) => <div class="srow"><span class="k">{r.k}</span><span class="v">{r.v}</span></div>)}
@@ -59,6 +66,7 @@ const faqSchema = faqPage(faqs, [l.key]);
       </p>
       <p><a href={l.parent}>Rooms, photos and reviews: {l.parentLabel}</a> · <a href="/">Home</a></p>
     </section>
+    )}
 
     <aside class="side" id="visit" aria-labelledby="book">
       <h2 id="book">Book a visit</h2>
@@ -73,6 +81,7 @@ const faqSchema = faqPage(faqs, [l.key]);
     </section>
     <section class="prose alt" aria-label="About this PG">
       <p>{l.summary}</p>
+      {l.rooms === false && <p><a href={l.parent}>Rooms, photos and reviews: {l.parentLabel}</a> · <a href="/">Home</a></p>}
       <address>
         <a href="tel:+918000580800" ping={callPing}>+91 80005 80800</a> · {place.address} · <a href={place.maps}>Google Maps</a>
       </address>

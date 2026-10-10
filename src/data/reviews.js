@@ -15,6 +15,6 @@ export const reviews = {
   ],
 };
 export const profiles = {
-  infinity: 'https://share.google/nxQCnBb3TogOykPN2',
+  infinity: 'https://share.google/t31MghNS1W03l5l4L',
   goodluck: 'https://share.google/ZfeVnkqIWoJon3Zoj',
 };

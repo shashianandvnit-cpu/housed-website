@@ -9,7 +9,8 @@ const eon = placeOf('infinity', 'eon-it-park'), wtc = placeOf('infinity', 'wtc-k
 
 const place = places.infinity;
 
-const faqs = kharadiFaqs.filter((f) => !f.x);
+// This page has the booking form, so its answer says "this page"; the home and FAQ pages, which have no form, keep "the Infinity page".
+const faqs = kharadiFaqs.filter((f) => !f.x).map((f) => (f.q === 'How do I book or visit?' ? { ...f, a: f.a.replace('form on the Infinity page', 'form on this page') } : f));
 // FAQPage structured data is built from the same list that is rendered, so the two always match.
 const faqSchema = faqPage(faqs, ['infinity']);
 const meta = {

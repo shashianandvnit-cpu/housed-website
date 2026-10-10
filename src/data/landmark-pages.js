@@ -1,9 +1,10 @@
 // Landmark pages: one per property, written from facts already on the property page. Every drive time and distance in the copy comes from
 // the commute data in landmarks.js, so the page, the FAQ and the card always agree.
 import { kharadiFaqs, vimanFaqs, parentFaqs } from './faqs.js';
-import { placeOf, km, driveNote, faqDrive } from './landmarks.js';
+import { placeOf, km, driveNote, faqDrive, commute } from './landmarks.js';
 import { offers } from './offers.js';
 import { goodluckHead } from './goodluck-title.js';
+import { places } from './site.js';
 const eon = placeOf('infinity', 'eon-it-park'), wtc = placeOf('infinity', 'wtc-kharadi'), itpp = placeOf('infinity', 'itpp');
 const law = placeOf('goodluck', 'symbiosis-law-school'), scmc = placeOf('goodluck', 'symbiosis-scmc');
 // The six facts the operator confirmed for parents; shown on the Goodluck landmark page and the Goodluck property page.
@@ -15,6 +16,13 @@ export const trust = [
   'Wardens fluent in English, Hindi and Marathi',
   'Night curfew with parent-approved visitor rules',
 ];
+// The EON page's own text, worked out from the commute data so it can never disagree with the card.
+const kharadiStops = commute.infinity.places;
+const byTime = [...kharadiStops].sort((a, b) => a.min - b.min || a.km - b.km);
+const nearest = byTime[0], farthest = byTime.at(-1);
+const upTo5 = byTime.filter((p) => p.min <= 5), from6 = byTime.filter((p) => p.min > 5);
+const listOf = (a) => { const r = a.map((p) => `${p.name} (${p.min} min, ${km(p)})`); return r.length < 2 ? r.join('') : `${r.slice(0, -1).join(', ')} and ${r.at(-1)}`; };
+const rate = (label) => offers.infinity.priceCards.find((c) => c.l === label).v;
 const answer = (list, start) => list.find((f) => f.q.startsWith(start)).a;
 
 export const landmarks = {
@@ -28,17 +36,31 @@ export const landmarks = {
     description: `PG for working professionals ${eon.min} min by drive from EON IT Park, Kharadi, with drive times to seven offices and tech parks, pure veg meals included.`,
     h1: 'PG near EON IT Park, Kharadi',
     waText: 'Hi, I am enquiring about Housed Infinity near EON IT Park. Please share availability.',
-    summary: `Housed Infinity is a PG for working professionals in Tulaja Bhawani Nagar, Kharadi, ${eon.min} minutes by drive from EON IT Park. It has Single AC rooms at ₹17,000, Single non-AC rooms at ₹14,000 and Double Sharing AC rooms at ₹10,000 per person, per month, with meals included and electricity on actuals.`,
-    intro: `Housed Infinity is a PG for working professionals in Tulaja Bhawani Nagar, Kharadi, ${eon.min} minutes by drive from EON IT Park. This page gives the drive times and distances to seven offices and tech parks around it. Rooms, photos and reviews are on the`,
+    summary: `Housed Infinity is on Pune Nagar Road in Tulaja Bhawani Nagar, Kharadi. Of the seven offices and tech parks listed here, the nearest is ${nearest.name} at ${nearest.min} minutes by drive and the farthest is ${farthest.name} at ${farthest.min}.`,
+    rooms: false, // this page leads on the commute; rooms and prices are on the PG in Kharadi page, and the price cards at the top carry the figures
+    // The line under the commute card, in this page's own words (the property page's card keeps the standard one).
+    cardNote: `${driveNote('infinity')} Each distance is by road from the PG, and each row opens directions in Google Maps.`,
+    // How far each office is, in the order of the drive time (shown under the commute card).
+    bands: {
+      heading: 'How far each office is',
+      paragraphs: [
+        `Up to 5 minutes by drive: ${listOf(upTo5)}.`,
+        `${from6[0].min} to ${from6.at(-1).min} minutes by drive: ${listOf(from6)}.`,
+        `${nearest.name} is the nearest at ${nearest.min} minutes, and ${farthest.name} the farthest at ${farthest.min} minutes.`,
+      ],
+    },
+    intro: `The PG is on Pune Nagar Road in Tulaja Bhawani Nagar, Kharadi. EON IT Park is ${eon.min} minutes away by drive and ${km(eon)} by road, and this page gives the drive time and the distance to seven offices and tech parks. Rooms, photos and reviews are on the`,
     nearNote: 'Zensar and the Kharadi bypass are in the same part of Kharadi; message us on WhatsApp for the drive time to either.',
     faqs: [
-      { q: 'Is there a PG near EON IT Park?', a: `Yes. Housed Infinity is a PG for working professionals in Tulaja Bhawani Nagar, Kharadi, ${eon.min} minutes by drive and about ${km(eon)} by road from EON IT Park.` },
+      { q: 'Is there a PG near EON IT Park?', a: `Yes. Housed Infinity is a PG for working professionals on Pune Nagar Road, in Tulaja Bhawani Nagar, Kharadi. EON IT Park is ${eon.min} minutes by drive and about ${km(eon)} by road from it.` },
       { q: 'How far is the PG from EON IT Park, WTC Kharadi and ITPP?', a: `By road from the PG: EON IT Park about ${km(eon)} (${eon.min} min by drive), WTC Kharadi about ${km(wtc)} (${wtc.min} min) and ITPP about ${km(itpp)} (${itpp.min} min). ${driveNote('infinity')}` },
-      { q: 'Which other offices are near the PG?', a: `By drive: ${faqDrive('infinity', ['city-vista', 'panchshil-business-hub', 'global-business-hub', 'gera-commerzone'])}. Zensar and the Kharadi bypass are in the same part of Kharadi; message us on WhatsApp for the drive time to either.` },
-      { q: 'What does the PG near EON IT Park cost?', a: answer(kharadiFaqs, 'What does a PG in Kharadi cost') },
+      { q: 'Which office is nearest to the PG, and which is the farthest?', a: `${nearest.name} is the nearest at ${nearest.min} minutes by drive and ${km(nearest)} by road. ${farthest.name} is the farthest of the seven listed, at ${farthest.min} minutes and ${km(farthest)}.` },
+      { q: 'Which other offices are near the PG?', a: `By drive: ${faqDrive('infinity', ['city-vista', 'panchshil-business-hub', 'global-business-hub', 'gera-commerzone'])}. For Zensar and the Kharadi bypass, message us on WhatsApp for the drive time.` },
+      { q: 'Where is the PG?', a: `${places.infinity.address}. Each row of the commute list opens Google Maps directions from the PG.` },
+      { q: 'What does the PG near EON IT Park cost?', a: `A Single AC room is ${rate('Single AC')} a month, a Single non-AC room ${rate('Single non-AC')} and a Double Sharing AC room ${rate('Double AC')} per person, with meals included and electricity on actuals.` },
       { q: 'Are meals included?', a: 'Yes. Breakfast and dinner, home-cooked vegetarian, are included in the rent.' },
-      { q: 'Who can stay at this PG?', a: answer(kharadiFaqs, 'Who can stay') },
-      { q: 'How do I book or visit?', a: 'Message us on WhatsApp or call 080005 80800, or use the WhatsApp form on this page: add your name and your move-in and visit dates, and it opens WhatsApp with your message ready to send.' },
+      { q: 'Who is this PG for?', a: 'Working professionals. The PG is open to all of them.' },
+      { q: 'How do I book or visit?', a: 'To book or visit, fill in the WhatsApp form on this page with your name and your move-in and visit dates: it opens WhatsApp with your message ready to send. Or send a WhatsApp message or call 080005 80800.' },
     ],
   },
   goodluck: {

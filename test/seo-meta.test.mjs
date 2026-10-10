@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
 import { spawnSync } from 'node:child_process';
+import { measure as measureDup, PAGES as DUP_PAGES } from '../scripts/kharadi-duplication.mjs';
 
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-build-'));
 const PAGES = ['index', 'pg-in-kharadi', 'ac-pg-in-kharadi', 'girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-eon-it-park', 'pg-near-symbiosis-viman-nagar', 'faq', 'terms', 'rules', 'privacy', '404'];
@@ -209,7 +210,7 @@ test('the EON and Symbiosis FAQ "How do I book or visit?" points to the form on 
   for (const p of ['pg-near-eon-it-park', 'pg-near-symbiosis-viman-nagar']) {
     const t = text(html[p]);
     assert.match(t, /How do I book or visit\?/);
-    assert.ok(t.includes('or use the WhatsApp form on this page: add your name'), `${p} FAQ answer`);
+    assert.ok(t.includes('WhatsApp form on this page'), `${p} FAQ answer`);
     assert.ok(!/WhatsApp form on the (PG in Kharadi|Girls PG in Viman Nagar) page/.test(t), `${p} still points at the parent page`);
   }
 });
@@ -319,4 +320,69 @@ test('the unsourced 13-company list is gone from the EON page, its FAQ data and 
     assert.ok(!/Axtria|Citco|CitiusTech|Euronet|Veradigm|Virtusa|KION India|SG Analytics/.test(t), `${f} still names a listed company`);
   }
   assert.match(text(html['pg-near-eon-it-park']), /Global Business Hub/, 'the landmarks with drive times stay');
+});
+
+// ---- fixes-2026-10-10c: WB2 (the three Kharadi pages stop being near-duplicates), reviews link, FAQ "this page", WB13 is report-only ----
+test('exact-sentence duplication between any two of the three Kharadi pages is under 15% of each page (WB2)', () => {
+  const { res } = measureDup(Object.fromEntries(DUP_PAGES.map((p) => [p, html[p]])));
+  for (const [p, r] of Object.entries(res)) assert.ok(r.share < 15, `${p}: ${r.share}% (${r.dup} of ${r.words} sentence words)`);
+});
+
+test('titles, H1s and descriptions of the three Kharadi pages are as they were before the rewrite (WB2)', () => {
+  const want = {
+    'pg-in-kharadi': ['PG in Kharadi near EON IT Park, from ₹10,000 | Housed', 'PG in Kharadi near EON IT Park, for working professionals',
+      'PG in Kharadi with pure veg food: single with or without AC, double sharing AC, near EON IT Park, Gera Commerzone and WTC, for working professionals.'],
+    'ac-pg-in-kharadi': ['AC PG in Kharadi: Single AC ₹17,000, Double ₹10,000 | Housed', 'AC PG in Kharadi near EON IT Park',
+      'AC PG in Kharadi with pure veg meals: Single AC ₹17,000 and Double Sharing AC ₹10,000 per person a month, 6 min by drive from EON IT Park.'],
+    'pg-near-eon-it-park': ['PG near EON IT Park, Kharadi: 6 min by drive | Housed', 'PG near EON IT Park, Kharadi',
+      'PG for working professionals 6 min by drive from EON IT Park, Kharadi, with drive times to seven offices and tech parks, pure veg meals included.'],
+  };
+  for (const [p, [t, h, d]] of Object.entries(want)) assert.deepEqual([title(p), h1(p).replace(/ ,/g, ','), desc(p)], [t, h, d], p);
+});
+
+test('each Kharadi page leads on its own job: the full commute card is on the property and EON pages only, and the AC page links to the EON page (WB2)', () => {
+  const rows = (p) => (html[p].match(/<ol class="commute">[\s\S]*?<\/ol>/) || [''])[0].match(/<li>/g)?.length ?? 0;
+  assert.equal(rows('pg-in-kharadi'), 7);
+  assert.equal(rows('pg-near-eon-it-park'), 7);
+  assert.equal(rows('ac-pg-in-kharadi'), 0);
+  assert.match(html['ac-pg-in-kharadi'], /<a [^>]*href="\/pg-near-eon-it-park"/);
+  const acT = text(html['ac-pg-in-kharadi']);
+  assert.match(acT, /Single AC/);
+  assert.match(acT, /Double Sharing AC/);
+});
+
+test('no new facts on the AC and EON pages: every rupee amount is a known price or fee, every minute figure is a commute figure (WB2)', () => {
+  const money = new Set(['₹17,000', '₹14,000', '₹10,000', '₹1,000']);
+  const mins = new Set(['4', '5', '6', '7', '9']);
+  for (const p of ['ac-pg-in-kharadi', 'pg-near-eon-it-park']) {
+    const t = text(html[p]);
+    for (const m of t.match(/₹\d[\d,]*\d|₹\d/g) || []) assert.ok(money.has(m), `${p}: ${m}`);
+    for (const m of t.matchAll(/\b(\d+) min(?:ute)?s?\b/g)) assert.ok(mins.has(m[1]), `${p}: ${m[0]}`);
+  }
+});
+
+test('the "All 50+ reviews on Google" link uses the t31Mgh share link, and the other link is nowhere on the site (fixes 4)', () => {
+  assert.match(html['pg-in-kharadi'], /<a [^>]*href="https:\/\/share\.google\/t31MghNS1W03l5l4L"[^>]*>All 50\+ reviews on Google<\/a>/);
+  for (const [f, t] of allText()) assert.ok(!t.includes('nxQCnBb3TogOykPN2'), `${f} still has the dropped link`);
+});
+
+test('"How do I book or visit?" points to the form on this page wherever the page has its own form, and keeps the parent-page wording where it has none (fixes 4)', () => {
+  const answer = (p) => { const m = text(html[p]).match(/How do I book or visit\? (.*?)(?= (?:What|How|Is|Are|Who|Can|Do|Does|Which|Where|Single|Double|Rooms|Questions|Message us on WhatsApp or call)\b|$)/); return m ? m[0] : ''; };
+  for (const p of ['pg-in-kharadi', 'girls-pg-in-viman-nagar', 'ac-pg-in-kharadi', 'pg-near-eon-it-park', 'pg-near-symbiosis-viman-nagar']) {
+    assert.match(html[p], /id="wa-form"/, `${p} has a form`);
+    const t = text(html[p]);
+    assert.ok(/WhatsApp form on this page/.test(t), `${p}: FAQ answer points to this page`);
+    assert.ok(!/WhatsApp form on the (Infinity|Goodluck|PG in Kharadi|Girls PG in Viman Nagar) page/.test(t), `${p}: still points at another page`);
+  }
+  for (const [p, page] of [['index', 'Infinity'], ['index', 'Goodluck'], ['faq', 'Infinity'], ['faq', 'Goodluck'], ['working-women-pg-viman-nagar', 'Goodluck']]) {
+    assert.ok(!/id="wa-form"/.test(html[p]) || p !== 'index', p);
+    assert.ok(text(html[p]).includes(`WhatsApp form on the ${page} page: add your name`), `${p} keeps "on the ${page} page"`);
+  }
+});
+
+test('the EON page groups the offices by drive time, nearest and farthest worked out from the commute data (WB2)', () => {
+  const t = text(html['pg-near-eon-it-park']);
+  assert.ok(t.includes('Up to 5 minutes by drive: City Vista (4 min, 1.5 km), Panchshil Business Hub (4 min, 1.6 km), WTC Kharadi (5 min, 1.8 km) and Global Business Hub (5 min, 1.9 km).'));
+  assert.ok(t.includes('6 to 9 minutes by drive: EON IT Park (6 min, 2.3 km), ITPP (7 min, 1.8 km) and Gera Commerzone (9 min, 2.6 km).'));
+  assert.ok(t.includes('City Vista is the nearest at 4 minutes, and Gera Commerzone the farthest at 9 minutes.'));
 });

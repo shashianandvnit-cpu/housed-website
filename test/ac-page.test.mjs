@@ -35,15 +35,19 @@ test('what AC means, who takes which room, meals and the FAQ are all present and
   const qs = acPage.faqs.map((f) => f.q);
   assert.equal(new Set(qs).size, qs.length, 'duplicate question');
   for (const f of acPage.faqs) assert.ok(f.q.endsWith('?') && f.a.length > 20, f.q);
-  // answers reused from the Kharadi FAQ are word for word the same
-  for (const q of ['Are the rooms in Kharadi air-conditioned?', 'Is the food vegetarian?', 'How do I book or visit?']) {
-    const mine = acPage.faqs.find((f) => f.q === q), theirs = kharadiFaqs.find((f) => f.q === q);
-    assert.equal(mine.a, theirs.a);
-  }
-  const drive = acPage.faqs.find((f) => f.q.startsWith('How far is the PG from EON'));
-  for (const p of commute.infinity.places) assert.ok(drive.a.includes(`${p.name} ${p.min} min`), p.name);
-  assert.ok(drive.a.endsWith('Approximate drive times by car.'), 'the AC page answer carries the Kharadi caveat');
-  assert.ok(!/typical daytime traffic/.test(drive.a));
+  // The AC page words its own answers (WB2); the facts in them still come from the data files.
+  const eon = placeOf('infinity', 'eon-it-park');
+  const drive = acPage.faqs.find((f) => f.q === 'How far is the PG from EON IT Park?');
+  assert.ok(drive.a.includes(`${eon.min} minutes by drive`) && drive.a.includes(`${eon.km.toFixed(1)} km`), drive.a);
+  const book = acPage.faqs.find((f) => f.q === 'How do I book or visit?');
+  assert.match(book.a, /WhatsApp form on this page/);
+  assert.match(book.a, /080005 80800/);
+  const q = (t) => acPage.faqs.find((f) => f.q === t).a;
+  assert.ok(q('How much is an AC room at Housed Infinity in Kharadi?').includes(offers.infinity.priceCards[0].v));
+  assert.ok(q('Who is the Double Sharing AC room for?').includes(offers.infinity.priceCards[1].v));
+  assert.match(q('Is the food vegetarian?'), /no eggs and no meat/);
+  assert.equal(acPage.commute.link[0], '/pg-near-eon-it-park');
+  assert.ok(acPage.commute.text.includes(`${eon.min} minutes by drive`));
 });
 
 test('the links in the "what AC means" list point at pages that exist', () => {

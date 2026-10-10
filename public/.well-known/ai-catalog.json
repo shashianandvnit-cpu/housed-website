@@ -159,7 +159,7 @@
       "displayName": "llms.txt",
       "type": "text/plain",
       "url": "https://www.housed.co.in/llms.txt",
-      "description": "Markdown index of the Housed site for language models, with the two PGs, prices and FAQ answers.",
+      "description": "Markdown index of the Housed site for language models, with each PG's address, coordinates, Google rating, prices and meals.",
       "representativeQueries": [
         "Housed PG llms.txt",
         "summary of Housed PGs for an AI assistant"
@@ -170,7 +170,7 @@
       "displayName": "llms-full.txt",
       "type": "text/plain",
       "url": "https://www.housed.co.in/llms-full.txt",
-      "description": "Extended version of llms.txt with the same content.",
+      "description": "The full text of the main pages (home, both PGs, the AC, working-women, EON IT Park and Symbiosis pages), with each PG's address, coordinates and rating.",
       "representativeQueries": [
         "Housed PG full text for an AI assistant",
         "Housed PG prices and FAQ in plain text"
@@ -181,7 +181,7 @@
       "displayName": "Site summary",
       "type": "application/json",
       "url": "https://www.housed.co.in/ai/summary.json",
-      "description": "Machine-readable summary of the Housed site: name, description, URL and page count.",
+      "description": "Machine-readable summary of the Housed site: name, description, URL, page count and, for each PG, address, coordinates and Google rating.",
       "representativeQueries": [
         "Housed site summary JSON",
         "Housed PG machine-readable overview"

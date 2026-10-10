@@ -31,7 +31,7 @@ export const commute = {
       { id: 'eon-it-park', csv: 'EON IT Park', name: 'EON IT Park', lat: 18.5510613, lng: 73.9508552, fid: '0x3bc2c3c50999945d:0xf045ba636617a089', km: 2.3, min: 6, minOverride: 6 },
       { id: 'city-vista', csv: 'City Vista', name: 'City Vista', lat: 18.5613519, lng: 73.9448264, fid: '0x3bc2c390adb64e07:0x7a3379b70dfb3894', km: 1.5, min: 4 },
       { id: 'panchshil-business-hub', csv: 'Panchshil Business Hub', name: 'Panchshil Business Hub', lat: 18.5562366, lng: 73.9442003, fid: '0x3bc2c3f6ef7a3541:0x322a2b4241270dc8', km: 1.6, min: 4 },
-      { id: 'wtc-kharadi', csv: 'World Trade Center Pune', name: 'WTC Kharadi', lat: 18.5522991, lng: 73.9480975, fid: '0x3bc2c3c4e6d47d57:0x1498d250fd70ddd8', km: 1.8, min: 5 },
+      { id: 'wtc-kharadi', csv: 'World Trade Center Pune', name: 'WTC Kharadi', long: 'World Trade Center (WTC) Kharadi', lat: 18.5522991, lng: 73.9480975, fid: '0x3bc2c3c4e6d47d57:0x1498d250fd70ddd8', km: 1.8, min: 5 },
       { id: 'global-business-hub', csv: 'Global Business Hub', name: 'Global Business Hub', lat: 18.5535698, lng: 73.9493916, fid: '0x3bc2c3c4ea36a8f7:0xf585434dc33ce581', km: 1.9, min: 5 },
       { id: 'itpp', csv: 'International Tech Park Pune (ITPP)', name: 'ITPP', lat: 18.5615918, lng: 73.9552464, fid: '0x3bc2c376ec6af44f:0xd3ee9968f2453572', km: 1.8, min: 7 },
       { id: 'gera-commerzone', csv: 'Gera Commerzone', name: 'Gera Commerzone', lat: 18.5523548, lng: 73.961224, fid: '0x3bc2c3b5a1d11fcd:0x76ba15c95f631978', km: 2.6, min: 9 },
@@ -91,10 +91,12 @@ export const km = (p) => `${p.km.toFixed(1)} km`;
 export const driveNote = (key) => commuteMeta.notes[key];
 /** Goodluck's line, kept for the Goodluck draft file that still imports it. Use driveNote(key) for anything new. */
 export const DRIVE_NOTE = commuteMeta.notes.goodluck;
-/** "EON IT Park 5 min, WTC Kharadi 3 min, ..." for the PG's whole list, in card order. */
-export const faqDrive = (key, ids) => commute[key].places.filter((p) => !ids || ids.includes(p.id)).map((p) => `${p.name} ${p.min} min`).join(', ');
+// In sentences a place goes by its `long` name where it has one (World Trade Center (WTC) Kharadi), so the abbreviation is introduced before it is used; the card rows keep the short name.
+const said = (p) => p.long ?? p.name;
+/** "EON IT Park 5 min, World Trade Center (WTC) Kharadi 3 min, ..." for the PG's whole list, in card order. */
+export const faqDrive = (key, ids) => commute[key].places.filter((p) => !ids || ids.includes(p.id)).map((p) => `${said(p)} ${p.min} min`).join(', ');
 /** "EON IT Park is 5 minutes away by drive, WTC Kharadi 3, ..." for the About paragraph. */
 export const aboutDrive = (key) => {
   const [f, ...rest] = commute[key].places;
-  return `${f.name} is ${f.min} minutes away by drive, ${joinAnd(rest.map((p) => `${p.name} ${p.min}`))}.`;
+  return `${said(f)} is ${f.min} minutes away by drive, ${joinAnd(rest.map((p) => `${said(p)} ${p.min}`))}.`;
 };

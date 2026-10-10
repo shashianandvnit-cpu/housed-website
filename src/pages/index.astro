@@ -14,7 +14,7 @@ const faqSchema = faqPage(faqs, ['infinity', 'goodluck']);
 const i = places.infinity, g = places.goodluck;
 ---
 <Base
-  title="Housed PG in Pune: Kharadi and Viman Nagar, from ₹10,000"
+  title="Housed PG in Pune: Kharadi from ₹10,000, Viman Nagar ₹11,500"
   description="Housed runs two PGs in Pune: Housed Infinity in Kharadi from ₹10,000 and Housed Goodluck, girls only, in Viman Nagar from ₹11,500."
   path="/"
   schema={[lodging('infinity'), lodging('goodluck'), faqSchema]}
@@ -40,7 +40,7 @@ const i = places.infinity, g = places.goodluck;
         <img src="/img/g/goodluck/06_room-800.webp" srcset="/img/g/goodluck/06_room-400.webp 400w, /img/g/goodluck/06_room-800.webp 800w, /img/g/goodluck/06_room-1200.webp 1200w" sizes="(min-width: 768px) 46vw, 100vw" loading="lazy" decoding="async" width="800" height="457" alt="Room with two single beds, window curtains and wardrobes" />
         <div class="b">
           <h2><a href={g.page}>Housed Goodluck, Viman Nagar</a></h2>
-          <p class="d">Girls-only PG near Symbiosis, meals included. Rated {g.rating} on Google from {g.reviewCount} reviews.</p>
+          <p class="d">Girls-only PG near Symbiosis, pure veg, cooked in our own kitchen, meals included. Rated {g.rating} on Google from {g.reviewCount} reviews.</p>
           <div class="pr"><div><b>₹11,500</b><span>Triple sharing, per month</span></div><div><b>₹15,000</b><span>Double from, per month</span></div></div>
           <a class="btn" href={g.wa} ping={ping('wa', Astro.url.pathname)} aria-label="WhatsApp Housed Goodluck, Viman Nagar">WhatsApp</a>
         </div>

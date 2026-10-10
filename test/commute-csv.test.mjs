@@ -89,7 +89,8 @@ test('the Kharadi caveat is true for every landmark shown (EON 6 min is not a Go
 
 test('copy that reads the Kharadi data follows the CSV (FAQ list, About sentence) and cites no place that is not on the card', () => {
   const list = faqDrive('infinity');
-  for (const p of places) assert.ok(list.includes(`${p.name} ${p.min} min`), p.name);
+  for (const p of places) assert.ok(list.includes(`${p.long ?? p.name} ${p.min} min`), p.name);
+  assert.ok(list.includes('World Trade Center (WTC) Kharadi 5 min'), 'WTC is named in full where the sentence introduces it');
   assert.ok(list.includes('Gera Commerzone 9 min'));
   assert.ok(!/BNY|AP4/.test(list), 'no BNY or AP4 in the FAQ list');
   assert.ok(!/BNY|AP4/.test(aboutDrive('infinity')), 'no BNY or AP4 in the About sentence');

@@ -4,12 +4,13 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import geoReady from './integrations/astro-geoready/index.mjs';
 import { kharadiFaqs, vimanFaqs } from './src/data/faqs.js';
-import { about } from './src/data/about.js';
 import { landmarks } from './src/data/landmark-pages.js';
-import { commute, km, placeOf } from './src/data/landmarks.js';
+import { placeOf } from './src/data/landmarks.js';
 import { acPage } from './src/data/ac-page.js';
 import { workingWomenPage } from './src/data/working-women-page.js';
 import { goodluckHead } from './src/data/goodluck-title.js';
+import { properties, propertiesMarkdown } from './src/data/geo-facts.js';
+import { pageMarkdown } from './scripts/page-text.mjs';
 
 // Questions for /ai/faq.json come from the same data as the visible FAQs, prefixed with the property.
 const faqs = [
@@ -21,18 +22,22 @@ const faqs = [
   ...landmarks.goodluck.faqs.map((f) => ({ q: `PG near Symbiosis, Viman Nagar: ${f.q}`, a: f.a })),
 ];
 
-// Long-form body of llms.txt, from the same data the pages render: About sentences and every visible FAQ.
-const section = (title, sentences, list) => [
-  `## ${title}`, '', ...sentences.map((t) => `${t}`), '',
-  ...list.filter((f) => !f.x).flatMap((f) => [`### ${f.q}`, '', f.a, '']),
-].join('\n');
-const details = [
-  section('About Housed Infinity, Kharadi', about.infinity, kharadiFaqs),
-  section('About Housed Goodluck, Viman Nagar', about.goodluck, vimanFaqs),
-  section(acPage.h1, [acPage.intro, ...acPage.meaning.items.map((i) => i.t), ...acPage.whom.rows.map((r) => `${r.k}, ${r.v}: ${r.t}`), acPage.meals.text, acPage.commuteLead], acPage.faqs),
-  section(workingWomenPage.h1, [workingWomenPage.intro, ...workingWomenPage.whom.items.map((i) => i.t), ...workingWomenPage.safety.items.map((i) => i.t), workingWomenPage.meals.text, ...workingWomenPage.rent.rows.map((r) => `${r.k}: ${r.v}`), workingWomenPage.commuteLead], workingWomenPage.faqs),
-  ...Object.values(landmarks).map((l) => section(l.h1, [`${l.intro} ${l.parentLabel} page.`, ...commute[l.key].places.map((p) => `${p.name}: about ${km(p)} by road, ${p.min} min by drive.`)], l.faqs)),
-  '## Contact', '', 'Phone 080005 80800. Email housed.india@gmail.com. WhatsApp: https://wa.me/918000580800', '',
+// llms.txt is the short file: the page index, each property's address, coordinates, rating, prices and meals, and the contact line (src/data/geo-facts.js).
+// llms-full.txt is the long file: the same properties block, then the full text of the money pages, taken from the pages as built (scripts/page-text.mjs).
+// Neither carries curfew or visiting rules (DC2).
+const contact = ['## Contact', '', 'Phone 080005 80800. Email housed.india@gmail.com. WhatsApp: https://wa.me/918000580800', ''].join('\n');
+const details = [propertiesMarkdown(), 'Full text of the main pages: https://www.housed.co.in/llms-full.txt', '', contact].join('\n');
+const MONEY_PAGES = ['index', 'pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-eon-it-park', 'girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-symbiosis-viman-nagar'];
+const fullDetails = (out) => [
+  propertiesMarkdown(),
+  '## Full text of the main pages', '',
+  ...MONEY_PAGES.flatMap((slug) => {
+    const file = path.join(out, `${slug}.html`);
+    if (!fs.existsSync(file)) return [];
+    const [h1, ...rest] = pageMarkdown(fs.readFileSync(file, 'utf8'), 2).split('\n');
+    return [h1, '', `Source: https://www.housed.co.in${slug === 'index' ? '/' : `/${slug}`}`, ...rest, ''];
+  }),
+  contact,
 ].join('\n');
 
 // sitemap.xml is written into the build with today's date as <lastmod> on every URL (the build date), from the HTML pages that were built; 404 is not listed.
@@ -63,7 +68,7 @@ export default defineConfig({
       description:
         'Housed runs two PGs in Pune: Housed Infinity in Kharadi for working professionals, and Housed Goodluck in Viman Nagar for women only. Meals are included.',
       titles: {
-        'pg-in-kharadi': 'PG in Kharadi near EON IT Park: Housed Infinity, from ₹10,000',
+        'pg-in-kharadi': 'PG in Kharadi, Pune near EON IT Park: Housed Infinity, from ₹10,000',
         'ac-pg-in-kharadi': acPage.title,
         'working-women-pg-viman-nagar': workingWomenPage.title,
         'pg-near-eon-it-park': `PG near EON IT Park, Kharadi: Housed Infinity, ${placeOf('infinity', 'eon-it-park').min} min by drive`,
@@ -73,6 +78,8 @@ export default defineConfig({
         privacy: 'Privacy Policy',
       },
       details,
+      fullDetails,
+      properties,
       email: 'housed.india@gmail.com',
       faqs,
       service: {

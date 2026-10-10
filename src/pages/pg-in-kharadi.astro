@@ -14,8 +14,8 @@ const faqs = kharadiFaqs.filter((f) => !f.x).map((f) => (f.q === 'How do I book 
 // FAQPage structured data is built from the same list that is rendered, so the two always match.
 const faqSchema = faqPage(faqs, ['infinity']);
 const meta = {
-  title: 'PG in Kharadi near EON IT Park, from ₹10,000 | Housed',
-  description: 'PG in Kharadi with pure veg food: single with or without AC, double sharing AC, near EON IT Park, Gera Commerzone and WTC, for working professionals.',
+  title: 'PG in Kharadi, Pune near EON IT Park, from ₹10,000 | Housed',
+  description: 'PG in Kharadi, Pune with pure veg food: single with or without AC, double sharing AC, near EON IT Park and World Trade Center (WTC) Kharadi.',
   path: '/pg-in-kharadi',
   schema: [lodging('infinity'), faqSchema],
   breadcrumb: [['Home', '/'], ['PG in Kharadi', '/pg-in-kharadi']],
@@ -24,7 +24,7 @@ const H1 = 'PG in Kharadi near EON IT Park';
 const c = {
   key: 'infinity', wa: waNamed('infinity', H1), faqs,
   h1: H1, h1Wide: ', for working professionals',
-  sub: `Housed Infinity · working professionals · ${eon.min} min to EON, ${wtc.min} min to WTC`,
+  sub: `Housed Infinity · working professionals · ${eon.min} min to EON IT Park, ${wtc.min} min to ${wtc.long}`,
   addrShort: 'Pune - Nagar Rd, near Chandan Marbles, Kharadi',
   rating: place.rating, reviewCount: place.reviewCount, origin: place.address,
   priceCards: offers.infinity.priceCards,
@@ -42,7 +42,7 @@ const c = {
   ],
   landmark: { href: '/pg-near-eon-it-park', label: 'Commute to EON IT Park and six more offices: PG near EON IT Park' },
   more: { href: '/ac-pg-in-kharadi', label: 'Single AC and Double Sharing AC rooms: AC PG in Kharadi' },
-  suits: `Housed Infinity is a PG in Kharadi with food: breakfast and dinner are included in the rent. It suits working professionals who want a private single room, with AC at ₹17,000 or without AC at ₹14,000, or a Double Sharing AC room for two people. The PG is near EON IT Park and EON Free Zone at ${eon.min} minutes by drive, and near Panchshil Business Hub at ${pbh.min}, WTC Kharadi at ${wtc.min} and ITPP at ${itpp.min}. It sits in Tulaja Bhawani Nagar on Pune Nagar Road, in the same part of Kharadi as ITPP, Zensar and the Kharadi bypass.`,
+  suits: `Housed Infinity is a PG in Kharadi with food: breakfast and dinner are included in the rent. Housed Infinity is rated ${place.rating} on Google from ${place.reviewCount} reviews. It suits working professionals who want a private single room, with AC at ₹17,000 or without AC at ₹14,000, or a Double Sharing AC room for two people. The PG is near EON IT Park and EON Free Zone at ${eon.min} minutes by drive, and near Panchshil Business Hub at ${pbh.min}, WTC Kharadi at ${wtc.min} and ITPP at ${itpp.min}. It sits in Tulaja Bhawani Nagar on Pune Nagar Road, in the same part of Kharadi as ITPP, Zensar and the Kharadi bypass.`,
   roomSizes: '(min-width: 1024px) 400px, 110px',
   rooms: offers.infinity.rooms,
   sideRows: offers.infinity.rows,

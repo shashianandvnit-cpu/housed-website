@@ -6,7 +6,9 @@ import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
 import { spawnSync } from 'node:child_process';
-import { measure as measureDup, PAGES as DUP_PAGES } from '../scripts/kharadi-duplication.mjs';
+import { measure as measureDup, PAGES as DUP_PAGES, sentences as pageSentences } from '../scripts/kharadi-duplication.mjs';
+import { commute } from '../src/data/landmarks.js';
+import { places } from '../src/data/site.js';
 
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-build-'));
 const PAGES = ['index', 'pg-in-kharadi', 'ac-pg-in-kharadi', 'girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-eon-it-park', 'pg-near-symbiosis-viman-nagar', 'faq', 'terms', 'rules', 'privacy', '404'];
@@ -330,8 +332,9 @@ test('exact-sentence duplication between any two of the three Kharadi pages is u
 
 test('titles, H1s and descriptions of the three Kharadi pages are as they were before the rewrite (WB2)', () => {
   const want = {
-    'pg-in-kharadi': ['PG in Kharadi near EON IT Park, from ₹10,000 | Housed', 'PG in Kharadi near EON IT Park, for working professionals',
-      'PG in Kharadi with pure veg food: single with or without AC, double sharing AC, near EON IT Park, Gera Commerzone and WTC, for working professionals.'],
+    // 10 Oct 2026 (GE1): the property page's title and description name Pune and spell out World Trade Center (WTC) Kharadi.
+    'pg-in-kharadi': ['PG in Kharadi, Pune near EON IT Park, from ₹10,000 | Housed', 'PG in Kharadi near EON IT Park, for working professionals',
+      'PG in Kharadi, Pune with pure veg food: single with or without AC, double sharing AC, near EON IT Park and World Trade Center (WTC) Kharadi.'],
     'ac-pg-in-kharadi': ['AC PG in Kharadi: Single AC ₹17,000, Double ₹10,000 | Housed', 'AC PG in Kharadi near EON IT Park',
       'AC PG in Kharadi with pure veg meals: Single AC ₹17,000 and Double Sharing AC ₹10,000 per person a month, 6 min by drive from EON IT Park.'],
     'pg-near-eon-it-park': ['PG near EON IT Park, Kharadi: 6 min by drive | Housed', 'PG near EON IT Park, Kharadi',
@@ -385,4 +388,113 @@ test('the EON page groups the offices by drive time, nearest and farthest worked
   assert.ok(t.includes('Up to 5 minutes by drive: City Vista (4 min, 1.5 km), Panchshil Business Hub (4 min, 1.6 km), WTC Kharadi (5 min, 1.8 km) and Global Business Hub (5 min, 1.9 km).'));
   assert.ok(t.includes('6 to 9 minutes by drive: EON IT Park (6 min, 2.3 km), ITPP (7 min, 1.8 km) and Gera Commerzone (9 min, 2.6 km).'));
   assert.ok(t.includes('City Vista is the nearest at 4 minutes, and Gera Commerzone the farthest at 9 minutes.'));
+});
+
+// ---- geo-2026-10-10: GE1, GE2, GE10, GE12 ----
+test('GE1: /pg-in-kharadi title names Pune, keeps "PG in Kharadi" first, at most 60 characters', () => {
+  assert.match(title('pg-in-kharadi'), /^PG in Kharadi\b/);
+  assert.match(title('pg-in-kharadi'), /\bPune\b/);
+  assert.ok(title('pg-in-kharadi').length <= 60, title('pg-in-kharadi'));
+});
+
+test('GE1: /pg-in-kharadi has a rating sentence in its body, with the rating in the rating block', () => {
+  const m = html['pg-in-kharadi'].match(/<div class="rating[^"]*"><span class="st"[^>]*>★<\/span>([\d.]+) <span>· ([\d+]+) Google reviews/);
+  assert.ok(m, 'rating block');
+  assert.equal([m[1], m[2]].join(' '), `${places.infinity.rating} ${places.infinity.reviewCount}`);
+  assert.ok(text(html['pg-in-kharadi']).includes(`Housed Infinity is rated ${m[1]} on Google from ${m[2]} reviews.`));
+});
+
+test('GE1: "WTC" is introduced as "World Trade Center (WTC) Kharadi" at its first mention on every page that mentions it', () => {
+  const seen = [];
+  for (const p of PAGES) {
+    const t = text(html[p]);
+    const i = t.indexOf('WTC');
+    if (i < 0) continue;
+    seen.push(p);
+    assert.ok(t.slice(Math.max(0, i - 'World Trade Center ('.length), i + 'WTC) Kharadi'.length) === 'World Trade Center (WTC) Kharadi', `${p}: first WTC is "${t.slice(Math.max(0, i - 25), i + 20)}"`);
+    const d = desc(p);
+    if (d.includes('WTC')) assert.ok(d.includes('World Trade Center (WTC) Kharadi') && d.indexOf('World Trade Center') < d.indexOf('WTC'), `${p} description: ${d}`);
+  }
+  for (const p of ['index', 'pg-in-kharadi', 'pg-near-eon-it-park', 'faq']) assert.ok(seen.includes(p), `${p} mentions WTC`);
+});
+
+test('GE1: the Symbiosis page intro leads with the food: pure veg, cooked in our own kitchen, Jain options', () => {
+  const p = 'pg-near-symbiosis-viman-nagar';
+  const intro = html[p].match(/<p>(Pure veg[^<]*?)(?: <a|<\/p>)/);
+  assert.ok(intro, 'an intro paragraph that starts with Pure veg');
+  assert.match(intro[1], /^Pure veg, cooked in our own kitchen, with Jain options\./);
+  const head = html[p].match(/<section class="page-h">([\s\S]*?)<\/section>/)[1];
+  assert.ok(head.indexOf('Pure veg, cooked') < head.indexOf('minutes by drive'), 'food before the drive times');
+});
+
+const fileText = (f) => fs.readFileSync(path.join(OUT, f), 'utf8');
+test('GE2: llms.txt, llms-full.txt and ai/summary.json carry each street address, the coordinates of the LodgingBusiness geo and the Google rating', () => {
+  const summary = JSON.parse(fileText('ai/summary.json'));
+  for (const [k, who] of [['infinity', 'Housed Infinity'], ['goodluck', 'Housed Goodluck']]) {
+    const o = commute[k].origin, pl = places[k];
+    for (const f of ['llms.txt', 'llms-full.txt']) {
+      const t = fileText(f);
+      assert.ok(t.includes(pl.address), `${f}: ${who} address`);
+      assert.ok(t.includes(`${o.lat}, ${o.lng}`), `${f}: ${who} coordinates`);
+      assert.ok(t.includes(`${pl.rating} on Google from ${pl.reviewCount} reviews`), `${f}: ${who} rating`);
+    }
+    const prop = summary.properties.find((x) => x.name === who);
+    assert.ok(prop, `summary.json: ${who}`);
+    assert.equal(prop.address, pl.address);
+    assert.deepEqual([prop.geo.latitude, prop.geo.longitude], [o.lat, o.lng]);
+    assert.deepEqual([prop.rating.value, prop.rating.reviews], [pl.rating, pl.reviewCount]);
+    const node = nodes('index').find((n) => n['@type'] === 'LodgingBusiness' && n.name === who && n.geo);
+    assert.deepEqual([node.geo.latitude, node.geo.longitude], [prop.geo.latitude, prop.geo.longitude], `${who}: same coordinates as the LodgingBusiness geo`);
+  }
+});
+
+test('GE2: summary.json pages_count is the real count of pages (11), the same as the sitemap', () => {
+  const real = fs.readdirSync(OUT).filter((f) => f.endsWith('.html') && f !== '404.html').length;
+  const sm = (fileText('sitemap.xml').match(/<loc>/g) || []).length;
+  assert.equal(JSON.parse(fileText('ai/summary.json')).pages_count, real);
+  assert.equal(real, 11);
+  assert.equal(sm, real);
+});
+
+test('GE2: llms-full.txt carries the full text of the money pages and is not a copy of llms.txt', () => {
+  const full = fileText('llms-full.txt').toLowerCase(), short = fileText('llms.txt');
+  assert.notEqual(fileText('llms-full.txt'), short);
+  assert.ok(fileText('llms-full.txt').length > 2 * short.length, 'llms-full is much longer');
+  for (const p of ['index', 'pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-eon-it-park', 'girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-symbiosis-viman-nagar']) {
+    const sents = pageSentences(html[p]).filter((x) => !/curfew|visitor/i.test(x) && !/^(\+91|whatsapp us)/.test(x));
+    const missing = sents.filter((x) => !full.includes(x.replace(/ ,/g, ',')));
+    assert.ok(missing.length / sents.length < 0.05, `${p}: ${missing.length} of ${sents.length} sentences missing, e.g. "${missing[0]}"`);
+  }
+});
+
+test('GE2 / DC2: no curfew or visiting rules in llms.txt, llms-full.txt or ai/summary.json', () => {
+  for (const f of ['llms.txt', 'llms-full.txt', 'ai/summary.json']) assert.ok(!/curfew|visitor|visiting rule/i.test(fileText(f)), `${f}`);
+});
+
+test('GE10: on / no price is attached to Housed Goodluck or Viman Nagar that belongs to Kharadi; prices are given per property', () => {
+  const metas = ['<title>([^<]*)</title>', 'property="og:title" content="([^"]*)"', 'name="twitter:title" content="([^"]*)"', 'name="description" content="([^"]*)"',
+    'property="og:description" content="([^"]*)"', 'name="twitter:description" content="([^"]*)"'].map((r) => decode(html.index.match(new RegExp(r))[1]));
+  const fields = [...metas, ...pageSentences(html.index), ...JSON.stringify(ld('index')).split(/(?<=[.!?])\s+/)];
+  for (const f of fields) {
+    for (const m of f.matchAll(/Goodluck|Viman Nagar/gi)) {
+      const nextPrice = f.slice(m.index + m[0].length).match(/₹[\d,]+/);
+      assert.ok(!nextPrice || nextPrice[0] !== '₹10,000' || /Viman Nagar[^₹]*₹11,500/.test(f.slice(m.index)) , `Goodluck/Viman Nagar then ₹10,000 in: ${f.slice(0, 160)}`);
+    }
+  }
+  assert.ok(title('index').length <= 60, title('index'));
+  assert.match(title('index'), /Kharadi from ₹10,000/);
+  assert.match(title('index'), /Viman Nagar[^₹]*₹11,500/);
+  assert.ok(!/Viman Nagar[^₹]*₹10,000/.test(title('index')));
+  assert.match(desc('index'), /Housed Infinity in Kharadi from ₹10,000 and Housed Goodluck, girls only, in Viman Nagar from ₹11,500/);
+});
+
+test('GE10: the home page words Goodluck food as "pure veg, cooked in our own kitchen"', () => {
+  assert.match(text(html.index), /pure veg, cooked in our own kitchen/i);
+});
+
+test('GE12: /single-room-pg-contact-pune is one 301 to /pg-in-kharadi', () => {
+  const lines = fs.readFileSync('public/_redirects', 'utf8').split('\n').map((l) => l.trim().replace(/\s+/g, ' '));
+  assert.ok(lines.includes('/single-room-pg-contact-pune /pg-in-kharadi 301'));
+  assert.ok(lines.includes('/single-room-pg-contact-pune/ /pg-in-kharadi 301'));
+  assert.equal(lines.filter((l) => l.startsWith('/single-room-pg-contact-pune ') || l.startsWith('/single-room-pg-contact-pune/ ')).length, 2);
 });

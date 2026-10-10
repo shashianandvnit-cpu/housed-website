@@ -49,7 +49,7 @@ export const landmarks = {
         `${nearest.name} is the nearest at ${nearest.min} minutes, and ${farthest.name} the farthest at ${farthest.min} minutes.`,
       ],
     },
-    intro: `The PG is on Pune Nagar Road in Tulaja Bhawani Nagar, Kharadi. EON IT Park is ${eon.min} minutes away by drive and ${km(eon)} by road, and this page gives the drive time and the distance to seven offices and tech parks. Rooms, photos and reviews are on the`,
+    intro: `The PG is on Pune Nagar Road in Tulaja Bhawani Nagar, Kharadi. EON IT Park is ${eon.min} minutes away by drive and ${km(eon)} by road, and this page gives the drive time and the distance to seven offices and tech parks, among them ${wtc.long}, Global Business Hub and ITPP. Rooms, photos and reviews are on the`,
     nearNote: 'Zensar and the Kharadi bypass are in the same part of Kharadi; message us on WhatsApp for the drive time to either.',
     faqs: [
       { q: 'Is there a PG near EON IT Park?', a: `Yes. Housed Infinity is a PG for working professionals on Pune Nagar Road, in Tulaja Bhawani Nagar, Kharadi. EON IT Park is ${eon.min} minutes by drive and about ${km(eon)} by road from it.` },
@@ -78,7 +78,7 @@ export const landmarks = {
     summary: `Housed Goodluck is a girls-only PG for working women and Symbiosis students in Mhada Colony, Viman Nagar, ${scmc.min} to ${law.min} minutes by drive from the Symbiosis Centre for Media and Communication and Symbiosis Law School. It has Triple sharing at ₹11,500, Double sharing from ₹15,000 and Single from ₹22,000 per month, with breakfast and dinner included and electricity on actuals.`,
     trust,
     parentFaqs,
-    intro: `Housed Goodluck is a girls-only PG for working women and Symbiosis students in Mhada Colony, Viman Nagar, ${scmc.min} to ${law.min} minutes by drive from the Symbiosis Centre for Media and Communication and Symbiosis Law School. This page gives the drive times and distances to seven places around it. Rooms, photos and reviews are on the`,
+    intro: `Pure veg, cooked in our own kitchen, with Jain options. Housed Goodluck is a girls-only PG for working women and Symbiosis students in Mhada Colony, Viman Nagar, ${scmc.min} to ${law.min} minutes by drive from the Symbiosis Centre for Media and Communication and Symbiosis Law School. This page gives the drive times and distances to seven places around it. Rooms, photos and reviews are on the`,
     faqs: [
       { q: 'Is there a girls PG near Symbiosis in Viman Nagar?', a: `Yes. Housed Goodluck is a girls-only PG for working women and Symbiosis students in Mhada Colony, Viman Nagar, ${scmc.min} to ${law.min} minutes by drive and ${km(scmc)} to ${km(law)} by road from the Symbiosis Centre for Media and Communication and Symbiosis Law School.` },
       { q: 'How far is the PG from the Symbiosis campuses?', a: `By road from the PG: the Symbiosis Centre for Media and Communication about ${km(scmc)} (${scmc.min} min by drive) and Symbiosis Law School about ${km(law)} (${law.min} min). ${driveNote('goodluck')}` },

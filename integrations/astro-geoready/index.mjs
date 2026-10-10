@@ -18,6 +18,8 @@
  *   4. The home page is listed first in each section.
  *   6. `email` option: contact email in ai/summary.json.
  *   5. `details` option: markdown appended to llms.txt and also served as /llms-full.txt; service.json carries `capabilities`.
+ *   7. `fullDetails` option (string, or async function of the output directory): when set, llms-full.txt carries it instead of `details`, so the two files differ.
+ *   8. `properties` option: array carried in ai/summary.json; pages_count leaves out the 404 page.
  *
  * Existing files are never overwritten (your hand-curated llms.txt wins);
  * pass `overwrite: true` to regenerate on every build.
@@ -40,6 +42,11 @@ function humanize(segment) {
     .filter(Boolean)
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(' ');
+}
+
+/** Number of real pages: the 404 and 500 pages are not counted. */
+function countPages(pages) {
+  return pages.filter(({ pathname }) => { const c = pathname.replace(/^\/+|\/+$/g, ''); return !(c.startsWith('404') || c.startsWith('500')); }).length;
 }
 
 /** Group page pathnames by their first path segment. */
@@ -91,14 +98,15 @@ function buildAiTxt({ siteName, siteUrl }) {
   ].join('\n');
 }
 
-function buildSummaryJson({ siteName, description, siteUrl, pages, email }) {
+function buildSummaryJson({ siteName, description, siteUrl, pages, email, properties }) {
   return JSON.stringify(
     {
       name: siteName,
       description: description || undefined,
       url: siteUrl,
       email: email || undefined,
-      pages_count: pages.length,
+      pages_count: countPages(pages),
+      properties: properties && properties.length ? properties : undefined,
       llms_txt: `${siteUrl}/llms.txt`,
       generated_by: 'astro-geoready',
       generated_at: new Date().toISOString(),
@@ -166,6 +174,8 @@ export default function geoReady(options = {}) {
     faqs = [],
     service = null,
     details = '',
+    fullDetails = null,
+    properties = [],
     email = '',
     titles = {},
   } = options;
@@ -198,12 +208,15 @@ export default function geoReady(options = {}) {
         }
         const dirPath = fileURLToPath(dir);
         const name = siteName || new URL(siteUrl).hostname;
-        const ctx = { siteName: name, description, siteUrl, pages, maxPerSection, faqs, service, titles, trailingSlash, details, email };
+        const ctx = { siteName: name, description, siteUrl, pages, maxPerSection, faqs, service, titles, trailingSlash, details, email, properties };
 
         if (llmsTxt) {
           const body = buildLlmsTxt(ctx);
           await emit(dirPath, 'llms.txt', body, logger);
-          if (details) await emit(dirPath, 'llms-full.txt', body, logger);
+          if (details || fullDetails) {
+            const full = fullDetails ? await (typeof fullDetails === 'function' ? fullDetails(dirPath) : fullDetails) : details;
+            await emit(dirPath, 'llms-full.txt', fullDetails ? buildLlmsTxt({ ...ctx, details: full }) : body, logger);
+          }
         }
         if (aiDiscovery) {
           await emit(dirPath, path.join('.well-known', 'ai.txt'), buildAiTxt(ctx), logger);

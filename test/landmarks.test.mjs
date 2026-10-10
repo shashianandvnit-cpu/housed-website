@@ -51,7 +51,7 @@ test('copy helpers read the same data: minutes, km, the FAQ list and the About s
   assert.equal(faqDrive('infinity', ['gera-commerzone']), `Gera Commerzone ${placeOf('infinity', 'gera-commerzone').min} min`);
   assert.match(aboutDrive('goodluck'), /^Symbiosis Law School is \d+ minutes away by drive, Symbiosis Centre for Media and Communication \d+, .* and Panchshil Business Park Tower B \d+\.$/);
   assert.equal(driveNote('goodluck'), 'Drive times are for typical daytime traffic.');
-  assert.equal(driveNote('infinity'), 'Drive times by Google Maps at weekday 9 am.');
+  assert.equal(driveNote('infinity'), 'Approximate drive times by car.');
 });
 
 test('Goodluck drive times: the free-flow OSRM time x 1.6, rounded up; factor and source are in the file (Kharadi comes from the CSV, see commute-csv.test.mjs)', () => {

@@ -3,7 +3,7 @@
 import { placeOf, faqDrive, driveNote, commute } from './landmarks.js';
 import { offers } from './offers.js';
 import { kharadiFaqs } from './faqs.js';
-import { places, SITE } from './site.js';
+import { places, SITE, PHONE_E164 } from './site.js';
 
 const eon = placeOf('infinity', 'eon-it-park');
 const price = (name) => offers.infinity.priceCards.find((c) => c.l === name).v;
@@ -21,8 +21,8 @@ export const acPage = {
   parent: '/pg-in-kharadi',
   parentLabel: 'PG in Kharadi',
   short: 'AC PG in Kharadi',
-  title: `AC PG in Kharadi near EON IT Park: Single AC ${singleAc}, Double AC ${doubleAc} | Housed Infinity`,
-  description: `AC PG in Kharadi with pure vegetarian meals: Single AC room ${singleAc} and Double Sharing AC room ${doubleAc} per person per month at Housed Infinity, ${eon.min} min by drive from EON IT Park.`,
+  title: `AC PG in Kharadi: Single AC ${singleAc}, Double ${doubleAc} | Housed`,
+  description: `AC PG in Kharadi with pure veg meals: Single AC ${singleAc} and Double Sharing AC ${doubleAc} per person a month, ${eon.min} min by drive from EON IT Park.`,
   h1: 'AC PG in Kharadi near EON IT Park',
   intro: `Housed Infinity has two AC rooms: Single AC at ${singleAc} a month and Double Sharing AC at ${doubleAc} per person a month, with meals included. It is a PG for working professionals in Tulaja Bhawani Nagar, Kharadi, ${eon.min} minutes by drive from EON IT Park.`,
   waText: 'Hi Housed Infinity, I am looking for an AC room in Kharadi',
@@ -74,7 +74,7 @@ export const acPlaceSchema = () => {
     name: p.name,
     url: acPage.url,
     description: acPage.description,
-    telephone: '+91-80005-80800',
+    telephone: PHONE_E164,
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Pune Nagar Rd, near Chandan Marbles, Tulaja Bhawani Nagar, Kharadi',

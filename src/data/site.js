@@ -9,16 +9,18 @@ export const sameAs = [
   'https://play.google.com/store/apps/details?id=com.crib.housed&hl=en_IN',
 ];
 export const phone = '080005 80800';
+/** The one phone format in structured data (JSON-LD). `phone` above is the display form. */
+export const PHONE_E164 = '+918000580800';
 export const places = {
   infinity: {
     name: 'Housed Infinity PG - Kharadi Branch', short: 'Housed Infinity', page: '/pg-in-kharadi',
     address: 'Pune - Nagar Rd, near Chandan Marbles, Tulaja Bhawani Nagar, Kharadi, Pune, Maharashtra 411014',
-    rating: '4.6', reviewCount: '55', wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity', maps: 'https://share.google/t31MghNS1W03l5l4L', formName: 'Housed Infinity, Kharadi',
+    rating: '4.6', reviewCount: '50+', wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity', maps: 'https://share.google/t31MghNS1W03l5l4L', formName: 'Housed Infinity, Kharadi',
   },
   goodluck: {
     name: 'Goodluck Girls PG - Viman Nagar Branch', short: 'Housed Goodluck', page: '/girls-pg-in-viman-nagar',
     address: 'Ganga Nebula, B4, Mhada Colony, Viman Nagar, Pune, Maharashtra 411014',
-    rating: '4.6', reviewCount: '171', wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Goodluck', maps: 'https://share.google/ZfeVnkqIWoJon3Zoj', formName: 'Goodluck Girls PG, Viman Nagar',
+    rating: '4.6', reviewCount: '170+', wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Goodluck', maps: 'https://share.google/ZfeVnkqIWoJon3Zoj', formName: 'Goodluck Girls PG, Viman Nagar',
   },
 };
 
@@ -28,3 +30,7 @@ export const ping = (k, pathname) => {
   const p = pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '').replace(/^\/+|\/+$/g, '') || 'home';
   return `https://api.housed.co.in/c?k=${k}&p=${encodeURIComponent(p)}`;
 };
+
+/** A property page's WhatsApp link: the usual greeting plus the property's name as the page's H1 gives it, so the message says which page it came from.
+ *  The runtime "Ref G-" suffix is added by src/scripts/gclid-ref.js, unchanged, and lands after this text. */
+export const waNamed = (key, name) => `https://wa.me/918000580800?text=${encodeURIComponent(`Hi ${places[key].short}, I am enquiring about ${name}`)}`;

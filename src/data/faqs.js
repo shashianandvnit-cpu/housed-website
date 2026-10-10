@@ -1,6 +1,7 @@
 // a: answer text, or null for a bare CONFIRM. c: true appends a visible CONFIRM after the text (none in use now).
 // x: true = shown on /faq only, not on the property page.
 import { faqDrive, placeOf, driveNote } from './landmarks.js';
+import { places } from './site.js';
 
 export const topics = [
   ['prices', 'Prices'],
@@ -33,7 +34,7 @@ export const kharadiFaqs = [
   { t: 'policies', q: 'Who can stay at this PG?', a: 'Housed Infinity is open to all working professionals.' },
   { t: 'booking', q: 'How do I book or visit?', a: 'Message us on WhatsApp or call 080005 80800, or use the WhatsApp form on the Infinity page: add your name and your move-in and visit dates, and it opens WhatsApp with your message ready to send.' },
   { x: true, t: 'commute', q: 'Where is Housed Infinity in Kharadi?', a: 'Pune - Nagar Rd, near Chandan Marbles, Tulaja Bhawani Nagar, Kharadi, Pune, Maharashtra 411014.' },
-  { x: true, t: 'booking', q: 'What is the Google rating of Housed Infinity in Kharadi?', a: 'It is rated 4.6 on Google, from 55 reviews.' },
+  { x: true, t: 'booking', q: 'What is the Google rating of Housed Infinity in Kharadi?', a: `It is rated 4.6 on Google, from ${places.infinity.reviewCount} reviews.` },
   { x: true, t: 'policies', q: 'Are the rooms in Kharadi air-conditioned?', a: 'The Single AC and Double Sharing AC rooms are. The Single non-AC room, at ₹14,000 per month, is not.' },
   { x: true, t: 'prices', q: 'Is housekeeping included in the Kharadi rent?', a: 'Yes. Housekeeping is daily and included, along with meals, WiFi, maintenance and security.' },
   { x: true, t: 'booking', q: 'What phone number can I call for the Kharadi PG?', a: '080005 80800, or message on WhatsApp.' },
@@ -68,7 +69,7 @@ export const vimanFaqs = [
   { t: 'policies', q: 'Is laundry available?', a: 'Laundry is not included. Self-service machines are available.' },
   { t: 'policies', q: 'Is parking available?', a: 'Yes. Legal two-wheeler parking is available inside the society.' },
   { t: 'policies', q: 'How fast is the WiFi, and is there power backup?', a: 'WiFi is 100 Mbps. Power backup is in common areas.' },
-  { t: 'booking', q: 'What is the Google rating of Housed Goodluck?', a: 'It is rated 4.6 on Google, from 171 reviews.' },
+  { t: 'booking', q: 'What is the Google rating of Housed Goodluck?', a: `It is rated 4.6 on Google, from ${places.goodluck.reviewCount} reviews.` },
   { t: 'booking', q: 'How do I book or visit?', a: 'Message us on WhatsApp or call 080005 80800, or use the WhatsApp form on the Goodluck page: add your name and your move-in and visit dates, and it opens WhatsApp with your message ready to send.' },
   { x: true, t: 'commute', q: 'Where is Housed Goodluck located?', a: 'Ganga Nebula, B4, Mhada Colony, Viman Nagar, Pune, Maharashtra 411014.' },
   { x: true, t: 'booking', q: 'What phone number can I call for the Viman Nagar PG?', a: '+91-80005-80800, or message on WhatsApp.' },

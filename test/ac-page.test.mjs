@@ -41,7 +41,7 @@ test('what AC means, who takes which room, meals and the FAQ are all present and
   }
   const drive = acPage.faqs.find((f) => f.q.startsWith('How far is the PG from EON'));
   for (const p of commute.infinity.places) assert.ok(drive.a.includes(`${p.name} ${p.min} min`), p.name);
-  assert.ok(drive.a.endsWith('Drive times by Google Maps at weekday 9 am.'), 'the AC page answer carries the Kharadi caveat');
+  assert.ok(drive.a.endsWith('Approximate drive times by car.'), 'the AC page answer carries the Kharadi caveat');
   assert.ok(!/typical daytime traffic/.test(drive.a));
 });
 

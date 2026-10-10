@@ -3,7 +3,7 @@
 // listing the CSV names, "Gera Commerzone, A-3, Vitthal Nagar", not the earlier "Gera Commerzone Kharadi" pin).
 // Kharadi (infinity): `min` and `km` are the Google Maps drive minutes (weekday 9 am, midpoint of Google's range) and distance in the CSV named by
 // commuteMeta.csv.infinity; each place names its row in `csv`, and `node scripts/commute-from-csv.mjs --write` copies the two numbers from that row. Nothing
-// else supplies or adjusts a Kharadi number. The card is EON IT Park first (the Kharadi pages' headline place), then the nearest offices by CSV drive time
+// else supplies or adjusts a Kharadi number, except `minOverride` (see commuteMeta.overrides: EON IT Park, 6 min, DC15). The card is EON IT Park first (the Kharadi pages' headline place), then the nearest offices by CSV drive time
 // and km, at most seven. Left off: Barclays (10 min, the farthest candidate), BNY (7 min; its CSV row is an unconfirmed building, taken off by the operator on
 // 10 Oct, Gera Commerzone is in its place) and AP4 Tech Park (not in the CSV).
 // Goodluck: `km` is the road distance from the PG's pin and `osrmSec` the free-flow drive time in whole seconds from the OSRM driving router, both computed
@@ -12,13 +12,15 @@ export const commuteMeta = {
   trafficFactor: 1.6, // Goodluck only
   rounding: 'up to the whole minute', // Goodluck only
   csv: { infinity: 'src/data/sources/Infinity_nearby_offices_2026-10-09.csv' },
+  // The one hand-set Kharadi number: the operator's decision overrides the CSV row (which says 8), and commute-from-csv.mjs keeps it.
+  overrides: { 'eon-it-park': 'DC15 (operator decision, 10 Oct 2026): EON IT Park is 6 min everywhere; the CSV row says 8' },
   sources: {
-    infinity: 'Google Maps, weekday 9 am, checked 9 Oct 2026',
+    infinity: 'Google Maps, weekday 9 am, checked 9 Oct 2026; EON IT Park is the operator figure (overrides)',
     goodluck: 'OSRM driving router (OpenStreetMap data), free-flow duration x trafficFactor, 7 Oct 2026',
   },
   // The line shown with drive times, per PG (the card, the FAQ answers, llms.txt and the ai files all read it through driveNote).
   notes: {
-    infinity: 'Drive times by Google Maps at weekday 9 am.',
+    infinity: 'Approximate drive times by car.',
     goodluck: 'Drive times are for typical daytime traffic.',
   },
 };
@@ -26,7 +28,7 @@ export const commute = {
   infinity: {
     origin: { lat: 18.565598, lng: 73.945164, fid: '0x3bc2c345f8a20873:0xfb8985a584ac7c59' },
     places: [
-      { id: 'eon-it-park', csv: 'EON IT Park', name: 'EON IT Park', lat: 18.5510613, lng: 73.9508552, fid: '0x3bc2c3c50999945d:0xf045ba636617a089', km: 2.3, min: 8 },
+      { id: 'eon-it-park', csv: 'EON IT Park', name: 'EON IT Park', lat: 18.5510613, lng: 73.9508552, fid: '0x3bc2c3c50999945d:0xf045ba636617a089', km: 2.3, min: 6, minOverride: 6 },
       { id: 'city-vista', csv: 'City Vista', name: 'City Vista', lat: 18.5613519, lng: 73.9448264, fid: '0x3bc2c390adb64e07:0x7a3379b70dfb3894', km: 1.5, min: 4 },
       { id: 'panchshil-business-hub', csv: 'Panchshil Business Hub', name: 'Panchshil Business Hub', lat: 18.5562366, lng: 73.9442003, fid: '0x3bc2c3f6ef7a3541:0x322a2b4241270dc8', km: 1.6, min: 4 },
       { id: 'wtc-kharadi', csv: 'World Trade Center Pune', name: 'WTC Kharadi', lat: 18.5522991, lng: 73.9480975, fid: '0x3bc2c3c4e6d47d57:0x1498d250fd70ddd8', km: 1.8, min: 5 },
@@ -85,7 +87,7 @@ const joinAnd = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')
 export const placeOf = (key, id) => at(key, id);
 /** "2.3 km" with one decimal, always. */
 export const km = (p) => `${p.km.toFixed(1)} km`;
-/** The line that goes wherever a PG's drive times are listed: Kharadi names its source (Google Maps, weekday 9 am), Goodluck keeps its own wording. */
+/** The line that goes wherever a PG's drive times are listed: Kharadi says "approximate, by car" (true for the CSV rows and the EON override alike), Goodluck keeps its own wording. */
 export const driveNote = (key) => commuteMeta.notes[key];
 /** Goodluck's line, kept for the Goodluck draft file that still imports it. Use driveNote(key) for anything new. */
 export const DRIVE_NOTE = commuteMeta.notes.goodluck;

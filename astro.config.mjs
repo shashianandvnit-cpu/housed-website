@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import geoReady from './integrations/astro-geoready/index.mjs';
 import { kharadiFaqs, vimanFaqs } from './src/data/faqs.js';
@@ -32,12 +35,29 @@ const details = [
   '## Contact', '', 'Phone 080005 80800. Email housed.india@gmail.com. WhatsApp: https://wa.me/918000580800', '',
 ].join('\n');
 
+// sitemap.xml is written into the build with today's date as <lastmod> on every URL (the build date), from the HTML pages that were built; 404 is not listed.
+const sitemap = {
+  name: 'housed-sitemap',
+  hooks: {
+    'astro:build:done': async ({ dir }) => {
+      const out = fileURLToPath(dir);
+      const lastmod = new Date().toISOString().slice(0, 10);
+      const slugs = fs.readdirSync(out).filter((f) => f.endsWith('.html') && f !== '404.html').map((f) => f.replace(/\.html$/, '')).sort();
+      const paths = ['/', ...slugs.filter((s) => s !== 'index').map((s) => `/${s}`)];
+      const xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        ...paths.map((p) => `  <url><loc>https://www.housed.co.in${p}</loc><lastmod>${lastmod}</lastmod></url>`), '</urlset>', ''].join('\n');
+      fs.writeFileSync(path.join(out, 'sitemap.xml'), xml);
+    },
+  },
+};
+
 export default defineConfig({
   site: 'https://www.housed.co.in',
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file', inlineStylesheets: 'always' },
   integrations: [
+    sitemap,
     geoReady({
       siteName: 'Housed',
       description:

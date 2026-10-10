@@ -15,7 +15,7 @@ export const offers = {
       { name: 'Double sharing AC', photo: '03_room',
         desc: '2 people only. Meals, WiFi, daily housekeeping, maintenance and security included.', price: '₹10,000', unit: 'per person per month', unitWide: ', meals included' },
     ],
-    terms: 'Direct owner, fully furnished, immediate move-in · 1-month deposit · 3-month lock-in · 1-month notice · electricity on actuals · no brokerage · ₹1,000 pre-booking fee, adjusted against rent',
+    terms: 'Direct owner, fully furnished, immediate move-in · 1-month deposit · 3-month lock-in · 1-month notice · electricity on actuals · no brokerage · ₹1,000 pre-booking fee, non-refundable, adjusted against rent',
   },
   goodluck: {
     priceCards: [
@@ -24,6 +24,6 @@ export const offers = {
     ],
     rows: [{ k: 'Triple sharing', v: '₹11,500' }, { k: 'Double from', v: '₹15,000' }, { k: 'Single from', v: '₹22,000' }],
     note: 'Per month. Electricity on actuals; meals, WiFi and housekeeping included. 1-month deposit, 3-month lock-in. ₹1,000 pre-booking fee, adjusted against rent.',
-    terms: '1-month deposit · 3-month lock-in · 1-month notice · electricity on actuals · no brokerage · ₹1,000 pre-booking fee, adjusted against rent',
+    terms: '1-month deposit · 3-month lock-in · 1-month notice · electricity on actuals · no brokerage · ₹1,000 pre-booking fee, non-refundable, adjusted against rent',
   },
 };

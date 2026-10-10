@@ -18,7 +18,8 @@ const faqSchema = {
 <Base title={w.title} description={w.description} path={w.path} wa={wa} schema={[workingWomenPlaceSchema(), faqSchema]}
   breadcrumb={[['Home', '/'], [w.parentLabel, w.parent], [w.short, w.path]]}>
   <section class="page-h">
-    <h1>{w.h1}<span class="d-only">{w.h1Wide}</span></h1>
+    <h1>{w.h1}{w.h1Tag}<span class="d-only">{w.h1Wide}</span></h1>
+    {w.h1Sub && <p>{w.h1Sub}</p>}
     <p>{w.intro}</p>
     <p class="cta-row">
       <a class="btn" href={wa} ping={waPing}>WhatsApp us</a>

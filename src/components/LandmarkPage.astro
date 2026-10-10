@@ -22,7 +22,8 @@ const faqSchema = {
 <Base title={l.title} description={l.description} path={l.path} wa={wa} schema={faqSchema}
   breadcrumb={[['Home', '/'], [l.parentLabel, l.parent], [l.short, l.path]]}>
   <section class="page-h">
-    <h1>{l.h1}</h1>
+    <h1>{l.h1}{l.h1Tag}</h1>
+    {l.h1Sub && <p>{l.h1Sub}</p>}
     <p>{l.intro} <a href={l.parent}>{l.parentLabel}</a> page.</p>
   </section>
   <main id="main" tabindex="-1">

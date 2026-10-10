@@ -1,5 +1,5 @@
 // The Goodluck page's title, description and H1: as they were live (7 Oct), the pair requested ("PG in Viman Nagar for Women") and one alternative that keeps "girls PG" in the title.
-// Since 8 Oct `goodluckHead` is the requested H1 and description with a trimmed title ("Girls PG in Viman Nagar for Women, from <price> | Housed", 56 characters); `proposed` and `alternative` above are kept as the earlier options.
+// `proposed` and `alternative` below are the earlier options (kept as a record); `goodluckHead` at the bottom is what the site uses.
 import { offers } from './offers.js';
 
 const triple = offers.goodluck.rows.find((r) => r.k === 'Triple sharing').v;
@@ -29,5 +29,13 @@ export const goodluckTitleH1 = {
   ],
 };
 
-/** What the Goodluck page, the llms files and the catalog use. */
-export const goodluckHead = { ...goodluckTitleH1.proposed, title: `Girls PG in Viman Nagar for Women, from ${triple} | Housed` };
+/** What the Goodluck page, the llms files and the catalog use. Since 10 Oct 2026 (WB4): "Girls PG in Viman Nagar" leads the title, and pure veg and Jain are in the
+ *  title, the H1 and the description; the H1 name (`h1`) is what the WhatsApp prefill quotes, `h1Tag` follows it on every screen, `h1Sub` is the line under it, `h1Wide` is the desktop-only tail. */
+export const goodluckHead = {
+  title: 'Girls PG in Viman Nagar: Pure Veg, Jain Options | Housed',
+  description: `Girls PG in Viman Nagar for working women and Symbiosis students: pure veg kitchen with Jain options, breakfast and dinner included, from ${triple}.`,
+  h1: 'PG in Viman Nagar for Women',
+  h1Tag: ', pure veg',
+  h1Sub: 'Jain options available.', // the line directly under the H1; keeps the H1 at 2 lines on a 390 px phone
+  h1Wide: ', near Symbiosis',
+};

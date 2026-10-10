@@ -13,6 +13,7 @@ import StickyBar from './StickyBar.astro';
 import deferImages from '../scripts/defer-images.js?raw';
 import { gallery } from '../data/gallery.js';
 import { ping, places } from '../data/site.js';
+import { HERO_SIZES } from '../data/gallery-sizes.js';
 const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
 const { meta, c } = Astro.props;
 const variants = (base) => [400, 800, 1200].map((w) => `${base}-${w}.webp ${w}w`).join(', ');
@@ -21,8 +22,8 @@ const firstBase = `/img/g/${c.key}/${first.id}`;
 // The first photo is the LCP element: AVIF where the gallery has it (smaller), WebP otherwise; the preload names its type so a browser without AVIF fetches nothing twice.
 const avifVariants = (base) => [400, 800, 1200].map((w) => `${base}-${w}.avif ${w}w`).join(', ');
 const preload = first.avif
-  ? { href: `${firstBase}-800.avif`, srcset: avifVariants(firstBase), sizes: '(min-width: 1024px) 45vw, 100vw', type: 'image/avif' }
-  : { href: `${firstBase}-800.webp`, srcset: variants(firstBase), sizes: '(min-width: 1024px) 45vw, 100vw' };
+  ? { href: `${firstBase}-800.avif`, srcset: avifVariants(firstBase), sizes: HERO_SIZES, type: 'image/avif' }
+  : { href: `${firstBase}-800.webp`, srcset: variants(firstBase), sizes: HERO_SIZES };
 const n = gallery[c.key].length;
 // Room cards use gallery photos by id, so their size and alt text always come from gallery.js.
 const rooms = c.rooms.map((r) => {
@@ -36,7 +37,8 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
 <Base {...meta} wa={c.wa} preload={preload}>
   <div class="top">
     <section class="title" aria-labelledby="h1">
-      <h1 id="h1">{c.h1}<span class="d-only">{c.h1Wide}</span></h1>
+      <h1 id="h1">{c.h1}{c.h1Tag}<span class="d-only">{c.h1Wide}</span></h1>
+      {c.h1Sub && <div class="sub">{c.h1Sub}</div>}
       <div class="sub m-only">{c.sub}</div>
       <div class="rating m-only"><span class="st" aria-hidden="true">★</span>{c.rating} <span>· {c.reviewCount} Google reviews</span></div>
       <div class="addr d-only"><span>{c.addrShort}</span><span class="rating"><span class="st" aria-hidden="true">★</span>{c.rating} <span>· {c.reviewCount} Google reviews</span></span></div>

@@ -4,3 +4,9 @@ https://:project.pages.dev/*
   X-Robots-Tag: noindex
 https://:hash.:project.pages.dev/*
   X-Robots-Tag: noindex
+
+# Every page and file served from the housed.co.in host (and from the preview hosts above, harmlessly).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN

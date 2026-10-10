@@ -12,10 +12,7 @@ test('there are eleven routes, including the AC page and the working-women page'
   assert.ok(routes.includes('/working-women-pg-viman-nagar'));
 });
 
-test('every route is in the sitemap', () => {
-  const sm = read('public/sitemap.xml');
-  for (const r of routes) assert.ok(sm.includes(`<loc>https://www.housed.co.in${r === '/' ? '/' : r}</loc>`), `${r} missing from sitemap.xml`);
-});
+// The sitemap is written by the build (astro.config.mjs) with the build date as lastmod; test/seo-meta.test.mjs checks it on a real build.
 
 test('every route has a 200 line; the property, landmark, AC and FAQ pages also redirect /x/ and /x.html', () => {
   const lines = new Set(read('public/_redirects').split('\n').map((l) => l.trim().replace(/\s+/g, ' ')));

@@ -2,6 +2,7 @@
 // Mobile: native scroll-snap strip with counter. 1024px and up: one large photo, three small and a "View all" tile.
 // Any photo opens a <dialog> viewer that loads the 1600px WebP on demand.
 import { gallery } from '../data/gallery.js';
+import { HERO_SIZES } from '../data/gallery-sizes.js';
 const { property } = Astro.props;
 const dir = `/img/g/${property}`;
 const items = gallery[property];
@@ -12,7 +13,7 @@ const n = items.length;
     {items.map((im, i) => {
       const base = `${dir}/${im.id}`;
       const srcset = `${base}-400.webp 400w, ${base}-800.webp 800w, ${base}-1200.webp 1200w`;
-      const sizes = i === 0 ? '(min-width: 1024px) 45vw, 100vw' : '(min-width: 1024px) 22vw, 100vw';
+      const sizes = i === 0 ? HERO_SIZES : '(min-width: 1024px) 22vw, 100vw';
       const avifset = `${base}-400.avif 400w, ${base}-800.avif 800w, ${base}-1200.avif 1200w`;
       return (
         <button type="button" class="g-item" data-i={i} aria-label={`Open photo ${i + 1} of ${n}`}>

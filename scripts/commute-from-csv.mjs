@@ -26,13 +26,14 @@ let src = fs.readFileSync(FILE, 'utf8'), bad = 0;
 for (const p of mod.commute.infinity.places) {
   const r = rows.get(p.csv);
   if (!r) throw new Error(`${p.id}: no CSV row called "${p.csv}"`);
-  const same = p.min === r.min && p.km === r.km;
+  const want = p.minOverride ?? r.min; // an operator override (commuteMeta.overrides) beats the CSV minutes, never the km
+  const same = p.min === want && p.km === r.km;
   if (!same) bad++;
-  console.log(`${p.name.padEnd(24)} csv "${p.csv}"`.padEnd(66) + `CSV ${String(r.min).padStart(2)} min ${String(r.km).padStart(4)} km   file ${String(p.min).padStart(2)} min ${String(p.km).padStart(4)} km  ${same ? 'ok' : 'DIFFERS'}`);
+  console.log(`${p.name.padEnd(24)} csv "${p.csv}"`.padEnd(66) + `CSV ${String(r.min).padStart(2)} min ${String(r.km).padStart(4)} km${p.minOverride !== undefined ? ` (override ${p.minOverride})` : ''}   file ${String(p.min).padStart(2)} min ${String(p.km).padStart(4)} km  ${same ? 'ok' : 'DIFFERS'}`);
   if (write) {
     const re = new RegExp(`(id: '${p.id}'[^\\n]*?km: )[0-9.]+(, min: )[0-9]+`);
     if (!re.test(src)) throw new Error(`cannot find the line for ${p.id}`);
-    src = src.replace(re, `$1${r.km}$2${r.min}`);
+    src = src.replace(re, `$1${r.km}$2${want}`);
   }
 }
 if (write) { fs.writeFileSync(FILE, src); console.log(`written to ${FILE}`); process.exit(0); }

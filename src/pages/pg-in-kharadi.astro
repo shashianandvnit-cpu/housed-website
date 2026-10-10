@@ -1,7 +1,7 @@
 ---
 import PropertyPage from '../components/PropertyPage.astro';
 import { kharadiFaqs } from '../data/faqs.js';
-import { places } from '../data/site.js';
+import { places, waNamed, PHONE_E164 } from '../data/site.js';
 import { offers } from '../data/offers.js';
 import { placeOf } from '../data/landmarks.js';
 const eon = placeOf('infinity', 'eon-it-park'), wtc = placeOf('infinity', 'wtc-kharadi'), pbh = placeOf('infinity', 'panchshil-business-hub'), itpp = placeOf('infinity', 'itpp');
@@ -13,7 +13,7 @@ const schema = {
   name: 'Housed Infinity PG - Kharadi Branch',
   url: 'https://www.housed.co.in/pg-in-kharadi',
   description: 'Paying guest accommodation in Kharadi, Pune with Single AC, Single non-AC and Double Sharing AC rooms and 300 Mbps Airtel Fiber WiFi.',
-  telephone: '080005 80800',
+  telephone: PHONE_E164,
   priceRange: '₹10,000 to ₹17,000',
   address: {
     '@type': 'PostalAddress',
@@ -46,15 +46,16 @@ const faqSchema = {
   mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 const meta = {
-  title: 'PG in Kharadi near EON IT Park for Working Professionals, from ₹10,000 | Housed Infinity',
-  description: 'PG in Kharadi with food: single room with or without AC and double sharing with AC, near EON IT Park, Gera Commerzone and WTC, for working professionals.',
+  title: 'PG in Kharadi near EON IT Park, from ₹10,000 | Housed',
+  description: 'PG in Kharadi with pure veg food: single with or without AC, double sharing AC, near EON IT Park, Gera Commerzone and WTC, for working professionals.',
   path: '/pg-in-kharadi',
   schema: [schema, faqSchema],
   breadcrumb: [['Home', '/'], ['PG in Kharadi', '/pg-in-kharadi']],
 };
+const H1 = 'PG in Kharadi near EON IT Park';
 const c = {
-  key: 'infinity', wa: place.wa, faqs,
-  h1: 'PG in Kharadi near EON IT Park', h1Wide: ', for working professionals',
+  key: 'infinity', wa: waNamed('infinity', H1), faqs,
+  h1: H1, h1Wide: ', for working professionals',
   sub: `Housed Infinity · working professionals · ${eon.min} min to EON, ${wtc.min} min to WTC`,
   addrShort: 'Pune - Nagar Rd, near Chandan Marbles, Kharadi',
   rating: place.rating, reviewCount: place.reviewCount, origin: place.address,

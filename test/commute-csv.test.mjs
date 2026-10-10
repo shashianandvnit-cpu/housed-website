@@ -30,11 +30,19 @@ test('every Kharadi place is a CSV row, and its minutes and km are that row\'s, 
     assert.ok(p.csv, `${p.id} names its CSV row`);
     const r = byCompany.get(p.csv);
     assert.ok(r, `${p.id}: no CSV row called "${p.csv}"`);
-    assert.equal(p.min, r.min, `${p.name} minutes`);
+    assert.equal(p.min, p.minOverride ?? r.min, `${p.name} minutes`);
     assert.equal(p.km, r.km, `${p.name} km`);
     assert.ok(!('osrmSec' in p) && !('locked' in p), `${p.id} carries no OSRM or hand-set number`);
   }
   assert.equal(new Set(places.map((p) => p.csv)).size, places.length, 'no CSV row used twice');
+});
+
+test('one operator override on the Kharadi card: EON IT Park is 6 min everywhere (DC15), documented in the data file, and nothing else is overridden', () => {
+  const over = places.filter((p) => 'minOverride' in p);
+  assert.deepEqual(over.map((p) => [p.id, p.minOverride, p.min]), [['eon-it-park', 6, 6]]);
+  assert.equal(byCompany.get('EON IT Park').min, 8, 'the CSV row itself still says 8');
+  assert.match(commuteMeta.overrides['eon-it-park'], /DC15/);
+  assert.deepEqual(Object.keys(commuteMeta.overrides), ['eon-it-park']);
 });
 
 test('the card has at most seven places: EON first, then the nearest by CSV drive time then km; BNY is off (operator, 10 Oct) and Gera Commerzone is 7th with its CSV numbers', () => {
@@ -62,13 +70,14 @@ test('the card has at most seven places: EON first, then the nearest by CSV driv
 });
 
 test('the data file carries the source line for Kharadi, and Goodluck keeps its own wording', () => {
-  assert.equal(commuteMeta.sources.infinity, 'Google Maps, weekday 9 am, checked 9 Oct 2026');
+  assert.equal(commuteMeta.sources.infinity, 'Google Maps, weekday 9 am, checked 9 Oct 2026; EON IT Park is the operator figure (overrides)');
   assert.match(commuteMeta.sources.goodluck, /OSRM/);
   assert.ok(!/locked operator values/.test(JSON.stringify(commuteMeta)), 'the hand-set EON and WTC values are gone');
 });
 
-test('the Kharadi caveat names the source (weekday 9 am); Goodluck keeps "typical daytime traffic"', () => {
-  assert.equal(driveNote('infinity'), 'Drive times by Google Maps at weekday 9 am.');
+test('the Kharadi caveat is true for every landmark shown (EON 6 min is not a Google Maps 9 am figure); Goodluck keeps "typical daytime traffic"', () => {
+  assert.equal(driveNote('infinity'), 'Approximate drive times by car.');
+  assert.ok(!/Google Maps|9 am/.test(driveNote('infinity')), 'the note makes no source or time-of-day claim');
   assert.equal(driveNote('goodluck'), 'Drive times are for typical daytime traffic.');
   assert.ok(!/typical daytime traffic/.test(driveNote('infinity')));
   const kharadi = kharadiFaqs.find((f) => f.q.startsWith('How far is the PG from EON IT Park and other offices'));
@@ -84,7 +93,7 @@ test('copy that reads the Kharadi data follows the CSV (FAQ list, About sentence
   assert.ok(list.includes('Gera Commerzone 9 min'));
   assert.ok(!/BNY|AP4/.test(list), 'no BNY or AP4 in the FAQ list');
   assert.ok(!/BNY|AP4/.test(aboutDrive('infinity')), 'no BNY or AP4 in the About sentence');
-  assert.match(aboutDrive('infinity'), /^EON IT Park is 8 minutes away by drive, /);
+  assert.match(aboutDrive('infinity'), /^EON IT Park is 6 minutes away by drive, /);
   assert.match(aboutDrive('infinity'), / and Gera Commerzone 9\.$/);
 });
 
@@ -102,7 +111,7 @@ test('scripts/commute-from-csv.mjs: --write puts the CSV numbers into landmarks.
   const file = path.join(tmp, 'landmarks.js');
   let src = fs.readFileSync('src/data/landmarks.js', 'utf8');
   const wrong = (_m, a, b) => `${a}99${b}99`; // km 99, min 99
-  src = src.replace(/(id: 'city-vista'[^\n]*?km: )[0-9.]+(, min: )[0-9]+/, wrong).replace(/(id: 'gera-commerzone'[^\n]*?km: )[0-9.]+(, min: )[0-9]+/, wrong);
+  src = src.replace(/(id: 'eon-it-park'[^\n]*?km: )[0-9.]+(, min: )[0-9]+/, wrong).replace(/(id: 'city-vista'[^\n]*?km: )[0-9.]+(, min: )[0-9]+/, wrong).replace(/(id: 'gera-commerzone'[^\n]*?km: )[0-9.]+(, min: )[0-9]+/, wrong);
   fs.writeFileSync(file, src);
   const bad = spawnSync('node', ['scripts/commute-from-csv.mjs', '--file', file], { encoding: 'utf8' });
   assert.equal(bad.status, 1, 'the check fails on wrong numbers');
@@ -112,8 +121,9 @@ test('scripts/commute-from-csv.mjs: --write puts the CSV numbers into landmarks.
   const ok = spawnSync('node', ['scripts/commute-from-csv.mjs', '--file', file], { encoding: 'utf8' });
   assert.equal(ok.status, 0, ok.stdout + ok.stderr);
   const fixed = fs.readFileSync(file, 'utf8');
-  assert.match(fixed, /id: 'city-vista'[^\n]*km: 1\.5, min: 4 \}/);
-  assert.match(fixed, /id: 'gera-commerzone'[^\n]*km: 2\.6, min: 9 \}/);
+  assert.match(fixed, /id: 'city-vista'[^\n]*km: 1\.5, min: 4[ ,]/);
+  assert.match(fixed, /id: 'eon-it-park'[^\n]*km: 2\.3, min: 6[ ,]/, 'the EON override (6) is kept, its km comes from the CSV');
+  assert.match(fixed, /id: 'gera-commerzone'[^\n]*km: 2\.6, min: 9[ ,]/);
   assert.equal(fs.readFileSync('src/data/landmarks.js', 'utf8'), realBefore, 'the real file was not touched by a run on the copy');
   // the real file passes the check
   const real = spawnSync('node', ['scripts/commute-from-csv.mjs'], { encoding: 'utf8' });

@@ -2,6 +2,8 @@
 // the commute data in landmarks.js, so the page, the FAQ and the card always agree.
 import { kharadiFaqs, vimanFaqs, parentFaqs } from './faqs.js';
 import { placeOf, km, driveNote, faqDrive } from './landmarks.js';
+import { offers } from './offers.js';
+import { goodluckHead } from './goodluck-title.js';
 const eon = placeOf('infinity', 'eon-it-park'), wtc = placeOf('infinity', 'wtc-kharadi'), itpp = placeOf('infinity', 'itpp');
 const law = placeOf('goodluck', 'symbiosis-law-school'), scmc = placeOf('goodluck', 'symbiosis-scmc');
 // The six facts the operator confirmed for parents; shown on the Goodluck landmark page and the Goodluck property page.
@@ -22,8 +24,8 @@ export const landmarks = {
     parent: '/pg-in-kharadi',
     parentLabel: 'PG in Kharadi',
     short: 'PG near EON IT Park',
-    title: `PG near EON IT Park, Kharadi: ${eon.min} min by drive | Housed Infinity`,
-    description: `PG for working professionals ${eon.min} min by drive from EON IT Park, Kharadi, with drive times to seven offices and tech parks, prices and meals included.`,
+    title: `PG near EON IT Park, Kharadi: ${eon.min} min by drive | Housed`,
+    description: `PG for working professionals ${eon.min} min by drive from EON IT Park, Kharadi, with drive times to seven offices and tech parks, pure veg meals included.`,
     h1: 'PG near EON IT Park, Kharadi',
     waText: 'Hi, I am enquiring about Housed Infinity near EON IT Park. Please share availability.',
     summary: `Housed Infinity is a PG for working professionals in Tulja Bhavani Nagar, Kharadi, ${eon.min} minutes by drive from EON IT Park. It has Single AC rooms at ₹17,000, Single non-AC rooms at ₹14,000 and Double Sharing AC rooms at ₹10,000 per person, per month, with meals included and electricity on actuals.`,
@@ -47,9 +49,11 @@ export const landmarks = {
     parent: '/girls-pg-in-viman-nagar',
     parentLabel: 'Girls PG in Viman Nagar',
     short: 'PG near Symbiosis, Viman Nagar',
-    title: `Girls PG near Symbiosis, Viman Nagar: ${scmc.min} to ${law.min} min by drive | Housed Goodluck`,
-    description: `Girls-only PG ${scmc.min} to ${law.min} min by drive from Symbiosis Law School and the Centre for Media and Communication in Viman Nagar, with drive times to seven places, prices and meals included.`,
+    title: 'Girls PG near Symbiosis, Viman Nagar: Pure Veg, Jain',
+    description: `Girls PG ${scmc.min} to ${law.min} min by drive from Symbiosis in Viman Nagar: pure veg kitchen with Jain options, breakfast and dinner included, triple sharing ${offers.goodluck.rows.find((r) => r.k === 'Triple sharing').v}.`,
     h1: 'Girls PG near Symbiosis, Viman Nagar',
+    h1Tag: ', pure veg',
+    h1Sub: goodluckHead.h1Sub,
     waText: 'Hi, I am enquiring about Goodluck Girls PG near Symbiosis. Please share availability.',
     summary: `Housed Goodluck is a girls-only PG for working women and Symbiosis students in Mhada Colony, Viman Nagar, ${scmc.min} to ${law.min} minutes by drive from the Symbiosis Centre for Media and Communication and Symbiosis Law School. It has Triple sharing at ₹11,500, Double sharing from ₹15,000 and Single from ₹22,000 per month, with breakfast and dinner included and electricity on actuals.`,
     trust,

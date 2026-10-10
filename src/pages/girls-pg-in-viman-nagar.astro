@@ -1,7 +1,7 @@
 ---
 import PropertyPage from '../components/PropertyPage.astro';
 import { vimanFaqs } from '../data/faqs.js';
-import { places } from '../data/site.js';
+import { places, waNamed, PHONE_E164 } from '../data/site.js';
 import { offers } from '../data/offers.js';
 import { trust } from '../data/landmark-pages.js';
 import { placeOf } from '../data/landmarks.js';
@@ -15,7 +15,7 @@ const schema = {
   name: 'Goodluck Girls PG - Viman Nagar Branch',
   url: 'https://www.housed.co.in/girls-pg-in-viman-nagar',
   description: 'Female-only paying guest accommodation in Viman Nagar, Pune with breakfast and dinner included (home-cooked vegetarian), biometric entry, 24/7 CCTV and a guard on duty.',
-  telephone: '+91-80005-80800',
+  telephone: PHONE_E164,
   priceRange: '₹11,500+',
   address: {
     '@type': 'PostalAddress',
@@ -48,8 +48,8 @@ const meta = {
   breadcrumb: [['Home', '/'], ['Girls PG in Viman Nagar', '/girls-pg-in-viman-nagar']],
 };
 const c = {
-  key: 'goodluck', wa: place.wa, faqs,
-  h1: goodluckHead.h1, h1Wide: goodluckHead.h1Wide,
+  key: 'goodluck', wa: waNamed('goodluck', goodluckHead.h1), faqs,
+  h1: goodluckHead.h1, h1Tag: goodluckHead.h1Tag, h1Sub: goodluckHead.h1Sub, h1Wide: goodluckHead.h1Wide,
   sub: `Housed Goodluck · girls only · ${law.min} min to Symbiosis Law School`,
   addrShort: 'Ganga Nebula, B4, Mhada Colony, Viman Nagar',
   rating: place.rating, reviewCount: place.reviewCount, origin: place.address,

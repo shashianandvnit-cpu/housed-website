@@ -3,8 +3,9 @@
 // Not stated, because the site does not publish it: the curfew time, the number of rooms, the age of residents, any claim about other PGs. (Drafted 8 Oct on branch goodluck-1, built 8 Oct.)
 import { placeOf, faqDrive, driveNote, commute } from './landmarks.js';
 import { offers } from './offers.js';
+import { goodluckHead } from './goodluck-title.js';
 import { vimanFaqs } from './faqs.js';
-import { places, SITE } from './site.js';
+import { places, SITE, PHONE_E164 } from './site.js';
 
 const TECH = ['poloroche-business-avenue', 'sky-one-corporate-park', 'weikfield-it-citi-info-park', 'solitaire-business-hub', 'panchshil-business-park-tower-b'];
 const sky = placeOf('goodluck', 'sky-one-corporate-park');
@@ -26,10 +27,12 @@ export const workingWomenPage = {
   parent: '/girls-pg-in-viman-nagar',
   parentLabel: 'Girls PG in Viman Nagar',
   short: 'Working women PG in Viman Nagar',
-  title: `Working Women PG in Viman Nagar near Sky One and Weikfield, from ${triple} | Housed Goodluck`,
-  description: `PG in Viman Nagar for working women: girls only, breakfast and dinner included, biometric entry and a guard on duty. Triple sharing ${triple}, ${sky.min} min by drive from Sky One Corporate Park.`,
+  title: 'Working Women PG in Viman Nagar: Pure Veg, Jain | Housed',
+  description: `Working women PG in Viman Nagar, girls only: pure veg kitchen with Jain options, breakfast and dinner included, ${sky.min} min by drive from Sky One Corporate Park.`,
   h1: 'Working Women PG in Viman Nagar',
-  h1Wide: ', girls only, near the Viman Nagar tech parks',
+  h1Tag: ', pure veg',
+  h1Sub: goodluckHead.h1Sub,
+  h1Wide: ', girls only',
   intro: `Housed Goodluck is a girls-only PG in Viman Nagar for working women and Symbiosis students; residents are 100% female. Triple sharing is ${triple} a month, Double sharing starts from ${dbl} and Single from ${single}, with breakfast and dinner included and electricity on actuals. By drive, Sky One Corporate Park is ${sky.min} min away and Weikfield IT Citi Info Park ${wf.min} min.`,
   waText: 'Hi Housed Goodluck, I am looking for a PG in Viman Nagar for a working woman',
   whom: {
@@ -79,7 +82,7 @@ export const workingWomenPlaceSchema = () => ({
   name: places.goodluck.name,
   url: workingWomenPage.url,
   description: workingWomenPage.description,
-  telephone: '+91-80005-80800',
+  telephone: PHONE_E164,
   address: { '@type': 'PostalAddress', streetAddress: 'Ganga Nebula, B4, Mhada Colony, Viman Nagar', addressLocality: 'Pune', addressRegion: 'Maharashtra', postalCode: '411014', addressCountry: 'IN' },
   geo: { '@type': 'GeoCoordinates', latitude: commute.goodluck.origin.lat, longitude: commute.goodluck.origin.lng },
   hasMap: places.goodluck.maps,

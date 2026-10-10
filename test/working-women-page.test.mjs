@@ -10,16 +10,18 @@ import { vimanFaqs } from '../src/data/faqs.js';
 
 const text = (o) => JSON.stringify(o);
 
-test('Goodluck title is "Girls PG in Viman Nagar for Women, from <price> | Housed" (price from offers.js); the H1 is unchanged', () => {
+test('Goodluck title, description and H1 (WB4): "Girls PG in Viman Nagar" first, pure veg and Jain stated, within 60 and 155, H1 name unchanged', () => {
   const triple = offers.goodluck.rows.find((r) => r.k === 'Triple sharing').v;
-  assert.equal(goodluckHead.title, `Girls PG in Viman Nagar for Women, from ${triple} | Housed`);
-  assert.equal(goodluckHead.title, 'Girls PG in Viman Nagar for Women, from ₹11,500 | Housed');
+  assert.equal(goodluckHead.title, 'Girls PG in Viman Nagar: Pure Veg, Jain Options | Housed');
   assert.ok(goodluckHead.title.length <= 60, `title is ${goodluckHead.title.length} characters`);
-  assert.equal(goodluckHead.h1, 'PG in Viman Nagar for Women');
-  assert.match(goodluckHead.h1Wide, /near Symbiosis/);
+  assert.ok(goodluckHead.description.length <= 155, `description is ${goodluckHead.description.length} characters`);
+  assert.match(goodluckHead.description, /pure veg/);
+  assert.match(goodluckHead.description, /Jain/);
   assert.match(goodluckHead.description, new RegExp(triple));
-  assert.match(goodluckHead.description, /girls only/);
-  assert.match(goodluckHead.description, /24\/7 CCTV/);
+  assert.equal(goodluckHead.h1, 'PG in Viman Nagar for Women', 'the name in the H1 (the WhatsApp prefill uses it) is unchanged');
+  assert.match(goodluckHead.h1Tag, /pure veg/);
+  assert.ok(!/Jain/.test(goodluckHead.h1Tag), 'Jain moved to the line under the H1 (h1Sub)');
+  assert.match(goodluckHead.h1Sub, /Jain/);
 });
 
 test('every price on the working-women page is a price in offers.js', () => {

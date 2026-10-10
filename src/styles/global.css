@@ -184,6 +184,7 @@ img[data-src]{visibility:hidden}
 .side input,.side select{height:48px;width:100%;border-radius:var(--r-input);border:1px solid var(--field);padding:0 12px;font:inherit;font-size:max(16px,var(--f-m));background:#fff;color:var(--text)}
 .waf .btn{width:100%}
 .side .only-wide{display:none}
+@media (min-width:1024px){main>.side{max-width:46rem;margin:12px var(--gx) 32px}}
 .srow{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .srow .k{font-weight:600;color:var(--muted)}
 .srow .v{font-size:var(--f-p)}
@@ -261,6 +262,7 @@ img[data-src]{visibility:hidden}
 .page-h{padding:24px var(--gx);display:flex;flex-direction:column;gap:8px}
 .page-h h1{font-size:var(--f-h1);max-width:18em}
 .page-h p{color:var(--muted);max-width:46rem}
+.page-h .pc-row{max-width:46rem}
 @media (min-width:1024px){.page-h{padding-block:36px 28px}}
 .prose,.fgroup{padding:24px var(--gx);display:flex;flex-direction:column;gap:12px}
 main.stripe>section:nth-of-type(even){background:var(--surface)}

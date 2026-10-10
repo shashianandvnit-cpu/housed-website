@@ -5,7 +5,10 @@ import CommuteCard from '../components/CommuteCard.astro';
 import FaqRow from '../components/FaqRow.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import StickyBar from '../components/StickyBar.astro';
-import { acPage as a, acPlaceSchema } from '../data/ac-page.js';
+import Rating from '../components/Rating.astro';
+import WhatsAppForm from '../components/WhatsAppForm.astro';
+import { faqPage } from '../data/schema.js';
+import { acPage as a } from '../data/ac-page.js';
 import { gallery } from '../data/gallery.js';
 import { offers } from '../data/offers.js';
 import { places, ping } from '../data/site.js';
@@ -18,15 +21,14 @@ const rooms = offers.infinity.rooms.map((r) => {
   if (!img) throw new Error(`Room "${r.name}": photo "${r.photo}" is not in gallery.js`);
   return { ...r, img, base: `/img/g/infinity/${r.photo}` };
 });
-const faqSchema = {
-  '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: a.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-};
+const faqSchema = faqPage(a.faqs, ['infinity']);
 ---
-<Base title={a.title} description={a.description} path={a.path} wa={wa} schema={[acPlaceSchema(), faqSchema]}
+<Base title={a.title} description={a.description} path={a.path} wa={wa} schema={faqSchema}
   breadcrumb={[['Home', '/'], [a.parentLabel, a.parent], [a.short, a.path]]}>
   <section class="page-h">
     <h1>{a.h1}</h1>
+    <Rating rating={place.rating} reviewCount={place.reviewCount} />
+    <div class="pc-row">{offers.infinity.priceCards.map((c) => <div class="pc"><div class="l">{c.l}</div><div class="v">{c.v}</div><div class="n">{c.n}</div></div>)}</div>
     <p>{a.intro}</p>
     <p class="cta-row">
       <a class="btn" href={wa} ping={waPing}>WhatsApp us</a>
@@ -68,12 +70,25 @@ const faqSchema = {
       <p class="terms">{a.whom.note}</p>
     </section>
 
+    <section class="prose" aria-labelledby="booking">
+      <h2 id="booking">{a.booking.heading}</h2>
+      <ul>
+        {a.booking.items.map((t) => <li>{t}</li>)}
+      </ul>
+      <p><a href={a.booking.link[0]}>{a.booking.link[1]}</a></p>
+    </section>
+
     <section class="prose" aria-labelledby="meals">
       <h2 id="meals">{a.meals.heading}</h2>
       <p>{a.meals.text}</p>
     </section>
 
     <CommuteCard which="infinity" />
+
+    <aside class="side" id="visit" aria-labelledby="book">
+      <h2 id="book">Book a visit</h2>
+      <WhatsAppForm property={place.formName} wa={wa} pingWa={waPing} />
+    </aside>
 
     <section class="sec faq" aria-labelledby="faqs">
       <h2 id="faqs">Questions about AC rooms in Kharadi</h2>
@@ -91,5 +106,5 @@ const faqSchema = {
     </section>
   </main>
   <SiteFooter />
-  <StickyBar wa={wa} tel="tel:+918000580800" visit={a.parent} visitLabel="See the PG" />
+  <StickyBar wa={wa} tel="tel:+918000580800" />
 </Base>

@@ -6,6 +6,9 @@ import CommuteCard from './CommuteCard.astro';
 import FaqRow from './FaqRow.astro';
 import SiteFooter from './SiteFooter.astro';
 import StickyBar from './StickyBar.astro';
+import Rating from './Rating.astro';
+import WhatsAppForm from './WhatsAppForm.astro';
+import { faqPage } from '../data/schema.js';
 import { places, ping } from '../data/site.js';
 import { offers } from '../data/offers.js';
 import { landmarks } from '../data/landmark-pages.js';
@@ -14,16 +17,15 @@ const l = landmarks[which], place = places[l.key], o = offers[l.key];
 const wa = `https://wa.me/918000580800?text=${encodeURIComponent(l.waText)}`;
 const faqs = [...l.faqs, ...(l.parentFaqs ?? [])];
 const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
-const faqSchema = {
-  '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-};
+const faqSchema = faqPage(faqs, [l.key]);
 ---
 <Base title={l.title} description={l.description} path={l.path} wa={wa} schema={faqSchema}
   breadcrumb={[['Home', '/'], [l.parentLabel, l.parent], [l.short, l.path]]}>
   <section class="page-h">
     <h1>{l.h1}{l.h1Tag}</h1>
     {l.h1Sub && <p>{l.h1Sub}</p>}
+    <Rating rating={place.rating} reviewCount={place.reviewCount} />
+    <div class="pc-row">{o.priceCards.map((c) => <div class="pc"><div class="l">{c.l}</div><div class="v">{c.v}</div><div class="n">{c.n}</div></div>)}</div>
     <p>{l.intro} <a href={l.parent}>{l.parentLabel}</a> page.</p>
   </section>
   <main id="main" tabindex="-1">
@@ -31,13 +33,6 @@ const faqSchema = {
     {l.nearNote && (
       <section class="prose" aria-label="Also nearby">
         <p>{l.nearNote}</p>
-      </section>
-    )}
-
-    {l.companies && (
-      <section class="prose alt" aria-labelledby="cos">
-        <h2 id="cos">Companies in EON IT Park and EON Free Zone</h2>
-        <p>Companies with offices at EON IT Park and EON Free Zone in Kharadi include {l.companies.slice(0, -1).join(', ')} and {l.companies.at(-1)}. The list is not complete.</p>
       </section>
     )}
 
@@ -65,6 +60,11 @@ const faqSchema = {
       <p><a href={l.parent}>Rooms, photos and reviews: {l.parentLabel}</a> · <a href="/">Home</a></p>
     </section>
 
+    <aside class="side" id="visit" aria-labelledby="book">
+      <h2 id="book">Book a visit</h2>
+      <WhatsAppForm property={place.formName} wa={wa} pingWa={waPing} />
+    </aside>
+
     <section class="sec faq" aria-labelledby="faqs">
       <h2 id="faqs">Questions about this PG</h2>
       <div class="faq-list">
@@ -79,5 +79,5 @@ const faqSchema = {
     </section>
   </main>
   <SiteFooter />
-  <StickyBar wa={wa} tel="tel:+918000580800" visit={l.parent} visitLabel="See the PG" />
+  <StickyBar wa={wa} tel="tel:+918000580800" />
 </Base>

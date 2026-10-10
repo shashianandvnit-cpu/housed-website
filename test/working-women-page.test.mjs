@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { workingWomenPage as w, workingWomenPlaceSchema } from '../src/data/working-women-page.js';
+import { workingWomenPage as w } from '../src/data/working-women-page.js';
 import { goodluckHead, goodluckTitleH1 } from '../src/data/goodluck-title.js';
 import { offers } from '../src/data/offers.js';
 import { commute, placeOf } from '../src/data/landmarks.js';
@@ -69,13 +69,7 @@ test('FAQ: unique questions, answers reused from the Goodluck FAQ word for word,
   assert.match(drive.a, /typical daytime traffic/);
 });
 
-test('Place schema: the PG, its own pin, its map link, its address', () => {
-  const s = workingWomenPlaceSchema();
-  assert.equal(s['@type'], 'Place');
-  assert.equal(s.name, places.goodluck.name);
-  assert.deepEqual([s.geo.latitude, s.geo.longitude], [commute.goodluck.origin.lat, commute.goodluck.origin.lng]);
-  assert.equal(s.hasMap, places.goodluck.maps);
-  assert.equal(s.address.postalCode, '411014');
-  assert.ok(s.amenityFeature.some((a) => /Girls only/.test(a.name)));
-  JSON.parse(JSON.stringify(s));
+test('no Place block of its own: the page refers to the one Housed Goodluck LodgingBusiness by @id (WB3, WB16)', async () => {
+  const mod = await import('../src/data/working-women-page.js');
+  assert.equal(mod.workingWomenPlaceSchema, undefined);
 });

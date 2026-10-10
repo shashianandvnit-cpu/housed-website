@@ -1,0 +1,75 @@
+// Structured data that more than one page shares. Each PG is ONE LodgingBusiness with a stable @id, defined in full on its own property page and on the
+// home page (lodging(key), same content in both) and referred to by @id only from every other page (lodgingRef(key)): the Organization's subOrganization
+// and the FAQPage `about` on the FAQ, AC, EON, working-women and Symbiosis pages. No page carries a Place of its own.
+import { SITE, PHONE_E164, places } from './site.js';
+import { commute } from './landmarks.js';
+import { gallery } from './gallery.js';
+
+const IDS = { infinity: `${SITE}/#housed-infinity`, goodluck: `${SITE}/#housed-goodluck` };
+export const lodgingRef = (key) => ({ '@id': IDS[key] });
+
+// What is specific to each PG; everything else (name, url, phone, pin, image, map) is read from the shared data files.
+// alternateName is the name the Google listing carries; the site itself says Housed Infinity / Housed Goodluck everywhere a visitor reads.
+const ALTERNATE = { infinity: 'Housed Infinity PG - Kharadi Branch', goodluck: 'Goodluck Girls PG - Viman Nagar Branch' };
+
+const FACTS = {
+  infinity: {
+    description: 'Paying guest accommodation in Kharadi, Pune with Single AC, Single non-AC and Double Sharing AC rooms and 300 Mbps Airtel Fiber WiFi.',
+    priceRange: '₹10,000 to ₹17,000',
+    streetAddress: 'Pune Nagar Rd, near Chandan Marbles, Tulaja Bhawani Nagar, Kharadi',
+    amenityFeature: [
+      { '@type': 'LocationFeatureSpecification', name: 'Free WiFi (300 Mbps Airtel Fiber)', value: true },
+      { '@type': 'LocationFeatureSpecification', name: 'Air-conditioned rooms', value: true },
+    ],
+    makesOffer: [
+      ['Single AC room', '17000', 'per month'],
+      ['Single non-AC room', '14000', 'per month'],
+      ['Double Sharing AC room, per person', '10000', 'per month'],
+    ].map(([name, price, per]) => ({
+      '@type': 'Offer', name, description: `${name}: ₹${Number(price).toLocaleString('en-IN')} ${per}, meals included`,
+      priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'INR', unitText: 'MONTH' },
+    })),
+    // The map link and the old second share link (nxQCnB...) resolve to the same Google listing (kgmid /g/11yskvlcy5, checked 10 Oct 2026); one link is kept.
+  },
+  goodluck: {
+    description: 'Female-only paying guest accommodation in Viman Nagar, Pune with breakfast and dinner included (home-cooked vegetarian), biometric entry, 24/7 CCTV and a guard on duty.',
+    priceRange: '₹11,500+',
+    streetAddress: 'Ganga Nebula, B4, Mhada Colony, Viman Nagar',
+    amenityFeature: [
+      { '@type': 'LocationFeatureSpecification', name: 'Home-cooked vegetarian meals included', value: true },
+      { '@type': 'LocationFeatureSpecification', name: 'Security: boom barrier, biometric entry, 24/7 CCTV, guard on duty', value: true },
+      { '@type': 'LocationFeatureSpecification', name: 'WiFi included', value: true },
+    ],
+  },
+};
+
+/** The full LodgingBusiness of one PG. Emitted on that PG's own property page and on the home page (same @id, same content); every other page uses lodgingRef. */
+export const lodging = (key) => {
+  const p = places[key], f = FACTS[key], { origin } = commute[key];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'LodgingBusiness',
+    '@id': IDS[key],
+    name: p.short,
+    alternateName: ALTERNATE[key],
+    url: `${SITE}${p.page}`,
+    description: f.description,
+    telephone: PHONE_E164,
+    priceRange: f.priceRange,
+    image: `${SITE}/img/g/${key}/${gallery[key][0].id}-1200.webp`,
+    address: { '@type': 'PostalAddress', streetAddress: f.streetAddress, addressLocality: 'Pune', addressRegion: 'Maharashtra', postalCode: '411014', addressCountry: 'IN' },
+    geo: { '@type': 'GeoCoordinates', latitude: origin.lat, longitude: origin.lng },
+    hasMap: p.maps,
+    amenityFeature: f.amenityFeature,
+    ...(f.makesOffer ? { makesOffer: f.makesOffer } : {}),
+    sameAs: [p.maps],
+  };
+};
+
+/** A page's FAQPage, built from the list the page renders; `about` names the PG(s) it is about, by reference. */
+export const faqPage = (faqs, about = []) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  ...(about.length ? { about: about.map(lodgingRef) } : {}),
+});

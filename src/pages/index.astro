@@ -6,17 +6,18 @@ import FaqRow from '../components/FaqRow.astro';
 import { places, ping } from '../data/site.js';
 import { about } from '../data/about.js';
 import { kharadiFaqs, vimanFaqs } from '../data/faqs.js';
+import { faqPage, lodging } from '../data/schema.js';
 const kFaqs = kharadiFaqs.filter((f) => !f.x);
 const vFaqs = vimanFaqs.filter((f) => !f.x);
 const faqs = [...kFaqs, ...vFaqs];
-const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const faqSchema = faqPage(faqs, ['infinity', 'goodluck']);
 const i = places.infinity, g = places.goodluck;
 ---
 <Base
   title="Housed PG in Pune: Kharadi and Viman Nagar, from ₹10,000"
   description="Housed runs two PGs in Pune: Housed Infinity in Kharadi from ₹10,000 and Housed Goodluck, girls only, in Viman Nagar from ₹11,500."
   path="/"
-  schema={faqSchema}
+  schema={[lodging('infinity'), lodging('goodluck'), faqSchema]}
   preload={{ href: '/img/g/infinity/01_room-800.webp', srcset: '/img/g/infinity/01_room-400.webp 400w, /img/g/infinity/01_room-800.webp 800w, /img/g/infinity/01_room-1200.webp 1200w', sizes: '(min-width: 768px) 46vw, 100vw' }}
 >
   <section class="page-h">

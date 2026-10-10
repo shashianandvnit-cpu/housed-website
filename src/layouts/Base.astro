@@ -3,6 +3,7 @@ import Icon from '../components/Icon.astro';
 import gclidRef from '../scripts/gclid-ref.js?raw';
 import '../styles/global.css';
 import { SITE, sameAs, ping, PHONE_E164 } from '../data/site.js';
+import { lodgingRef } from '../data/schema.js';
 interface Props { title: string; description: string; path: string; noindex?: boolean; schema?: object | object[]; breadcrumb?: [string, string][]; wide?: boolean; wa?: string; preload?: { href: string; srcset: string; sizes: string; type?: string } }
 const { title, description, path, noindex = false, schema, breadcrumb, wide = false, wa = 'https://wa.me/918000580800?text=Hi%20Housed', preload } = Astro.props;
 const canonical = new URL(path, Astro.site).toString();
@@ -22,10 +23,7 @@ const organization = {
   telephone: PHONE_E164,
   email: 'housed.india@gmail.com',
   sameAs,
-  subOrganization: [
-    { '@type': 'LodgingBusiness', name: 'Housed Infinity PG - Kharadi Branch', url: `${SITE}/pg-in-kharadi` },
-    { '@type': 'LodgingBusiness', name: 'Goodluck Girls PG - Viman Nagar Branch', url: `${SITE}/girls-pg-in-viman-nagar` },
-  ],
+  subOrganization: [lodgingRef('infinity'), lodgingRef('goodluck')], // defined in full on each PG's own page (src/data/schema.js)
 };
 const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Housed', inLanguage: 'en-IN', author: { '@id': `${SITE}/#organization` }, dateModified: '2026-10-03', publisher: { '@id': `${SITE}/#organization` } };
 const blocks = [organization, website, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];

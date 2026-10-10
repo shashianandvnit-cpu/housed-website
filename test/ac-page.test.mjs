@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { acPage, acPlaceSchema } from '../src/data/ac-page.js';
+import { acPage } from '../src/data/ac-page.js';
 import { offers } from '../src/data/offers.js';
 import { commute, placeOf } from '../src/data/landmarks.js';
 import { places } from '../src/data/site.js';
@@ -11,6 +11,7 @@ const text = (o) => JSON.stringify(o);
 
 test('every price on the AC page is a price in offers.js, and the rooms are the property page rooms', () => {
   const allowed = new Set(offers.infinity.priceCards.map((c) => c.v));
+  allowed.add('₹1,000'); // the pre-booking fee, stated in offers.infinity.terms and in /terms, not a room price
   const found = new Set(text(acPage).match(/₹\d[\d,]*\d/g));
   assert.ok(found.size >= 3);
   for (const p of found) assert.ok(allowed.has(p), `${p} is not a price in offers.js`);
@@ -49,14 +50,8 @@ test('the links in the "what AC means" list point at pages that exist', () => {
   for (const i of acPage.meaning.items) if (i.link) assert.ok(fs.existsSync(`src/pages${i.link[0]}.astro`), i.link[0]);
 });
 
-test('Place schema: the PG, its own pin, its map, its address', () => {
-  const s = acPlaceSchema();
-  assert.equal(s['@type'], 'Place');
-  assert.equal(s.name, places.infinity.name);
-  assert.deepEqual([s.geo.latitude, s.geo.longitude], [commute.infinity.origin.lat, commute.infinity.origin.lng]);
-  assert.equal(s.hasMap, places.infinity.maps);
-  assert.equal(s.address.postalCode, '411014');
-  assert.equal(s.address.addressCountry, 'IN');
-  assert.ok(s.amenityFeature.some((a) => /vegetarian/.test(a.name)) && s.amenityFeature.some((a) => /Air-conditioned/.test(a.name)));
-  JSON.parse(JSON.stringify(s));
+test('no Place block of its own: the page refers to the one Housed Infinity LodgingBusiness by @id (WB3, WB16)', async () => {
+  const mod = await import('../src/data/ac-page.js');
+  assert.equal(mod.acPlaceSchema, undefined);
+  assert.equal(acPage.key, 'infinity');
 });

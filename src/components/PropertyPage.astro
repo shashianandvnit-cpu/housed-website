@@ -8,6 +8,7 @@ import CommuteCard from './CommuteCard.astro';
 import Reviews from './Reviews.astro';
 import FaqRow from './FaqRow.astro';
 import WhatsAppForm from './WhatsAppForm.astro';
+import Rating from './Rating.astro';
 import SiteFooter from './SiteFooter.astro';
 import StickyBar from './StickyBar.astro';
 import deferImages from '../scripts/defer-images.js?raw';
@@ -40,7 +41,7 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
       <h1 id="h1">{c.h1}{c.h1Tag}<span class="d-only">{c.h1Wide}</span></h1>
       {c.h1Sub && <div class="sub">{c.h1Sub}</div>}
       <div class="sub m-only">{c.sub}</div>
-      <div class="rating m-only"><span class="st" aria-hidden="true">★</span>{c.rating} <span>· {c.reviewCount} Google reviews</span></div>
+      <Rating rating={c.rating} reviewCount={c.reviewCount} class="m-only" />
       <div class="addr d-only"><span>{c.addrShort}</span><span class="rating"><span class="st" aria-hidden="true">★</span>{c.rating} <span>· {c.reviewCount} Google reviews</span></span></div>
     </section>
     <Gallery property={c.key} />

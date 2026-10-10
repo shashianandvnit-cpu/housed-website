@@ -157,3 +157,166 @@ test('the home page links to the five pages (WB17)', () => {
     assert.ok(new RegExp(`<a [^>]*href="${href}"`).test(html['index']), href);
   }
 });
+
+// ---- Phase 2 (fixes-2026-10-10b): WB1, WB3, WB11, WB16 ----
+const SITE = 'https://www.housed.co.in';
+const ID = { infinity: `${SITE}/#housed-infinity`, goodluck: `${SITE}/#housed-goodluck` };
+const walk = (o, f) => { if (Array.isArray(o)) o.forEach((x) => walk(x, f)); else if (o && typeof o === 'object') { f(o); Object.values(o).forEach((x) => walk(x, f)); } };
+const nodes = (p) => { const out = []; for (const b of ld(p)) walk(b, (n) => out.push(n)); return out; };
+const allText = () => {
+  const out = [];
+  const go = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const f = path.join(d, e.name);
+    if (e.isDirectory()) go(f); else if (/\.(html|txt|json|xml)$/.test(e.name)) out.push([path.relative(OUT, f), fs.readFileSync(f, 'utf8')]);
+  } };
+  go(OUT); return out;
+};
+
+test('AC and EON pages carry the same rating block and booking form as /pg-in-kharadi (WB1)', () => {
+  const ratingOf = (p) => (html[p].match(/<div class="rating[^"]*"><span class="st"[\s\S]*?<\/div>/) || [''])[0].replace(/ m-only/, '');
+  const want = ratingOf('pg-in-kharadi');
+  assert.match(want, /★<\/span>4\.6 <span>· 50\+ Google reviews<\/span>/);
+  for (const p of ['ac-pg-in-kharadi', 'pg-near-eon-it-park']) {
+    assert.equal(ratingOf(p), want, `${p} rating block`);
+    assert.match(html[p], /<div id="wa-form" class="waf"/, `${p} booking form`);
+    assert.match(html[p], /<option value="Housed Infinity, Kharadi" selected>/, `${p} form preselects Housed Infinity`);
+  }
+});
+
+test('the AC, EON and Symbiosis sticky bars are WhatsApp us, Call and Book a visit, and Book a visit lands on the on-page form (WB1, fixes 3)', () => {
+  for (const p of ['ac-pg-in-kharadi', 'pg-near-eon-it-park', 'pg-near-symbiosis-viman-nagar']) {
+    const bar = html[p].match(/<div class="cta-bar">([\s\S]*?)<\/div>/)[1];
+    const links = [...bar.matchAll(/<a [^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => [m[1].startsWith('https://wa.me') ? 'wa' : m[1], text(m[2]).trim()]);
+    assert.deepEqual(links, [['wa', 'WhatsApp us'], ['tel:+918000580800', 'Call'], ['#visit', 'Book a visit']], `${p} sticky bar`);
+    assert.ok(!/See the PG/.test(html[p]), `${p} still says See the PG`);
+    const target = html[p].match(/<aside[^>]*id="visit"[^>]*>([\s\S]*?)<\/aside>/);
+    assert.ok(target && /id="wa-form"/.test(target[1]), `${p}: #visit is the aside holding the booking form`);
+  }
+});
+
+test('Symbiosis has the rating block, price cards and Housed Goodluck booking form, preselected (fixes 3)', () => {
+  const p = 'pg-near-symbiosis-viman-nagar';
+  assert.match(html[p], /<div class="rating"><span class="st"[^>]*>★<\/span>4\.6 <span>· 170\+ Google reviews<\/span><\/div>/);
+  assert.match(html[p], /<option value="Housed Goodluck, Viman Nagar" selected>/);
+  assert.match(html[p], /<option value="Housed Infinity, Kharadi">/);
+  const head = html[p].match(/<section class="page-h">([\s\S]*?)<\/section>/)[1];
+  assert.match(head, /class="pc-row"/);
+  assert.match(text(head), /₹11,500/);
+  assert.ok(head.indexOf('class="pc-row"') < head.indexOf('<p>', head.indexOf('Jain options')), 'prices come before the intro');
+});
+
+test('the EON and Symbiosis FAQ "How do I book or visit?" points to the form on this page (fixes 3)', () => {
+  for (const p of ['pg-near-eon-it-park', 'pg-near-symbiosis-viman-nagar']) {
+    const t = text(html[p]);
+    assert.match(t, /How do I book or visit\?/);
+    assert.ok(t.includes('or use the WhatsApp form on this page: add your name'), `${p} FAQ answer`);
+    assert.ok(!/WhatsApp form on the (PG in Kharadi|Girls PG in Viman Nagar) page/.test(t), `${p} still points at the parent page`);
+  }
+});
+
+test('the first price sits in the page header block, before the intro, on the AC and EON pages (WB1)', () => {
+  for (const p of ['ac-pg-in-kharadi', 'pg-near-eon-it-park']) {
+    const head = html[p].match(/<section class="page-h">([\s\S]*?)<\/section>/)[1];
+    assert.match(head, /class="pc-row"/, `${p} price cards in the header`);
+    assert.match(text(head), /₹17,000/, `${p} first price`);
+    assert.ok(head.indexOf('class="pc-row"') < head.indexOf('<p>'), `${p}: prices come before the intro text`);
+  }
+});
+
+test('the AC page states the deposit, the lock-in and the pre-booking fee in the exact words /terms uses (WB1)', () => {
+  const terms = text(html.terms), ac = text(html['ac-pg-in-kharadi']);
+  for (const s of ['The security deposit is one month.', 'The lock-in is 3 months at both Housed Infinity and Housed Goodluck.',
+    'There is a one-time pre-booking fee of ₹1,000. It is non-refundable.', "On move-in, the ₹1,000 is adjusted against your first month's rent."]) {
+    assert.ok(terms.includes(s), `/terms has: ${s}`);
+    assert.ok(ac.includes(s), `AC page has: ${s}`);
+  }
+});
+
+test('one locality spelling, "Tulaja Bhawani Nagar", in every served file and every prefill (WB3, WB16)', () => {
+  for (const [f, t] of allText()) {
+    const bad = [...t.matchAll(/Tul[a-z]*[ -]?Bh[a-z]*[ -]?Nagar/gi)].map((m) => m[0]).filter((s) => s !== 'Tulaja Bhawani Nagar');
+    assert.deepEqual(bad, [], `${f} spells the locality ${bad[0]}`);
+  }
+  assert.ok(allText().some(([f, t]) => f === 'index.html' || /Tulaja Bhawani Nagar/.test(t)));
+});
+
+test('one visible name per property: Housed Infinity and Housed Goodluck; the listing names exist only as alternateName in JSON-LD (WB3, WB16, fixes 3)', () => {
+  const LIST = /Goodluck Girls PG|PG - Kharadi Branch|PG - Viman Nagar Branch/;
+  for (const [f, t] of allText()) {
+    const visible = f.endsWith('.html') ? t.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '') : t;
+    assert.ok(!LIST.test(visible), `${f} carries a listing name outside JSON-LD`);
+  }
+  assert.match(html['girls-pg-in-viman-nagar'], /<option value="Housed Goodluck, Viman Nagar"/);
+  for (const p of PAGES) assert.ok(html[p].includes('<div class="n">Housed Infinity</div>') && html[p].includes('<div class="n">Housed Goodluck</div>'), `${p} footer names both PGs`);
+});
+
+test('each LodgingBusiness has alternateName = the Google listing name, name stays Housed Infinity / Housed Goodluck (fixes 3)', () => {
+  const want = { [ID.infinity]: ['Housed Infinity', 'Housed Infinity PG - Kharadi Branch'], [ID.goodluck]: ['Housed Goodluck', 'Goodluck Girls PG - Viman Nagar Branch'] };
+  for (const p of ['index', 'pg-in-kharadi', 'girls-pg-in-viman-nagar']) {
+    for (const n of nodes(p).filter((x) => x['@type'] === 'LodgingBusiness' && Object.keys(x).length > 2)) {
+      assert.deepEqual([n.name, n.alternateName], want[n['@id']], `${p} ${n['@id']}`);
+    }
+  }
+});
+
+test('hasMap and sameAs of Housed Infinity are the t31Mgh listing link; the nxQCnB link is gone (fixes 3)', () => {
+  const inf = nodes('pg-in-kharadi').find((n) => n['@id'] === ID.infinity && Object.keys(n).length > 2);
+  assert.equal(inf.hasMap, 'https://share.google/t31MghNS1W03l5l4L');
+  assert.deepEqual(inf.sameAs, ['https://share.google/t31MghNS1W03l5l4L']);
+  // The visible "All 50+ reviews on Google" link (src/data/reviews.js) still uses the other link; both resolve to the same listing. Only the schema is held to one.
+  for (const p of PAGES) assert.ok(!JSON.stringify(ld(p)).includes('nxQCnBb3TogOykPN2'), `${p} JSON-LD still has the dropped link`);
+});
+
+test('each property is one LodgingBusiness with a stable @id, geo and image, defined once and referenced elsewhere (WB3, WB16)', () => {
+  const def = { index: ['infinity', 'goodluck'], 'pg-in-kharadi': ['infinity'], 'girls-pg-in-viman-nagar': ['goodluck'] };
+  for (const p of PAGES) {
+    for (const n of nodes(p)) assert.ok(n['@type'] !== 'Place', `${p} has a Place node`);
+    const full = nodes(p).filter((n) => n['@type'] === 'LodgingBusiness' && Object.keys(n).length > 2);
+    const mine = (def[p] ?? []).map((k) => ID[k]);
+    assert.deepEqual(full.map((n) => n['@id']).sort(), mine.sort(), `${p}: full LodgingBusiness definitions`);
+  }
+  // the home page and the property page define the same @id with the same content
+  for (const [k, page] of [['infinity', 'pg-in-kharadi'], ['goodluck', 'girls-pg-in-viman-nagar']]) {
+    const f = (p) => nodes(p).find((n) => n['@id'] === ID[k] && Object.keys(n).length > 2);
+    assert.deepEqual(f('index'), f(page), `${k}: / and ${page} define one entity`);
+  }
+  const full = (p, id) => nodes(p).find((n) => n['@id'] === id && Object.keys(n).length > 2);
+  const inf = full('pg-in-kharadi', ID.infinity), gl = full('girls-pg-in-viman-nagar', ID.goodluck);
+  assert.equal(inf.name, 'Housed Infinity');
+  assert.equal(gl.name, 'Housed Goodluck');
+  for (const n of [inf, gl]) {
+    assert.equal(n['@type'], 'LodgingBusiness');
+    assert.equal(typeof n.geo.latitude, 'number');
+    assert.equal(typeof n.geo.longitude, 'number');
+    assert.match(n.image, /^https:\/\/www\.housed\.co\.in\/img\/.+\.(webp|jpg|png)$/);
+    assert.ok(fs.existsSync(path.join(OUT, new URL(n.image).pathname)), `${n.image} is a served file`);
+    assert.equal(n.telephone, '+918000580800');
+  }
+  const refs = { index: ['infinity', 'goodluck'], faq: ['infinity', 'goodluck'], 'pg-in-kharadi': ['infinity'], 'ac-pg-in-kharadi': ['infinity'], 'pg-near-eon-it-park': ['infinity'],
+    'girls-pg-in-viman-nagar': ['goodluck'], 'working-women-pg-viman-nagar': ['goodluck'], 'pg-near-symbiosis-viman-nagar': ['goodluck'] };
+  for (const [p, keys] of Object.entries(refs)) {
+    const ids = new Set(); nodes(p).forEach((n) => { if (n['@id']) ids.add(n['@id']); });
+    for (const k of keys) assert.ok(ids.has(ID[k]), `${p} references ${ID[k]}`);
+  }
+  // the Organization points at both by id only (no name/url stubs of its own)
+  const org = nodes('index').find((n) => n['@type'] === 'Organization');
+  assert.deepEqual(org.subOrganization, [{ '@id': ID.infinity }, { '@id': ID.goodluck }]);
+});
+
+test('every page has a self-referencing canonical with no query string (WB16)', () => {
+  const url = { index: '/' };
+  for (const p of PAGES.filter((x) => x !== '404')) {
+    const want = `${SITE}${url[p] ?? `/${p}`}`;
+    const found = [...html[p].matchAll(/<link rel="canonical" href="([^"]*)"/g)].map((m) => m[1]);
+    assert.deepEqual(found, [want], p);
+    assert.ok(!/[?#]/.test(found[0]), `${p} canonical has a query or fragment`);
+  }
+});
+
+test('the unsourced 13-company list is gone from the EON page, its FAQ data and every served file (WB11)', () => {
+  for (const [f, t] of allText()) {
+    assert.ok(!/Companies with offices at EON|Which companies are in EON|Companies in EON IT Park and EON Free Zone/.test(t), `${f} still has the company list`);
+    assert.ok(!/Axtria|Citco|CitiusTech|Euronet|Veradigm|Virtusa|KION India|SG Analytics/.test(t), `${f} still names a listed company`);
+  }
+  assert.match(text(html['pg-near-eon-it-park']), /Global Business Hub/, 'the landmarks with drive times stay');
+});

@@ -1,55 +1,22 @@
 ---
 import PropertyPage from '../components/PropertyPage.astro';
 import { kharadiFaqs } from '../data/faqs.js';
-import { places, waNamed, PHONE_E164 } from '../data/site.js';
+import { places, waNamed } from '../data/site.js';
 import { offers } from '../data/offers.js';
 import { placeOf } from '../data/landmarks.js';
+import { lodging, faqPage } from '../data/schema.js';
 const eon = placeOf('infinity', 'eon-it-park'), wtc = placeOf('infinity', 'wtc-kharadi'), pbh = placeOf('infinity', 'panchshil-business-hub'), itpp = placeOf('infinity', 'itpp');
 
 const place = places.infinity;
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'LodgingBusiness',
-  name: 'Housed Infinity PG - Kharadi Branch',
-  url: 'https://www.housed.co.in/pg-in-kharadi',
-  description: 'Paying guest accommodation in Kharadi, Pune with Single AC, Single non-AC and Double Sharing AC rooms and 300 Mbps Airtel Fiber WiFi.',
-  telephone: PHONE_E164,
-  priceRange: '₹10,000 to ₹17,000',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Pune Nagar Rd, near Chandan Marbles, Tulaja Bhawani Nagar, Kharadi',
-    addressLocality: 'Pune',
-    addressRegion: 'Maharashtra',
-    postalCode: '411014',
-    addressCountry: 'IN',
-  },
-  amenityFeature: [
-    { '@type': 'LocationFeatureSpecification', name: 'Free WiFi (300 Mbps Airtel Fiber)', value: true },
-    { '@type': 'LocationFeatureSpecification', name: 'Air-conditioned rooms', value: true },
-  ],
-  makesOffer: [
-    ['Single AC room', '17000', 'per month'],
-    ['Single non-AC room', '14000', 'per month'],
-    ['Double Sharing AC room, per person', '10000', 'per month'],
-  ].map(([name, price, per]) => ({
-    '@type': 'Offer', name, description: `${name}: ₹${Number(price).toLocaleString('en-IN')} ${per}, meals included`,
-    priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'INR', unitText: 'MONTH' },
-  })),
-  sameAs: ['https://share.google/nxQCnBb3TogOykPN2'],
-};
 
 const faqs = kharadiFaqs.filter((f) => !f.x);
 // FAQPage structured data is built from the same list that is rendered, so the two always match.
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-};
+const faqSchema = faqPage(faqs, ['infinity']);
 const meta = {
   title: 'PG in Kharadi near EON IT Park, from ₹10,000 | Housed',
   description: 'PG in Kharadi with pure veg food: single with or without AC, double sharing AC, near EON IT Park, Gera Commerzone and WTC, for working professionals.',
   path: '/pg-in-kharadi',
-  schema: [schema, faqSchema],
+  schema: [lodging('infinity'), faqSchema],
   breadcrumb: [['Home', '/'], ['PG in Kharadi', '/pg-in-kharadi']],
 };
 const H1 = 'PG in Kharadi near EON IT Park';
@@ -74,7 +41,7 @@ const c = {
   ],
   landmark: { href: '/pg-near-eon-it-park', label: 'Commute to EON IT Park and six more offices: PG near EON IT Park' },
   more: { href: '/ac-pg-in-kharadi', label: 'Single AC and Double Sharing AC rooms: AC PG in Kharadi' },
-  suits: `Housed Infinity is a PG in Kharadi with food: breakfast and dinner are included in the rent. It suits working professionals who want a private single room, with AC at ₹17,000 or without AC at ₹14,000, or a Double Sharing AC room for two people. The PG is near EON IT Park and EON Free Zone at ${eon.min} minutes by drive, and near Panchshil Business Hub at ${pbh.min}, WTC Kharadi at ${wtc.min} and ITPP at ${itpp.min}. It sits in Tulja Bhavani Nagar on Pune Nagar Road, in the same part of Kharadi as ITPP, Zensar and the Kharadi bypass.`,
+  suits: `Housed Infinity is a PG in Kharadi with food: breakfast and dinner are included in the rent. It suits working professionals who want a private single room, with AC at ₹17,000 or without AC at ₹14,000, or a Double Sharing AC room for two people. The PG is near EON IT Park and EON Free Zone at ${eon.min} minutes by drive, and near Panchshil Business Hub at ${pbh.min}, WTC Kharadi at ${wtc.min} and ITPP at ${itpp.min}. It sits in Tulaja Bhawani Nagar on Pune Nagar Road, in the same part of Kharadi as ITPP, Zensar and the Kharadi bypass.`,
   roomSizes: '(min-width: 1024px) 400px, 110px',
   rooms: offers.infinity.rooms,
   sideRows: offers.infinity.rows,

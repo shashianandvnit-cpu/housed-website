@@ -64,7 +64,7 @@ test('empty fields are dropped and never block the send', () => {
 });
 
 test('the property field is used as selected, and a bad date or a long name cannot break the message', () => {
-  assert.equal(visit({ fields: { prop: 'Goodluck Girls PG, Viman Nagar' } }).press(), 'Hi. Interested in Goodluck Girls PG, Viman Nagar.');
+  assert.equal(visit({ fields: { prop: 'Housed Goodluck, Viman Nagar' } }).press(), 'Hi. Interested in Housed Goodluck, Viman Nagar.');
   assert.equal(visit({ fields: { move: 'tomorrow' } }).press(), 'Hi. Interested in Housed Infinity, Kharadi.');
   const long = visit({ fields: { name: 'x'.repeat(200) } }).press();
   assert.ok(long.startsWith('Hi, I am ' + 'x'.repeat(60) + '.'));

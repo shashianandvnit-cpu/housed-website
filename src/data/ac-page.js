@@ -1,9 +1,9 @@
 // /ac-pg-in-kharadi: what AC means at Housed Infinity, which room is for whom, meals, the EON commute and an FAQ. Every sentence restates a fact that is
 // already published on the Kharadi page, the FAQ, the Terms or the House rules; the prices and drive times are read from offers.js and landmarks.js.
-import { placeOf, faqDrive, driveNote, commute } from './landmarks.js';
+import { placeOf, faqDrive, driveNote } from './landmarks.js';
 import { offers } from './offers.js';
 import { kharadiFaqs } from './faqs.js';
-import { places, SITE, PHONE_E164 } from './site.js';
+import { places, SITE } from './site.js';
 
 const eon = placeOf('infinity', 'eon-it-park');
 const price = (name) => offers.infinity.priceCards.find((c) => c.l === name).v;
@@ -46,6 +46,17 @@ export const acPage = {
     ],
     note: 'Housed Infinity is open to all working professionals. Meals are included in all three.',
   },
+  // Deposit, lock-in and the pre-booking fee, in the exact sentences /terms uses (test/seo-meta.test.mjs compares them with the built /terms page).
+  booking: {
+    heading: 'Deposit, lock-in and the pre-booking fee',
+    items: [
+      'The security deposit is one month.',
+      'The lock-in is 3 months at both Housed Infinity and Housed Goodluck.',
+      'There is a one-time pre-booking fee of ₹1,000. It is non-refundable.',
+      "On move-in, the ₹1,000 is adjusted against your first month's rent.",
+    ],
+    link: ['/terms', 'Read the full terms'],
+  },
   meals: {
     heading: 'Pure vegetarian meals, included',
     text: 'Breakfast and dinner are included in the rent. They are 100% pure vegetarian and home-cooked, made in-house daily, with no eggs and no meat. Breakfast is 7:30 to 9:00 am and dinner is 7:30 to 9:30 pm.',
@@ -61,34 +72,5 @@ export const acPage = {
     { q: 'How far is the PG from EON IT Park?', a: `By drive: ${faqDrive('infinity')}. ${driveNote('infinity')}` },
     kfaq('How do I book or visit?'),
   ],
-  summary: `Housed Infinity is a PG for working professionals in Tulja Bhavani Nagar, Kharadi, ${eon.min} minutes by drive from EON IT Park. It has Single AC rooms at ${singleAc}, Single non-AC rooms at ${singleNon} and Double Sharing AC rooms at ${doubleAc} per person, per month, with meals included and electricity on actuals.`,
-};
-
-/** Place structured data for the page; geo is the PG's own pin, the one the commute card measures from. */
-export const acPlaceSchema = () => {
-  const { origin } = commute.infinity, p = places.infinity;
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Place',
-    '@id': `${acPage.url}#place`,
-    name: p.name,
-    url: acPage.url,
-    description: acPage.description,
-    telephone: PHONE_E164,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Pune Nagar Rd, near Chandan Marbles, Tulaja Bhawani Nagar, Kharadi',
-      addressLocality: 'Pune', addressRegion: 'Maharashtra', postalCode: '411014', addressCountry: 'IN',
-    },
-    geo: { '@type': 'GeoCoordinates', latitude: origin.lat, longitude: origin.lng },
-    hasMap: p.maps,
-    containedInPlace: { '@type': 'City', name: 'Pune' },
-    amenityFeature: [
-      { '@type': 'LocationFeatureSpecification', name: 'Air-conditioned rooms (Single AC and Double Sharing AC)', value: true },
-      { '@type': 'LocationFeatureSpecification', name: 'Pure vegetarian meals included (breakfast and dinner)', value: true },
-      { '@type': 'LocationFeatureSpecification', name: 'Free WiFi (300 Mbps Airtel Fiber)', value: true },
-      { '@type': 'LocationFeatureSpecification', name: '100% power backup', value: true },
-    ],
-    sameAs: [p.maps],
-  };
+  summary: `Housed Infinity is a PG for working professionals in Tulaja Bhawani Nagar, Kharadi, ${eon.min} minutes by drive from EON IT Park. It has Single AC rooms at ${singleAc}, Single non-AC rooms at ${singleNon} and Double Sharing AC rooms at ${doubleAc} per person, per month, with meals included and electricity on actuals.`,
 };

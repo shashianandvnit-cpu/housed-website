@@ -1,50 +1,24 @@
 ---
 import PropertyPage from '../components/PropertyPage.astro';
 import { vimanFaqs } from '../data/faqs.js';
-import { places, waNamed, PHONE_E164 } from '../data/site.js';
+import { places, waNamed } from '../data/site.js';
 import { offers } from '../data/offers.js';
 import { trust } from '../data/landmark-pages.js';
 import { placeOf } from '../data/landmarks.js';
 import { goodluckHead } from '../data/goodluck-title.js';
+import { lodging, faqPage } from '../data/schema.js';
 const law = placeOf('goodluck', 'symbiosis-law-school'), scmc = placeOf('goodluck', 'symbiosis-scmc'), sky = placeOf('goodluck', 'sky-one-corporate-park');
 
 const place = places.goodluck;
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'LodgingBusiness',
-  name: 'Goodluck Girls PG - Viman Nagar Branch',
-  url: 'https://www.housed.co.in/girls-pg-in-viman-nagar',
-  description: 'Female-only paying guest accommodation in Viman Nagar, Pune with breakfast and dinner included (home-cooked vegetarian), biometric entry, 24/7 CCTV and a guard on duty.',
-  telephone: PHONE_E164,
-  priceRange: '₹11,500+',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Ganga Nebula, B4, Mhada Colony, Viman Nagar',
-    addressLocality: 'Pune',
-    addressRegion: 'Maharashtra',
-    postalCode: '411014',
-    addressCountry: 'IN',
-  },
-  amenityFeature: [
-    { '@type': 'LocationFeatureSpecification', name: 'Home-cooked vegetarian meals included', value: true },
-    { '@type': 'LocationFeatureSpecification', name: 'Security: boom barrier, biometric entry, 24/7 CCTV, guard on duty', value: true },
-    { '@type': 'LocationFeatureSpecification', name: 'WiFi included', value: true },
-  ],
-  sameAs: ['https://share.google/ZfeVnkqIWoJon3Zoj'],
-};
 
 const faqs = vimanFaqs.filter((f) => !f.x);
 // FAQPage structured data is built from the same list that is rendered, so the two always match.
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-};
+const faqSchema = faqPage(faqs, ['goodluck']);
 const meta = {
   title: goodluckHead.title,
   description: goodluckHead.description,
   path: '/girls-pg-in-viman-nagar',
-  schema: [schema, faqSchema],
+  schema: [lodging('goodluck'), faqSchema],
   breadcrumb: [['Home', '/'], ['Girls PG in Viman Nagar', '/girls-pg-in-viman-nagar']],
 };
 const c = {

@@ -1,11 +1,11 @@
 // /working-women-pg-viman-nagar: who Housed Goodluck is for, safety and visitors, meals, rent, the Viman Nagar tech-park commute and an FAQ. Same shape as ac-page.js. Every sentence
 // restates a fact already published on the Goodluck page, the FAQ, the rules or the commute card; prices and drive times are READ from offers.js, landmarks.js and faqs.js, never retyped.
 // Not stated, because the site does not publish it: the curfew time, the number of rooms, the age of residents, any claim about other PGs. (Drafted 8 Oct on branch goodluck-1, built 8 Oct.)
-import { placeOf, faqDrive, driveNote, commute } from './landmarks.js';
+import { placeOf, faqDrive, driveNote } from './landmarks.js';
 import { offers } from './offers.js';
 import { goodluckHead } from './goodluck-title.js';
 import { vimanFaqs } from './faqs.js';
-import { places, SITE, PHONE_E164 } from './site.js';
+import { places, SITE } from './site.js';
 
 const TECH = ['poloroche-business-avenue', 'sky-one-corporate-park', 'weikfield-it-citi-info-park', 'solitaire-business-hub', 'panchshil-business-park-tower-b'];
 const sky = placeOf('goodluck', 'sky-one-corporate-park');
@@ -73,24 +73,3 @@ export const workingWomenPage = {
   ],
   summary: `Housed Goodluck is a girls-only PG for working women and Symbiosis students at Ganga Nebula, Mhada Colony, Viman Nagar, Pune ${places.goodluck.address.slice(-6)}. Triple sharing is ${triple}, Double sharing from ${dbl} and Single from ${single} per month, with breakfast and dinner included (home-cooked vegetarian). Sky One Corporate Park is ${sky.min} minutes by drive and Symbiosis Law School ${law.min}.`,
 };
-
-/** Place structured data, same facts as the Goodluck page's own schema. */
-export const workingWomenPlaceSchema = () => ({
-  '@context': 'https://schema.org',
-  '@type': 'Place',
-  '@id': `${workingWomenPage.url}#place`,
-  name: places.goodluck.name,
-  url: workingWomenPage.url,
-  description: workingWomenPage.description,
-  telephone: PHONE_E164,
-  address: { '@type': 'PostalAddress', streetAddress: 'Ganga Nebula, B4, Mhada Colony, Viman Nagar', addressLocality: 'Pune', addressRegion: 'Maharashtra', postalCode: '411014', addressCountry: 'IN' },
-  geo: { '@type': 'GeoCoordinates', latitude: commute.goodluck.origin.lat, longitude: commute.goodluck.origin.lng },
-  hasMap: places.goodluck.maps,
-  containedInPlace: { '@type': 'City', name: 'Pune' },
-  amenityFeature: [
-    { '@type': 'LocationFeatureSpecification', name: 'Girls only (100% female)', value: true },
-    { '@type': 'LocationFeatureSpecification', name: 'Home-cooked vegetarian meals included', value: true },
-    { '@type': 'LocationFeatureSpecification', name: 'Security: boom barrier, biometric entry, 24/7 CCTV, guard on duty', value: true },
-  ],
-  sameAs: [places.goodluck.maps],
-});

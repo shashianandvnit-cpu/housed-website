@@ -5,6 +5,7 @@ import FaqRow from '../components/FaqRow.astro';
 import StickyHome from '../components/StickyHome.astro';
 import { topics, kharadiFaqs, vimanFaqs } from '../data/faqs.js';
 import { ping } from '../data/site.js';
+import { faqPage } from '../data/schema.js';
 
 const groups = [
   { id: 'kharadi', name: 'Housed Infinity, Kharadi', page: '/pg-in-kharadi', faqs: kharadiFaqs, wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity', cta: 'WhatsApp Infinity' },
@@ -21,7 +22,7 @@ const prepared = groups.map((g) => {
   return { ...g, sections };
 });
 // FAQPage structured data from the same lists that are rendered below.
-const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: groups.flatMap((g) => g.faqs).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const faqSchema = faqPage(groups.flatMap((g) => g.faqs), ['infinity', 'goodluck']);
 ---
 <Base
   title="FAQ: Housed PG in Kharadi and Girls PG in Viman Nagar"

@@ -552,3 +552,17 @@ test('WB9: at Goodluck, AC is an optional extra-charge upgrade on request; no se
   assert.match(fileText('ai/faq.json'), /AC is available on request at an extra charge/);
   assert.match(fileText('llms.txt'), /AC: available on request at an extra charge; the listed prices are without AC\./);
 });
+
+// ---- Goodluck tile heading and the Business Profile draft (DC2) ----
+test('the Goodluck tile heading is "What is included, and what is on request"; the Kharadi one stays "What is included"', () => {
+  assert.match(html['girls-pg-in-viman-nagar'], /<h2 id="inc">What is included, and what is on request<\/h2>/);
+  assert.match(html['pg-in-kharadi'], /<h2 id="inc">What is included<\/h2>/);
+});
+
+test('the Business Profile draft has no curfew or visitor sentence in any service text (DC2 for profile copy)', () => {
+  const src = fs.readFileSync('src/data/drafts/goodluck-1/gbp-goodluck-structural-pass.js', 'utf8');
+  const services = src.slice(src.indexOf('services: ['), src.indexOf('// 3. Hours'));
+  assert.ok(services.length > 500);
+  assert.ok(!/visitor|curfew|visiting/i.test(services), 'a service text still mentions visitors or curfew');
+  assert.match(services, /name: 'Ladies PG Viman Nagar'[^\n]*Ladies PG for working women and Symbiosis students\. \$\{RENT_INCLUDES\}`/);
+});

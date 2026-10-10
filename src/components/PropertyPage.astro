@@ -67,7 +67,7 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
   <div class="grid">
     <main id="main" tabindex="-1" class="col">
       <section class="sec" aria-labelledby="inc">
-        <h2 id="inc">What is included</h2>
+        <h2 id="inc">{c.tilesHeading ?? 'What is included'}</h2>
         <Tiles items={c.tiles} />
       </section>
 

@@ -56,7 +56,7 @@ test('sections exist, say what the other pages say, and invent no curfew time, r
 test('FAQ: unique questions, answers reused from the Goodluck FAQ word for word, the drive answer lists all five tech parks', () => {
   const qs = w.faqs.map((f) => f.q);
   assert.equal(new Set(qs).size, qs.length);
-  assert.equal(w.faqs.length, 12);
+  assert.equal(w.faqs.length, 11); // 12 before 11 Oct 2026: the curfew question went (DC2, not published)
   for (const f of w.faqs) {
     assert.ok(f.q.endsWith('?') && f.a.length > 15, f.q);
     const src = vimanFaqs.find((x) => x.q === f.q);

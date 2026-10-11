@@ -1,6 +1,6 @@
-// /working-women-pg-viman-nagar: who Housed Goodluck is for, safety and visitors, meals, rent, the Viman Nagar tech-park commute and an FAQ. Same shape as ac-page.js. Every sentence
+// /working-women-pg-viman-nagar: who Housed Goodluck is for, safety, meals, rent, the Viman Nagar tech-park commute and an FAQ. Same shape as ac-page.js. Every sentence
 // restates a fact already published on the Goodluck page, the FAQ, the rules or the commute card; prices and drive times are READ from offers.js, landmarks.js and faqs.js, never retyped.
-// Not stated, because the site does not publish it: the curfew time, the number of rooms, the age of residents, any claim about other PGs. (Drafted 8 Oct on branch goodluck-1, built 8 Oct.)
+// Not stated, because the site does not publish it: curfew and visiting rules (DC2), the number of rooms, the age of residents, any claim about other PGs. (Drafted 8 Oct on branch goodluck-1, built 8 Oct.)
 import { placeOf, faqDrive, driveNote } from './landmarks.js';
 import { offers } from './offers.js';
 import { goodluckHead } from './goodluck-title.js';
@@ -44,11 +44,9 @@ export const workingWomenPage = {
     ],
   },
   safety: {
-    heading: 'Safety and visitors',
+    heading: 'Safety',
     items: [
       { t: 'Entry is by biometric, there is a boom barrier at the gate, CCTV runs 24/7, and a female security guard is on duty 24 hours.' },
-      { t: 'Visitors, including family, are received in the common area only; no males in the living areas.', link: ['/rules', 'House rules'] },
-      { t: 'There is a night curfew, with visitor rules approved by parents.', link: ['/rules', 'House rules'] },
     ],
   },
   meals: {
@@ -61,7 +59,6 @@ export const workingWomenPage = {
     vfaq('Who stays at Housed Goodluck'),
     vfaq('Is this PG only for girls'),
     vfaq('Is the PG safe for my daughter'),
-    vfaq('Is there a curfew'),
     vfaq('What food is served'),
     vfaq('What does a girls PG in Viman Nagar cost'),
     vfaq('What is included in the rent'),

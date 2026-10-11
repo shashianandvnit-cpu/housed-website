@@ -566,3 +566,47 @@ test('the Business Profile draft has no curfew or visitor sentence in any servic
   assert.ok(!/visitor|curfew|visiting/i.test(services), 'a service text still mentions visitors or curfew');
   assert.match(services, /name: 'Ladies PG Viman Nagar'[^\n]*Ladies PG for working women and Symbiosis students\. \$\{RENT_INCLUDES\}`/);
 });
+
+// ---- 11 Oct 2026: DC2 on published pages, Infinity parking, DC11 ----
+test('DC2: no Goodluck curfew or visiting-rule sentence is published on any page, in the FAQ data or in the AI files', () => {
+  const RE = /curfew|visitor|visiting/i;
+  for (const p of ['girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-symbiosis-viman-nagar']) {
+    for (const sent of pageSentences(html[p])) assert.ok(!RE.test(sent), `${p}: ${sent}`);
+    assert.ok(!RE.test(text(html[p]).replace(/visitors without JavaScript/g, '')), `${p} text`);
+  }
+  // the Goodluck FAQ and About text on the pages that carry both PGs
+  for (const p of ['index', 'faq']) {
+    for (const sent of pageSentences(html[p])) {
+      if (/goodluck|female|girls|women|ladies|parents|daughter/i.test(sent)) assert.ok(!RE.test(sent), `${p}: ${sent}`);
+    }
+    assert.ok(!/night curfew/i.test(text(html[p])), `${p} still has the curfew line`);
+    assert.ok(!/received in the common area only/i.test(text(html[p])), `${p} still has the Goodluck visiting line`);
+  }
+  assert.ok(!/Goodluck[^.]*visitors|visitors[^.]*Goodluck/i.test(text(html.rules)), '/rules names Goodluck in a visiting rule');
+  for (const f of ['ai/faq.json', 'llms.txt', 'llms-full.txt', 'ai/summary.json']) assert.ok(!RE.test(fileText(f)), f);
+  assert.ok(!/curfew/i.test(text(html.rules)));
+});
+
+test('Infinity parking: 4 covered two-wheeler spots, otherwise street or open parking, two-wheelers only, no car parking (11 Oct 2026)', () => {
+  const want = 'Housed Infinity has 4 covered two-wheeler parking spots. Otherwise parking is on the street or in the open. Parking is for two-wheelers only; there is no car parking.';
+  assert.ok(text(html['pg-in-kharadi']).includes(want), 'FAQ answer on the property page');
+  assert.ok(text(html.index).includes(want) && text(html.faq).includes(want), 'FAQ answer on / and /faq');
+  assert.match(text(html['pg-in-kharadi']), /4 covered two-wheeler spots, no car parking/);
+  assert.ok(JSON.parse(fileText('ai/faq.json')).questions.some((q) => q.answer === want), 'ai/faq.json');
+  assert.ok(!/on the road in front of the gate|Parking on the road at the gate/.test(text(html['pg-in-kharadi']) + text(html.index) + text(html.faq) + fileText('llms-full.txt')), 'the old parking line is gone');
+});
+
+test('DC11: the Infinity and Goodluck deposit FAQs state the deposit with its refund terms in the /terms words, and the Infinity FAQs state electricity on actuals', () => {
+  const g = text(html['girls-pg-in-viman-nagar']);
+  assert.ok(g.includes('What is the security deposit? The deposit is one month. It is refundable once you have cleared your dues, returned the items given to you at onboarding, caused no damage, completed the 30-day notice period and paid on time.'), 'Goodluck deposit FAQ');
+  assert.ok(g.includes('Refunds are made online only, never in cash, by the 15th of the month after you leave, provided your bank details are correct and complete. Any excess payment is refunded with the deposit.'));
+  for (const f of ['ai/faq.json']) assert.equal((JSON.parse(fileText(f)).questions.filter((q) => /security deposit/i.test(q.question) && /refundable once you have cleared your dues/.test(q.answer))).length, 3, 'the Infinity and Goodluck deposit FAQs and the working-women page copy of the Goodluck one, in ai/faq.json');
+  const t = text(html['pg-in-kharadi']);
+  assert.ok(t.includes('The deposit is one month. It is refundable once you have cleared your dues, returned the items given to you at onboarding, caused no damage, completed the 30-day notice period and paid on time.'));
+  assert.ok(t.includes('Refunds are made online only, never in cash, by the 15th of the month after you leave, provided your bank details are correct and complete.'));
+  assert.ok(t.includes('Is electricity charged separately? Yes. Electricity is charged on actuals.'));
+  // the refund wording is the one /terms uses
+  const terms = text(html.terms);
+  for (const s of ['It is refundable once you have cleared your dues, returned the items given to you at onboarding, caused no damage, completed the 30-day notice period and paid on time.',
+    'Refunds are made online only, never in cash, by the 15th of the month after you leave, provided your bank details are correct and complete.']) assert.ok(terms.includes(s), s);
+});

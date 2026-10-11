@@ -7,14 +7,13 @@ import { goodluckHead } from './goodluck-title.js';
 import { places } from './site.js';
 const eon = placeOf('infinity', 'eon-it-park'), wtc = placeOf('infinity', 'wtc-kharadi'), itpp = placeOf('infinity', 'itpp');
 const law = placeOf('goodluck', 'symbiosis-law-school'), scmc = placeOf('goodluck', 'symbiosis-scmc');
-// The six facts the operator confirmed for parents; shown on the Goodluck landmark page and the Goodluck property page.
+// The facts the operator confirmed for parents (the curfew and visitor-rule line was taken out on 11 Oct 2026, DC2: not published); shown on the Goodluck landmark page and the Goodluck property page.
 export const trust = [
   'Biometric entry',
   'Boom barrier at the gate',
   '24-hour female security guard',
   'In-house pure vegetarian kitchen with Jain options',
   'Wardens fluent in English, Hindi and Marathi',
-  'Night curfew with parent-approved visitor rules',
 ];
 // The EON page's own text, worked out from the commute data so it can never disagree with the card.
 const kharadiStops = commute.infinity.places;

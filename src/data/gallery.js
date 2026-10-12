@@ -85,85 +85,93 @@ export const gallery = {
  ],
  "goodluck": [
   {
-   "id": "06_room",
+   "id": "01_exterior",
    "avif": true,
-   "alt": "Room with two single beds, window curtains and wardrobes",
+   "alt": "Building facade seen from the lane, with the Housed GoodLuck sign, a large tree and a paved path",
    "w": 800,
-   "h": 457,
-   "hw": 1600,
-   "hh": 915
+   "h": 800,
+   "hw": 1024,
+   "hh": 1024
   },
   {
-   "id": "13_room",
-   "alt": "Two beds with grey bedding and padded headboards",
+   "id": "02_common-area",
+   "alt": "Lounge with a brown corner sofa, black desks and cushioned chairs, curtains and wooden shelves",
    "w": 800,
-   "h": 457,
-   "hw": 1600,
-   "hh": 915
+   "h": 350,
+   "hw": 1280,
+   "hh": 560
   },
   {
    "id": "03_room",
-   "alt": "Single bed and a tall wardrobe in a room with a window",
+   "alt": "Room with one bed in grey bedding, a three-door wooden wardrobe and a door",
    "w": 800,
    "h": 457,
-   "hw": 1600,
-   "hh": 915
-  },
-  {
-   "id": "14_common-area",
-   "alt": "Lounge with a wall of black and white framed pictures and a corner sofa",
-   "w": 800,
-   "h": 457,
-   "hw": 1600,
-   "hh": 915
-  },
-  {
-   "id": "10_common-area",
-   "alt": "Lounge with a chessboard-pattern wall and corner sofa",
-   "w": 800,
-   "h": 350,
-   "hw": 1600,
-   "hh": 700
-  },
-  {
-   "id": "07_common-area",
-   "alt": "Lounge wall with a wall-mounted TV and wooden slats",
-   "w": 800,
-   "h": 457,
-   "hw": 1600,
-   "hh": 915
+   "hw": 1344,
+   "hh": 768
   },
   {
    "id": "04_common-area",
-   "alt": "Wide view of the lounge wall with the Housed mural",
+   "alt": "Common area wall of wooden slats with a wall-mounted TV, two wall fans and pallet-wood ceiling lights",
    "w": 800,
-   "h": 350,
-   "hw": 1600,
-   "hh": 700
+   "h": 457,
+   "hw": 1344,
+   "hh": 768
   },
   {
-   "id": "08_entrance",
-   "alt": "Ground-floor lobby with the GoodLuck sign",
+   "id": "05_bathroom",
+   "alt": "Bathroom with a western toilet, washbasin, shower head, exhaust fan and towel rack against marble-look tiles",
    "w": 800,
-   "h": 350,
-   "hw": 1600,
-   "hh": 700
+   "h": 1096,
+   "hw": 864,
+   "hh": 1184
   },
   {
-   "id": "02_exterior",
-   "alt": "Building facade with the Housed Goodluck sign and block number R4",
+   "id": "06_room",
+   "alt": "Room with two single beds with padded headboards and grey bedding, curtains behind, and the Housed logo in the corner",
+   "w": 800,
+   "h": 457,
+   "hw": 1344,
+   "hh": 768
+  },
+  {
+   "id": "07_common-area",
+   "alt": "Common area wall painted with a black and white mural and the Housed Managed Living Services logo, desks and chairs in front",
+   "w": 800,
+   "h": 350,
+   "hw": 1536,
+   "hh": 672
+  },
+  {
+   "id": "08_exterior",
+   "alt": "Building facade seen from below, with the Housed GoodLuck sign, the block number B4 and tree branches",
    "w": 800,
    "h": 800,
-   "hw": 1600,
-   "hh": 1600
+   "hw": 1024,
+   "hh": 1024
   },
   {
-   "id": "11_bathroom",
-   "alt": "Bathroom with washbasin, marble-look tiles and a western toilet",
+   "id": "09_common-area",
+   "alt": "Lounge with a corner sofa in front of a chessboard-pattern wall of black and white illustrated posters, a wall TV on the left and a desk with chairs",
    "w": 800,
-   "h": 600,
-   "hw": 1600,
-   "hh": 2193
+   "h": 350,
+   "hw": 1536,
+   "hh": 672
+  },
+  {
+   "id": "10_entrance",
+   "alt": "Reception desk with two cushioned stools in front of a wooden slat wall with the Housed GoodLuck sign",
+   "w": 800,
+   "h": 1829,
+   "hw": 672,
+   "hh": 1536
+  },
+  {
+   "id": "11_room",
+   "alt": "Room with two beds with padded headboards and grey bedding, curtains behind",
+   "w": 800,
+   "h": 457,
+   "hw": 1344,
+   "hh": 768
   }
  ]
 };

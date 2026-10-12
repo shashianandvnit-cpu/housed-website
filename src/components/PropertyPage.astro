@@ -28,6 +28,7 @@ const preload = first.avif
 const n = gallery[c.key].length;
 // Room cards use gallery photos by id, so their size and alt text always come from gallery.js.
 const rooms = c.rooms.map((r) => {
+  if (r.photo === null) return { ...r, img: null, base: null }; // a room type with no photo of its own shows text only
   const img = gallery[c.key].find((g) => g.id === r.photo);
   if (!img) throw new Error(`Room "${r.name}": photo "${r.photo}" is not in gallery.js for ${c.key}`);
   return { ...r, img, base: `/img/g/${c.key}/${r.photo}` };
@@ -77,8 +78,8 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
           {rooms.map((r) => (
             <li class="room">
               {/* Held until the page has loaded (src/scripts/defer-images.js); a noscript copy keeps the photo for visitors without JavaScript. */}
-              <img data-src={`${r.base}-800.webp`} data-srcset={variants(r.base)} sizes={c.roomSizes} width={r.img.w} height={r.img.h} alt={r.img.alt} loading="lazy" decoding="async" />
-              <noscript><img src={`${r.base}-800.webp`} srcset={variants(r.base)} sizes={c.roomSizes} width={r.img.w} height={r.img.h} alt={r.img.alt} loading="lazy" /></noscript>
+              {r.img && <img data-src={`${r.base}-800.webp`} data-srcset={variants(r.base)} sizes={c.roomSizes} width={r.img.w} height={r.img.h} alt={r.img.alt} loading="lazy" decoding="async" />}
+              {r.img && <noscript><img src={`${r.base}-800.webp`} srcset={variants(r.base)} sizes={c.roomSizes} width={r.img.w} height={r.img.h} alt={r.img.alt} loading="lazy" /></noscript>}
               <div class="b">
                 <h3>{r.name}</h3>
                 <div class="d">{r.desc}</div>

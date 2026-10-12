@@ -2,85 +2,77 @@
 export const gallery = {
  "infinity": [
   {
-   "id": "01_room",
-   "avif": true,
-   "alt": "Single bed with printed bedspread, desk and chair against a yellow wall",
-   "w": 800,
-   "h": 543,
-   "hw": 1600,
-   "hh": 1085
-  },
-  {
-   "id": "07_room",
-   "alt": "Room with a bed, ceiling fan, wall AC, TV and curtains, yellow wall",
-   "w": 800,
-   "h": 600,
-   "hw": 1600,
-   "hh": 1984
-  },
-  {
-   "id": "03_room",
-   "alt": "Room with a large bed and a single bed, blue floor, wardrobe and wall AC",
-   "w": 800,
-   "h": 543,
-   "hw": 1600,
-   "hh": 1085
-  },
-  {
-   "id": "05_room",
-   "alt": "Room with two single beds, blue floor and bedside table",
-   "w": 800,
-   "h": 543,
-   "hw": 1600,
-   "hh": 1085
-  },
-  {
-   "id": "11_room",
-   "alt": "Room with a large bed and a single bed on a blue floor",
-   "w": 800,
-   "h": 600,
-   "hw": 1600,
-   "hh": 1984
-  },
-  {
    "id": "02_exterior",
-   "alt": "Building exterior with the red vertical slat feature and the Infinity PG sign",
+   "avif": true,
+   "alt": "Building facade seen from below with a red vertical slat panel running up the wall, windows with grilles, wall-mounted air conditioners and a street light pole",
    "w": 800,
    "h": 600,
    "hw": 1600,
    "hh": 1984
   },
   {
-   "id": "08_exterior",
-   "alt": "Entrance with wooden slatted double door",
+   "id": "02_room",
+   "alt": "Room with one large bed in white linen with a padded headboard, a bedside table, a wall-mounted AC and beige curtains at the window",
    "w": 800,
-   "h": 543,
-   "hw": 1600,
-   "hh": 1085
+   "h": 1096,
+   "hw": 864,
+   "hh": 1184
   },
   {
-   "id": "04_bathroom",
-   "alt": "Bathroom with patterned wall tiles, western toilet and wall-mounted shower head",
+   "id": "03_common-area",
+   "alt": "Reception counter in front of a black and white swirl wall graphic with the Housed logo, a wooden slat wall and dining tables with benches on the right",
    "w": 800,
-   "h": 600,
-   "hw": 1600,
-   "hh": 1984
+   "h": 584,
+   "hw": 1184,
+   "hh": 864
   },
   {
-   "id": "09_bathroom",
-   "alt": "Bathroom with washbasin, marble-look wall tiles and a notice on the door",
+   "id": "04_common-area",
+   "alt": "Lounge with a purple corner sofa, wooden coffee tables, a hexagon shelf on a wooden slat wall and two water dispensers beside a white wall with hanging planters",
    "w": 800,
-   "h": 600,
-   "hw": 1600,
-   "hh": 1984
+   "h": 584,
+   "hw": 1184,
+   "hh": 864
   },
   {
-   "id": "13_bathroom",
-   "alt": "Bathroom with shower head, window and western toilet",
+   "id": "05_common-area",
+   "alt": "Common area with wooden slat walls, a wall-mounted TV, black-framed dining tables with wooden benches and a ceiling fan",
    "w": 800,
-   "h": 600,
-   "hw": 1600,
-   "hh": 1984
+   "h": 584,
+   "hw": 1184,
+   "hh": 864
+  },
+  {
+   "id": "06_bathroom",
+   "alt": "Bathroom with a western toilet, a washbasin, a towel rack, an exhaust fan and marble-look wall tiles",
+   "w": 800,
+   "h": 1096,
+   "hw": 864,
+   "hh": 1184
+  },
+  {
+   "id": "09_corridor",
+   "alt": "Corridor with wooden room doors on both sides and dark floor tiles",
+   "w": 800,
+   "h": 533,
+   "hw": 1248,
+   "hh": 832
+  },
+  {
+   "id": "11_corridor",
+   "alt": "Passage with a blue refrigerator and a red and cream water cooler on a stool at its end, and grey floor tiles",
+   "w": 800,
+   "h": 584,
+   "hw": 1184,
+   "hh": 864
+  },
+  {
+   "id": "08_collage",
+   "alt": "Collage of three photos: a room with a large bed, TV and wall-mounted AC, a room with a double bed, and a bathroom seen through the doorway",
+   "w": 800,
+   "h": 1200,
+   "hw": 832,
+   "hh": 1248
   }
  ],
  "goodluck": [
@@ -174,4 +166,10 @@ export const gallery = {
    "hh": 768
   }
  ]
+};
+// Room-card photos that are not part of the gallery strip (looked up by id after the gallery, so a card can keep a photo the strip no longer shows).
+export const roomPhotos = {
+  infinity: [
+    { id: '03_room', alt: 'Room with a large bed and a single bed, blue floor, wardrobe and wall AC', w: 800, h: 543, hw: 1600, hh: 1085 },
+  ],
 };

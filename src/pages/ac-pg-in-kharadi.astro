@@ -8,7 +8,7 @@ import Rating from '../components/Rating.astro';
 import WhatsAppForm from '../components/WhatsAppForm.astro';
 import { faqPage } from '../data/schema.js';
 import { acPage as a } from '../data/ac-page.js';
-import { gallery } from '../data/gallery.js';
+import { gallery, roomPhotos } from '../data/gallery.js';
 import { offers } from '../data/offers.js';
 import { places, ping } from '../data/site.js';
 const place = places.infinity;
@@ -16,7 +16,7 @@ const wa = `https://wa.me/918000580800?text=${encodeURIComponent(a.waText)}`;
 const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
 const variants = (base) => [400, 800, 1200].map((w) => `${base}-${w}.webp ${w}w`).join(', ');
 const rooms = offers.infinity.rooms.map((r) => {
-  const img = gallery.infinity.find((g) => g.id === r.photo);
+  const img = [...gallery.infinity, ...roomPhotos.infinity].find((g) => g.id === r.photo);
   if (!img) throw new Error(`Room "${r.name}": photo "${r.photo}" is not in gallery.js`);
   return { ...r, desc: a.roomDesc[r.name] ?? r.desc, img, base: `/img/g/infinity/${r.photo}` };
 });

@@ -12,7 +12,7 @@ import Rating from './Rating.astro';
 import SiteFooter from './SiteFooter.astro';
 import StickyBar from './StickyBar.astro';
 import deferImages from '../scripts/defer-images.js?raw';
-import { gallery } from '../data/gallery.js';
+import { gallery, roomPhotos } from '../data/gallery.js';
 import { ping, places } from '../data/site.js';
 import { HERO_SIZES } from '../data/gallery-sizes.js';
 const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
@@ -29,7 +29,7 @@ const n = gallery[c.key].length;
 // Room cards use gallery photos by id, so their size and alt text always come from gallery.js.
 const rooms = c.rooms.map((r) => {
   if (r.photo === null) return { ...r, img: null, base: null }; // a room type with no photo of its own shows text only
-  const img = gallery[c.key].find((g) => g.id === r.photo);
+  const img = [...gallery[c.key], ...(roomPhotos[c.key] ?? [])].find((g) => g.id === r.photo);
   if (!img) throw new Error(`Room "${r.name}": photo "${r.photo}" is not in gallery.js for ${c.key}`);
   return { ...r, img, base: `/img/g/${c.key}/${r.photo}` };
 });

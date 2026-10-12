@@ -6,11 +6,12 @@ const read = (f) => fs.readFileSync(f, 'utf8');
 // Every page under src/pages except the 404 is a route that must be in the sitemap and have its own 200 and its two 301 lines.
 const routes = fs.readdirSync('src/pages').filter((f) => f.endsWith('.astro') && f !== '404.astro').map((f) => (f === 'index.astro' ? '/' : `/${f.replace('.astro', '')}`));
 
-test('there are twelve routes, including the AC page, the working-women page and the draft WTC landmark page', () => {
-  assert.equal(routes.length, 12);
+test('there are thirteen routes, including the AC page, the working-women page and the two draft landmark pages', () => {
+  assert.equal(routes.length, 13);
   assert.ok(routes.includes('/ac-pg-in-kharadi'));
   assert.ok(routes.includes('/working-women-pg-viman-nagar'));
   assert.ok(routes.includes('/pg-near-wtc-kharadi'));
+  assert.ok(routes.includes('/pg-near-zensar-kharadi'));
 });
 
 // The sitemap is written by the build (astro.config.mjs) with the build date as lastmod; test/seo-meta.test.mjs checks it on a real build.
@@ -20,7 +21,7 @@ test('every route has a 200 line; the property, landmark, AC and FAQ pages also 
   for (const r of routes) {
     assert.ok(lines.has(`${r} ${r} 200`), `${r} has no 200 line`);
     if (r === '/') { assert.ok(lines.has('/index.html / 301')); continue; }
-    if (!['/pg-in-kharadi', '/ac-pg-in-kharadi', '/girls-pg-in-viman-nagar', '/working-women-pg-viman-nagar', '/faq', '/pg-near-eon-it-park', '/pg-near-symbiosis-viman-nagar', '/pg-near-wtc-kharadi'].includes(r)) continue; // the others have no variants today
+    if (!['/pg-in-kharadi', '/ac-pg-in-kharadi', '/girls-pg-in-viman-nagar', '/working-women-pg-viman-nagar', '/faq', '/pg-near-eon-it-park', '/pg-near-symbiosis-viman-nagar', '/pg-near-wtc-kharadi', '/pg-near-zensar-kharadi'].includes(r)) continue; // the others have no variants today
     assert.ok(lines.has(`${r}/ ${r} 301`), `${r}/ has no 301`);
     assert.ok(lines.has(`${r}.html ${r} 301`), `${r}.html has no 301`);
   }

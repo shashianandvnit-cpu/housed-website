@@ -100,6 +100,45 @@ export const landmarks = {
       { q: 'How do I book or visit?', a: 'To book or visit, fill in the WhatsApp form on this page with your name and your move-in and visit dates: it opens WhatsApp with your message ready to send. Or send a WhatsApp message or call 080005 80800.' },
     ],
   },
+  // Zensar has no confirmed row in src/data/sources/Infinity_nearby_offices_2026-10-09.csv (the CSV's only Zensar-adjacent row is a different
+  // company, "Credence Resource Management", on "EPark Zensar Technology Rd Kharadi"; EON's own nearNote already defers Zensar to WhatsApp for
+  // the same reason). No drive time is stated for Zensar on this page: every figure below is UNVERIFIED and flagged in the copy, never invented.
+  'zensar-kharadi': {
+    key: 'infinity',
+    path: '/pg-near-zensar-kharadi',
+    parent: '/pg-in-kharadi',
+    parentLabel: 'PG in Kharadi',
+    short: 'PG near Zensar, Kharadi',
+    noindex: true,
+    title: 'PG near Zensar, Kharadi | Housed',
+    description: 'PG for working professionals near Zensar in Kharadi (the drive time to Zensar is UNVERIFIED; ask on WhatsApp), with confirmed drive times to EON IT Park, WTC Kharadi and five more offices, pure veg meals included.',
+    h1: 'PG near Zensar, Kharadi',
+    waText: 'Hi, I am enquiring about Housed Infinity near Zensar. Please share availability.',
+    summary: `Housed Infinity is on Pune Nagar Road in Tulaja Bhawani Nagar, Kharadi, the same part of Kharadi as Zensar. The drive time from the PG to Zensar is UNVERIFIED: message us on WhatsApp and we will confirm it. Of the seven offices and tech parks with a confirmed drive time, the nearest is ${nearest.name} at ${nearest.min} minutes by drive and the farthest is ${farthest.name} at ${farthest.min}.`,
+    rooms: false,
+    cardNote: `${driveNote('infinity')} Each distance is by road from the PG, and each row opens directions in Google Maps. Zensar is not on this list: its drive time is UNVERIFIED.`,
+    bands: {
+      heading: 'How far each confirmed office is',
+      paragraphs: [
+        `Up to 5 minutes by drive: ${listOf(upTo5)}.`,
+        `${from6[0].min} to ${from6.at(-1).min} minutes by drive: ${listOf(from6)}.`,
+        `${nearest.name} is the nearest at ${nearest.min} minutes, and ${farthest.name} the farthest at ${farthest.min} minutes.`,
+      ],
+    },
+    intro: `The PG is on Pune Nagar Road in Tulaja Bhawani Nagar, Kharadi, the same part of Kharadi as Zensar. The drive time from the PG to Zensar is UNVERIFIED — message us on WhatsApp and we will confirm it. This page gives the confirmed drive time and distance to seven other offices and tech parks, among them EON IT Park, ${wtc.long} and ITPP. Rooms, photos and reviews are on the`,
+    nearNote: 'The Kharadi bypass is in the same part of Kharadi; message us on WhatsApp for the drive time.',
+    faqs: [
+      { q: 'Is there a PG near Zensar in Kharadi?', a: 'Yes. Housed Infinity is a PG for working professionals on Pune Nagar Road, in Tulaja Bhawani Nagar, Kharadi, the same part of Kharadi as Zensar. The exact drive time from the PG to Zensar is UNVERIFIED: message us on WhatsApp and we will confirm it.' },
+      { q: 'How far is the PG from EON IT Park, WTC Kharadi and ITPP?', a: `By road from the PG: EON IT Park about ${km(eon)} (${eon.min} min by drive), WTC Kharadi about ${km(wtc)} (${wtc.min} min) and ITPP about ${km(itpp)} (${itpp.min} min). ${driveNote('infinity')}` },
+      { q: 'Which office is nearest to the PG, and which is the farthest, of the confirmed distances?', a: `${nearest.name} is the nearest at ${nearest.min} minutes by drive and ${km(nearest)} by road. ${farthest.name} is the farthest of the seven with a confirmed distance, at ${farthest.min} minutes and ${km(farthest)}.` },
+      { q: 'Which other offices are near the PG?', a: `By drive: ${faqDrive('infinity', ['city-vista', 'panchshil-business-hub', 'global-business-hub', 'gera-commerzone'])}. For the Kharadi bypass, message us on WhatsApp for the drive time.` },
+      { q: 'Where is the PG?', a: `${places.infinity.address}. Each row of the commute list opens Google Maps directions from the PG.` },
+      { q: 'What does the PG near Zensar cost?', a: `A Single AC room is ${rate('Single AC')} a month, a Single non-AC room ${rate('Single non-AC')} and a Double Sharing AC room ${rate('Double AC')} per person, with meals included and electricity on actuals.` },
+      { q: 'Are meals included?', a: 'Yes. Breakfast and dinner, home-cooked vegetarian, are included in the rent.' },
+      { q: 'Who is this PG for?', a: 'Working professionals. The PG is open to all of them.' },
+      { q: 'How do I book or visit?', a: 'To book or visit, fill in the WhatsApp form on this page with your name and your move-in and visit dates: it opens WhatsApp with your message ready to send. Or send a WhatsApp message or call 080005 80800.' },
+    ],
+  },
   goodluck: {
     key: 'goodluck',
     path: '/pg-near-symbiosis-viman-nagar',

@@ -11,6 +11,7 @@
 /pg-near-eon-it-park /pg-near-eon-it-park 200
 /pg-near-symbiosis-viman-nagar /pg-near-symbiosis-viman-nagar 200
 /pg-near-wtc-kharadi /pg-near-wtc-kharadi 200
+/pg-near-zensar-kharadi /pg-near-zensar-kharadi 200
 /robots.txt /robots.txt 200
 /sitemap.xml /sitemap.xml 200
 /privacy /privacy 200
@@ -155,6 +156,8 @@
 /pg-near-symbiosis-viman-nagar.html /pg-near-symbiosis-viman-nagar 301
 /pg-near-wtc-kharadi/ /pg-near-wtc-kharadi 301
 /pg-near-wtc-kharadi.html /pg-near-wtc-kharadi 301
+/pg-near-zensar-kharadi/ /pg-near-zensar-kharadi 301
+/pg-near-zensar-kharadi.html /pg-near-zensar-kharadi 301
 
 # Kharadi
 /premium-pg-kharadi /pg-in-kharadi 301

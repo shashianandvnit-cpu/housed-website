@@ -2,13 +2,13 @@
 export const gallery = {
  "infinity": [
   {
-   "id": "02_exterior",
+   "id": "01_exterior",
    "avif": true,
-   "alt": "Building facade seen from below with a red vertical slat panel running up the wall, windows with grilles, wall-mounted air conditioners and a street light pole",
+   "alt": "Housed Infinity building with the vertical Housed sign",
    "w": 800,
-   "h": 600,
-   "hw": 1600,
-   "hh": 1984
+   "h": 584,
+   "hw": 1184,
+   "hh": 864
   },
   {
    "id": "02_room",
@@ -59,12 +59,28 @@ export const gallery = {
    "hh": 832
   },
   {
+   "id": "10_reception",
+   "alt": "Reception counter in front of a black and white swirl wall graphic with the Housed logo, with blue and warm-white lighting along the ceiling",
+   "w": 800,
+   "h": 1029,
+   "hw": 896,
+   "hh": 1152
+  },
+  {
    "id": "11_corridor",
    "alt": "Passage with a blue refrigerator and a red and cream water cooler on a stool at its end, and grey floor tiles",
    "w": 800,
    "h": 584,
    "hw": 1184,
    "hh": 864
+  },
+  {
+   "id": "07_collage",
+   "alt": "Collage of five photos: a wooden entrance door, the building facade, a room with two beds, a dining area and a lounge with a corner sofa",
+   "w": 800,
+   "h": 533,
+   "hw": 1248,
+   "hh": 832
   },
   {
    "id": "08_collage",

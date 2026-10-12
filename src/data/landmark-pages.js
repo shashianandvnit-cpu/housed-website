@@ -56,7 +56,7 @@ export const landmarks = {
       { q: 'Which office is nearest to the PG, and which is the farthest?', a: `${nearest.name} is the nearest at ${nearest.min} minutes by drive and ${km(nearest)} by road. ${farthest.name} is the farthest of the seven listed, at ${farthest.min} minutes and ${km(farthest)}.` },
       { q: 'Which other offices are near the PG?', a: `By drive: ${faqDrive('infinity', ['city-vista', 'panchshil-business-hub', 'global-business-hub', 'gera-commerzone'])}. For Zensar and the Kharadi bypass, message us on WhatsApp for the drive time.` },
       { q: 'Where is the PG?', a: `${places.infinity.address}. Each row of the commute list opens Google Maps directions from the PG.` },
-      { q: 'What does the PG near EON IT Park cost?', a: `A Single AC room is ${rate('Single AC')} a month, a Single non-AC room ${rate('Single non-AC')} and a Double Sharing AC room ${rate('Double AC')} per person, with meals included and electricity on actuals.` },
+      { q: 'What does the PG near EON IT Park cost?', a: `A Single AC room is ${rate('Single AC')} a month, a Single non-AC room ${rate('Single non-AC')} and a Double Sharing AC room ${rate('Double Sharing AC')} per person, with meals included and electricity on actuals.` },
       { q: 'Are meals included?', a: 'Yes. Breakfast and dinner, home-cooked vegetarian, are included in the rent.' },
       { q: 'Who is this PG for?', a: 'Working professionals. The PG is open to all of them.' },
       { q: 'How do I book or visit?', a: 'To book or visit, fill in the WhatsApp form on this page with your name and your move-in and visit dates: it opens WhatsApp with your message ready to send. Or send a WhatsApp message or call 080005 80800.' },

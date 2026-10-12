@@ -3,10 +3,10 @@ export const offers = {
   infinity: {
     priceCards: [
       { l: 'Single AC', v: '₹17,000', n: 'per month, meals included' },
-      { l: 'Double AC', v: '₹10,000', n: 'per person, meals included' },
+      { l: 'Double Sharing AC', v: '₹10,000', n: 'per person, meals included' },
       { l: 'Single non-AC', v: '₹14,000', n: 'per month, meals included' },
     ],
-    rows: [{ k: 'Single AC', v: '₹17,000' }, { k: 'Single non-AC, meals included', v: '₹14,000' }, { k: 'Double AC, per person', v: '₹10,000' }],
+    rows: [{ k: 'Single AC', v: '₹17,000' }, { k: 'Single non-AC, meals included', v: '₹14,000' }, { k: 'Double Sharing AC, per person', v: '₹10,000' }],
     note: 'Per month, meals included. Electricity on actuals. 1-month deposit, 3-month lock-in. ₹1,000 pre-booking fee, adjusted against rent.',
     // The two room cards with a photo (gallery.js id), shared by the Kharadi page and the AC page.
     rooms: [

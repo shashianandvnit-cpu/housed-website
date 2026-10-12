@@ -6,7 +6,7 @@ import { places, SITE } from './site.js';
 
 const eon = placeOf('infinity', 'eon-it-park');
 const price = (name) => offers.infinity.priceCards.find((c) => c.l === name).v;
-const singleAc = price('Single AC'), doubleAc = price('Double AC'), singleNon = price('Single non-AC');
+const singleAc = price('Single AC'), doubleAc = price('Double Sharing AC'), singleNon = price('Single non-AC');
 
 export const acPage = {
   key: 'infinity',

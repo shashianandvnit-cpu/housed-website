@@ -132,7 +132,7 @@ test('no BreadcrumbList is emitted: the pages have no visible trail (WB12)', () 
 test('sitemap: every URL has a lastmod, and it is the build date (WB12)', () => {
   const sm = fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8');
   const urls = [...sm.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
-  assert.equal(urls.length, 11);
+  assert.equal(urls.length, 12); // 11 + the draft WTC landmark page (noindex, but the sitemap hook lists every built page except 404)
   const today = new Date().toISOString().slice(0, 10);
   for (const u of urls) assert.match(u, new RegExp(`<lastmod>${today}</lastmod>`), u);
 });
@@ -448,11 +448,11 @@ test('GE2: llms.txt, llms-full.txt and ai/summary.json carry each street address
   }
 });
 
-test('GE2: summary.json pages_count is the real count of pages (11), the same as the sitemap', () => {
+test('GE2: summary.json pages_count is the real count of pages (12, with the draft WTC landmark page), the same as the sitemap', () => {
   const real = fs.readdirSync(OUT).filter((f) => f.endsWith('.html') && f !== '404.html').length;
   const sm = (fileText('sitemap.xml').match(/<loc>/g) || []).length;
   assert.equal(JSON.parse(fileText('ai/summary.json')).pages_count, real);
-  assert.equal(real, 11);
+  assert.equal(real, 12);
   assert.equal(sm, real);
 });
 

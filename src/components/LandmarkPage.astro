@@ -19,7 +19,7 @@ const faqs = [...l.faqs, ...(l.parentFaqs ?? [])];
 const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
 const faqSchema = faqPage(faqs, [l.key]);
 ---
-<Base title={l.title} description={l.description} path={l.path} wa={wa} schema={faqSchema}
+<Base title={l.title} description={l.description} path={l.path} noindex={l.noindex ?? false} wa={wa} schema={faqSchema}
   breadcrumb={[['Home', '/'], [l.parentLabel, l.parent], [l.short, l.path]]}>
   <section class="page-h">
     <h1>{l.h1}{l.h1Tag}</h1>

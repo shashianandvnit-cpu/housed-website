@@ -44,7 +44,7 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
       {c.h1Sub && <div class="sub">{c.h1Sub}</div>}
       <div class="sub m-only">{c.sub}</div>
       <Rating rating={c.rating} reviewCount={c.reviewCount} class="m-only" />
-      <div class="addr d-only"><span>{c.addrShort}</span><span class="rating"><span class="st" aria-hidden="true">★</span>{c.rating} <span>· {c.reviewCount} Google reviews</span></span></div>
+      <div class="addr d-only"><span>{c.addrShort}</span><span class="rating"><span class="st" aria-hidden="true">★</span><span class="num" data-count>{c.rating}</span> <span>· <span class="num" data-count>{c.reviewCount}</span> Google reviews</span></span></div>
     </section>
     <Gallery property={c.key} />
   </div>

@@ -7,15 +7,15 @@ const p = places[property];
 ---
 <section class="sec sec--reviews alt" aria-labelledby="rating">
   <h2 id="rating">Residents say</h2>
-  <p class="rating"><span class="st" aria-hidden="true">★</span>{p.rating} <span>· {p.reviewCount} Google reviews</span></p>
-  <div class="reviews">
+  <p class="rating"><span class="st" aria-hidden="true">★</span><span class="num" data-count>{p.rating}</span> <span>· <span class="num" data-count>{p.reviewCount}</span> Google reviews</span></p>
+  <div class="marquee" role="region" aria-label="Google reviews" tabindex="0"><div class="reviews">
     {list.map((r) => (
       <figure class="review">
         <figcaption><span class="av" aria-hidden="true">{r.name.trim().charAt(0).toUpperCase()}</span><span class="who">{r.name}<small>Google review</small></span></figcaption>
         <blockquote>“{r.quote}”</blockquote>
       </figure>
     ))}
-  </div>
+  </div></div>
   <p class="note">Rated {p.rating} on Google from {p.reviewCount} reviews. Quotes are from Google reviews; an ellipsis marks a shortened quote.</p>
   <a class="linkblock" href={profiles[property]}>All {p.reviewCount} reviews on Google</a>
 </section>

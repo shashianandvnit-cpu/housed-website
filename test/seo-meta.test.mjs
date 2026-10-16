@@ -193,7 +193,7 @@ const allText = () => {
 };
 
 test('AC and EON pages carry the same rating block and booking form as /pg-in-kharadi (WB1)', () => {
-  const ratingOf = (p) => (html[p].match(/<div class="rating[^"]*"><span class="st"[\s\S]*?<\/div>/) || [''])[0].replace(/ m-only/, '');
+  const ratingOf = (p) => (html[p].match(/<div class="rating[^"]*"><span class="st"[\s\S]*?<\/div>/) || [''])[0].replace(/ m-only/, '').replace(/<span class="num" data-count>([^<]*)<\/span>/g, '$1'); // v3-bold wraps the figures in <span class=num data-count> for the count-up; the figures are the same
   const want = ratingOf('pg-in-kharadi');
   assert.match(want, /★<\/span>4\.6 <span>· 50\+ Google reviews<\/span>/);
   for (const p of ['ac-pg-in-kharadi', 'pg-near-eon-it-park']) {
@@ -216,7 +216,7 @@ test('the AC, EON and Symbiosis sticky bars are WhatsApp us, Call and Book a vis
 
 test('Symbiosis has the rating block, price cards and Housed Goodluck booking form, preselected (fixes 3)', () => {
   const p = 'pg-near-symbiosis-viman-nagar';
-  assert.match(html[p], /<div class="rating"><span class="st"[^>]*>★<\/span>4\.6 <span>· 170\+ Google reviews<\/span><\/div>/);
+  assert.match(html[p].replace(/<span class="num" data-count>([^<]*)<\/span>/g, '$1'), /<div class="rating"><span class="st"[^>]*>★<\/span>4\.6 <span>· 170\+ Google reviews<\/span><\/div>/);
   assert.match(html[p], /<option value="Housed Goodluck, Viman Nagar" selected>/);
   assert.match(html[p], /<option value="Housed Infinity, Kharadi">/);
   const head = html[p].match(/<section class="page-h">([\s\S]*?)<\/section>/)[1];
@@ -416,7 +416,7 @@ test('GE1: /pg-in-kharadi title names Pune, keeps "PG in Kharadi" first, at most
 });
 
 test('GE1: /pg-in-kharadi has a rating sentence in its body, with the rating in the rating block', () => {
-  const m = html['pg-in-kharadi'].match(/<div class="rating[^"]*"><span class="st"[^>]*>★<\/span>([\d.]+) <span>· ([\d+]+) Google reviews/);
+  const m = html['pg-in-kharadi'].replace(/<span class="num" data-count>([^<]*)<\/span>/g, '$1').match(/<div class="rating[^"]*"><span class="st"[^>]*>★<\/span>([\d.]+) <span>· ([\d+]+) Google reviews/);
   assert.ok(m, 'rating block');
   assert.equal([m[1], m[2]].join(' '), `${places.infinity.rating} ${places.infinity.reviewCount}`);
   assert.ok(text(html['pg-in-kharadi']).includes(`Housed Infinity is rated ${m[1]} on Google from ${m[2]} reviews.`));

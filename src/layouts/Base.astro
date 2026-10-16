@@ -1,6 +1,7 @@
 ---
 import Icon from '../components/Icon.astro';
 import gclidRef from '../scripts/gclid-ref.js?raw';
+import countUp from '../scripts/count-up.js?raw';
 import '../styles/global.css';
 import { SITE, sameAs, ping, PHONE_E164, PREVIEW } from '../data/site.js';
 import { lodgingRef } from '../data/schema.js';
@@ -34,7 +35,8 @@ const blocks = [organization, website, ...(schema ? (Array.isArray(schema) ? sch
 <html lang="en-IN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -95,5 +97,6 @@ const blocks = [organization, website, ...(schema ? (Array.isArray(schema) ? sch
       <slot />
     </div>
     <script is:inline set:html={gclidRef} />
+    <script is:inline set:html={countUp} />
   </body>
 </html>

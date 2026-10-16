@@ -100,3 +100,19 @@ export const aboutDrive = (key) => {
   const [f, ...rest] = commute[key].places;
   return `${said(f)} is ${f.min} minutes away by drive, ${joinAnd(rest.map((p) => `${said(p)} ${p.min}`))}.`;
 };
+
+/** The one sentence pair every Kharadi page, answer and FAQ uses for distance (operator standard, 16 Oct 2026): the EON figure, then the four offices that are within 2 km.
+ *  The figures are read from the commute data above, and the build stops if the data stops supporting "within 2 km" or the 4 to 5 minutes. Gera Commerzone and ITPP stay on the commute card only.
+ *  WTC is said in its long form so the abbreviation is introduced where it is first used (GE1). */
+const NEAR_KHARADI = ['wtc-kharadi', 'city-vista', 'panchshil-business-hub', 'global-business-hub'];
+/** The four Kharadi offices within 2 km, as { list: "WTC ..., City Vista, ... and ...", lo, hi } (minutes by drive). */
+export const kharadiNear = () => {
+  const near = NEAR_KHARADI.map((id) => at('infinity', id));
+  if (near.some((p) => p.km > 2)) throw new Error('kharadiNear: a named office is no longer within 2 km');
+  const lo = Math.min(...near.map((p) => p.min)), hi = Math.max(...near.map((p) => p.min));
+  return { list: joinAnd(near.map(said)), lo, hi, range: lo === hi ? `${lo} minutes` : `${lo} to ${hi} minutes` };
+};
+export const kharadiDistance = () => {
+  const { list, range } = kharadiNear();
+  return `${at('infinity', 'eon-it-park').min} minutes by drive to EON IT Park. ${list} are within 2 km, ${range} by drive.`;
+};

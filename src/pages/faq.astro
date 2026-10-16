@@ -5,11 +5,13 @@ import FaqRow from '../components/FaqRow.astro';
 import StickyHome from '../components/StickyHome.astro';
 import { topics, kharadiFaqs, vimanFaqs } from '../data/faqs.js';
 import { ping } from '../data/site.js';
-import { faqPage } from '../data/schema.js';
+import { faqPage, dedupeFaqs } from '../data/schema.js';
+import QuickAnswers from '../components/QuickAnswers.astro';
+import { quick, VARIANT } from '../data/quick-answers.js';
 
 const groups = [
-  { id: 'kharadi', name: 'Housed Infinity, Kharadi', page: '/pg-in-kharadi', faqs: kharadiFaqs, wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity', cta: 'WhatsApp Infinity' },
-  { id: 'viman', name: 'Housed Goodluck, Viman Nagar (girls only)', page: '/girls-pg-in-viman-nagar', faqs: vimanFaqs, wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Goodluck', cta: 'WhatsApp Goodluck' },
+  { id: 'kharadi', key: 'infinity', name: 'Housed Infinity, Kharadi', page: '/pg-in-kharadi', faqs: kharadiFaqs, wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity', cta: 'WhatsApp Infinity' },
+  { id: 'viman', key: 'goodluck', name: 'Housed Goodluck, Viman Nagar (girls only)', page: '/girls-pg-in-viman-nagar', faqs: vimanFaqs, wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Goodluck', cta: 'WhatsApp Goodluck' },
 ];
 // Render order is topic by topic; the first six questions of each property start open.
 const OPEN = 6;
@@ -22,7 +24,8 @@ const prepared = groups.map((g) => {
   return { ...g, sections };
 });
 // FAQPage structured data from the same lists that are rendered below.
-const faqSchema = faqPage(groups.flatMap((g) => g.faqs), ['infinity', 'goodluck']);
+// One FAQPage: each PG's quick answers first, then the questions below them, each question once within its PG (a question both PGs word the same keeps both answers: they are different answers, and both are visible).
+const faqSchema = faqPage([...dedupeFaqs(quick('infinity', VARIANT.faq), kharadiFaqs), ...dedupeFaqs(quick('goodluck', VARIANT.faq), vimanFaqs)], ['infinity', 'goodluck']);
 ---
 <Base
   title="FAQ: Housed PG in Kharadi and Girls PG in Viman Nagar"
@@ -44,9 +47,11 @@ const faqSchema = faqPage(groups.flatMap((g) => g.faqs), ['infinity', 'goodluck'
       <section class="fgroup" aria-labelledby={g.id}>
         <h2 id={g.id}>{g.name}</h2>
         <ul class="chips">
+          <li><a href={`#quick-${g.id}`}>Quick answers</a></li>
           {g.sections.map((s) => <li><a href={`#${g.id}-${s.key}`}>{s.label}</a></li>)}
         </ul>
         <p class="cta-row"><a class="btn btn--ghost" href={g.page}>Full details and prices</a> <a class="btn" href={g.wa} ping={ping('wa', Astro.url.pathname)}>{g.cta}</a></p>
+        <QuickAnswers property={g.key} page="faq" level={3} id={`quick-${g.id}`} heading={`Quick answers: ${g.name.split(',')[0]}`} />
         {g.sections.map((s) => (
           <>
             <h3 id={`${g.id}-${s.key}`}>{s.label}</h3>

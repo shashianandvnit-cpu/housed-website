@@ -3,8 +3,8 @@ export const offers = {
   infinity: {
     priceCards: [
       { l: 'Single AC', v: '₹17,000', n: 'per month, meals included' },
-      { l: 'Double Sharing AC', v: '₹10,000', n: 'per person, meals included' },
       { l: 'Single non-AC', v: '₹14,000', n: 'per month, meals included' },
+      { l: 'Double Sharing AC', v: '₹10,000', n: 'per person, meals included' },
     ],
     rows: [{ k: 'Single AC', v: '₹17,000' }, { k: 'Single non-AC, meals included', v: '₹14,000' }, { k: 'Double Sharing AC, per person', v: '₹10,000' }],
     note: 'Per month, meals included. Electricity on actuals. 1-month deposit, 3-month lock-in. ₹1,000 pre-booking fee, adjusted against rent.',
@@ -15,7 +15,7 @@ export const offers = {
       { name: 'Double sharing AC', photo: '03_room',
         desc: '2 people only. Meals, WiFi, daily housekeeping, maintenance and security included.', price: '₹10,000', unit: 'per person per month', unitWide: ', meals included' },
     ],
-    terms: 'Direct owner, fully furnished, immediate move-in · 1-month deposit · 3-month lock-in · 1-month notice · electricity on actuals · no brokerage · ₹1,000 pre-booking fee, non-refundable, adjusted against rent',
+    terms: 'Direct owner, fully furnished, move in at short notice · 1-month deposit · 3-month lock-in · 1-month notice · electricity on actuals · no brokerage · ₹1,000 pre-booking fee, non-refundable, adjusted against rent',
   },
   goodluck: {
     priceCards: [

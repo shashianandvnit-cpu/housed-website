@@ -6,12 +6,14 @@ import FaqRow from '../components/FaqRow.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import StickyBar from '../components/StickyBar.astro';
 import { workingWomenPage as w } from '../data/working-women-page.js';
-import { faqPage } from '../data/schema.js';
+import { faqPage, dedupeFaqs } from '../data/schema.js';
+import QuickAnswers from '../components/QuickAnswers.astro';
+import { quick, VARIANT } from '../data/quick-answers.js';
 import { places, ping } from '../data/site.js';
 const place = places.goodluck;
 const wa = `https://wa.me/918000580800?text=${encodeURIComponent(w.waText)}`;
 const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
-const faqSchema = faqPage(w.faqs, ['goodluck']);
+const faqSchema = faqPage(dedupeFaqs(quick('goodluck', VARIANT['working-women-pg-viman-nagar']), w.faqs), ['goodluck']);
 ---
 <Base title={w.title} description={w.description} path={w.path} wa={wa} schema={faqSchema}
   breadcrumb={[['Home', '/'], [w.parentLabel, w.parent], [w.short, w.path]]}>
@@ -55,6 +57,8 @@ const faqSchema = faqPage(w.faqs, ['goodluck']);
     </section>
 
     <CommuteCard which="goodluck" />
+
+    <QuickAnswers property="goodluck" page="working-women-pg-viman-nagar" level={2} />
 
     <section class="sec faq" aria-labelledby="faqs">
       <h2 id="faqs">Questions from working women and their parents</h2>

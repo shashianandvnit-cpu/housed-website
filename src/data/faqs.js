@@ -1,6 +1,6 @@
 // a: answer text, or null for a bare CONFIRM. c: true appends a visible CONFIRM after the text (none in use now).
 // x: true = shown on /faq only, not on the property page.
-import { faqDrive, placeOf, driveNote } from './landmarks.js';
+import { faqDrive, placeOf, driveNote, kharadiDistance } from './landmarks.js';
 import { places } from './site.js';
 
 export const topics = [
@@ -14,19 +14,19 @@ export const topics = [
 
 export const kharadiFaqs = [
   { t: 'prices', q: 'What does a PG in Kharadi cost at Housed Infinity?', a: 'A Single AC room is ₹17,000 per month and a Single non-AC room is ₹14,000 per month. A Double Sharing AC room is ₹10,000 per person per month. Meals are included in all three. Electricity is charged on actuals.' },
-  { t: 'prices', q: 'What is included in the rent?', a: 'Breakfast and dinner (home-cooked vegetarian), WiFi, daily housekeeping, maintenance and security are included. Electricity is charged on actuals.' },
-  { t: 'food', q: 'Is the food vegetarian?', a: 'Yes. Breakfast and dinner are 100% pure vegetarian and home-cooked, made in-house daily. No eggs and no meat.' },
-  { t: 'food', q: 'What are the meal timings?', a: 'Breakfast is 7:30 to 9:00 am and dinner is 7:30 to 9:30 pm.' },
+  { t: 'prices', q: 'What is included in the rent?', a: 'Breakfast and dinner (home-cooked vegetarian, with all three meals on Saturday and Sunday), WiFi, daily housekeeping, maintenance and security are included. Electricity is charged on actuals.' },
+  { t: 'food', q: 'Is the food vegetarian?', a: 'Yes. Breakfast and dinner are 100% pure vegetarian and home-cooked, made in-house daily, and all three meals are served on Saturday and Sunday. No eggs and no meat.' },
+  { t: 'food', q: 'What are the meal timings?', a: 'Breakfast is 7:30 to 9:00 am and dinner is 7:30 to 9:30 pm. All three meals are served on Saturday and Sunday.' },
   { t: 'policies', q: 'How fast is the WiFi? Can I work from the PG?', a: 'The PG has 300 Mbps Airtel Fiber, dedicated broadband with no throttling, so you can work from the PG.' },
   { t: 'policies', q: 'Is there power backup?', a: 'Yes. The PG has 100% power backup.' },
-  { t: 'policies', q: 'Is this a premium or luxury PG?', a: 'The rent includes breakfast and dinner (home-cooked vegetarian), daily housekeeping, maintenance, 300 Mbps Airtel Fiber WiFi, 100% power backup, AC in the AC rooms, and biometric entry with 24/7 CCTV and a security guard. Prices start at ₹10,000 per person per month for a Double Sharing AC room.' },
+  { t: 'policies', q: 'Is this a premium or luxury PG?', a: 'The rent includes breakfast and dinner (home-cooked vegetarian, with all three meals on Saturday and Sunday), daily housekeeping, maintenance, 300 Mbps Airtel Fiber WiFi, 100% power backup, AC in the AC rooms, and biometric entry with 24/7 CCTV and a security guard. Prices start at ₹10,000 per person per month for a Double Sharing AC room.' },
   { t: 'security', q: 'What security does the property have?', a: 'Biometric entry, 24/7 CCTV and a security guard.' },
   { t: 'prices', q: 'What is the security deposit?', a: 'The deposit is one month. It is refundable once you have cleared your dues, returned the items given to you at onboarding, caused no damage, completed the 30-day notice period and paid on time. Refunds are made online only, never in cash, by the 15th of the month after you leave, provided your bank details are correct and complete. Any excess payment is refunded with the deposit.' },
   { t: 'prices', q: 'Is there a lock-in period?', a: 'Yes. The lock-in is 3 months.' },
   { t: 'prices', q: 'Is there a booking fee?', a: 'Yes. There is a one-time pre-booking fee of ₹1,000. It is non-refundable if you cancel or do not move in on the date you gave, and it is adjusted against your first month\'s rent when you move in.' },
   { t: 'policies', q: 'What is the notice period?', a: 'The notice period is one month.' },
   { t: 'prices', q: 'Is electricity charged separately?', a: 'Yes. Electricity is charged on actuals.' },
-  { t: 'commute', q: 'How far is the PG from EON IT Park and other offices?', a: `By drive: ${faqDrive('infinity')}. ${driveNote('infinity')}` },
+  { t: 'commute', q: 'How far is the PG from EON IT Park and other offices?', a: `${kharadiDistance()} ${driveNote('infinity')}` },
   { t: 'policies', q: 'What is the room sharing like?', a: 'The Single AC and Single non-AC rooms are private, with no roommates. The Double Sharing AC room is for 2 people only.' },
   { t: 'policies', q: 'Are visitors allowed?', a: 'Visitors are allowed in common areas only.' },
   { t: 'policies', q: 'Is laundry available?', a: 'Laundry is not included.' },

@@ -27,7 +27,7 @@ test('the title, description and intro carry the real EON drive time and both AC
 
 test('what AC means, who takes which room, meals and the FAQ are all present and say what the other pages say', () => {
   assert.equal(acPage.meaning.items.length >= 4, true);
-  assert.deepEqual(acPage.whom.rows.map((r) => r.k), ['Single AC room', 'Double Sharing AC room', 'Single non-AC room']);
+  assert.deepEqual(acPage.whom.rows.map((r) => r.k), ['Single AC room', 'Single non-AC room', 'Double Sharing AC room']); // the one site-wide price order: Single AC, Single non-AC, Double Sharing AC
   assert.match(acPage.meals.text, /100% pure vegetarian/);
   assert.match(acPage.meals.text, /7:30 to 9:00 am/);
   assert.match(text(acPage.meaning), /generator backup/);
@@ -44,7 +44,7 @@ test('what AC means, who takes which room, meals and the FAQ are all present and
   assert.match(book.a, /080005 80800/);
   const q = (t) => acPage.faqs.find((f) => f.q === t).a;
   assert.ok(q('How much is an AC room at Housed Infinity in Kharadi?').includes(offers.infinity.priceCards[0].v));
-  assert.ok(q('Who is the Double Sharing AC room for?').includes(offers.infinity.priceCards[1].v));
+  assert.ok(q('Who is the Double Sharing AC room for?').includes(offers.infinity.priceCards.find((c) => c.l === 'Double Sharing AC').v));
   assert.match(q('Is the food vegetarian?'), /no eggs and no meat/);
   assert.equal(acPage.commute.link[0], '/pg-near-eon-it-park');
   assert.ok(acPage.commute.text.includes(`${eon.min} minutes by drive`));

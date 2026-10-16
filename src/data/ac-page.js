@@ -1,6 +1,6 @@
 // /ac-pg-in-kharadi: what AC means at Housed Infinity, which room is for whom, meals, the EON commute and an FAQ. Every sentence restates a fact that is
 // already published on the Kharadi page, the FAQ, the Terms or the House rules; the prices and drive times are read from offers.js and landmarks.js.
-import { placeOf, faqDrive, km } from './landmarks.js';
+import { placeOf, km, kharadiDistance } from './landmarks.js';
 import { offers } from './offers.js';
 import { places, SITE } from './site.js';
 
@@ -27,7 +27,7 @@ export const acPage = {
     heading: 'What AC means here',
     items: [
       { t: `The Single AC room and the Double Sharing AC room are air-conditioned. The Single non-AC room, at ${singleNon} a month, is not.` },
-      { t: 'The rent includes AC in the AC rooms, with breakfast and dinner, WiFi, daily housekeeping, maintenance, and biometric entry, 24/7 CCTV and a security guard.' },
+      { t: 'The rent includes AC in the AC rooms, with breakfast and dinner (all three meals on Saturday and Sunday), WiFi, daily housekeeping, maintenance, and biometric entry, 24/7 CCTV and a security guard.' },
       { t: 'Electricity is billed separately, on actuals. Meter readings are taken by the 28th of each month and the charge is split between residents by how long each stayed.', link: ['/terms', 'Terms'] },
       { t: 'Power backup is 100%: when power runs on generator backup, use of ACs, geysers, washing machines and lifts is restricted, and management may switch them off temporarily to save backup power.', link: ['/rules', 'House rules'] },
       { t: 'When you leave the room, switch off lights, fans and all appliances, including the AC.', link: ['/rules', 'House rules'] },
@@ -37,8 +37,8 @@ export const acPage = {
     heading: 'Which room is for whom',
     rows: [
       { k: 'Single AC room', v: singleAc, t: 'A private room with AC and no roommates, for a working professional who wants a private single room.' },
-      { k: 'Double Sharing AC room', v: `${doubleAc} per person`, t: 'A room with AC for 2 people only, priced per person.' },
       { k: 'Single non-AC room', v: singleNon, t: 'A private room without AC and with no roommates.' },
+      { k: 'Double Sharing AC room', v: `${doubleAc} per person`, t: 'A room with AC for 2 people only, priced per person.' },
     ],
     note: 'Any working professional can take any of the three rooms, and meals are included in all of them.',
   },
@@ -55,24 +55,24 @@ export const acPage = {
   },
   meals: {
     heading: 'Pure vegetarian meals, included',
-    text: 'Breakfast and dinner are included in the rent. They are 100% pure vegetarian and home-cooked, made in-house daily, with no eggs and no meat. Breakfast is served from 7:30 to 9:00 am and dinner from 7:30 to 9:30 pm.',
+    text: 'Breakfast and dinner are included in the rent, with all three meals on Saturday and Sunday. They are 100% pure vegetarian and home-cooked, made in-house daily, with no eggs and no meat. Breakfast is served from 7:30 to 9:00 am and dinner from 7:30 to 9:30 pm.',
   },
   // Where the AC page stops on the commute: the EON figure and a pointer; the seven-row table and the map belong to the EON page.
   commute: {
     heading: 'Getting to EON IT Park',
-    text: `EON IT Park is ${eon.min} minutes by drive and about ${km(eon)} by road from the PG. The other six offices and tech parks, with a map and directions, are on the`,
+    text: `EON IT Park is ${eon.min} minutes by drive and about ${km(eon)} by road from the PG. The map and directions to each office are on the`,
     link: ['/pg-near-eon-it-park', 'PG near EON IT Park'],
   },
-  commuteLead: `By drive from the PG: ${faqDrive('infinity')}.`,
+  commuteLead: `By drive from the PG: ${kharadiDistance()}`,
   faqs: [
     { q: 'How much is an AC room at Housed Infinity in Kharadi?', a: `Single AC is ${singleAc} a month and Double Sharing AC is ${doubleAc} per person a month. Meals are included in both, and electricity is billed on actuals.` },
     { q: 'Are the rooms in Kharadi air-conditioned?', a: 'Two of the three are: the Single AC room and the Double Sharing AC room. The Single non-AC room is not.' },
-    { q: 'Is AC included in the rent, or charged extra?', a: 'The rent includes AC in the AC rooms, with breakfast and dinner, WiFi, daily housekeeping, maintenance and security. Electricity is charged separately, on actuals.' },
+    { q: 'Is AC included in the rent, or charged extra?', a: 'The rent includes AC in the AC rooms, with breakfast and dinner (all three meals on Saturday and Sunday), WiFi, daily housekeeping, maintenance and security. Electricity is charged separately, on actuals.' },
     { q: 'Does the AC run when the power goes?', a: 'Power backup is 100%. When power runs on generator backup, use of ACs, geysers, washing machines and lifts is restricted, and management may switch them off temporarily to save backup power.' },
     { q: 'Who is the Double Sharing AC room for?', a: `It is for 2 people only, at ${doubleAc} per person per month. Any working professional can take it.` },
-    { q: 'Is the food vegetarian?', a: 'Yes. Breakfast and dinner are pure vegetarian and cooked in-house every day, with no eggs and no meat.' },
-    { q: 'How far is the PG from EON IT Park?', a: `EON IT Park is ${eon.min} minutes by drive and about ${km(eon)} by road from the PG. The PG near EON IT Park page lists six more offices.` },
+    { q: 'Is the food vegetarian?', a: 'Yes. Breakfast and dinner are pure vegetarian and cooked in-house every day, with no eggs and no meat. All three meals are served on Saturday and Sunday.' },
+    { q: 'How far is the PG from EON IT Park?', a: `${kharadiDistance()} EON IT Park is about ${km(eon)} by road from the PG. The PG near EON IT Park page has the map and directions.` },
     { q: 'How do I book or visit?', a: 'Use the WhatsApp form on this page: add your name and your move-in and visit dates, and it opens WhatsApp with your message ready to send. You can also message us on WhatsApp or call 080005 80800.' },
   ],
-  summary: `Housed Infinity has two AC rooms, Single AC at ${singleAc} and Double Sharing AC at ${doubleAc} per person, and a Single non-AC room at ${singleNon}, all per month with meals included and electricity on actuals.`,
+  summary: `Housed Infinity has two AC rooms and a Single non-AC room: Single AC at ${singleAc}, Single non-AC at ${singleNon} and Double Sharing AC at ${doubleAc} per person, all per month with meals included and electricity on actuals.`,
 };

@@ -4,20 +4,22 @@ import { kharadiFaqs } from '../data/faqs.js';
 import { places, waNamed } from '../data/site.js';
 import { offers } from '../data/offers.js';
 import { placeOf } from '../data/landmarks.js';
-import { lodging, faqPage } from '../data/schema.js';
-const eon = placeOf('infinity', 'eon-it-park'), wtc = placeOf('infinity', 'wtc-kharadi'), pbh = placeOf('infinity', 'panchshil-business-hub'), itpp = placeOf('infinity', 'itpp');
+import { lodging, faqPage, dedupeFaqs, inGraph } from '../data/schema.js';
+import { quick, VARIANT } from '../data/quick-answers.js';
+const eon = placeOf('infinity', 'eon-it-park');
 
 const place = places.infinity;
 
 // This page has the booking form, so its answer says "this page"; the home and FAQ pages, which have no form, keep "the Infinity page".
 const faqs = kharadiFaqs.filter((f) => !f.x).map((f) => (f.q === 'How do I book or visit?' ? { ...f, a: f.a.replace('form on the Infinity page', 'form on this page') } : f));
 // FAQPage structured data is built from the same list that is rendered, so the two always match.
-const faqSchema = faqPage(faqs, ['infinity']);
+// One FAQPage: the quick answers shown on the page first, then the questions below them, each question once.
+const faqSchema = faqPage(dedupeFaqs(quick('infinity', VARIANT['pg-in-kharadi']), faqs), ['infinity']);
 const meta = {
   title: 'PG in Kharadi, Pune near EON IT Park, from ₹10,000 | Housed',
   description: 'PG in Kharadi, Pune with pure veg food: single with or without AC, double sharing AC, near EON IT Park and World Trade Center (WTC) Kharadi.',
   path: '/pg-in-kharadi',
-  schema: [lodging('infinity'), faqSchema],
+  schema: inGraph(lodging('infinity'), faqSchema), // one @graph: the LodgingBusiness and its FAQPage
   breadcrumb: [['Home', '/'], ['PG in Kharadi', '/pg-in-kharadi']],
 };
 const H1 = 'PG in Kharadi near EON IT Park';
@@ -32,7 +34,7 @@ const c = {
   tiles: [
     { icon: 'wifi', m: '300 Mbps WiFi' },
     { icon: 'ac', m: 'AC rooms' },
-    { icon: 'meals', m: 'Veg meals, 2 a day', d: 'Veg meals, twice daily' },
+    { icon: 'meals', m: 'Veg meals daily', d: 'Veg meals daily' },
     { icon: 'housekeeping', m: 'Daily housekeeping' },
     { icon: 'power', m: '100% power backup' },
     { icon: 'security', m: 'Biometric, CCTV, guard' },
@@ -42,7 +44,7 @@ const c = {
   ],
   landmark: { href: '/pg-near-eon-it-park', label: 'Commute to EON IT Park and six more offices: PG near EON IT Park' },
   more: { href: '/ac-pg-in-kharadi', label: 'Single AC and Double Sharing AC rooms: AC PG in Kharadi' },
-  suits: `Housed Infinity is a PG in Kharadi with food: breakfast and dinner are included in the rent. Housed Infinity is rated ${place.rating} on Google from ${place.reviewCount} reviews. It suits working professionals who want a private single room, with AC at ₹17,000 or without AC at ₹14,000, or a Double Sharing AC room for two people. The PG is near EON IT Park and EON Free Zone at ${eon.min} minutes by drive, and near Panchshil Business Hub at ${pbh.min}, WTC Kharadi at ${wtc.min} and ITPP at ${itpp.min}. It sits in Tulaja Bhawani Nagar on Pune Nagar Road, in the same part of Kharadi as ITPP, Zensar and the Kharadi bypass.`,
+  suits: `Housed Infinity is a PG in Kharadi with food: breakfast and dinner are included in the rent, with all three meals on Saturday and Sunday. Housed Infinity is rated ${place.rating} on Google from ${place.reviewCount} reviews. It suits working professionals who want a private single room, with AC at ₹17,000 or without AC at ₹14,000, or a Double Sharing AC room for two people. The PG is ${eon.min} minutes by drive from EON IT Park and EON Free Zone. It sits in Tulaja Bhawani Nagar on Pune Nagar Road, in the same part of Kharadi as Zensar and the Kharadi bypass.`,
   roomSizes: '(min-width: 1024px) 400px, 110px',
   rooms: offers.infinity.rooms,
   sideRows: offers.infinity.rows,

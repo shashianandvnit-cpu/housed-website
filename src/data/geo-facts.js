@@ -2,11 +2,11 @@
 // LodgingBusiness geo in schema.js), Google rating, phone, prices and meals. Everything is read from the data files the pages use; nothing is typed here.
 // Not carried: curfew or visiting rules (decision DC2).
 import { SITE, PHONE_E164, phone, places } from './site.js';
-import { commute, aboutDrive } from './landmarks.js';
+import { commute, aboutDrive, kharadiDistance } from './landmarks.js';
 import { offers } from './offers.js';
 
 const MEALS = {
-  infinity: 'Breakfast and dinner are included, pure vegetarian and home-cooked.',
+  infinity: 'Breakfast and dinner are included, pure vegetarian and home-cooked, with all three meals on Saturday and Sunday.',
   goodluck: 'Breakfast and dinner are included: pure veg, cooked in our own kitchen, with Jain options.',
 };
 const FOR = { infinity: 'PG for working professionals, near EON IT Park', goodluck: 'Girls-only PG for working women and Symbiosis students' };
@@ -37,7 +37,7 @@ export const propertiesMarkdown = () => ['## Properties', '', ...['infinity', 'g
     `- Meals: ${MEALS[key]}`,
     ...(key === 'goodluck' ? ['- AC: available on request at an extra charge; the listed prices are without AC.'] : []),
     '- Deposit: one month. Lock-in: 3 months.',
-    `- By drive: ${aboutDrive(key)}`,
+    `- By drive: ${key === 'infinity' ? kharadiDistance() : aboutDrive(key)}`,
     '',
   ];
 })].join('\n');

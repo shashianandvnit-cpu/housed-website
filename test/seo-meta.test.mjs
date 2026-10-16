@@ -280,7 +280,8 @@ test('each property is one LodgingBusiness with a stable @id, geo and image, def
   }
   // the home page and the property page define the same @id with the same content
   for (const [k, page] of [['infinity', 'pg-in-kharadi'], ['goodluck', 'girls-pg-in-viman-nagar']]) {
-    const f = (p) => nodes(p).find((n) => n['@id'] === ID[k] && Object.keys(n).length > 2);
+    // The property page carries its LodgingBusiness inside one @graph with its FAQPage (A8), so it has no @context of its own; the entity is the same.
+    const f = (p) => { const { '@context': _, ...n } = nodes(p).find((n) => n['@id'] === ID[k] && Object.keys(n).length > 2); return n; };
     assert.deepEqual(f('index'), f(page), `${k}: / and ${page} define one entity`);
   }
   const full = (p, id) => nodes(p).find((n) => n['@id'] === id && Object.keys(n).length > 2);
@@ -383,11 +384,10 @@ test('"How do I book or visit?" points to the form on this page wherever the pag
   }
 });
 
-test('the EON page groups the offices by drive time, nearest and farthest worked out from the commute data (WB2)', () => {
+test('the EON page states the Kharadi distance standard (16 Oct 2026) in its FAQ and its band, worked out from the commute data; Gera Commerzone and ITPP stay on the card (WB2)', () => {
   const t = text(html['pg-near-eon-it-park']);
-  assert.ok(t.includes('Up to 5 minutes by drive: City Vista (4 min, 1.5 km), Panchshil Business Hub (4 min, 1.6 km), WTC Kharadi (5 min, 1.8 km) and Global Business Hub (5 min, 1.9 km).'));
-  assert.ok(t.includes('6 to 9 minutes by drive: EON IT Park (6 min, 2.3 km), ITPP (7 min, 1.8 km) and Gera Commerzone (9 min, 2.6 km).'));
-  assert.ok(t.includes('City Vista is the nearest at 4 minutes, and Gera Commerzone the farthest at 9 minutes.'));
+  assert.ok(t.includes('6 minutes by drive to EON IT Park. World Trade Center (WTC) Kharadi, City Vista, Panchshil Business Hub and Global Business Hub are within 2 km, 4 to 5 minutes by drive.'));
+  assert.ok(t.includes('The four offices closest to the PG are World Trade Center (WTC) Kharadi, City Vista, Panchshil Business Hub and Global Business Hub, each within 2 km and 4 to 5 minutes by drive.'));
 });
 
 // ---- geo-2026-10-10: GE1, GE2, GE10, GE12 ----

@@ -1,0 +1,317 @@
+// The 16 Oct 2026 website pass (A1-A10), checked on a real build of the site.
+import { test, before } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { offers } from '../src/data/offers.js';
+import { placeOf } from '../src/data/landmarks.js';
+import { gallery } from '../src/data/gallery.js';
+import { quick, VARIANT } from '../src/data/quick-answers.js';
+
+const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-pass-'));
+const INFINITY = ['pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-eon-it-park'];
+const GOODLUCK = ['girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-symbiosis-viman-nagar'];
+const PAGES = ['index', ...INFINITY, ...GOODLUCK, 'faq'];
+const html = {};
+const css = fs.readFileSync('src/styles/global.css', 'utf8');
+const strip = (h) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ');
+const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+const ldBlocks = (p) => [...html[p].matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+const flat = (blocks) => blocks.flatMap((b) => (b['@graph'] ? b['@graph'] : [b]));
+
+before(() => {
+  const r = spawnSync('npx', ['astro', 'build', '--outDir', OUT], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  for (const p of PAGES) html[p] = fs.readFileSync(path.join(OUT, `${p}.html`), 'utf8');
+});
+
+// WCAG 2.x contrast ratio of two #rrggbb colours.
+const lum = (hex) => {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+};
+const contrast = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
+
+test('A4: the muted text token is at least 7:1 on the page ground and 7:1 on the grey surface', () => {
+  const tok = (n) => { const v = css.match(new RegExp(`--${n}:(#[0-9a-f]{3,6})\\b`, 'i'))[1]; return v.length === 4 ? `#${[...v.slice(1)].map((c) => c + c).join('')}` : v; };
+  assert.ok(contrast(tok('muted'), tok('ground')) >= 7, `muted on ground ${contrast(tok('muted'), tok('ground')).toFixed(2)}`);
+  assert.ok(contrast(tok('muted'), tok('surface')) >= 7, `muted on surface ${contrast(tok('muted'), tok('surface')).toFixed(2)}`);
+});
+
+test('A3: one price order everywhere (Single AC, Single non-AC, Double Sharing AC), with the same figures', () => {
+  assert.deepEqual(offers.infinity.priceCards.map((c) => [c.l, c.v]), [['Single AC', '₹17,000'], ['Single non-AC', '₹14,000'], ['Double Sharing AC', '₹10,000']]);
+  const order = (s) => ['₹17,000', '₹14,000', '₹10,000'].map((v) => s.indexOf(v));
+  for (const p of ['index', 'pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-eon-it-park']) {
+    // The price cards sit in the page header, above <main>; start at the first card so an earlier mention in prose cannot decide the order.
+    const from = Math.max(html[p].indexOf('class="pc-row'), html[p].indexOf('class="pcard'));
+    assert.ok(from > 0, `${p}: no price cards found`);
+    const body = strip(html[p].slice(from));
+    const at = order(body);
+    assert.ok(at.every((i) => i >= 0), `${p}: a price is missing`);
+    assert.ok(at[0] < at[1] && at[1] < at[2], `${p}: prices are not in the order 17,000 / 14,000 / 10,000 (${at})`);
+  }
+});
+
+test('A3: the third price card spans the row below 1024px and captions are not uppercase or tracked', () => {
+  assert.match(css, /@media \(max-width:1023\.98px\)\{\.pc-row \.pc:nth-child\(3\)\{flex-basis:100%\}\}/);
+  const rule = css.match(/\.pc \.l\{[^}]*\}/)[0];
+  assert.ok(!/uppercase|letter-spacing/.test(rule), rule);
+});
+
+test('A5: the inline WhatsApp and Call pair is hidden below 1024px, and the home bar has Call on the same tel: as the inner pages', () => {
+  assert.match(css, /@media \(max-width:1023\.98px\)\{\.cta-box,\.page-h \.cta-row\{display:none\}/);
+  const bar = fs.readFileSync('src/components/StickyHome.astro', 'utf8');
+  assert.match(bar, /href="tel:\+918000580800"/);
+  assert.match(bar, /ping\('call'/);
+  assert.match(bar, /ping\('wa'/);
+  assert.match(html.index, /href="tel:\+918000580800"/);
+});
+
+test('A5: every WhatsApp link and ping the page had is still there (Ref G- tagging hooks intact)', () => {
+  const js = fs.readFileSync('src/scripts/gclid-ref.js', 'utf8');
+  assert.match(js, /wa\.me\//);
+  assert.match(js, /Ref G-/);
+  for (const p of PAGES) {
+    assert.match(html[p], /https:\/\/wa\.me\/918000580800/, p);
+    assert.match(html[p], /api\.housed\.co\.in\/c\?k=wa/, `${p}: wa ping`);
+  }
+});
+
+test('A1: on the AC and landmark pages the side card is not sticky at desktop width (it no longer pins over the FAQ)', () => {
+  assert.match(css, /@media \(min-width:1024px\)\{main>\.side\{position:static/);
+});
+
+test('A6: the three pages that show a hero photo load it eagerly, high priority, with the PG\'s existing optimised srcset, and preload the same file', () => {
+  for (const [p, prop] of [['ac-pg-in-kharadi', 'infinity'], ['pg-near-eon-it-park', 'infinity'], ['pg-near-symbiosis-viman-nagar', 'goodluck']]) {
+    const fig = html[p].match(/<figure class="hero-photo[^"]*"[\s\S]*?<\/figure>/);
+    assert.ok(fig, `${p}: no hero photo`);
+    const id = gallery[prop][0].id;
+    assert.match(fig[0], new RegExp(`/img/g/${prop}/${id}-800\\.webp`));
+    assert.match(fig[0], /loading="eager"/);
+    assert.match(fig[0], /fetchpriority="high"/);
+    assert.match(html[p], new RegExp(`<link[^>]+rel="preload"[^>]+/img/g/${prop}/${id}-800\\.(?:avif|webp)`));
+  }
+  for (const f of fs.readdirSync('public/img/g/infinity').concat(fs.readdirSync('public/img/g/goodluck'))) assert.ok(!/hero/i.test(f), `a new hero asset ${f}`);
+});
+
+test('A7: the first Infinity gallery photo is positioned so the HOUSED sign is not cropped', () => {
+  assert.match(css, /\.g-item img\.focus-sign\{object-position:50% 58%\}/);
+  assert.match(fs.readFileSync('src/components/Gallery.astro', 'utf8'), /focus-sign/);
+});
+
+test('A2: the home H1 balances its lines and drops to 30px at 420px and below', () => {
+  assert.match(html.index, /<h1 class="h1-balance"/);
+  assert.match(css, /\.page-h h1\.h1-balance\{text-wrap:balance\}/);
+  assert.match(css, /@media \(max-width:420px\)\{\.page-h h1\.h1-balance\{font-size:1\.875rem\}\}/);
+});
+
+test('A7: between 700 and 1023px the photo strip grows with the viewport so the sign (about 0.325 of the photo width tall) always fits', () => {
+  assert.match(css, /@media \(min-width:700px\) and \(max-width:1023\.98px\)\{\.gallery,\.hero-photo\{height:calc\(\(100vw - 2\*var\(--gx\)\)\*\.36\)\}\}/);
+});
+
+test('A9: the EON IT Park drive time from Housed Infinity is 6 minutes, everywhere it is stated', () => {
+  assert.equal(placeOf('infinity', 'eon-it-park').min, 6);
+  for (const p of ['pg-in-kharadi', 'pg-near-eon-it-park', 'ac-pg-in-kharadi']) {
+    const t = strip(html[p]);
+    assert.ok(!/\b8 min(?:ute)?s?\b[^.]{0,40}EON|EON[^.]{0,40}\b8 min/.test(t), `${p} still says 8 minutes to EON`);
+  }
+});
+
+test('A10: the Goodluck gallery opens with elevation, lounge, single room, common area', () => {
+  // Ids are the photo files (02_common-area is the lounge); the alt text says what each shows.
+  const first = gallery.goodluck.slice(0, 4).map((g) => `${g.id} ${g.alt}`);
+  [/^01_exterior Building facade/, /^02_common-area Lounge/, /^03_room Room with one bed/, /^04_common-area Common area/].forEach((re, i) => assert.match(first[i], re, `position ${i + 1}: ${first[i]}`));
+});
+
+test('FAQPage: present at most once per page, across all JSON-LD blocks (no duplicate)', () => {
+  for (const p of PAGES) {
+    const n = flat(ldBlocks(p)).filter((b) => b['@type'] === 'FAQPage').length;
+    assert.ok(n <= 1, `${p} has ${n} FAQPage objects`);
+  }
+});
+
+test('no gender word on an Infinity page beyond "co-living" (page copy, title, description and the page\'s own JSON-LD)', () => {
+  const GENDER = /\b(girls?|boys?|women|woman|men|ladies|gents|male|female|bachelors?)\b/i;
+  for (const p of INFINITY) {
+    const h = html[p];
+    // Everything between the site header and the footer: the H1, the hero photo's alt text and the intro as well as <main>. The nav and footer are shared across properties and are not Infinity copy.
+    const main = strip(h.slice(h.indexOf('</header>'), h.indexOf('<footer')));
+    const meta = decode(h.match(/<title>([^<]*)<\/title>/)[1] + ' ' + (h.match(/name="description" content="([^"]*)"/) || [, ''])[1]);
+    const own = JSON.stringify(flat(ldBlocks(p)).filter((b) => !['Organization', 'WebSite'].includes(b['@type'])));
+    for (const [what, s] of [['main', main], ['meta', meta], ['json-ld', own]]) assert.ok(!GENDER.test(s), `${p} ${what}: "${s.match(GENDER)?.[0]}"`);
+  }
+});
+
+// ---- A8: eight quick answers per PG, in the page body and in the one merged FAQPage ----
+const A8 = [['pg-in-kharadi', 'infinity'], ['ac-pg-in-kharadi', 'infinity'], ['pg-near-eon-it-park', 'infinity'],
+  ['girls-pg-in-viman-nagar', 'goodluck'], ['pg-near-symbiosis-viman-nagar', 'goodluck'], ['working-women-pg-viman-nagar', 'goodluck']];
+const bodyText = (p) => decode(strip(html[p].slice(html[p].indexOf('<body'))).replace(/<a [^>]*>([^<]*)<\/a>/g, '$1').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
+const norm = (x) => x.replace(/\s+/g, ' ').trim();
+
+test('A8: each of the seven pages has exactly one FAQPage, every block parses, and it holds all eight quick questions', () => {
+  for (const [p, prop] of [...A8, ['faq', null]]) {
+    const faqs = flat(ldBlocks(p)).filter((b) => b['@type'] === 'FAQPage');
+    assert.equal(faqs.length, 1, `${p}: ${faqs.length} FAQPage objects`);
+    const names = faqs[0].mainEntity.map((e) => e.name);
+    if (p !== 'faq') assert.equal(new Set(names.map((n) => n.toLowerCase())).size, names.length, `${p}: a question appears twice`); // /faq lists two PGs, and a question both word the same is asked once for each
+    for (const q of prop ? quick(prop, VARIANT[p]) : [...quick('infinity', VARIANT.faq), ...quick('goodluck', VARIANT.faq)]) {
+      const hit = faqs[0].mainEntity.find((e) => e.name === q.q);
+      assert.ok(hit, `${p}: FAQPage lacks "${q.q}"`);
+      assert.equal(hit.acceptedAnswer.text, q.a, `${p}: FAQPage answer differs from the page for "${q.q}"`);
+    }
+  }
+});
+
+test('A8: on the two property pages the LodgingBusiness and the FAQPage are one @graph in one block; elsewhere the FAQPage is one block', () => {
+  for (const [p, type] of [['pg-in-kharadi', 'LodgingBusiness'], ['girls-pg-in-viman-nagar', 'LodgingBusiness']]) {
+    const g = ldBlocks(p).filter((b) => b['@graph']);
+    assert.equal(g.length, 1, p);
+    assert.deepEqual(g[0]['@graph'].map((n) => n['@type']).sort(), ['FAQPage', type], p);
+  }
+  for (const p of ['ac-pg-in-kharadi', 'pg-near-eon-it-park', 'pg-near-symbiosis-viman-nagar', 'working-women-pg-viman-nagar', 'faq']) {
+    assert.equal(ldBlocks(p).filter((b) => b['@type'] === 'FAQPage').length, 1, p);
+  }
+});
+
+test('A8: the eight answers are in the page body as prose, not only in an accordion', () => {
+  for (const [p, prop] of A8) {
+    const qa = [...html[p].matchAll(/<section class="quick"[\s\S]*?<\/section>/g)];
+    assert.equal(qa.length, 1, `${p}: quick block`);
+    assert.equal([...qa[0][0].matchAll(/<div class="qa">/g)].length, 8, `${p}: eight Q and A`);
+    assert.ok(!/<details/.test(qa[0][0]), `${p}: the block is not an accordion`);
+    const t = bodyText(p);
+    for (const q of quick(prop, VARIANT[p])) {
+      assert.ok(t.includes(norm(q.q)), `${p}: question missing: ${q.q}`);
+      assert.ok(t.includes(norm(q.a)), `${p}: answer missing: ${q.a}`);
+    }
+  }
+  const faq = (html.faq.match(/<div class="qa">/g) || []).length;
+  assert.equal(faq, 16, '/faq: eight per PG');
+});
+
+test('A8: the answer sheet facts are in the answers: prices from offers.js, terms, meals, walkable, move-in', () => {
+  const inf = quick('infinity').map((x) => x.a).join(' '), gld = quick('goodluck').map((x) => x.a).join(' ');
+  for (const v of ['₹17,000', '₹14,000', '₹10,000']) assert.ok(inf.includes(v), v);
+  for (const v of ['₹11,500', '₹15,000', '₹22,000']) assert.ok(gld.includes(v), v);
+  assert.match(inf, /Meals are pure vegetarian\./);
+  assert.match(inf, /Monday to Friday you get breakfast and dinner\. On Saturday and Sunday you get all three meals/);
+  assert.match(inf, /residents can cook/);
+  assert.match(inf, /6 minutes by drive/);
+  assert.match(inf, /Rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking\. Electricity is billed on actuals\. There is no other charge\./);
+  for (const t of [inf, gld]) assert.match(t, /A ₹1,000 pre-booking fee holds the room and is adjusted against rent\./);
+  assert.match(inf, /rooms are available now/);
+  assert.match(gld, /Meals are pure vegetarian, with Jain options\./);
+  assert.match(gld, /Both Symbiosis campuses are within walking distance\. Sky One Corporate Park is about 1\.8 km, a 20-minute walk\./);
+  assert.match(gld, /Mini cooking is allowed/);
+  assert.match(gld, /beds are available now/);
+  assert.match(gld, /AC is available on request at an extra charge/);
+  for (const t of [inf, gld]) assert.match(t, /deposit is one month's rent, the lock-in is 3 months and the notice period is one month\. There is no brokerage\. The deposit is refunded as per the Terms page\./);
+  // the distances the card shows are the ones the answers give, and "within 2 km" holds for every place named with it
+  for (const id of ['city-vista', 'panchshil-business-hub', 'wtc-kharadi', 'global-business-hub']) assert.ok(placeOf('infinity', id).km <= 2, id);
+});
+
+test('A8 rules: no gender word in Infinity answers; no bed counts, "same day", offer, discount or superlative in any answer', () => {
+  for (const v of [0, 1, 2]) {
+    const inf = quick('infinity', v).map((x) => `${x.q} ${x.a}`).join(' ');
+    assert.ok(!/\b(girls?|boys?|women|woman|men|ladies|gents|male|female)\b/i.test(inf), `infinity v${v}`);
+    for (const t of [inf, quick('goodluck', v).map((x) => `${x.q} ${x.a}`).join(' ')]) {
+      assert.ok(!/same[- ]day/i.test(t), t);
+      assert.ok(!/\b\d+\s+(?:beds?|rooms?|seats?|vacanc)/i.test(t), `a count: ${t}`);
+      assert.ok(!/\b(offers?|discounts?|deals?|cashback|free)\b/i.test(t), `an offer: ${t}`);
+      assert.ok(!/\b(best|top|finest|leading|largest|cheapest|lowest|number one|no\.? ?1|unmatched|premium|luxury|ultimate|only)\b/i.test(t), `a superlative: ${t}`);
+    }
+  }
+});
+
+test('Decision 4: the Organization says "a PG for women in Viman Nagar", not "girls only"', () => {
+  for (const p of PAGES) {
+    const org = flat(ldBlocks(p)).find((b) => b['@type'] === 'Organization');
+    assert.match(org.description, /Housed Goodluck, a PG for women in Viman Nagar from ₹11,500/, p);
+    assert.ok(!/girls only/i.test(org.description), p);
+  }
+});
+
+test('Decision 5: the home bar reads Kharadi / Viman Nagar / Call on one line each, with the WhatsApp icon, and the aria-labels name WhatsApp', () => {
+  const bar = html.index.match(/<div class="cta-bar">[\s\S]*?<\/div>/)[0];
+  const links = [...bar.matchAll(/<a [^>]*aria-label="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => [m[1], m[2].replace(/<[^>]+>/g, '').trim()]);
+  assert.deepEqual(links, [['WhatsApp Kharadi', 'Kharadi'], ['WhatsApp Viman Nagar', 'Viman Nagar'], ['Call 080005 80800', 'Call']]);
+  assert.equal((bar.match(/class="icon"/g) || []).length, 2);
+  assert.match(css, /\.cta-bar \.btn\{white-space:nowrap\}/);
+});
+
+test('/faq: every visible question, in both PGs, is in the one FAQPage with its own answer (a question both PGs share keeps both answers)', () => {
+  const visible = (html.faq.match(/<summary><h4>/g) || []).length + (html.faq.match(/<div class="qa">/g) || []).length;
+  const faq = flat(ldBlocks('faq')).find((b) => b['@type'] === 'FAQPage');
+  assert.equal(faq.mainEntity.length, visible, `${faq.mainEntity.length} in the FAQPage, ${visible} visible`);
+  const t = bodyText('faq');
+  for (const e of faq.mainEntity) assert.ok(t.includes(norm(e.acceptedAnswer.text)), `answer not visible: ${e.name}`);
+  // the Goodluck answer to a question the Kharadi list also asks is still there
+  assert.ok(faq.mainEntity.some((e) => e.name === 'What is included in the rent?' && /AC is available on request/.test(e.acceptedAnswer.text)));
+});
+
+test('/faq: the two quick-answer regions have different names and the chip nav links to them', () => {
+  const labels = [...html.faq.matchAll(/<h3 id="quick-[a-z]+" class="qh">([^<]*)<\/h3>/g)].map((m) => m[1]);
+  assert.deepEqual(labels, ['Quick answers: Housed Infinity', 'Quick answers: Housed Goodluck']);
+  assert.match(html.faq, /href="#quick-kharadi"/);
+  assert.match(html.faq, /href="#quick-viman"/);
+});
+
+// ---- Decisions of 16 Oct, items 1-6 ----
+const SERVED = ['index', 'pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-eon-it-park', 'girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'faq'];
+const serveFile = (f) => fs.readFileSync(path.join(OUT, f), 'utf8');
+
+test('item 1: Infinity says "all three meals" on Saturday and Sunday wherever it says breakfast and dinner; the tile reads "Veg meals daily"; Goodluck lines are unchanged', () => {
+  const t = (p) => bodyText(p);
+  assert.match(html['pg-in-kharadi'], /Veg meals daily/);
+  assert.ok(!/2 a day|twice daily/.test(html['pg-in-kharadi']), 'old tile text');
+  for (const p of INFINITY) assert.match(t(p), /all three meals/i, `${p}`);
+  const terms = decode(strip(serveFile('terms.html')).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
+  assert.match(terms, /At Housed Infinity all three meals are served on Saturday and Sunday/);
+  const full = serveFile('llms-full.txt');
+  assert.match(full, /all three meals/i);
+  assert.match(serveFile('llms.txt') + full, /Breakfast and dinner are included, pure vegetarian and home-cooked, with all three meals on Saturday and Sunday/);
+  // every sentence about Infinity breakfast and dinner on an Infinity page carries the weekend line in the same sentence or the next
+  for (const p of INFINITY) for (const m of t(p).matchAll(/[^.]*\b[Bb]reakfast and dinner[^.]*\.(?:[^.]*\.)?/g)) {
+    if (/Goodluck|pure veg, cooked in our own kitchen/.test(m[0])) continue;
+    assert.match(m[0], /all three meals|breakfast, lunch and dinner/i, `${p}: ${m[0].trim()}`);
+  }
+  for (const p of GOODLUCK) assert.ok(!/all three meals/i.test(t(p)), `${p}: Goodluck meals unchanged`);
+});
+
+test('item 2: the Infinity "what is included" answer is the operator\'s, and the existing included-items copy is still there', () => {
+  assert.equal(quick('infinity', 0)[2].a, 'Rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking. Electricity is billed on actuals. There is no other charge.');
+  assert.match(bodyText('pg-in-kharadi'), /Breakfast and dinner \(home-cooked vegetarian, with all three meals on Saturday and Sunday\), WiFi, daily housekeeping, maintenance and security are included/);
+});
+
+test('item 3: "immediate move-in" is gone from every served file; the price strip says "move in at short notice"', () => {
+  for (const f of fs.readdirSync(OUT, { recursive: true }).filter((x) => /\.(html|txt|json|md|xml)$/.test(x))) assert.ok(!/immediate move/i.test(serveFile(f)), f);
+  assert.match(html['pg-in-kharadi'], /move in at short notice/);
+  assert.ok(!/same[- ]day/i.test(SERVED.map((p) => bodyText(p)).join(' ')), 'same day');
+});
+
+test('item 4: Sky One is "about 1.8 km, a 20-minute walk"; "walking distance" is said only of the two Symbiosis campuses', () => {
+  for (const p of GOODLUCK) {
+    const t = bodyText(p);
+    assert.ok(!/Sky One[^.?!]*walking distance|walking distance[^.?!]*Sky One/.test(t), `${p}: Sky One walkable`);
+  }
+  for (const p of ['girls-pg-in-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'working-women-pg-viman-nagar']) assert.match(bodyText(p), /Sky One Corporate Park is about 1\.8 km(?: away)?, a 20-minute walk/, p);
+});
+
+test('item 5: every terms answer carries the ₹1,000 pre-booking fee sentence, in its three wordings', () => {
+  for (const prop of ['infinity', 'goodluck']) for (const v of [0, 1, 2]) assert.match(quick(prop, v)[7].a, /₹1,000 pre-booking fee[^.]*adjusted against rent\./);
+});
+
+test('item 6: the Kharadi distance standard is on every Infinity page; Gera Commerzone is only on the commute card; no ITPL, AP4 or BNY on any served page', () => {
+  const STD = '6 minutes by drive to EON IT Park. World Trade Center (WTC) Kharadi, City Vista, Panchshil Business Hub and Global Business Hub are within 2 km, 4 to 5 minutes by drive.';
+  for (const p of INFINITY) assert.ok(bodyText(p).includes(STD), `${p}: the standard sentence`);
+  for (const p of INFINITY) {
+    const card = html[p].match(/<section[^>]*class="[^"]*sec--commute[\s\S]*?<\/section>/);
+    const rest = card ? html[p].replace(card[0], '') : html[p];
+    // the commute card is on /pg-in-kharadi and /pg-near-eon-it-park; outside it, no sentence names Gera Commerzone
+    assert.ok(!/Gera Commerzone/.test(strip(rest.slice(rest.indexOf('<body')))), `${p}: Gera Commerzone outside the card`);
+  }
+  for (const f of fs.readdirSync(OUT, { recursive: true }).filter((x) => /\.(html|txt|json|md|xml)$/.test(x))) assert.ok(!/\b(?:ITPL|AP4|BNY)\b/.test(serveFile(f)), `${f}: ITPL, AP4 or BNY`);
+  for (const f of ['ai-catalog.json', 'llms-full.txt', 'llms.txt']) assert.ok(!/Gera Commerzone/.test(serveFile(f)) || f === 'llms-full.txt', f); // llms-full carries the full page text, including the card rows
+});

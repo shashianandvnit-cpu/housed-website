@@ -6,7 +6,7 @@
 @font-face{font-family:Newsreader;src:url(/fonts/newsreader-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Newsreader Fallback";src:local("Times New Roman"),local("Liberation Serif"),local(Tinos),local(Times);font-weight:400;size-adjust:105.9%;ascent-override:69.4%;descent-override:25%;line-gap-override:0%}
 :root{
-  --ground:#fff;--surface:#f5f5f7;--text:#1d1d1f;--body-2:#2c2c2e;--muted:#6e6e73;--rule:#e5e5ea;--field:#8e8e93;--dark:#2b2b2e;--dark-2:#38383b;--on-dark:#c7c7cc;
+  --ground:#fff;--surface:#f5f5f7;--text:#1d1d1f;--body-2:#2c2c2e;--muted:#525257;--rule:#e5e5ea;--field:#8e8e93;--dark:#2b2b2e;--dark-2:#38383b;--on-dark:#c7c7cc;
   --accent:#0E7C7B;--accent-hover:#0d3d38;--err:#ce2c31;
   --f-s:.8125rem;--f-n:.875rem;--f-m:.9375rem;--f-h1:2.125rem;--f-h2:1.75rem;--f-p:1.875rem;
   --r-input:8px;--r-btn:10px;--r-card:12px;--r-panel:16px;--r-chip:999px;
@@ -80,6 +80,7 @@ address{font-style:normal}
 .g-strip::-webkit-scrollbar{display:none}
 .g-item{flex:0 0 100%;height:100%;scroll-snap-align:center;padding:0;border:0;background:var(--rule);cursor:zoom-in;display:block}
 .g-item img{display:block;width:100%;height:100%;object-fit:cover}
+.g-item img.focus-sign{object-position:50% 58%}
 img[data-src]{visibility:hidden}
 .g-item picture{display:block;height:100%}
 .g-item:focus-visible{outline-offset:-3px}
@@ -111,9 +112,10 @@ img[data-src]{visibility:hidden}
 .prices{margin-top:20px;padding:20px var(--gx) 0;background:var(--surface);display:flex;flex-direction:column;gap:10px}
 .pc-row{display:flex;flex-wrap:wrap;gap:10px}
 .pc{flex:1 1 40%;min-width:0;background:var(--ground);border:1px solid var(--rule);border-radius:var(--r-card);padding:14px;display:flex;flex-direction:column;gap:2px}
-.pc .l{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.pc .l{font-size:var(--f-n);font-weight:700;color:var(--muted)}
 .pc .v{font-size:var(--f-p);line-height:1.1}
 .pc .n{font-size:var(--f-s);color:var(--muted)}
+@media (max-width:1023.98px){.pc-row .pc:nth-child(3){flex-basis:100%}}
 .terms{font-size:var(--f-n);color:var(--muted)}
 .terms ul{padding-left:20px}
 .cta-box{display:flex;gap:10px;padding:14px var(--gx) 24px;background:var(--surface)}
@@ -184,7 +186,7 @@ img[data-src]{visibility:hidden}
 .side input,.side select{height:48px;width:100%;border-radius:var(--r-input);border:1px solid var(--field);padding:0 12px;font:inherit;font-size:max(16px,var(--f-m));background:#fff;color:var(--text)}
 .waf .btn{width:100%}
 .side .only-wide{display:none}
-@media (min-width:1024px){main>.side{max-width:46rem;margin:12px var(--gx) 32px}}
+@media (min-width:1024px){main>.side{position:static;max-width:46rem;margin:12px var(--gx) 32px}}
 .srow{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .srow .k{font-weight:600;color:var(--muted)}
 .srow .v{font-size:var(--f-p)}
@@ -226,7 +228,9 @@ img[data-src]{visibility:hidden}
 .cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:10px;padding:12px 16px 20px;background:var(--ground);border-top:1px solid var(--rule)}
 .cta-bar .btn{flex:1;min-width:0;padding:6px 8px;line-height:1.15;text-align:center}
 .cta-bar .btn--call{flex:0 0 auto;padding-inline:16px}
+.cta-bar .btn{white-space:nowrap}.cta-bar .btn .icon svg{width:18px;height:18px}
 @media (max-width:359.98px){.cta-bar{gap:6px;padding-inline:10px}.cta-bar .btn{font-size:.875rem;padding-inline:4px}.cta-bar .btn--call{padding-inline:10px}}
+@media (max-width:1023.98px){.cta-box,.page-h .cta-row{display:none}.prices{padding-bottom:24px}}
 @media (min-width:1024px){.cta-bar{display:none}}
 
 /* footer */
@@ -261,8 +265,18 @@ img[data-src]{visibility:hidden}
 /* prose pages: home extras, FAQ, privacy, terms, rules, 404 */
 .page-h{padding:24px var(--gx);display:flex;flex-direction:column;gap:8px}
 .page-h h1{font-size:var(--f-h1);max-width:18em}
+.page-h h1.h1-balance{text-wrap:balance}
+@media (max-width:420px){.page-h h1.h1-balance{font-size:1.875rem}}
 .page-h p{color:var(--muted);max-width:46rem}
 .page-h .pc-row{max-width:46rem}
+.hero-photo{margin:6px 0 4px;height:244px;border-radius:var(--r-panel);overflow:hidden;background:var(--rule)}
+.hero-photo picture{display:block;height:100%}
+.hero-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.hero-photo--infinity img{object-position:50% 58%}
+.hero-photo--goodluck img{object-position:50% 70%}
+@media (min-width:1024px){.hero-photo{height:320px;max-width:46rem}}
+/* The Infinity sign is about 0.325 of the photo's width tall, so between tablet and desktop the strip grows with the viewport and the sign is never cropped. */
+@media (min-width:700px) and (max-width:1023.98px){.gallery,.hero-photo{height:calc((100vw - 2*var(--gx))*.36)}}
 @media (min-width:1024px){.page-h{padding-block:36px 28px}}
 .prose,.fgroup{padding:24px var(--gx);display:flex;flex-direction:column;gap:12px}
 main.stripe>section:nth-of-type(even){background:var(--surface)}
@@ -292,3 +306,13 @@ main.stripe>section:nth-of-type(even){background:var(--surface)}
   .pcard:hover,.chips a:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(29,29,31,.1)}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* Quick answers: the eight first questions of a PG, as prose */
+.quick{padding:28px var(--gx);display:flex;flex-direction:column;gap:14px}
+.quick>*{max-width:46rem}
+.quick .qh{font-size:var(--f-h2)}
+.quick .qa h3,.quick .qa h4{font-size:1.0625rem}
+.quick .qa p{margin-top:4px;color:var(--body-2)}
+.quick .qa a{font-weight:700}
+@media (min-width:1024px){.col .quick{padding:28px 0}}
+.fgroup .quick{padding:0}

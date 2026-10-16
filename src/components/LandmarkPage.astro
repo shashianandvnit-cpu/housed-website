@@ -7,24 +7,29 @@ import FaqRow from './FaqRow.astro';
 import SiteFooter from './SiteFooter.astro';
 import StickyBar from './StickyBar.astro';
 import Rating from './Rating.astro';
+import HeroPhoto from './HeroPhoto.astro';
 import WhatsAppForm from './WhatsAppForm.astro';
-import { faqPage } from '../data/schema.js';
+import { faqPage, dedupeFaqs } from '../data/schema.js';
+import QuickAnswers from './QuickAnswers.astro';
+import { quick, VARIANT } from '../data/quick-answers.js';
 import { places, ping } from '../data/site.js';
 import { offers } from '../data/offers.js';
 import { landmarks } from '../data/landmark-pages.js';
+import { heroPreload } from '../data/hero.js';
 const { which } = Astro.props;
 const l = landmarks[which], place = places[l.key], o = offers[l.key];
 const wa = `https://wa.me/918000580800?text=${encodeURIComponent(l.waText)}`;
 const faqs = [...l.faqs, ...(l.parentFaqs ?? [])];
 const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
-const faqSchema = faqPage(faqs, [l.key]);
+const faqSchema = faqPage(dedupeFaqs(quick(l.key, VARIANT[l.path.slice(1)]), faqs), [l.key]);
 ---
-<Base title={l.title} description={l.description} path={l.path} wa={wa} schema={faqSchema}
+<Base title={l.title} description={l.description} path={l.path} wa={wa} schema={faqSchema} preload={heroPreload(l.key)}
   breadcrumb={[['Home', '/'], [l.parentLabel, l.parent], [l.short, l.path]]}>
   <section class="page-h">
     <h1>{l.h1}{l.h1Tag}</h1>
     {l.h1Sub && <p>{l.h1Sub}</p>}
     <Rating rating={place.rating} reviewCount={place.reviewCount} />
+    <HeroPhoto property={l.key} />
     <div class="pc-row">{o.priceCards.map((c) => <div class="pc"><div class="l">{c.l}</div><div class="v">{c.v}</div><div class="n">{c.n}</div></div>)}</div>
     <p>{l.intro} <a href={l.parent}>{l.parentLabel}</a> page.</p>
     <p class="cta-row">
@@ -76,6 +81,8 @@ const faqSchema = faqPage(faqs, [l.key]);
       <h2 id="book">Book a visit</h2>
       <WhatsAppForm property={place.formName} wa={wa} pingWa={waPing} />
     </aside>
+
+    <QuickAnswers property={l.key} page={l.path.slice(1)} level={2} />
 
     <section class="sec faq" aria-labelledby="faqs">
       <h2 id="faqs">Questions about this PG</h2>

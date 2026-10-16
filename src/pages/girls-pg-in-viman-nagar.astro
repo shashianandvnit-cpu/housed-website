@@ -6,7 +6,8 @@ import { offers } from '../data/offers.js';
 import { trust } from '../data/landmark-pages.js';
 import { placeOf } from '../data/landmarks.js';
 import { goodluckHead } from '../data/goodluck-title.js';
-import { lodging, faqPage } from '../data/schema.js';
+import { lodging, faqPage, dedupeFaqs, inGraph } from '../data/schema.js';
+import { quick, VARIANT } from '../data/quick-answers.js';
 const law = placeOf('goodluck', 'symbiosis-law-school'), scmc = placeOf('goodluck', 'symbiosis-scmc'), sky = placeOf('goodluck', 'sky-one-corporate-park');
 
 const place = places.goodluck;
@@ -14,12 +15,13 @@ const place = places.goodluck;
 // This page has the booking form, so its answer says "this page"; the home and FAQ pages, which have no form, keep "the Goodluck page".
 const faqs = vimanFaqs.filter((f) => !f.x).map((f) => (f.q === 'How do I book or visit?' ? { ...f, a: f.a.replace('form on the Goodluck page', 'form on this page') } : f));
 // FAQPage structured data is built from the same list that is rendered, so the two always match.
-const faqSchema = faqPage(faqs, ['goodluck']);
+// One FAQPage: the quick answers shown on the page first, then the questions below them, each question once.
+const faqSchema = faqPage(dedupeFaqs(quick('goodluck', VARIANT['girls-pg-in-viman-nagar']), faqs), ['goodluck']);
 const meta = {
   title: goodluckHead.title,
   description: goodluckHead.description,
   path: '/girls-pg-in-viman-nagar',
-  schema: [lodging('goodluck'), faqSchema],
+  schema: inGraph(lodging('goodluck'), faqSchema), // one @graph: the LodgingBusiness and its FAQPage
   breadcrumb: [['Home', '/'], ['Girls PG in Viman Nagar', '/girls-pg-in-viman-nagar']],
 };
 const c = {

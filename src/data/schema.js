@@ -73,3 +73,12 @@ export const faqPage = (faqs, about = []) => ({
   mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   ...(about.length ? { about: about.map(lodgingRef) } : {}),
 });
+
+/** Question lists joined in order, one entry per question (case and spacing ignored): the first one wins, so the quick answers lead and are never repeated. */
+export const dedupeFaqs = (...lists) => {
+  const seen = new Set();
+  return lists.flat().filter((f) => { const k = f.q.trim().toLowerCase().replace(/\s+/g, ' '); return seen.has(k) ? false : (seen.add(k), true); });
+};
+
+/** One JSON-LD block holding several nodes as one @graph (the property pages: the LodgingBusiness and the FAQPage). */
+export const inGraph = (...nodes) => ({ '@context': 'https://schema.org', '@graph': nodes.map(({ '@context': _, ...n }) => n) });

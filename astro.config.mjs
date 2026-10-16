@@ -74,6 +74,11 @@ const sitemap = {
   hooks: {
     'astro:build:done': async ({ dir }) => {
       const out = fileURLToPath(dir);
+      if (process.env.PREVIEW === '1') { // design preview: nothing for a crawler to find
+        fs.writeFileSync(path.join(out, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+        fs.appendFileSync(path.join(out, '_headers'), '\n/*\n  X-Robots-Tag: noindex, nofollow\n');
+        return;
+      }
       const today = new Date().toISOString().slice(0, 10);
       const slugs = fs.readdirSync(out).filter((f) => f.endsWith('.html') && f !== '404.html').map((f) => f.replace(/\.html$/, '')).sort();
       const paths = ['/', ...slugs.filter((s) => s !== 'index').map((s) => `/${s}`)];

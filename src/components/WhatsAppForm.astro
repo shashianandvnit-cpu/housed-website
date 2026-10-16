@@ -2,10 +2,10 @@
 // The visit enquiry: a few fields that turn into a WhatsApp message. No server, no storage; see src/scripts/wa-form.js.
 import waForm from '../scripts/wa-form.js?raw';
 const { wa, pingWa, property } = Astro.props; // property: the option to preselect
-import { places } from '../data/site.js';
+import { places, PREVIEW } from '../data/site.js';
 const options = [places.infinity.formName, places.goodluck.formName];
 ---
-<div id="wa-form" class="waf" role="group" aria-label="Send your details on WhatsApp">
+<div id="wa-form" class="waf" role="group" aria-label="Send your details on WhatsApp" data-preview={PREVIEW ? '1' : undefined}>
   <label for="w-name">Name</label>
   <input id="w-name" type="text" autocomplete="name" maxlength="60" placeholder="Your name" />
   <label for="w-prop">Property</label>
@@ -15,5 +15,6 @@ const options = [places.infinity.formName, places.goodluck.formName];
   <label for="w-visit">Preferred visit date</label>
   <input id="w-visit" type="date" />
   <a id="w-send" class="btn" href={wa} ping={pingWa}>Send on WhatsApp</a>
+  {PREVIEW && <p id="w-status" class="note" role="status" aria-live="polite"></p>}
 </div>
 <script is:inline set:html={waForm} />

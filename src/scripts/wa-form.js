@@ -17,6 +17,10 @@
     var t = (n ? 'Hi, I am ' + n + '.' : 'Hi.') + ' Interested in ' + prop.value + '.' + (m ? ' Move-in: ' + m + '.' : '') + (v ? ' Visit: ' + v + '.' : '') + (r ? ' Ref ' + r : '');
     a.href = 'https://wa.me/918000580800?text=' + encodeURIComponent(t);
   }
+  if (typeof g.getAttribute === 'function' && g.getAttribute('data-preview') === '1') { // design preview: the form never opens WhatsApp
+    a.addEventListener('click', function (e) { e.preventDefault(); var s = document.getElementById('w-status'); if (s) s.textContent = 'preview, not sent'; });
+    return;
+  }
   g.addEventListener('input', build);
   g.addEventListener('change', build);
   a.addEventListener('click', build);

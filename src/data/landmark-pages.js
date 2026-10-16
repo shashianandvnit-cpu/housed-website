@@ -36,7 +36,7 @@ export const landmarks = {
     cardNote: `${driveNote('infinity')} Each distance is by road from the PG, and each row opens directions in Google Maps.`,
     // How far each office is, in the order of the drive time (shown under the commute card).
     bands: {
-      heading: 'How far each office is',
+      heading: 'How far is the PG from EON IT Park and the other offices?',
       paragraphs: [
         `The four offices closest to the PG are ${kharadiNear().list}, each within 2 km and ${kharadiNear().range} by drive.`,
         'The commute card above lists each office with its distance by road, and each row opens directions in Google Maps.',
@@ -67,6 +67,7 @@ export const landmarks = {
     h1Tag: ', pure veg',
     h1Sub: goodluckHead.h1Sub,
     waText: 'Hi, I am enquiring about Housed Goodluck near Symbiosis. Please share availability.',
+    roomsHeading: 'What does a girls PG near Symbiosis cost?',
     summary: `Housed Goodluck is a girls-only PG for working women and Symbiosis students in Mhada Colony, Viman Nagar, ${scmc.min} to ${law.min} minutes by drive from the Symbiosis Centre for Media and Communication and Symbiosis Law School. It has Triple sharing at ₹11,500, Double sharing from ₹15,000 and Single from ₹22,000 per month, with breakfast and dinner included and electricity on actuals.`,
     trust,
     parentFaqs,

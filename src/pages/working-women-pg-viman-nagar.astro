@@ -6,7 +6,7 @@ import FaqRow from '../components/FaqRow.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import StickyBar from '../components/StickyBar.astro';
 import { workingWomenPage as w } from '../data/working-women-page.js';
-import { faqPage, dedupeFaqs } from '../data/schema.js';
+import { faqPage, dedupeFaqs, lodging, inGraph } from '../data/schema.js';
 import QuickAnswers from '../components/QuickAnswers.astro';
 import { quick, VARIANT } from '../data/quick-answers.js';
 import { places, ping } from '../data/site.js';
@@ -15,7 +15,7 @@ const wa = `https://wa.me/918000580800?text=${encodeURIComponent(w.waText)}`;
 const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
 const faqSchema = faqPage(dedupeFaqs(quick('goodluck', VARIANT['working-women-pg-viman-nagar']), w.faqs), ['goodluck']);
 ---
-<Base title={w.title} description={w.description} path={w.path} wa={wa} schema={faqSchema}
+<Base title={w.title} description={w.description} path={w.path} wa={wa} schema={inGraph(lodging('goodluck'), faqSchema)}
   breadcrumb={[['Home', '/'], [w.parentLabel, w.parent], [w.short, w.path]]}>
   <section class="page-h">
     <h1>{w.h1}{w.h1Tag}<span class="d-only">{w.h1Wide}</span></h1>

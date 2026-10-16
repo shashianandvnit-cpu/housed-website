@@ -37,7 +37,7 @@ const infinity = [
     ['What does a room cost at the PG near EON IT Park?', `Rent is ${rate('Single AC')} for a single AC room, ${rate('Single non-AC')} for a single non-AC room and ${rate('Double Sharing AC')} per person for a double sharing AC room, each by the month.`],
   ],
   [
-    ['What is included in the rent at Housed Infinity?', 'Rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking. Electricity is billed on actuals. There is no other charge.'],
+    ['What is included in the rent at Housed Infinity?', 'Rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking. Electricity is billed on actuals. There is no other monthly charge.'],
     ['What does the rent cover at the AC PG?', 'The rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking. Electricity is billed on actuals, and there is no other charge.'],
     ['What do I get for the rent near EON IT Park?', 'For the rent you get meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking. You pay for electricity on actuals, and there is no other charge.'],
   ],

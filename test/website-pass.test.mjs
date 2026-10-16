@@ -164,15 +164,28 @@ test('A8: each of the seven pages has exactly one FAQPage, every block parses, a
   }
 });
 
-test('A8: on the two property pages the LodgingBusiness and the FAQPage are one @graph in one block; elsewhere the FAQPage is one block', () => {
-  for (const [p, type] of [['pg-in-kharadi', 'LodgingBusiness'], ['girls-pg-in-viman-nagar', 'LodgingBusiness']]) {
+test('A8 and AEO pass: on every page of a PG, and on the home page, the LodgingBusiness and the FAQPage are one @graph in one block; /faq has the FAQPage as one block', () => {
+  const graphs = { 'pg-in-kharadi': ['LodgingBusiness'], 'girls-pg-in-viman-nagar': ['LodgingBusiness'], 'ac-pg-in-kharadi': ['LodgingBusiness'], 'pg-near-eon-it-park': ['LodgingBusiness'],
+    'pg-near-symbiosis-viman-nagar': ['LodgingBusiness'], 'working-women-pg-viman-nagar': ['LodgingBusiness'], index: ['LodgingBusiness', 'LodgingBusiness'] };
+  for (const [p, types] of Object.entries(graphs)) {
     const g = ldBlocks(p).filter((b) => b['@graph']);
     assert.equal(g.length, 1, p);
-    assert.deepEqual(g[0]['@graph'].map((n) => n['@type']).sort(), ['FAQPage', type], p);
+    assert.deepEqual(g[0]['@graph'].map((n) => n['@type']).sort(), ['FAQPage', ...types].sort(), p);
+    assert.equal(ldBlocks(p).filter((b) => b['@type'] === 'FAQPage').length, 0, `${p}: no FAQPage outside the graph`);
   }
-  for (const p of ['ac-pg-in-kharadi', 'pg-near-eon-it-park', 'pg-near-symbiosis-viman-nagar', 'working-women-pg-viman-nagar', 'faq']) {
-    assert.equal(ldBlocks(p).filter((b) => b['@type'] === 'FAQPage').length, 1, p);
+  assert.equal(ldBlocks('faq').filter((b) => b['@type'] === 'FAQPage').length, 1, 'faq');
+});
+
+test('AEO pass: every commute row link has an accessible name that starts with its visible text (axe label-content-name-mismatch)', () => {
+  let rows = 0;
+  for (const p of ['pg-in-kharadi', 'pg-near-eon-it-park', 'girls-pg-in-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'working-women-pg-viman-nagar']) {
+    for (const m of html[p].matchAll(/<li><a href="https:\/\/www\.google\.com\/maps\/dir[^"]*" aria-label="([^"]*)">([\s\S]*?)<\/a><\/li>/g)) {
+      rows++;
+      const visible = m[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+      assert.ok(m[1].startsWith(visible), `${p}: "${m[1]}" does not start with "${visible}"`);
+    }
   }
+  assert.ok(rows >= 35, `${rows} commute rows checked`);
 });
 
 test('A8: the eight answers are in the page body as prose, not only in an accordion', () => {
@@ -199,7 +212,7 @@ test('A8: the answer sheet facts are in the answers: prices from offers.js, term
   assert.match(inf, /Monday to Friday you get breakfast and dinner\. On Saturday and Sunday you get all three meals/);
   assert.match(inf, /residents can cook/);
   assert.match(inf, /6 minutes by drive/);
-  assert.match(inf, /Rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking\. Electricity is billed on actuals\. There is no other charge\./);
+  assert.match(inf, /Rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking\. Electricity is billed on actuals\. There is no other monthly charge\./);
   for (const t of [inf, gld]) assert.match(t, /A ₹1,000 pre-booking fee holds the room and is adjusted against rent\./);
   assert.match(inf, /rooms are available now/);
   assert.match(gld, /Meals are pure vegetarian, with Jain options\./);
@@ -248,7 +261,20 @@ test('/faq: every visible question, in both PGs, is in the one FAQPage with its 
   const t = bodyText('faq');
   for (const e of faq.mainEntity) assert.ok(t.includes(norm(e.acceptedAnswer.text)), `answer not visible: ${e.name}`);
   // the Goodluck answer to a question the Kharadi list also asks is still there
-  assert.ok(faq.mainEntity.some((e) => e.name === 'What is included in the rent?' && /AC is available on request/.test(e.acceptedAnswer.text)));
+  assert.ok(faq.mainEntity.some((e) => e.name === 'Housed Goodluck: What is included in the rent?' && /AC is available on request/.test(e.acceptedAnswer.text)));
+  assert.ok(faq.mainEntity.some((e) => e.name === 'What is included in the rent?' && !/AC is available on request/.test(e.acceptedAnswer.text)), 'the Infinity copy keeps its name');
+});
+
+test('AEO pass: no question name repeats within the FAQPage of the home page or /faq; the Goodluck copies of the twelve shared questions are prefixed and shown prefixed', () => {
+  for (const p of ['index', 'faq']) {
+    const faq = flat(ldBlocks(p)).find((b) => b['@type'] === 'FAQPage');
+    const names = faq.mainEntity.map((e) => e.name.trim().toLowerCase());
+    assert.equal(new Set(names).size, names.length, `${p}: repeated question names`);
+    const prefixed = faq.mainEntity.filter((e) => e.name.startsWith('Housed Goodluck: '));
+    assert.equal(prefixed.length, 12, `${p}: twelve Goodluck copies are prefixed`);
+    const t = bodyText(p);
+    for (const e of prefixed) assert.ok(t.includes(norm(e.name)), `${p}: prefixed question is visible: ${e.name}`);
+  }
 });
 
 test('/faq: the two quick-answer regions have different names and the chip nav links to them', () => {
@@ -281,7 +307,7 @@ test('item 1: Infinity says "all three meals" on Saturday and Sunday wherever it
 });
 
 test('item 2: the Infinity "what is included" answer is the operator\'s, and the existing included-items copy is still there', () => {
-  assert.equal(quick('infinity', 0)[2].a, 'Rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking. Electricity is billed on actuals. There is no other charge.');
+  assert.equal(quick('infinity', 0)[2].a, 'Rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking. Electricity is billed on actuals. There is no other monthly charge.');
   assert.match(bodyText('pg-in-kharadi'), /Breakfast and dinner \(home-cooked vegetarian, with all three meals on Saturday and Sunday\), WiFi, daily housekeeping, maintenance and security are included/);
 });
 

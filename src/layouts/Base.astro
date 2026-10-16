@@ -12,6 +12,7 @@ const ogImage = new URL('/img/brand/og.png', Astro.site).toString();
 const nav = [['/pg-in-kharadi', 'Kharadi'], ['/ac-pg-in-kharadi', 'AC PG'], ['/girls-pg-in-viman-nagar', 'Viman Nagar'], ['/working-women-pg-viman-nagar', 'Working Women'], ['/pg-near-eon-it-park', 'Near EON IT Park'], ['/pg-near-symbiosis-viman-nagar', 'Near Symbiosis'], ['/faq', 'FAQ']];
 
 // Site-wide structured data on every page: Organization and WebSite. Page-specific blocks come from the page.
+const BUILD_DATE = new Date().toISOString().slice(0, 10); // WebSite.dateModified is the build date, not a typed one
 const organization = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -25,7 +26,7 @@ const organization = {
   sameAs,
   subOrganization: [lodgingRef('infinity'), lodgingRef('goodluck')], // defined in full on each PG's own page (src/data/schema.js)
 };
-const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Housed', inLanguage: 'en-IN', author: { '@id': `${SITE}/#organization` }, dateModified: '2026-10-03', publisher: { '@id': `${SITE}/#organization` } };
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Housed', inLanguage: 'en-IN', author: { '@id': `${SITE}/#organization` }, dateModified: BUILD_DATE, publisher: { '@id': `${SITE}/#organization` } };
 const blocks = [organization, website, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
 // No BreadcrumbList: the pages show no breadcrumb trail, and structured data must describe what the visitor sees. (`breadcrumb` stays an accepted prop.)
 ---
@@ -39,6 +40,7 @@ const blocks = [organization, website, ...(schema ? (Array.isArray(schema) ? sch
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en-IN" href={canonical} />
     <link rel="alternate" hreflang="x-default" href={canonical} />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="ard" href="/.well-known/ard.json" />
     <link rel="ai-catalog" href="/ai-catalog.json" />
     {preload && <link rel="preload" as="image" href={preload.href} imagesrcset={preload.srcset} imagesizes={preload.sizes} type={preload.type} fetchpriority="high" />}

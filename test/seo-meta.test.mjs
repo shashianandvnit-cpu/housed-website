@@ -129,12 +129,29 @@ test('no BreadcrumbList is emitted: the pages have no visible trail (WB12)', () 
   }
 });
 
-test('sitemap: every URL has a lastmod, and it is the build date (WB12)', () => {
+test('sitemap: every URL has a lastmod that is a real date, not in the future: the last commit date of the page source, or the build date when that source has uncommitted changes (WB12, AEO pass 17 Oct)', () => {
   const sm = fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8');
   const urls = [...sm.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
   assert.equal(urls.length, 11);
   const today = new Date().toISOString().slice(0, 10);
-  for (const u of urls) assert.match(u, new RegExp(`<lastmod>${today}</lastmod>`), u);
+  for (const u of urls) {
+    const d = u.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/);
+    assert.ok(d, `${u}: lastmod`);
+    assert.ok(d[1] <= today && d[1] >= '2026-10-01', `${u}: ${d[1]} is a plausible date`);
+  }
+});
+
+test('AEO pass: WebSite.dateModified is the build date on every page; the head links the sitemap; Organization sameAs carries the Housed Instagram and Facebook Page', () => {
+  const today = new Date().toISOString().slice(0, 10);
+  for (const p of PAGES) {
+    const web = ld(p).flatMap((b) => b['@graph'] ?? [b]).find((n) => n['@type'] === 'WebSite');
+    assert.equal(web.dateModified, today, `${p}: dateModified`);
+    assert.ok(html[p].includes('<link rel="sitemap" type="application/xml" href="/sitemap.xml"'), `${p}: sitemap link`);
+  }
+  const org = ld('index').flatMap((b) => b['@graph'] ?? [b]).find((n) => n['@type'] === 'Organization');
+  assert.ok(org.sameAs.includes('https://www.instagram.com/housed_coliving/'));
+  assert.ok(org.sameAs.includes('https://www.facebook.com/profile.php?id=108321148154278'));
+  assert.ok(org.sameAs.every((u) => /^https:\/\//.test(u)) && new Set(org.sameAs).size === org.sameAs.length);
 });
 
 test('_headers: nosniff, strict-origin-when-cross-origin, SAMEORIGIN; no Content-Security-Policy (WB12)', () => {
@@ -270,16 +287,17 @@ test('hasMap and sameAs of Housed Infinity are the t31Mgh listing link; the nxQC
   for (const p of PAGES) assert.ok(!JSON.stringify(ld(p)).includes('nxQCnBb3TogOykPN2'), `${p} JSON-LD still has the dropped link`);
 });
 
-test('each property is one LodgingBusiness with a stable @id, geo and image, defined once and referenced elsewhere (WB3, WB16)', () => {
-  const def = { index: ['infinity', 'goodluck'], 'pg-in-kharadi': ['infinity'], 'girls-pg-in-viman-nagar': ['goodluck'] };
+test('each property is one LodgingBusiness with a stable @id, geo and image, defined in full on the home page and on every page of its own PG, referenced by id on /faq (WB3, WB16, AEO pass 17 Oct)', () => {
+  const def = { index: ['infinity', 'goodluck'], 'pg-in-kharadi': ['infinity'], 'ac-pg-in-kharadi': ['infinity'], 'pg-near-eon-it-park': ['infinity'],
+    'girls-pg-in-viman-nagar': ['goodluck'], 'pg-near-symbiosis-viman-nagar': ['goodluck'], 'working-women-pg-viman-nagar': ['goodluck'] };
   for (const p of PAGES) {
     for (const n of nodes(p)) assert.ok(n['@type'] !== 'Place', `${p} has a Place node`);
     const full = nodes(p).filter((n) => n['@type'] === 'LodgingBusiness' && Object.keys(n).length > 2);
     const mine = (def[p] ?? []).map((k) => ID[k]);
     assert.deepEqual(full.map((n) => n['@id']).sort(), mine.sort(), `${p}: full LodgingBusiness definitions`);
   }
-  // the home page and the property page define the same @id with the same content
-  for (const [k, page] of [['infinity', 'pg-in-kharadi'], ['goodluck', 'girls-pg-in-viman-nagar']]) {
+  // the home page and every page of the PG define the same @id with the same content
+  for (const [k, page] of [['infinity', 'pg-in-kharadi'], ['infinity', 'ac-pg-in-kharadi'], ['infinity', 'pg-near-eon-it-park'], ['goodluck', 'girls-pg-in-viman-nagar'], ['goodluck', 'pg-near-symbiosis-viman-nagar'], ['goodluck', 'working-women-pg-viman-nagar']]) {
     // The property page carries its LodgingBusiness inside one @graph with its FAQPage (A8), so it has no @context of its own; the entity is the same.
     const f = (p) => { const { '@context': _, ...n } = nodes(p).find((n) => n['@id'] === ID[k] && Object.keys(n).length > 2); return n; };
     assert.deepEqual(f('index'), f(page), `${k}: / and ${page} define one entity`);

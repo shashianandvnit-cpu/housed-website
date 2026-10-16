@@ -5,13 +5,15 @@ import FaqRow from '../components/FaqRow.astro';
 import StickyHome from '../components/StickyHome.astro';
 import { topics, kharadiFaqs, vimanFaqs } from '../data/faqs.js';
 import { ping } from '../data/site.js';
-import { faqPage, dedupeFaqs } from '../data/schema.js';
+import { faqPage, dedupeFaqs, prefixRepeats } from '../data/schema.js';
 import QuickAnswers from '../components/QuickAnswers.astro';
 import { quick, VARIANT } from '../data/quick-answers.js';
 
+// Both PGs word twelve questions alike; the Goodluck copies carry the PG's name so every question name on the page, and in its FAQPage, is unique.
+const vimanShown = prefixRepeats(kharadiFaqs, vimanFaqs, 'Housed Goodluck: ');
 const groups = [
   { id: 'kharadi', key: 'infinity', name: 'Housed Infinity, Kharadi', page: '/pg-in-kharadi', faqs: kharadiFaqs, wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity', cta: 'WhatsApp Infinity' },
-  { id: 'viman', key: 'goodluck', name: 'Housed Goodluck, Viman Nagar (girls only)', page: '/girls-pg-in-viman-nagar', faqs: vimanFaqs, wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Goodluck', cta: 'WhatsApp Goodluck' },
+  { id: 'viman', key: 'goodluck', name: 'Housed Goodluck, Viman Nagar (girls only)', page: '/girls-pg-in-viman-nagar', faqs: vimanShown, wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Goodluck', cta: 'WhatsApp Goodluck' },
 ];
 // Render order is topic by topic; the first six questions of each property start open.
 const OPEN = 6;
@@ -25,7 +27,7 @@ const prepared = groups.map((g) => {
 });
 // FAQPage structured data from the same lists that are rendered below.
 // One FAQPage: each PG's quick answers first, then the questions below them, each question once within its PG (a question both PGs word the same keeps both answers: they are different answers, and both are visible).
-const faqSchema = faqPage([...dedupeFaqs(quick('infinity', VARIANT.faq), kharadiFaqs), ...dedupeFaqs(quick('goodluck', VARIANT.faq), vimanFaqs)], ['infinity', 'goodluck']);
+const faqSchema = faqPage([...dedupeFaqs(quick('infinity', VARIANT.faq), kharadiFaqs), ...dedupeFaqs(quick('goodluck', VARIANT.faq), vimanShown)], ['infinity', 'goodluck']);
 ---
 <Base
   title="FAQ: Housed PG in Kharadi and Girls PG in Viman Nagar"

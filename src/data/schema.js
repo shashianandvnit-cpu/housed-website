@@ -1,6 +1,6 @@
-// Structured data that more than one page shares. Each PG is ONE LodgingBusiness with a stable @id, defined in full on its own property page and on the
-// home page (lodging(key), same content in both) and referred to by @id only from every other page (lodgingRef(key)): the Organization's subOrganization
-// and the FAQPage `about` on the FAQ, AC, EON, working-women and Symbiosis pages. No page carries a Place of its own.
+// Structured data that more than one page shares. Each PG is ONE LodgingBusiness with a stable @id, defined in full (lodging(key), same content everywhere) in one
+// @graph with the page's FAQPage on the home page and on every page of that PG (property, AC, EON, working-women, Symbiosis; AEO pass 17 Oct 2026, so the FAQPage
+// `about` resolves inside its own document), and referred to by @id only (lodgingRef(key)) from the Organization's subOrganization and from /faq. No page carries a Place of its own.
 import { SITE, PHONE_E164, places } from './site.js';
 import { commute } from './landmarks.js';
 import { gallery } from './gallery.js';
@@ -78,6 +78,14 @@ export const faqPage = (faqs, about = []) => ({
 export const dedupeFaqs = (...lists) => {
   const seen = new Set();
   return lists.flat().filter((f) => { const k = f.q.trim().toLowerCase().replace(/\s+/g, ' '); return seen.has(k) ? false : (seen.add(k), true); });
+};
+
+/** `second` with every question that `first` also asks (same words, case and spacing ignored) prefixed, so no question name repeats on a page that shows both PGs
+ *  (home, /faq): the two PGs word twelve questions alike and answer them differently, and both answers stay visible. */
+export const prefixRepeats = (first, second, prefix) => {
+  const key = (f) => f.q.trim().toLowerCase().replace(/\s+/g, ' ');
+  const seen = new Set(first.map(key));
+  return second.map((f) => (seen.has(key(f)) ? { ...f, q: `${prefix}${f.q}` } : f));
 };
 
 /** One JSON-LD block holding several nodes as one @graph (the property pages: the LodgingBusiness and the FAQPage). */

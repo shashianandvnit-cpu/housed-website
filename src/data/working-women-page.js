@@ -54,7 +54,7 @@ export const workingWomenPage = {
     text: 'Breakfast and dinner are included in the rent: pure veg, cooked in our own kitchen, with Jain options. Breakfast is 7:30 to 9:00 am and dinner is 7:30 to 9:30 pm.',
   },
   commuteLead: `By drive from the PG: ${faqDrive('goodluck', TECH)}. ${driveNote('goodluck')}`,
-  rent: { heading: `Rent, per month`, rows: offers.goodluck.rows, note: offers.goodluck.note, terms: offers.goodluck.terms },
+  rent: { heading: `What does a working women PG in Viman Nagar cost?`, rows: offers.goodluck.rows, note: offers.goodluck.note, terms: offers.goodluck.terms },
   faqs: [
     vfaq('Who stays at Housed Goodluck'),
     vfaq('Is this PG only for girls'),

@@ -52,7 +52,7 @@ address{font-style:normal}
   .hd-wa{height:44px;padding:0 18px;background:var(--accent);color:#fff;border-radius:var(--r-btn)}
   .hd-wa:hover{background:var(--accent-hover);color:#fff}
 }
-@media (min-width:1320px){
+@media (min-width:82.5em){
   .menu{display:none}
   .hd>nav{display:block;margin-right:12px}
   .hd>nav ul{display:flex;gap:24px;list-style:none;padding:0;margin:0}
@@ -316,3 +316,51 @@ main.stripe>section:nth-of-type(even){background:var(--surface)}
 .quick .qa a{font-weight:700}
 @media (min-width:1024px){.col .quick{padding:28px 0}}
 .fgroup .quick{padding:0}
+
+/* v1-polish: type rhythm, press feedback and motion, phone-native behaviour (emil-design-eng, mobile-native). Colours, layout and copy are as before. */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--f-h1:clamp(1.9rem,1.35rem + 2.4vw,3.25rem);--f-h2:clamp(1.5rem,1.3rem + 1.1vw,2rem);--f-p:clamp(1.75rem,1.55rem + 1vw,2.125rem)}
+h1,h2,.quick .qh{text-wrap:balance}
+p,li,.faq-list details p{text-wrap:pretty}
+h1{letter-spacing:-.015em;line-height:1.06}
+h2{letter-spacing:-.012em;line-height:1.12}
+.pc .v,.srow .v,.pcard .pr b,.room .p{font-variant-numeric:lining-nums tabular-nums}
+.pc{padding:16px;border-color:transparent;box-shadow:0 0 0 1px var(--rule),0 1px 2px rgba(29,29,31,.04)}
+.pc .l{font-size:var(--f-s);letter-spacing:.01em}
+.quick .qa+.qa{border-top:1px solid var(--rule);padding-top:14px}
+.quick .qa h3,.quick .qa h4{line-height:1.3}
+.sec h2,.prose h2,.fgroup h2{margin-bottom:2px}
+.tile{transition:background-color 160ms ease}
+/* press: the same 100-160ms ease-out everywhere, on pointer-down, never on release */
+.btn{transition:transform 140ms var(--ease-out),background-color 160ms ease,color 160ms ease}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.pcard:hover,.chips a:hover,.btn:hover{box-shadow:none}}
+.btn:active,.chips a:active,.tile:active,.g-all:active,.lb-btn:active{transform:scale(.97);transition-duration:90ms}
+.chips a{transition:transform 140ms var(--ease-out),background-color 160ms ease,color 160ms ease}
+a,button,summary,select,input,[role=button]{touch-action:manipulation}
+.btn,.chips a,.g-item,.g-all,.lb-btn,summary,.tile,.cta-bar a,.hd-wa,.menu summary{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* safe areas (viewport-fit=cover): header, sticky bar, footer */
+@media (max-width:1023.98px){.hd{padding-top:calc(8px + env(safe-area-inset-top,0px))}}
+.hd{padding-left:max(var(--gx),env(safe-area-inset-left,0px));padding-right:max(var(--gx),env(safe-area-inset-right,0px))}
+.cta-bar{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.foot{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+@media (min-width:1024px){.foot{padding-bottom:40px}}
+/* gallery: one photo per swipe, photos fade in as they arrive, the viewer opens with a short scale-and-fade */
+.g-strip{scroll-behavior:smooth;overscroll-behavior-x:contain}
+.g-item{scroll-snap-stop:always;transition:transform 120ms var(--ease-out)}
+.g-item:active{transform:scale(.985)}
+img.fade{opacity:0;transition:opacity 260ms var(--ease-out)}
+img.fade.in{opacity:1}
+.photo-viewer{overscroll-behavior:contain;opacity:1;transform:scale(1);transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out)}
+@starting-style{.photo-viewer[open]{opacity:0;transform:scale(.97)}}
+.photo-viewer::backdrop{transition:background-color 200ms var(--ease-out)}
+@starting-style{.photo-viewer[open]::backdrop{background:transparent}}
+/* FAQ rows open and close smoothly where the browser can animate to auto height; elsewhere they open at once */
+@supports (interpolate-size:allow-keywords){
+  :root{interpolate-size:allow-keywords}
+  .faq-list details::details-content{block-size:0;overflow:clip;transition:block-size 220ms var(--ease-out),content-visibility 220ms var(--ease-out) allow-discrete}
+  .faq-list details[open]::details-content{block-size:auto}
+}
+
+/* break-ui: worst-case content (a long unbroken string in a review, a larger root font size). Found on the live design as well; fixed here. */
+.review,.review blockquote,.pc,.tile,.room .b,.quick .qa,.faq-list details p{min-width:0;overflow-wrap:anywhere}
+.foot a,.more-links a{overflow-wrap:anywhere}
+.cta-bar .btn{white-space:normal;overflow-wrap:anywhere}

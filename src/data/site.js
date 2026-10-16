@@ -29,7 +29,9 @@ export const places = {
 
 // Click counter for WhatsApp and Call links: the ping attribute makes the browser POST to this URL when the link is clicked, with no script.
 // k is wa or call; p is the page slug (home for the front page).
+export const PREVIEW = process.env.PREVIEW === '1'; // preview builds (design previews): noindex, no sitemap, no tap pings, form does not send
 export const ping = (k, pathname) => {
+  if (PREVIEW) return undefined; // no ping attribute at all, so nothing is ever POSTed to api.housed.co.in from a preview
   const p = pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '').replace(/^\/+|\/+$/g, '') || 'home';
   return `https://api.housed.co.in/c?k=${k}&p=${encodeURIComponent(p)}`;
 };

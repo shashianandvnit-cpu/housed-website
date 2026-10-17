@@ -1,21 +1,23 @@
 // The places each PG's commute card shows, in the order the card numbers them. lat and lng are the coordinates of the Google Maps place
-// (the place URL's !3d/!4d pair, resolved 7 Oct 2026, City Vista, Global Business Hub and Gera Commerzone 10 Oct 2026; fid is Google's place id; Gera is the
-// listing the CSV names, "Gera Commerzone, A-3, Vitthal Nagar", not the earlier "Gera Commerzone Kharadi" pin).
-// Kharadi (infinity): `min` and `km` are the Google Maps drive minutes (weekday 9 am, midpoint of Google's range) and distance in the CSV named by
-// commuteMeta.csv.infinity; each place names its row in `csv`, and `node scripts/commute-from-csv.mjs --write` copies the two numbers from that row. Nothing
-// else supplies or adjusts a Kharadi number, except `minOverride` (see commuteMeta.overrides: EON IT Park, 6 min, DC15). The card is EON IT Park first (the Kharadi pages' headline place), then the nearest offices by CSV drive time
-// and km, at most seven. Left off: Barclays (10 min, the farthest candidate), BNY (7 min; its CSV row is an unconfirmed building, taken off by the operator on
-// 10 Oct, Gera Commerzone is in its place) and AP4 Tech Park (not in the CSV).
+// (the place URL's !3d/!4d pair, resolved 7 Oct 2026, City Vista 10 Oct 2026; fid is Google's place id). Two Kharadi pins come from OpenStreetMap
+// instead (17 Oct 2026, the operator's correction; they carry `osm`, the OSM way, and no fid): Gera Commerzone, the building on Grant Road beside EON Free Zone Phase 2
+// (OSM has no feature named Gera Commerzone; the pin is the centroid of the nearest commercial-scale building, way 1526464039, 76 m from the EON Phase 2 area; the earlier
+// Google pin was in Vitthal Nagar, 3.1 km by road), and BNY at Prestige Alphatech, Ashoka Nagar (Nominatim, the Prestige Alphatech commercial area, way 1134553968).
+// Kharadi (infinity): `min` and `km` are the drive minutes and distance in the CSV named by commuteMeta.csv.infinity (weekday 9 am Google Maps readings, midpoint of Google's
+// range; for Gera Commerzone, ITPP and BNY the operator's Google Maps directions of 17 Oct 2026, with Gera's km from OSRM, see the CSV rows); each place names its row in
+// `csv`, and `node scripts/commute-from-csv.mjs --write` copies the two numbers from that row. Nothing else supplies or adjusts a Kharadi number, except `minOverride` (see
+// commuteMeta.overrides: EON IT Park, 6 min, DC15). The card is EON IT Park first (the Kharadi pages' headline place), then the nearest offices by CSV drive time and km,
+// at most seven. Left off: Barclays (10 min, the farthest candidate), Global Business Hub (taken off by the operator on 17 Oct 2026) and AP4 Tech Park (not in the CSV).
 // Goodluck: `km` is the road distance from the PG's pin and `osrmSec` the free-flow drive time in whole seconds from the OSRM driving router, both computed
 // once by `node scripts/compute-commute.mjs --write` (not at every build); `min` is ceil(osrmSec / 60 x commuteMeta.trafficFactor).
 export const commuteMeta = {
   trafficFactor: 1.6, // Goodluck only
   rounding: 'up to the whole minute', // Goodluck only
-  csv: { infinity: 'src/data/sources/Infinity_nearby_offices_2026-10-09.csv' },
+  csv: { infinity: 'src/data/sources/Infinity_nearby_offices_2026-10-17.csv' },
   // The one hand-set Kharadi number: the operator's decision overrides the CSV row (which says 8), and commute-from-csv.mjs keeps it.
   overrides: { 'eon-it-park': 'DC15 (operator decision, 10 Oct 2026): EON IT Park is 6 min everywhere; the CSV row says 8' },
   sources: {
-    infinity: 'Google Maps, weekday 9 am, checked 9 Oct 2026; EON IT Park is the operator figure (overrides)',
+    infinity: 'Google Maps, weekday 9 am, checked 9 Oct 2026, with Gera Commerzone, ITPP and BNY corrected on 17 Oct 2026 from the operator\'s Google Maps directions; EON IT Park is the operator figure (overrides)',
     goodluck: 'OSRM driving router (OpenStreetMap data), free-flow duration x trafficFactor, 7 Oct 2026',
   },
   // The line shown with drive times, per PG (the card, the FAQ answers, llms.txt and the ai files all read it through driveNote).
@@ -31,10 +33,10 @@ export const commute = {
       { id: 'eon-it-park', csv: 'EON IT Park', name: 'EON IT Park', lat: 18.5510613, lng: 73.9508552, fid: '0x3bc2c3c50999945d:0xf045ba636617a089', km: 2.3, min: 6, minOverride: 6 },
       { id: 'city-vista', csv: 'City Vista', name: 'City Vista', lat: 18.5613519, lng: 73.9448264, fid: '0x3bc2c390adb64e07:0x7a3379b70dfb3894', km: 1.5, min: 4 },
       { id: 'panchshil-business-hub', csv: 'Panchshil Business Hub', name: 'Panchshil Business Hub', lat: 18.5562366, lng: 73.9442003, fid: '0x3bc2c3f6ef7a3541:0x322a2b4241270dc8', km: 1.6, min: 4 },
+      { id: 'bny', csv: 'BNY', name: 'BNY', long: 'BNY (Prestige Alphatech)', lat: 18.5562934, lng: 73.9385749, osm: 'way/1134553968', km: 1.4, min: 5 },
       { id: 'wtc-kharadi', csv: 'World Trade Center Pune', name: 'WTC Kharadi', long: 'World Trade Center (WTC) Kharadi', lat: 18.5522991, lng: 73.9480975, fid: '0x3bc2c3c4e6d47d57:0x1498d250fd70ddd8', km: 1.8, min: 5 },
-      { id: 'global-business-hub', csv: 'Global Business Hub', name: 'Global Business Hub', lat: 18.5535698, lng: 73.9493916, fid: '0x3bc2c3c4ea36a8f7:0xf585434dc33ce581', km: 1.9, min: 5 },
-      { id: 'itpp', csv: 'International Tech Park Pune (ITPP)', name: 'ITPP', lat: 18.5615918, lng: 73.9552464, fid: '0x3bc2c376ec6af44f:0xd3ee9968f2453572', km: 1.8, min: 7 },
-      { id: 'gera-commerzone', csv: 'Gera Commerzone', name: 'Gera Commerzone', lat: 18.5523548, lng: 73.961224, fid: '0x3bc2c3b5a1d11fcd:0x76ba15c95f631978', km: 2.6, min: 9 },
+      { id: 'itpp', csv: 'International Tech Park Pune (ITPP)', name: 'ITPP', lat: 18.5615918, lng: 73.9552464, fid: '0x3bc2c376ec6af44f:0xd3ee9968f2453572', km: 1.8, min: 5 },
+      { id: 'gera-commerzone', csv: 'Gera Commerzone', name: 'Gera Commerzone', lat: 18.550665, lng: 73.956403, osm: 'way/1526464039', km: 2.8, min: 6 },
     ],
   },
   goodluck: {
@@ -101,18 +103,29 @@ export const aboutDrive = (key) => {
   return `${said(f)} is ${f.min} minutes away by drive, ${joinAnd(rest.map((p) => `${said(p)} ${p.min}`))}.`;
 };
 
-/** The one sentence pair every Kharadi page, answer and FAQ uses for distance (operator standard, 16 Oct 2026): the EON figure, then the four offices that are within 2 km.
- *  The figures are read from the commute data above, and the build stops if the data stops supporting "within 2 km" or the 4 to 5 minutes. Gera Commerzone and ITPP stay on the commute card only.
- *  WTC is said in its long form so the abbreviation is introduced where it is first used (GE1). */
-const NEAR_KHARADI = ['wtc-kharadi', 'city-vista', 'panchshil-business-hub', 'global-business-hub'];
-/** The four Kharadi offices within 2 km, as { list: "WTC ..., City Vista, ... and ...", lo, hi } (minutes by drive). */
+/** The Kharadi distance standard every Kharadi page, answer and FAQ uses (operator standard, 16 Oct 2026, reworded 17 Oct 2026): the EON figure, the offices within 2 km, then the
+ *  offices that are given by minutes only. The figures are read from the commute data above, and the build stops if the data stops supporting "within 2 km".
+ *  WTC is said in its long form so the abbreviation is introduced where it is first used (GE1); BNY goes by its long form, "BNY (Prestige Alphatech)". */
+const NEAR_KHARADI = ['wtc-kharadi', 'city-vista', 'panchshil-business-hub'];
+const FAR_KHARADI = ['itpp', 'bny', 'gera-commerzone'];
+/** The Kharadi offices within 2 km, as { list: "WTC ..., City Vista and ...", lo, hi, range } (minutes by drive). */
 export const kharadiNear = () => {
   const near = NEAR_KHARADI.map((id) => at('infinity', id));
   if (near.some((p) => p.km > 2)) throw new Error('kharadiNear: a named office is no longer within 2 km');
   const lo = Math.min(...near.map((p) => p.min)), hi = Math.max(...near.map((p) => p.min));
   return { list: joinAnd(near.map(said)), lo, hi, range: lo === hi ? `${lo} minutes` : `${lo} to ${hi} minutes` };
 };
+/** The offices given by minutes only, grouped by minutes, nearest group first: { sentence: "ITPP and BNY (Prestige Alphatech) are 5 minutes, and Gera Commerzone is 6 minutes.",
+ *  byDrive: "By drive, ITPP and BNY (Prestige Alphatech) take 5 minutes and Gera Commerzone takes 6 minutes." } (the second wording is for a page's own paragraphs, so the three Kharadi pages do not share it, WB2). */
+export const kharadiFar = () => {
+  const far = FAR_KHARADI.map((id) => at('infinity', id));
+  const mins = [...new Set(far.map((p) => p.min))].sort((x, y) => x - y);
+  const groups = mins.map((m) => ({ m, g: far.filter((p) => p.min === m) }));
+  const parts = groups.map(({ m, g }) => `${joinAnd(g.map(said))} ${g.length > 1 ? 'are' : 'is'} ${m} minutes`);
+  const drive = groups.map(({ m, g }) => `${joinAnd(g.map(said))} ${g.length > 1 ? 'take' : 'takes'} ${m} minutes`);
+  return { sentence: `${parts.length > 1 ? `${parts.slice(0, -1).join(', ')}, and ${parts.at(-1)}` : parts[0]}.`, byDrive: `By drive, ${joinAnd(drive)}.` };
+};
 export const kharadiDistance = () => {
   const { list, range } = kharadiNear();
-  return `${at('infinity', 'eon-it-park').min} minutes by drive to EON IT Park. ${list} are within 2 km, ${range} by drive.`;
+  return `${at('infinity', 'eon-it-park').min} minutes by drive to EON IT Park. ${list} are within 2 km, ${range} by drive. ${kharadiFar().sentence}`;
 };

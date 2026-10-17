@@ -340,7 +340,7 @@ test('the unsourced 13-company list is gone from the EON page, its FAQ data and 
     assert.ok(!/Companies with offices at EON|Which companies are in EON|Companies in EON IT Park and EON Free Zone/.test(t), `${f} still has the company list`);
     assert.ok(!/Axtria|Citco|CitiusTech|Euronet|Veradigm|Virtusa|KION India|SG Analytics/.test(t), `${f} still names a listed company`);
   }
-  assert.match(text(html['pg-near-eon-it-park']), /Global Business Hub/, 'the landmarks with drive times stay');
+  assert.match(text(html['pg-near-eon-it-park']), /Gera Commerzone/, 'the landmarks with drive times stay');
 });
 
 // ---- fixes-2026-10-10c: WB2 (the three Kharadi pages stop being near-duplicates), reviews link, FAQ "this page", WB13 is report-only ----
@@ -402,10 +402,10 @@ test('"How do I book or visit?" points to the form on this page wherever the pag
   }
 });
 
-test('the EON page states the Kharadi distance standard (16 Oct 2026) in its FAQ and its band, worked out from the commute data; Gera Commerzone and ITPP stay on the card (WB2)', () => {
+test('the EON page states the Kharadi distance standard (17 Oct 2026) in its FAQ and its band, worked out from the commute data (WB2)', () => {
   const t = text(html['pg-near-eon-it-park']);
-  assert.ok(t.includes('6 minutes by drive to EON IT Park. World Trade Center (WTC) Kharadi, City Vista, Panchshil Business Hub and Global Business Hub are within 2 km, 4 to 5 minutes by drive.'));
-  assert.ok(t.includes('The four offices closest to the PG are World Trade Center (WTC) Kharadi, City Vista, Panchshil Business Hub and Global Business Hub, each within 2 km and 4 to 5 minutes by drive.'));
+  assert.ok(t.includes('6 minutes by drive to EON IT Park. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are within 2 km, 4 to 5 minutes by drive. ITPP and BNY (Prestige Alphatech) are 5 minutes, and Gera Commerzone is 6 minutes.'));
+  assert.ok(t.includes('World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are each within 2 km of the PG, 4 to 5 minutes by drive. By drive, ITPP and BNY (Prestige Alphatech) take 5 minutes and Gera Commerzone takes 6 minutes.'));
 });
 
 // ---- geo-2026-10-10: GE1, GE2, GE10, GE12 ----

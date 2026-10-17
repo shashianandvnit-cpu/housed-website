@@ -1,7 +1,7 @@
 // The commute data and the helpers that build the card's links and the Static Maps URL.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { commute, commuteMeta, placeOf, minutes, directionsUrl, staticMapUrl, mapVersion, km, faqDrive, aboutDrive, driveNote } from '../src/data/landmarks.js';
+import { commute, commuteMeta, placeOf, minutes, directionsUrl, staticMapUrl, mapVersion, km, faqDrive, aboutDrive, driveNote, kharadiDistance } from '../src/data/landmarks.js';
 
 test('each PG has seven places, unique ids, real coordinates near Pune, a Google place id, a distance and a whole drive time of at least 1 minute', () => {
   for (const [key, { origin, places }] of Object.entries(commute)) {
@@ -10,7 +10,8 @@ test('each PG has seven places, unique ids, real coordinates near Pune, a Google
     assert.match(origin.fid, /^0x[0-9a-f]+:0x[0-9a-f]+$/);
     for (const p of [origin, ...places]) { assert.ok(p.lat > 18.4 && p.lat < 18.7 && p.lng > 73.7 && p.lng < 74.1, `${key} ${p.id ?? 'origin'} is near Pune`); }
     for (const p of places) {
-      assert.match(p.fid, /^0x[0-9a-f]+:0x[0-9a-f]+$/, p.id);
+      if (p.osm) { assert.match(p.osm, /^(way|node)\/\d+$/, `${p.id} names its OpenStreetMap feature`); assert.ok(!('fid' in p), `${p.id} has an OpenStreetMap pin and no Google place id`); }
+      else assert.match(p.fid, /^0x[0-9a-f]+:0x[0-9a-f]+$/, p.id);
       assert.ok(Number.isInteger(p.min) && p.min >= 1 && p.min <= 30, `${p.id} minutes ${p.min}`);
       if (key === 'goodluck') assert.ok(Number.isInteger(p.osrmSec) && p.osrmSec > 30, `${p.id} keeps its OSRM free-flow seconds`);
       else assert.ok(p.csv, `${p.id} names the CSV row its numbers come from`);
@@ -20,7 +21,7 @@ test('each PG has seven places, unique ids, real coordinates near Pune, a Google
 });
 
 test('the places are the ones the card names, in the order it numbers them', () => {
-  assert.deepEqual(commute.infinity.places.map((p) => p.name), ['EON IT Park', 'City Vista', 'Panchshil Business Hub', 'WTC Kharadi', 'Global Business Hub', 'ITPP', 'Gera Commerzone']);
+  assert.deepEqual(commute.infinity.places.map((p) => p.name), ['EON IT Park', 'City Vista', 'Panchshil Business Hub', 'BNY', 'WTC Kharadi', 'ITPP', 'Gera Commerzone']);
   assert.deepEqual(commute.goodluck.places.map((p) => p.name), ['Symbiosis Law School', 'Symbiosis Centre for Media and Communication', 'Poloroche Business Avenue', 'Sky One Corporate Park', 'Weikfield IT Citi Info Park', 'Solitaire Business Hub', 'Panchshil Business Park Tower B']);
 });
 
@@ -83,4 +84,17 @@ test('landmark pins are near-black, the property pin is teal (no navy)', () => {
   assert.match(m[0], /^color:0x0E7C7B\|size:mid\|label:H\|/);
   for (const x of m.slice(1)) assert.match(x, /^color:0x1d1d1f\|/);
   assert.ok(!staticMapUrl('goodluck', 'k').includes('1f2d5c'));
+});
+
+test('kharadiDistance() is exactly the operator sentence of 17 Oct 2026, and the Kharadi pins the map draws are the ones in this file', () => {
+  assert.equal(kharadiDistance(), '6 minutes by drive to EON IT Park. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are within 2 km, 4 to 5 minutes by drive. ITPP and BNY (Prestige Alphatech) are 5 minutes, and Gera Commerzone is 6 minutes.');
+  // the /map function draws its pins from staticMapUrl(), which reads commute.infinity: every place, in card order, at its own lat and lng, and nothing else
+  const markers = new URL(staticMapUrl('infinity', 'K')).searchParams.getAll('markers');
+  assert.equal(markers.length, 1 + commute.infinity.places.length);
+  commute.infinity.places.forEach((p, i) => assert.ok(markers[i + 1].endsWith(`|${p.lat},${p.lng}`), `${p.id} pin`));
+  assert.ok(!staticMapUrl('infinity', 'K').includes('18.5535698'), 'the Global Business Hub pin (18.5535698,73.9493916) is gone from the map');
+  // the corrected pins: Gera Commerzone on Grant Road beside EON Free Zone Phase 2 (OSM building), BNY at Prestige Alphatech (OSM); the old Vitthal Nagar pin is gone
+  assert.deepEqual([placeOf('infinity', 'gera-commerzone').lat, placeOf('infinity', 'gera-commerzone').lng], [18.550665, 73.956403]);
+  assert.deepEqual([placeOf('infinity', 'bny').lat, placeOf('infinity', 'bny').lng], [18.5562934, 73.9385749]);
+  assert.ok(!staticMapUrl('infinity', 'K').includes('73.961224'), "the old Gera pin (Vitthal Nagar) is gone from the map");
 });

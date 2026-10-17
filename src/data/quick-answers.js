@@ -3,20 +3,18 @@
 // Each answer has three wordings, one per page of the PG, with the same facts: the three Kharadi pages may not share exact sentences (WB2, under 15%),
 // and the three Goodluck pages follow the same practice. Variant 0 is the property page's and the one /faq shows.
 // Prices and drive times are read from offers.js and landmarks.js, never typed here. The Kharadi distance is the operator's standard (kharadiDistance in landmarks.js,
-// 16 Oct 2026); Gera Commerzone and ITPP are on the commute card only.
+// 16 Oct 2026, reworded 17 Oct 2026); the offices within 2 km are named from kharadiNear(), never typed here.
 import { offers } from './offers.js';
-import { placeOf, km } from './landmarks.js';
+import { placeOf, km, kharadiNear } from './landmarks.js';
 
 const rate = (label) => offers.infinity.priceCards.find((c) => c.l === label).v;
 const gl = (label) => offers.goodluck.rows.find((r) => r.k === label).v;
 const m = (key, id) => placeOf(key, id).min;
 const eon = m('infinity', 'eon-it-park'), city = m('infinity', 'city-vista'), pbh = m('infinity', 'panchshil-business-hub');
-const wtc = m('infinity', 'wtc-kharadi'), gbh = m('infinity', 'global-business-hub');
 const scmc = m('goodluck', 'symbiosis-scmc'), law = m('goodluck', 'symbiosis-law-school');
 const near = ['poloroche-business-avenue', 'panchshil-business-park-tower-b', 'sky-one-corporate-park', 'weikfield-it-citi-info-park', 'solitaire-business-hub'].map((id) => m('goodluck', id));
 const lo = Math.min(...near), hi = Math.max(...near);
-const near4 = (() => { const t = ['wtc-kharadi', 'city-vista', 'panchshil-business-hub', 'global-business-hub'].map((id) => m('infinity', id)); return `${Math.min(...t)} to ${Math.max(...t)} minutes`; })();
-const WTC = 'World Trade Center (WTC) Kharadi'; // the long form at its first mention on a page (GE1)
+const NEAR = kharadiNear(); // the offices within 2 km (the long form of WTC at its first mention on a page, GE1), and their minutes
 const range = (a, b) => (a === b ? `${a} minutes` : `${a} to ${b} minutes`);
 const skyKm = km(placeOf('goodluck', 'sky-one-corporate-park'));
 const FEE = ['A ₹1,000 pre-booking fee holds the room and is adjusted against rent.', 'A ₹1,000 pre-booking fee holds the room, and the amount is adjusted against rent.', 'The room is held with a ₹1,000 pre-booking fee, which is adjusted against rent.'];
@@ -52,9 +50,9 @@ const infinity = [
     ['Can residents cook near EON IT Park?', 'Yes. Residents can cook in the pantry room, following the House rules.'],
   ],
   [
-    ['How far is Housed Infinity from EON IT Park and other offices?', `Housed Infinity is ${eon} minutes by drive from EON IT Park. ${WTC}, City Vista, Panchshil Business Hub and Global Business Hub are each within 2 km, ${near4} by drive.`],
-    ['How far is the AC PG from EON IT Park?', `The PG is ${eon} minutes by drive from EON IT Park. ${WTC}, City Vista, Panchshil Business Hub and Global Business Hub are all within 2 km and ${near4} by drive.`],
-    ['Which offices are close to the PG near EON IT Park?', `EON IT Park is ${eon} minutes away by drive. Within 2 km and ${near4} by drive are ${WTC}, City Vista, Panchshil Business Hub and Global Business Hub.`],
+    ['How far is Housed Infinity from EON IT Park and other offices?', `Housed Infinity is ${eon} minutes by drive from EON IT Park. ${NEAR.list} are each within 2 km, ${NEAR.range} by drive.`],
+    ['How far is the AC PG from EON IT Park?', `The PG is ${eon} minutes by drive from EON IT Park. ${NEAR.list} are all within 2 km and ${NEAR.range} by drive.`],
+    ['Which offices are close to the PG near EON IT Park?', `EON IT Park is ${eon} minutes away by drive. Within 2 km and ${NEAR.range} by drive are ${NEAR.list}.`],
   ],
   [
     ['Are rooms available now at Housed Infinity?', `Yes, rooms are available now, and we can move you in at short notice. Message us on WhatsApp or call ${PHONE} to arrange a visit.`],

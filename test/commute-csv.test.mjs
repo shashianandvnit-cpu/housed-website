@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { commute, commuteMeta, faqDrive, aboutDrive, driveNote } from '../src/data/landmarks.js';
 import { kharadiFaqs, vimanFaqs } from '../src/data/faqs.js';
 
-const CSV = 'src/data/sources/Infinity_nearby_offices_2026-10-09.csv';
+const CSV = 'src/data/sources/Infinity_nearby_offices_2026-10-17.csv';
 // An independent, five-line reader (the script has its own): header, then company,building,drive minutes,km,walk minutes.
 const rows = fs.readFileSync(CSV, 'utf8').trim().split('\n').slice(1).map((l) => {
   const f = l.split(',');
@@ -45,32 +45,41 @@ test('one operator override on the Kharadi card: EON IT Park is 6 min everywhere
   assert.deepEqual(Object.keys(commuteMeta.overrides), ['eon-it-park']);
 });
 
-test('the card has at most seven places: EON first, then the nearest by CSV drive time then km; BNY is off (operator, 10 Oct) and Gera Commerzone is 7th with its CSV numbers', () => {
+test('the card has at most seven places: EON first, then the nearest by CSV drive time then km; BNY is back and Global Business Hub is off (operator, 17 Oct); Gera Commerzone is last with the corrected pin and its CSV numbers', () => {
   assert.ok(places.length <= 7);
   assert.equal(places.length, 7);
   assert.equal(places[0].id, 'eon-it-park', 'EON IT Park leads (the headline place of the Kharadi pages)');
   const rest = places.slice(1).map((p) => byCompany.get(p.csv));
   const sorted = [...rest].sort((a, b) => a.min - b.min || a.km - b.km);
   assert.deepEqual(rest.map((r) => r.company), sorted.map((r) => r.company), 'in order of proximity');
-  assert.ok(!places.some((p) => p.id === 'bny' || p.csv === 'BNY' || p.name === 'BNY'), 'BNY is not on the card');
+  assert.ok(!places.some((p) => p.id === 'global-business-hub' || p.csv === 'Global Business Hub' || p.name === 'Global Business Hub'), 'Global Business Hub is not on the card');
+  const bny = places.find((p) => p.id === 'bny'), bnyRow = byCompany.get('BNY');
+  assert.ok(bny, 'BNY is on the card');
+  assert.deepEqual([bny.min, bny.km], [5, 1.4], "BNY is 5 min, 1.4 km (the operator's Google Maps reading, 17 Oct)");
+  assert.deepEqual([bny.min, bny.km], [bnyRow.min, bnyRow.km]);
+  assert.equal(bny.long, 'BNY (Prestige Alphatech)');
+  assert.match(bnyRow.building, /^Prestige Alphatech Ashoka Nagar/);
   const gera = places[6], row = byCompany.get('Gera Commerzone');
-  assert.equal(gera.id, 'gera-commerzone', 'Gera Commerzone is 7th');
+  assert.equal(gera.id, 'gera-commerzone', 'Gera Commerzone is last');
   assert.equal(gera.csv, 'Gera Commerzone');
-  assert.deepEqual([gera.min, gera.km], [row.min, row.km], 'with the CSV row\'s minutes and km');
-  assert.match(row.building, /^Gera Commerzone/, 'the CSV row names the building and does not flag it unconfirmed');
-  assert.ok(!/not confirmed|Maps listing|confirm it is/.test(row.building));
-  // candidates: what was on the card and is in the CSV, plus the offices named for adding. Left off: Barclays (the farthest) and BNY (taken off by the operator, not by distance).
+  assert.deepEqual([gera.min, gera.km], [row.min, row.km], "with the CSV row's minutes and km");
+  assert.deepEqual([gera.min, gera.km], [6, 2.8], '6 min (operator, 17 Oct) and the OSRM distance to the corrected pin');
+  assert.match(row.building, /^Gera Commerzone Grant Road beside EON Free Zone Phase 2/, 'the CSV row names the building on Grant Road beside EON Free Zone Phase 2');
+  assert.ok(!/not confirmed|Maps listing|confirm it is|Vitthal Nagar/.test(row.building));
+  const itpp = places.find((p) => p.id === 'itpp');
+  assert.deepEqual([itpp.min, itpp.km], [5, 1.8], 'ITPP is 5 min (operator, 17 Oct); its km stays 1.8 (OSRM to the OSM ITPP node gives 1.81)');
+  // candidates: what is in the CSV and was ever on the card or named for adding. Left off: Barclays (the farthest) and Global Business Hub (taken off by the operator, not by distance).
   const candidates = ['EON IT Park', 'World Trade Center Pune', 'International Tech Park Pune (ITPP)', 'Gera Commerzone', 'Panchshil Business Hub', 'BNY', 'City Vista', 'Global Business Hub', 'Barclays'].map((c) => byCompany.get(c));
   const onCard = new Set(places.map((p) => p.csv));
   const left = candidates.filter((c) => !onCard.has(c.company));
-  assert.deepEqual(left.map((c) => c.company).sort(), ['BNY', 'Barclays']);
+  assert.deepEqual(left.map((c) => c.company).sort(), ['Barclays', 'Global Business Hub']);
   const farthestKept = Math.max(...places.slice(1).map((p) => p.min));
   assert.ok(byCompany.get('Barclays').min >= farthestKept, 'Barclays is left off because it is the farthest');
   assert.ok(![...onCard].includes('AP4 Tech Park'), 'AP4 Tech Park is not in the CSV, so it cannot be on the card');
 });
 
 test('the data file carries the source line for Kharadi, and Goodluck keeps its own wording', () => {
-  assert.equal(commuteMeta.sources.infinity, 'Google Maps, weekday 9 am, checked 9 Oct 2026; EON IT Park is the operator figure (overrides)');
+  assert.equal(commuteMeta.sources.infinity, "Google Maps, weekday 9 am, checked 9 Oct 2026, with Gera Commerzone, ITPP and BNY corrected on 17 Oct 2026 from the operator's Google Maps directions; EON IT Park is the operator figure (overrides)");
   assert.match(commuteMeta.sources.goodluck, /OSRM/);
   assert.ok(!/locked operator values/.test(JSON.stringify(commuteMeta)), 'the hand-set EON and WTC values are gone');
 });
@@ -91,17 +100,18 @@ test('copy that reads the Kharadi data follows the CSV (FAQ list, About sentence
   const list = faqDrive('infinity');
   for (const p of places) assert.ok(list.includes(`${p.long ?? p.name} ${p.min} min`), p.name);
   assert.ok(list.includes('World Trade Center (WTC) Kharadi 5 min'), 'WTC is named in full where the sentence introduces it');
-  assert.ok(list.includes('Gera Commerzone 9 min'));
-  assert.ok(!/BNY|AP4/.test(list), 'no BNY or AP4 in the FAQ list');
-  assert.ok(!/BNY|AP4/.test(aboutDrive('infinity')), 'no BNY or AP4 in the About sentence');
+  assert.ok(list.includes('Gera Commerzone 6 min'));
+  assert.ok(list.includes('BNY (Prestige Alphatech) 5 min'), 'BNY is named in full where it is listed');
+  assert.ok(!/AP4|Global Business Hub/.test(list), 'no AP4 or Global Business Hub in the FAQ list');
+  assert.ok(!/AP4|Global Business Hub/.test(aboutDrive('infinity')), 'no AP4 or Global Business Hub in the About sentence');
   assert.match(aboutDrive('infinity'), /^EON IT Park is 6 minutes away by drive, /);
-  assert.match(aboutDrive('infinity'), / and Gera Commerzone 9\.$/);
+  assert.match(aboutDrive('infinity'), / and Gera Commerzone 6\.$/);
 });
 
-test('no source file still points at a place that left the card', () => {
+test('no source file still points at a place that left the card (Global Business Hub, AP4 Tech Park)', () => {
   const dirs = ['src', 'scripts'];
   const hits = [];
-  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (/\.(js|mjs|astro)$/.test(e.name)) { const t = fs.readFileSync(f, 'utf8'); if (/placeOf\([^)]*'(bny|ap4-tech-park)'|'bny'|'ap4-tech-park'/.test(t)) hits.push(f); } });
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (/\.(js|mjs|astro)$/.test(e.name)) { const t = fs.readFileSync(f, 'utf8'); if (/placeOf\([^)]*'(global-business-hub|ap4-tech-park)'|'global-business-hub'|'ap4-tech-park'/.test(t)) hits.push(f); } });
   dirs.forEach(walk);
   assert.deepEqual(hits, []);
 });
@@ -124,7 +134,7 @@ test('scripts/commute-from-csv.mjs: --write puts the CSV numbers into landmarks.
   const fixed = fs.readFileSync(file, 'utf8');
   assert.match(fixed, /id: 'city-vista'[^\n]*km: 1\.5, min: 4[ ,]/);
   assert.match(fixed, /id: 'eon-it-park'[^\n]*km: 2\.3, min: 6[ ,]/, 'the EON override (6) is kept, its km comes from the CSV');
-  assert.match(fixed, /id: 'gera-commerzone'[^\n]*km: 2\.6, min: 9[ ,]/);
+  assert.match(fixed, /id: 'gera-commerzone'[^\n]*km: 2\.8, min: 6[ ,]/);
   assert.equal(fs.readFileSync('src/data/landmarks.js', 'utf8'), realBefore, 'the real file was not touched by a run on the copy');
   // the real file passes the check
   const real = spawnSync('node', ['scripts/commute-from-csv.mjs'], { encoding: 'utf8' });

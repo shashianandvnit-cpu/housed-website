@@ -222,7 +222,7 @@ test('A8: the answer sheet facts are in the answers: prices from offers.js, term
   assert.match(gld, /AC is available on request at an extra charge/);
   for (const t of [inf, gld]) assert.match(t, /deposit is one month's rent, the lock-in is 3 months and the notice period is one month\. There is no brokerage\. The deposit is refunded as per the Terms page\./);
   // the distances the card shows are the ones the answers give, and "within 2 km" holds for every place named with it
-  for (const id of ['city-vista', 'panchshil-business-hub', 'wtc-kharadi', 'global-business-hub']) assert.ok(placeOf('infinity', id).km <= 2, id);
+  for (const id of ['city-vista', 'panchshil-business-hub', 'wtc-kharadi']) assert.ok(placeOf('infinity', id).km <= 2, id);
 });
 
 test('A8 rules: no gender word in Infinity answers; no bed counts, "same day", offer, discount or superlative in any answer', () => {
@@ -329,15 +329,14 @@ test('item 5: every terms answer carries the ₹1,000 pre-booking fee sentence, 
   for (const prop of ['infinity', 'goodluck']) for (const v of [0, 1, 2]) assert.match(quick(prop, v)[7].a, /₹1,000 pre-booking fee[^.]*adjusted against rent\./);
 });
 
-test('item 6: the Kharadi distance standard is on every Infinity page; Gera Commerzone is only on the commute card; no ITPL, AP4 or BNY on any served page', () => {
-  const STD = '6 minutes by drive to EON IT Park. World Trade Center (WTC) Kharadi, City Vista, Panchshil Business Hub and Global Business Hub are within 2 km, 4 to 5 minutes by drive.';
+test('item 6: the Kharadi distance standard (17 Oct 2026) is on every Infinity page; no Global Business Hub, ITPL or AP4 on any served page, and no stale Gera or ITPP minutes', () => {
+  const STD = '6 minutes by drive to EON IT Park. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are within 2 km, 4 to 5 minutes by drive. ITPP and BNY (Prestige Alphatech) are 5 minutes, and Gera Commerzone is 6 minutes.';
   for (const p of INFINITY) assert.ok(bodyText(p).includes(STD), `${p}: the standard sentence`);
-  for (const p of INFINITY) {
-    const card = html[p].match(/<section[^>]*class="[^"]*sec--commute[\s\S]*?<\/section>/);
-    const rest = card ? html[p].replace(card[0], '') : html[p];
-    // the commute card is on /pg-in-kharadi and /pg-near-eon-it-park; outside it, no sentence names Gera Commerzone
-    assert.ok(!/Gera Commerzone/.test(strip(rest.slice(rest.indexOf('<body')))), `${p}: Gera Commerzone outside the card`);
+  for (const f of fs.readdirSync(OUT, { recursive: true }).filter((x) => /\.(html|txt|json|md|xml)$/.test(x))) {
+    const t = serveFile(f);
+    assert.ok(!/\b(?:ITPL|AP4)\b/.test(t), `${f}: ITPL or AP4`);
+    assert.ok(!/Global Business Hub/i.test(t), `${f}: Global Business Hub is off every Kharadi list, pin and sentence`);
+    assert.ok(!/Gera Commerzone[^.\n]{0,40}\b(?:9 min|9 minutes)\b|\b(?:9 min|9 minutes)\b[^.\n]{0,40}Gera Commerzone/.test(t), `${f}: a stale 9 min next to Gera Commerzone`);
+    assert.ok(!/ITPP[^.\n]{0,40}\b(?:7 min|7 minutes)\b|\b(?:7 min|7 minutes)\b[^.\n]{0,40}ITPP/.test(t), `${f}: a stale 7 min next to ITPP`);
   }
-  for (const f of fs.readdirSync(OUT, { recursive: true }).filter((x) => /\.(html|txt|json|md|xml)$/.test(x))) assert.ok(!/\b(?:ITPL|AP4|BNY)\b/.test(serveFile(f)), `${f}: ITPL, AP4 or BNY`);
-  for (const f of ['ai-catalog.json', 'llms-full.txt', 'llms.txt']) assert.ok(!/Gera Commerzone/.test(serveFile(f)) || f === 'llms-full.txt', f); // llms-full carries the full page text, including the card rows
 });

@@ -429,4 +429,5 @@ p,li{text-wrap:pretty}
 /* break-ui: worst-case content (a long unbroken string in a review, a larger root font size). Found on the live design as well; fixed here. */
 .review,.review blockquote,.pc,.tile,.room .b,.quick .qa,.faq-list details p{min-width:0;overflow-wrap:anywhere}
 .foot a,.more-links a{overflow-wrap:anywhere}
-.cta-bar .btn{white-space:normal;overflow-wrap:anywhere}
+.cta-bar .btn{overflow-wrap:anywhere}
+@media (max-width:359.98px){.cta-bar .btn{white-space:normal}}

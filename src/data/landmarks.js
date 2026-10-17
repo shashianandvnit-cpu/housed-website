@@ -1,10 +1,9 @@
 // The places each PG's commute card shows, in the order the card numbers them. lat and lng are the coordinates of the Google Maps place
-// (the place URL's !3d/!4d pair, resolved 7 Oct 2026, City Vista 10 Oct 2026; fid is Google's place id). Two Kharadi pins come from OpenStreetMap
-// instead (17 Oct 2026, the operator's correction; they carry `osm`, the OSM way, and no fid): Gera Commerzone, the building on Grant Road beside EON Free Zone Phase 2
-// (OSM has no feature named Gera Commerzone; the pin is the centroid of the nearest commercial-scale building, way 1526464039, 76 m from the EON Phase 2 area; the earlier
-// Google pin was in Vitthal Nagar, 3.1 km by road), and BNY at Prestige Alphatech, Ashoka Nagar (Nominatim, the Prestige Alphatech commercial area, way 1134553968).
+// (the place URL's !3d/!4d pair, resolved 7 Oct 2026, City Vista 10 Oct 2026; fid is Google's place id). Two Kharadi pins carry no fid (17 Oct 2026, the operator's corrections):
+// Gera Commerzone is the coordinates of the Google Maps place "Gera Commerzone Kharadi" as the operator confirmed them (`src`; the earlier Vitthal Nagar pin, and an OpenStreetMap
+// building guess made the same day, were both wrong), and BNY is at Prestige Alphatech, Ashoka Nagar, from Nominatim (`osm`, the Prestige Alphatech commercial area, way 1134553968).
 // Kharadi (infinity): `min` and `km` are the drive minutes and distance in the CSV named by commuteMeta.csv.infinity (weekday 9 am Google Maps readings, midpoint of Google's
-// range; for Gera Commerzone, ITPP and BNY the operator's Google Maps directions of 17 Oct 2026, with Gera's km from OSRM, see the CSV rows); each place names its row in
+// range; for Gera Commerzone, ITPP and BNY the operator's Google Maps readings of 17 Oct 2026, with Gera's km from OSRM to its pin, see the CSV rows); each place names its row in
 // `csv`, and `node scripts/commute-from-csv.mjs --write` copies the two numbers from that row. Nothing else supplies or adjusts a Kharadi number, except `minOverride` (see
 // commuteMeta.overrides: EON IT Park, 6 min, DC15). The card is EON IT Park first (the Kharadi pages' headline place), then the nearest offices by CSV drive time and km,
 // at most seven. Left off: Barclays (10 min, the farthest candidate), Global Business Hub (taken off by the operator on 17 Oct 2026) and AP4 Tech Park (not in the CSV).
@@ -36,7 +35,7 @@ export const commute = {
       { id: 'bny', csv: 'BNY', name: 'BNY', long: 'BNY (Prestige Alphatech)', lat: 18.5562934, lng: 73.9385749, osm: 'way/1134553968', km: 1.4, min: 5 },
       { id: 'wtc-kharadi', csv: 'World Trade Center Pune', name: 'WTC Kharadi', long: 'World Trade Center (WTC) Kharadi', lat: 18.5522991, lng: 73.9480975, fid: '0x3bc2c3c4e6d47d57:0x1498d250fd70ddd8', km: 1.8, min: 5 },
       { id: 'itpp', csv: 'International Tech Park Pune (ITPP)', name: 'ITPP', lat: 18.5615918, lng: 73.9552464, fid: '0x3bc2c376ec6af44f:0xd3ee9968f2453572', km: 1.8, min: 5 },
-      { id: 'gera-commerzone', csv: 'Gera Commerzone', name: 'Gera Commerzone', lat: 18.550665, lng: 73.956403, osm: 'way/1526464039', km: 2.8, min: 6 },
+      { id: 'gera-commerzone', csv: 'Gera Commerzone', name: 'Gera Commerzone', lat: 18.5548527, lng: 73.955664, src: 'Google Maps place "Gera Commerzone Kharadi" (operator, 17 Oct 2026)', km: 2.1, min: 6 },
     ],
   },
   goodluck: {

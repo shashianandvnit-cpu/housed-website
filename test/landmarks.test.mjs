@@ -10,7 +10,7 @@ test('each PG has seven places, unique ids, real coordinates near Pune, a Google
     assert.match(origin.fid, /^0x[0-9a-f]+:0x[0-9a-f]+$/);
     for (const p of [origin, ...places]) { assert.ok(p.lat > 18.4 && p.lat < 18.7 && p.lng > 73.7 && p.lng < 74.1, `${key} ${p.id ?? 'origin'} is near Pune`); }
     for (const p of places) {
-      if (p.osm) { assert.match(p.osm, /^(way|node)\/\d+$/, `${p.id} names its OpenStreetMap feature`); assert.ok(!('fid' in p), `${p.id} has an OpenStreetMap pin and no Google place id`); }
+      if (p.osm || p.src) { if (p.osm) assert.match(p.osm, /^(way|node)\/\d+$/, `${p.id} names its OpenStreetMap feature`); else assert.match(p.src, /operator/, `${p.id} says whose pin it is`); assert.ok(!('fid' in p), `${p.id} has no Google place id of its own`); }
       else assert.match(p.fid, /^0x[0-9a-f]+:0x[0-9a-f]+$/, p.id);
       assert.ok(Number.isInteger(p.min) && p.min >= 1 && p.min <= 30, `${p.id} minutes ${p.min}`);
       if (key === 'goodluck') assert.ok(Number.isInteger(p.osrmSec) && p.osrmSec > 30, `${p.id} keeps its OSRM free-flow seconds`);
@@ -93,8 +93,9 @@ test('kharadiDistance() is exactly the operator sentence of 17 Oct 2026, and the
   assert.equal(markers.length, 1 + commute.infinity.places.length);
   commute.infinity.places.forEach((p, i) => assert.ok(markers[i + 1].endsWith(`|${p.lat},${p.lng}`), `${p.id} pin`));
   assert.ok(!staticMapUrl('infinity', 'K').includes('18.5535698'), 'the Global Business Hub pin (18.5535698,73.9493916) is gone from the map');
-  // the corrected pins: Gera Commerzone on Grant Road beside EON Free Zone Phase 2 (OSM building), BNY at Prestige Alphatech (OSM); the old Vitthal Nagar pin is gone
-  assert.deepEqual([placeOf('infinity', 'gera-commerzone').lat, placeOf('infinity', 'gera-commerzone').lng], [18.550665, 73.956403]);
+  // the corrected pins: Gera Commerzone at the Google Maps place "Gera Commerzone Kharadi" (operator), BNY at Prestige Alphatech (OSM); the old Vitthal Nagar pin and the OSM building pin are gone
+  assert.deepEqual([placeOf('infinity', 'gera-commerzone').lat, placeOf('infinity', 'gera-commerzone').lng], [18.5548527, 73.955664]);
   assert.deepEqual([placeOf('infinity', 'bny').lat, placeOf('infinity', 'bny').lng], [18.5562934, 73.9385749]);
-  assert.ok(!staticMapUrl('infinity', 'K').includes('73.961224'), "the old Gera pin (Vitthal Nagar) is gone from the map");
+  assert.ok(!staticMapUrl('infinity', 'K').includes('73.961224'), 'the old Gera pin (Vitthal Nagar) is gone from the map');
+  assert.ok(!staticMapUrl('infinity', 'K').includes('18.550665'), 'the OpenStreetMap building pin for Gera is gone from the map');
 });

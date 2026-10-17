@@ -45,7 +45,7 @@ test('one operator override on the Kharadi card: EON IT Park is 6 min everywhere
   assert.deepEqual(Object.keys(commuteMeta.overrides), ['eon-it-park']);
 });
 
-test('the card has at most seven places: EON first, then the nearest by CSV drive time then km; BNY is back and Global Business Hub is off (operator, 17 Oct); Gera Commerzone is last with the corrected pin and its CSV numbers', () => {
+test('the card has at most seven places: EON first, then the nearest by CSV drive time then km; BNY is back and Global Business Hub is off (operator, 17 Oct); Gera Commerzone is last with its corrected pin and its CSV numbers', () => {
   assert.ok(places.length <= 7);
   assert.equal(places.length, 7);
   assert.equal(places[0].id, 'eon-it-park', 'EON IT Park leads (the headline place of the Kharadi pages)');
@@ -63,8 +63,8 @@ test('the card has at most seven places: EON first, then the nearest by CSV driv
   assert.equal(gera.id, 'gera-commerzone', 'Gera Commerzone is last');
   assert.equal(gera.csv, 'Gera Commerzone');
   assert.deepEqual([gera.min, gera.km], [row.min, row.km], "with the CSV row's minutes and km");
-  assert.deepEqual([gera.min, gera.km], [6, 2.8], '6 min (operator, 17 Oct) and the OSRM distance to the corrected pin');
-  assert.match(row.building, /^Gera Commerzone Grant Road beside EON Free Zone Phase 2/, 'the CSV row names the building on Grant Road beside EON Free Zone Phase 2');
+  assert.deepEqual([gera.min, gera.km], [6, 2.1], '6 min (operator, 17 Oct) and the OSRM distance to the corrected pin');
+  assert.match(row.building, /^Gera Commerzone Kharadi/, 'the CSV row names the Google Maps place "Gera Commerzone Kharadi"');
   assert.ok(!/not confirmed|Maps listing|confirm it is|Vitthal Nagar/.test(row.building));
   const itpp = places.find((p) => p.id === 'itpp');
   assert.deepEqual([itpp.min, itpp.km], [5, 1.8], 'ITPP is 5 min (operator, 17 Oct); its km stays 1.8 (OSRM to the OSM ITPP node gives 1.81)');
@@ -134,7 +134,7 @@ test('scripts/commute-from-csv.mjs: --write puts the CSV numbers into landmarks.
   const fixed = fs.readFileSync(file, 'utf8');
   assert.match(fixed, /id: 'city-vista'[^\n]*km: 1\.5, min: 4[ ,]/);
   assert.match(fixed, /id: 'eon-it-park'[^\n]*km: 2\.3, min: 6[ ,]/, 'the EON override (6) is kept, its km comes from the CSV');
-  assert.match(fixed, /id: 'gera-commerzone'[^\n]*km: 2\.8, min: 6[ ,]/);
+  assert.match(fixed, /id: 'gera-commerzone'[^\n]*km: 2\.1, min: 6[ ,]/);
   assert.equal(fs.readFileSync('src/data/landmarks.js', 'utf8'), realBefore, 'the real file was not touched by a run on the copy');
   // the real file passes the check
   const real = spawnSync('node', ['scripts/commute-from-csv.mjs'], { encoding: 'utf8' });

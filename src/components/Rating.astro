@@ -2,4 +2,4 @@
 // The Google rating line under a PG's H1. One markup for the property pages and the AC and EON pages.
 const { rating, reviewCount, class: cls = '' } = Astro.props;
 ---
-<div class={`rating${cls ? ` ${cls}` : ''}`}><span class="st" aria-hidden="true">★</span><span class="num" data-count>{rating}</span> <span>· <span class="num" data-count>{reviewCount}</span> Google reviews</span></div>
+<div class={`rating${cls ? ` ${cls}` : ''}`}><span class="st" aria-hidden="true">★</span>{rating} <span>· {reviewCount} Google reviews</span></div>

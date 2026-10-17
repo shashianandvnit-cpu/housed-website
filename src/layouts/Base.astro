@@ -1,7 +1,6 @@
 ---
 import Icon from '../components/Icon.astro';
 import gclidRef from '../scripts/gclid-ref.js?raw';
-import countUp from '../scripts/count-up.js?raw';
 import '../styles/global.css';
 import { SITE, sameAs, ping, PHONE_E164, PREVIEW } from '../data/site.js';
 import { lodgingRef } from '../data/schema.js';
@@ -97,6 +96,5 @@ const blocks = [organization, website, ...(schema ? (Array.isArray(schema) ? sch
       <slot />
     </div>
     <script is:inline set:html={gclidRef} />
-    <script is:inline set:html={countUp} />
   </body>
 </html>

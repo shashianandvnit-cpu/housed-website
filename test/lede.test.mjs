@@ -35,7 +35,7 @@ test('the line is one sentence, and the first 150 words of the page text hold it
   for (const p of PATHS) {
     assert.equal((lede[p].match(/[.!?](\s|$)/g) ?? []).length, 1, `${p}: one sentence`);
     const first150 = text(html[p]).split(' ').slice(0, 150).join(' ');
-    assert.ok(first150.includes(lede[p].slice(0, 60)), `${p}: the line starts within the first 150 words`);
+    assert.ok(first150.includes(lede[p]), `${p}: the whole line sits within the first 150 words of the page text`);
   }
 });
 
@@ -54,7 +54,7 @@ test('every figure in the line is the site\'s own: prices from offers.js, minute
 test('the search phrases are in, once each, and nothing the site does not already say', () => {
   for (const [p, phrases] of Object.entries(REQUIRED)) for (const ph of phrases) assert.equal(lede[p].split(ph).length - 1, 1, `${p}: "${ph}" once`);
   for (const p of PATHS) {
-    assert.ok(!/avishya|updated|as of|9,850|four|upgrade|offer|discount|free|cheapest|premium|luxury/i.test(lede[p]), `${p}: a banned word`);
+    assert.ok(!/avishya|updated|as of|9,850|four|upgrade|offer|discount|free|cheapest|premium|luxury|best|top|finest|leading/i.test(lede[p]), `${p}: a banned word`);
     if (p !== '/girls-pg-in-viman-nagar') assert.ok(!/\b(girls?|women|woman|ladies|female)\b/i.test(lede[p]), `${p}: no gender word on an Infinity page`);
   }
 });
@@ -63,4 +63,8 @@ test('the opening line is not a duplicate of any sentence on the other Kharadi p
   assert.notEqual(lede['/pg-in-kharadi'], lede['/pg-near-eon-it-park']);
   assert.match(html['/pg-in-kharadi'], /<title>PG in Kharadi, Pune near EON IT Park, from ₹10,000 \| Housed<\/title>/);
   assert.match(html['/girls-pg-in-viman-nagar'], /<h1[^>]*>PG in Viman Nagar for Women/);
+});
+
+test('v3: on a phone the opening line replaces the one-line subtitle on both property pages (the subtitle is not rendered, the line is)', () => {
+  for (const p of ['/pg-in-kharadi', '/girls-pg-in-viman-nagar']) assert.ok(!/<div class="sub m-only">/.test(html[p]), `${p}: old subtitle gone`);
 });

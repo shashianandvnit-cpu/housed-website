@@ -16,8 +16,10 @@ import deferImages from '../scripts/defer-images.js?raw';
 import { gallery, roomPhotos } from '../data/gallery.js';
 import { ping, places } from '../data/site.js';
 import { HERO_SIZES } from '../data/gallery-sizes.js';
+import { lede } from '../data/lede.js';
 const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
 const { meta, c } = Astro.props;
+const ledeText = lede[meta.path];
 const variants = (base) => [400, 800, 1200].map((w) => `${base}-${w}.webp ${w}w`).join(', ');
 const first = gallery[c.key][0];
 const firstBase = `/img/g/${c.key}/${first.id}`;
@@ -53,6 +55,7 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
     <div class="pc-row m-only">
       {c.priceCards.map((p) => <div class="pc"><div class="l">{p.l}</div><div class="v">{p.v}</div><div class="n">{p.n}</div></div>)}
     </div>
+    {ledeText && <p class="lede">{ledeText}</p>}
     <div class="terms">{c.terms}</div>
     {c.trust && (
       <div class="terms">

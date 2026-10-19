@@ -444,3 +444,6 @@ p,li{text-wrap:pretty}
 .foot a,.more-links a{overflow-wrap:anywhere}
 .cta-bar .btn{overflow-wrap:anywhere}
 @media (max-width:359.98px){.cta-bar .btn{white-space:normal}}
+/* definition-first opening line (gsc-v2): after the price cards */
+.lede{font-size:1rem;line-height:1.5;margin:14px 0 0;max-width:46rem;color:var(--body-2)}
+.page-h .lede{color:var(--on-dark)}

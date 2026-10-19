@@ -35,7 +35,7 @@ test('the line is one sentence, and the first 150 words of the page text hold it
   for (const p of PATHS) {
     assert.equal((lede[p].match(/[.!?](\s|$)/g) ?? []).length, 1, `${p}: one sentence`);
     const first150 = text(html[p]).split(' ').slice(0, 150).join(' ');
-    assert.ok(first150.includes(lede[p].slice(0, 60)), `${p}: the line starts within the first 150 words`);
+    assert.ok(first150.includes(lede[p]), `${p}: the whole line sits within the first 150 words of the page text`);
   }
 });
 
@@ -54,7 +54,9 @@ test('every figure in the line is the site\'s own: prices from offers.js, minute
 test('the search phrases are in, once each, and nothing the site does not already say', () => {
   for (const [p, phrases] of Object.entries(REQUIRED)) for (const ph of phrases) assert.equal(lede[p].split(ph).length - 1, 1, `${p}: "${ph}" once`);
   for (const p of PATHS) {
-    assert.ok(!/avishya|updated|as of|9,850|four|upgrade|offer|discount|free|cheapest|premium|luxury/i.test(lede[p]), `${p}: a banned word`);
+    assert.ok(!/avishya|updated|as of|9,850|four|upgrade|offer|discount|free|cheapest|premium|luxury|top|finest|leading/i.test(lede[p]), `${p}: a banned word`);
+    // "best" is the one superlative, allowed only inside the search phrase "best PG in Kharadi" on /pg-in-kharadi (the operator asked for the phrase; flagged to the owner as a decision)
+    assert.equal((lede[p].match(/\bbest\b/gi) ?? []).length, p === '/pg-in-kharadi' ? 1 : 0, `${p}: best`);
     if (p !== '/girls-pg-in-viman-nagar') assert.ok(!/\b(girls?|women|woman|ladies|female)\b/i.test(lede[p]), `${p}: no gender word on an Infinity page`);
   }
 });

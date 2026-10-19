@@ -542,9 +542,9 @@ test('Goodluck food is worded "pure veg, cooked in our own kitchen" on every Goo
   for (const p of ['index', 'faq']) assert.match(text(html[p]), /Yes\. Breakfast and dinner, pure veg and cooked in our own kitchen, are included\./);
 });
 
-test('/pg-in-kharadi sub line is "Housed Infinity · working professionals · 6 min to EON IT Park" and the first WTC mention stays the long form', () => {
-  const sub = decode(html['pg-in-kharadi'].match(/<div class="sub m-only">([^<]*)<\/div>/)[1]);
-  assert.equal(sub, 'Housed Infinity · working professionals · 6 min to EON IT Park');
+test('/pg-in-kharadi: the opening line takes the place of the one-line subtitle (gsc-v3), and the first WTC mention stays the long form', () => {
+  assert.ok(!/<div class="sub m-only">/.test(html['pg-in-kharadi']), 'the old subtitle is gone from the page');
+  assert.match(html['pg-in-kharadi'], /<p class="lede">Housed Infinity is a PG in Kharadi, Pune for working professionals: /);
   const t = text(html['pg-in-kharadi']), i = t.indexOf('WTC');
   assert.equal(t.slice(i - 'World Trade Center ('.length, i + 'WTC) Kharadi'.length), 'World Trade Center (WTC) Kharadi');
 });

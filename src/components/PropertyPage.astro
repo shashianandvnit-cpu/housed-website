@@ -16,8 +16,10 @@ import deferImages from '../scripts/defer-images.js?raw';
 import { gallery, roomPhotos } from '../data/gallery.js';
 import { ping, places } from '../data/site.js';
 import { HERO_SIZES } from '../data/gallery-sizes.js';
+import { lede } from '../data/lede.js';
 const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
 const { meta, c } = Astro.props;
+const ledeText = lede[meta.path];
 const variants = (base) => [400, 800, 1200].map((w) => `${base}-${w}.webp ${w}w`).join(', ');
 const first = gallery[c.key][0];
 const firstBase = `/img/g/${c.key}/${first.id}`;
@@ -42,9 +44,10 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
     <section class="title" aria-labelledby="h1">
       <h1 id="h1">{c.h1}{c.h1Tag}<span class="d-only">{c.h1Wide}</span></h1>
       {c.h1Sub && <div class="sub">{c.h1Sub}</div>}
-      <div class="sub m-only">{c.sub}</div>
+      {!ledeText && <div class="sub m-only">{c.sub}</div>}
       <Rating rating={c.rating} reviewCount={c.reviewCount} class="m-only" />
       <div class="addr d-only"><span>{c.addrShort}</span><span class="rating"><span class="st" aria-hidden="true">★</span>{c.rating} <span>· {c.reviewCount} Google reviews</span></span></div>
+      {ledeText && <p class="lede">{ledeText}</p>}
     </section>
     <Gallery property={c.key} />
   </div>

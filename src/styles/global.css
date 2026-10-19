@@ -444,3 +444,6 @@ p,li{text-wrap:pretty}
 .foot a,.more-links a{overflow-wrap:anywhere}
 .cta-bar .btn{overflow-wrap:anywhere}
 @media (max-width:359.98px){.cta-bar .btn{white-space:normal}}
+/* definition-first opening line (gsc-v3): under the title, in the ink band, compact */
+.lede{font-size:1rem;line-height:1.5;margin:0;max-width:46rem}
+.title .lede,.page-h .lede{color:var(--on-dark)}

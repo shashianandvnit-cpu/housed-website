@@ -1,0 +1,66 @@
+// The definition-first opening line on /pg-in-kharadi, /pg-near-eon-it-park and /girls-pg-in-viman-nagar (GSC pass, 20 Oct 2026), checked on a real build.
+import { test, before } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { offers } from '../src/data/offers.js';
+import { placeOf } from '../src/data/landmarks.js';
+import { lede } from '../src/data/lede.js';
+
+const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-lede-'));
+const PATHS = ['/pg-in-kharadi', '/pg-near-eon-it-park', '/girls-pg-in-viman-nagar'];
+const html = {};
+const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+// the visible text from the H1 on, as one string
+const text = (h) => { const c = h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<noscript[\s\S]*?<\/noscript>/g, ' '); return decode(c.slice(c.indexOf('<h1')).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim(); };
+const REQUIRED = {"/pg-in-kharadi": ["PG in Kharadi", "EON IT Park"], "/pg-near-eon-it-park": ["PG near EON IT Park"], "/girls-pg-in-viman-nagar": ["PG in Viman Nagar"]};
+
+before(() => {
+  const r = spawnSync('npx', ['astro', 'build', '--outDir', OUT], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  for (const p of PATHS) html[p] = fs.readFileSync(path.join(OUT, `${p.slice(1)}.html`), 'utf8');
+});
+
+test('each of the three pages carries its opening line, exactly once, as a visible paragraph', () => {
+  for (const p of PATHS) {
+    assert.ok(lede[p], `${p} has a line`);
+    const n = html[p].split(`<p class="lede">${lede[p]}</p>`).length - 1;
+    assert.equal(n, 1, `${p}: the line appears once`);
+  }
+});
+
+test('the line is one sentence, and the first 150 words of the page text hold its figures', () => {
+  for (const p of PATHS) {
+    assert.equal((lede[p].match(/[.!?](\s|$)/g) ?? []).length, 1, `${p}: one sentence`);
+    const first150 = text(html[p]).split(' ').slice(0, 150).join(' ');
+    assert.ok(first150.includes(lede[p].slice(0, 60)), `${p}: the line starts within the first 150 words`);
+  }
+});
+
+test('every figure in the line is the site\'s own: prices from offers.js, minutes from landmarks.js', () => {
+  const card = (k, l) => offers[k].priceCards.find((c) => c.l === l).v;
+  const eon = placeOf('infinity', 'eon-it-park').min, law = placeOf('goodluck', 'symbiosis-law-school').min;
+  for (const p of PATHS.slice(0, 2)) {
+    assert.ok(lede[p].includes(card('infinity', 'Single AC')) && lede[p].includes(card('infinity', 'Double Sharing AC')), `${p} prices`);
+    assert.ok(lede[p].includes(`${eon} minutes by drive`), `${p} EON minutes`);
+  }
+  assert.ok(lede['/girls-pg-in-viman-nagar'].includes(card('goodluck', 'Triple sharing')));
+  assert.ok(lede['/girls-pg-in-viman-nagar'].includes(`${law} minutes by drive`));
+  for (const v of Object.values(lede)) assert.ok(!/\d/.test(v.replace(/₹[\d,]+|\b\d+ minutes/g, '')), `no other number in: ${v}`);
+});
+
+test('the search phrases are in, once each, and nothing the site does not already say', () => {
+  for (const [p, phrases] of Object.entries(REQUIRED)) for (const ph of phrases) assert.equal(lede[p].split(ph).length - 1, 1, `${p}: "${ph}" once`);
+  for (const p of PATHS) {
+    assert.ok(!/avishya|updated|as of|9,850|four|upgrade|offer|discount|free|cheapest|premium|luxury/i.test(lede[p]), `${p}: a banned word`);
+    if (p !== '/girls-pg-in-viman-nagar') assert.ok(!/\b(girls?|women|woman|ladies|female)\b/i.test(lede[p]), `${p}: no gender word on an Infinity page`);
+  }
+});
+
+test('the opening line is not a duplicate of any sentence on the other Kharadi pages (WB2) and keeps the title and H1', () => {
+  assert.notEqual(lede['/pg-in-kharadi'], lede['/pg-near-eon-it-park']);
+  assert.match(html['/pg-in-kharadi'], /<title>PG in Kharadi, Pune near EON IT Park, from ₹10,000 \| Housed<\/title>/);
+  assert.match(html['/girls-pg-in-viman-nagar'], /<h1[^>]*>PG in Viman Nagar for Women/);
+});

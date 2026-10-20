@@ -7,6 +7,13 @@ import { lodgingRef } from '../data/schema.js';
 interface Props { title: string; description: string; path: string; noindex?: boolean; schema?: object | object[]; breadcrumb?: [string, string][]; wide?: boolean; wa?: string; preload?: { href: string; srcset: string; sizes: string; type?: string } }
 const { title, description, path, noindex = false, schema, breadcrumb, wide = false, wa = 'https://wa.me/918000580800?text=Hi%20Housed', preload } = Astro.props;
 const canonical = new URL(path, Astro.site).toString();
+// Google Ads tag for customer 4923367529: the tag ID and the two conversion labels (send_to) live here and nowhere else. If any of them is not a real value,
+// or on a PREVIEW build, no tag is written and nothing is sent to Google.
+const GADS = { tag: 'AW-17888936740', wa: 'AW-17888936740/RTvUCKzo36MdEKSGjtJC', call: 'AW-17888936740/z6gtCK_o36MdEKSGjtJC' };
+const gadsOn = !PREVIEW && /^AW-\d+$/.test(GADS.tag) && /^AW-\d+\/[\w-]+$/.test(GADS.wa) && /^AW-\d+\/[\w-]+$/.test(GADS.call);
+// One delegated listener for every WhatsApp (a[href*="wa.me"]) and call (a[href^="tel:"]) tap; one conversion per tap, sent by beacon so leaving the page does not drop it.
+const gadsTag = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GADS.tag}');document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="wa.me"],a[href^="tel:"]');if(!a)return;gtag('event','conversion',{send_to:(a.getAttribute('href')||'').indexOf('tel:')===0?'${GADS.call}':'${GADS.wa}',transport_type:'beacon'})},true);`;
+
 const current = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/\/$/, '') || '/';
 const ogImage = new URL('/img/brand/og.png', Astro.site).toString();
 const nav = [['/pg-in-kharadi', 'Kharadi'], ['/ac-pg-in-kharadi', 'AC PG'], ['/girls-pg-in-viman-nagar', 'Viman Nagar'], ['/working-women-pg-viman-nagar', 'Working Women'], ['/pg-near-eon-it-park', 'Near EON IT Park'], ['/pg-near-symbiosis-viman-nagar', 'Near Symbiosis'], ['/faq', 'FAQ']];
@@ -70,6 +77,8 @@ const blocks = [organization, website, ...(schema ? (Array.isArray(schema) ? sch
     {PREVIEW ? <meta name="robots" content="noindex,nofollow" /> : noindex && <meta name="robots" content="noindex" />}
     {blocks.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b)} />)}
     <script is:inline>document.documentElement.className += ' js';</script>
+    {gadsOn && <script async src={`https://www.googletagmanager.com/gtag/js?id=${GADS.tag}`}></script>}
+    {gadsOn && <script is:inline set:html={gadsTag} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to main content</a>

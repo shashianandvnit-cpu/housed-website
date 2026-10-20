@@ -27,6 +27,7 @@
 /ai/service.json /ai/service.json 200
 /privacy/ /privacy 301
 /privacy.html /privacy 301
+/privacy-policy /privacy 301
 # BEGIN generated: files under public/img (rewritten by scripts/gen-redirects.mjs on every build)
 /fonts/OFL-Manrope.txt /fonts/OFL-Manrope.txt 200
 /fonts/OFL-Newsreader.txt /fonts/OFL-Newsreader.txt 200

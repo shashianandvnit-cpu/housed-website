@@ -1,6 +1,6 @@
 /* Housed, one file for every page. White canvas, #f5f5f7 bands, near-black text, one dark band for the rooms, Housed teal only on tappable things.
    Serif (Newsreader 400, self-hosted Latin subset) for headlines and prices, Manrope for everything else. Layout of the property pages from docs/design. */
-@font-face{font-family:Manrope;src:url(/fonts/manrope.woff2) format('woff2');font-weight:500 800;font-style:normal;font-display:swap}
+@font-face{font-family:Manrope;src:url(/fonts/manrope.woff2) format('woff2');font-weight:500 800;font-style:normal;font-display:optional}
 @font-face{font-family:"Manrope Fallback";src:local(Arial),local("Liberation Sans"),local(Arimo);font-weight:500;size-adjust:103%;ascent-override:103.5%;descent-override:29.1%;line-gap-override:0%}
 @font-face{font-family:"Manrope Fallback";src:local("Arial Bold"),local(Arial-BoldMT),local("Liberation Sans Bold"),local("Arimo Bold");font-weight:600 800;size-adjust:99.7%;ascent-override:106.9%;descent-override:30.1%;line-gap-override:0%}
 @font-face{font-family:Newsreader;src:url(/fonts/newsreader-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}

@@ -220,7 +220,8 @@ test('A8: the answer sheet facts are in the answers: prices from offers.js, term
   assert.match(inf, /near EON IT Park, 2\.3 km by road/); // distances only since 24 Oct 2026 (operator)
   assert.match(inf, /Rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking\. Electricity is billed on actuals\. There is no other monthly charge\./);
   for (const t of [inf, gld]) assert.match(t, /A ₹1,000 pre-booking fee holds the room and is adjusted against rent\./);
-  assert.match(inf, /rooms are available now/);
+  assert.match(inf, /we will tell you which rooms are open and arrange a visit/); // no availability claim on an Infinity page since 24 Oct 2026 (operator)
+  assert.doesNotMatch(inf, /available now|short notice/);
   assert.match(gld, /Meals are pure vegetarian, with Jain options\./);
   assert.match(gld, /Both Symbiosis campuses are within walking distance\. Sky One Corporate Park is about 1\.8 km, a 20-minute walk\./);
   assert.match(gld, /Mini cooking is allowed/);

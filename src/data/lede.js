@@ -10,6 +10,6 @@ const sAC = card('infinity', 'Single AC'), dAC = card('infinity', 'Double Sharin
 
 export const lede = {
   '/pg-in-kharadi': `Housed Infinity is a PG in Kharadi, Pune for working professionals: Single AC ${sAC} and Double Sharing AC ${dAC} per person a month, meals included, near EON IT Park.`,
-  '/pg-near-eon-it-park': `Housed Infinity is a PG near EON IT Park, Kharadi: Single AC ${sAC} and Double Sharing AC ${dAC} per person a month, meals included.`,
+  '/pg-near-eon-it-park': `Housed Infinity is a PG near EON IT Park, Kharadi, by EON Free Zone and International Tech Park, in Tulaja Bhawani Nagar, Pune Nagar Road, near Chandan Marbles: Single AC ${sAC} and Double Sharing AC ${dAC} per person a month, meals included.`,
   '/girls-pg-in-viman-nagar': `Housed Goodluck is a PG in Viman Nagar, Pune, girls only: pure veg, breakfast and dinner included, ${law} minutes by drive to Symbiosis Law School, triple sharing ${triple} a month.`,
 };

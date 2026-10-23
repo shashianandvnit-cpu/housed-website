@@ -42,7 +42,7 @@ export const landmarks = {
     cardNote: `${driveNote('infinity')} Each row opens directions in Google Maps.`,
     // How far each office is, as distances by road (shown under the commute card).
     bands: {
-      heading: 'How far is the PG from EON IT Park and the other offices?',
+      heading: 'EON Free Zone and International Tech Park: distances from the PG at Tulaja Bhawani Nagar, Pune Nagar Road, near Chandan Marbles',
       paragraphs: [
         `${kharadiNear().list} are each within 2 km of the PG. ${kharadiFar().byRoad}`,
         'The commute card above lists each office with its distance by road, and each row opens directions in Google Maps.',

@@ -55,9 +55,9 @@ const infinity = [
     ['Which offices are close to the PG near EON IT Park?', `EON IT Park is close, about ${km(placeOf('infinity', 'eon-it-park'))} by road. Within 2 km are ${NEAR.list}.`],
   ],
   [
-    ['Are rooms available now at Housed Infinity?', `Yes, rooms are available now, and we can move you in at short notice. Message us on WhatsApp or call ${PHONE} to arrange a visit.`],
-    ['How soon can I move in to the AC PG?', `Rooms are available now, so you can move in at short notice. WhatsApp us or call ${PHONE} and we will arrange a visit.`],
-    ['Is a room available near EON IT Park right now?', `Yes, rooms are available now, with move-in at short notice. Contact us on WhatsApp or at ${PHONE} to see the PG.`],
+    ['How do I find out which rooms are open at Housed Infinity?', `Message us on WhatsApp or call ${PHONE} and we will tell you which rooms are open and arrange a visit.`],
+    ['How do I find out which rooms are open at the AC PG?', `WhatsApp us or call ${PHONE}: we will tell you which rooms are open, and arrange a visit.`],
+    ['How can I check which rooms are open near EON IT Park?', `Contact us on WhatsApp or at ${PHONE}. We will say which rooms are open and set up a visit.`],
   ],
   [
     ['What are the deposit, lock-in and notice terms at Housed Infinity?', 'The deposit is one month\'s rent, the lock-in is 3 months and the notice period is one month. There is no brokerage. The deposit is refunded as per the Terms page. ' + FEE[0]],
@@ -118,11 +118,10 @@ export const VARIANT = {
   'girls-pg-in-viman-nagar': 0, 'pg-near-symbiosis-viman-nagar': 1, 'working-women-pg-viman-nagar': 2, faq: 0,
 };
 
-/** The quick answers a page shows: the PG's wording for that page. /pg-in-kharadi swaps the "rooms available now" answer, which asserted availability, for one that only says how to find out. */
+/** The quick answers a page shows: the PG's wording for that page. /pg-in-kharadi swaps the non-AC price and the distance answers. */
 export const quickFor = (property, page) => quick(property, VARIANT[page]).map((f) => {
   if (page !== 'pg-in-kharadi') return f;
-  // 24 Oct 2026 (operator): /pg-in-kharadi gives no travel time, no Single non-AC and no availability claim; its own wording for those three answers.
-  if (/available now/.test(f.q + f.a)) return { q: 'How do I find out which rooms are open at Housed Infinity?', a: `Message us on WhatsApp or call ${PHONE} and we will tell you which rooms are open and arrange a visit.` };
+  // 24 Oct 2026 (operator): /pg-in-kharadi gives no Single non-AC and its own distance wording; no Infinity page makes an availability claim (see the "How do I find out which rooms are open" answer above).
   if (/non-AC/.test(f.a) && /prices/.test(f.q)) return { q: f.q, a: `A single AC room is ${rate('Single AC')} a month and a double sharing AC room is ${rate('Double Sharing AC')} per person a month. Both rooms are air-conditioned.` };
   if (/How far/.test(f.q)) return { q: 'Which offices is Housed Infinity near?', a: 'Housed Infinity is near EON IT Park. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are nearby too.' };
   return f;

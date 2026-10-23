@@ -56,7 +56,7 @@ test('every figure in the line is the site\'s own: prices from offers.js, minute
 test('the search phrases are in, once each, and nothing the site does not already say', () => {
   for (const [p, phrases] of Object.entries(REQUIRED)) for (const ph of phrases) assert.equal(lede[p].split(ph).length - 1, 1, `${p}: "${ph}" once`);
   for (const p of PATHS) {
-    assert.ok(!/avishya|updated|as of|9,850|four|upgrade|offer|discount|free|cheapest|premium|luxury|best|top|finest|leading/i.test(lede[p]), `${p}: a banned word`);
+    assert.ok(!/avishya|updated|as of|9,850|four|upgrade|offer|discount|free|cheapest|premium|luxury|best|top|finest|leading/i.test(lede[p].replace('EON Free Zone', '')), `${p}: a banned word`);
     if (p !== '/girls-pg-in-viman-nagar') assert.ok(!/\b(girls?|women|woman|ladies|female)\b/i.test(lede[p]), `${p}: no gender word on an Infinity page`);
   }
 });

@@ -104,7 +104,7 @@ export default defineConfig({
         'pg-in-kharadi': 'PG in Kharadi, Pune near EON IT Park: Housed Infinity, from ₹10,000',
         'ac-pg-in-kharadi': acPage.title,
         'working-women-pg-viman-nagar': workingWomenPage.title,
-        'pg-near-eon-it-park': `PG near EON IT Park, Kharadi: Housed Infinity, ${placeOf('infinity', 'eon-it-park').min} min by drive`,
+        'pg-near-eon-it-park': 'PG near EON IT Park, Kharadi: Housed Infinity', // no travel time on the Infinity pages (operator, 24 Oct 2026)
         'pg-near-symbiosis-viman-nagar': `Girls PG near Symbiosis, Viman Nagar: Housed Goodluck, ${placeOf('goodluck', 'symbiosis-scmc').min} to ${placeOf('goodluck', 'symbiosis-law-school').min} min by drive`,
         'girls-pg-in-viman-nagar': goodluckHead.title,
         faq: 'FAQ: both PGs, by topic',

@@ -5,19 +5,22 @@ import { places, waNamed } from '../data/site.js';
 import { offers } from '../data/offers.js';
 import { placeOf } from '../data/landmarks.js';
 import { lodging, faqPage, dedupeFaqs, inGraph } from '../data/schema.js';
-import { quick, VARIANT } from '../data/quick-answers.js';
+import { quickFor } from '../data/quick-answers.js';
 const eon = placeOf('infinity', 'eon-it-park');
 
 const place = places.infinity;
 
 // This page has the booking form, so its answer says "this page"; the home and FAQ pages, which have no form, keep "the Infinity page".
-const faqs = kharadiFaqs.filter((f) => !f.x).map((f) => (f.q === 'How do I book or visit?' ? { ...f, a: f.a.replace('form on the Infinity page', 'form on this page') } : f));
+// The three questions the Quick answers above already answer (prices, what the rent includes, distance) are not asked again in the list below.
+const ASKED_ABOVE = ['What does a PG in Kharadi cost at Housed Infinity?', 'What is included in the rent?', 'How far is the PG from EON IT Park and other offices?'];
+const faqs = kharadiFaqs.filter((f) => !f.x && !ASKED_ABOVE.includes(f.q)).map((f) => (f.q === 'How do I book or visit?' ? { ...f, a: f.a.replace('form on the Infinity page', 'form on this page') } : f));
 // FAQPage structured data is built from the same list that is rendered, so the two always match.
 // One FAQPage: the quick answers shown on the page first, then the questions below them, each question once.
-const faqSchema = faqPage(dedupeFaqs(quick('infinity', VARIANT['pg-in-kharadi']), faqs), ['infinity']);
+const faqSchema = faqPage(dedupeFaqs(quickFor('infinity', 'pg-in-kharadi'), faqs), ['infinity']);
 const meta = {
   title: 'PG in Kharadi, Pune near EON IT Park, from ₹10,000 | Housed',
-  description: 'PG in Kharadi, Pune with pure veg food: single with or without AC, double sharing AC, near EON IT Park and World Trade Center (WTC) Kharadi.',
+  description: 'Housed Infinity, a PG in Kharadi near EON IT Park, from ₹10,000 a month. Pure veg meals, 300 Mbps WiFi and AC rooms for working professionals. Call or WhatsApp.',
+  infinityOnly: true, // no Viman Nagar link, no Goodluck form option on this page
   path: '/pg-in-kharadi',
   schema: inGraph(lodging('infinity'), faqSchema), // one @graph: the LodgingBusiness and its FAQPage
   breadcrumb: [['Home', '/'], ['PG in Kharadi', '/pg-in-kharadi']],
@@ -35,7 +38,7 @@ const c = {
   tiles: [
     { icon: 'wifi', m: '300 Mbps WiFi' },
     { icon: 'ac', m: 'AC rooms' },
-    { icon: 'meals', m: 'Veg meals daily', d: 'Veg meals daily' },
+    { icon: 'meals', m: 'Veg meals daily' },
     { icon: 'housekeeping', m: 'Daily housekeeping' },
     { icon: 'power', m: '100% power backup' },
     { icon: 'security', m: 'Biometric, CCTV, guard' },

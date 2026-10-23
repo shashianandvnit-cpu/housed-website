@@ -30,7 +30,8 @@ before(() => {
 test('every page title is at most 60 characters and every description at most 155 (WB4, WB7)', () => {
   for (const p of PAGES) {
     assert.ok(title(p).length <= 60, `${p} title is ${title(p).length}: ${title(p)}`);
-    assert.ok(desc(p).length <= 155, `${p} description is ${desc(p).length}: ${desc(p)}`);
+    // 24 Oct 2026 (B3, operator): /pg-in-kharadi's description is the 160-character version B; every other page keeps the 155 limit.
+    assert.ok(desc(p).length <= (p === 'pg-in-kharadi' ? 160 : 155), `${p} description is ${desc(p).length}: ${desc(p)}`);
   }
 });
 
@@ -267,7 +268,9 @@ test('one visible name per property: Housed Infinity and Housed Goodluck; the li
     assert.ok(!LIST.test(visible), `${f} carries a listing name outside JSON-LD`);
   }
   assert.match(html['girls-pg-in-viman-nagar'], /<option value="Housed Goodluck, Viman Nagar"/);
-  for (const p of PAGES) assert.ok(html[p].includes('<div class="n">Housed Infinity</div>') && html[p].includes('<div class="n">Housed Goodluck</div>'), `${p} footer names both PGs`);
+  // B3 (23 Oct 2026): /pg-in-kharadi is an Infinity-only page: its footer names Infinity alone, with no Viman Nagar link.
+  for (const p of PAGES.filter((x) => x !== 'pg-in-kharadi')) assert.ok(html[p].includes('<div class="n">Housed Infinity</div>') && html[p].includes('<div class="n">Housed Goodluck</div>'), `${p} footer names both PGs`);
+  assert.ok(html['pg-in-kharadi'].includes('<div class="n">Housed Infinity</div>') && !html['pg-in-kharadi'].includes('Housed Goodluck</div>'), 'pg-in-kharadi footer names Infinity alone');
 });
 
 test('each LodgingBusiness has alternateName = the Google listing name, name stays Housed Infinity / Housed Goodluck (fixes 3)', () => {
@@ -351,9 +354,9 @@ test('exact-sentence duplication between any two of the three Kharadi pages is u
 
 test('titles, H1s and descriptions of the three Kharadi pages are as they were before the rewrite (WB2)', () => {
   const want = {
-    // 10 Oct 2026 (GE1): the property page's title and description name Pune and spell out World Trade Center (WTC) Kharadi.
+    // 23 Oct 2026 (B3): the description is 160 characters and carries the price and EON IT Park.
     'pg-in-kharadi': ['PG in Kharadi, Pune near EON IT Park, from ₹10,000 | Housed', 'PG in Kharadi near EON IT Park, for working professionals',
-      'PG in Kharadi, Pune with pure veg food: single with or without AC, double sharing AC, near EON IT Park and World Trade Center (WTC) Kharadi.'],
+      'Housed Infinity, a PG in Kharadi near EON IT Park, from ₹10,000 a month. Pure veg meals, 300 Mbps WiFi and AC rooms for working professionals. Call or WhatsApp.'],
     'ac-pg-in-kharadi': ['AC PG in Kharadi: Single AC ₹17,000, Double ₹10,000 | Housed', 'AC PG in Kharadi near EON IT Park',
       'AC PG in Kharadi with pure veg meals: Single AC ₹17,000 and Double Sharing AC ₹10,000 per person a month, 6 min by drive from EON IT Park.'],
     'pg-near-eon-it-park': ['PG near EON IT Park, Kharadi: 6 min by drive | Housed', 'PG near EON IT Park, Kharadi',

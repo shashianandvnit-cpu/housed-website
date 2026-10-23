@@ -118,6 +118,11 @@ export const VARIANT = {
   'girls-pg-in-viman-nagar': 0, 'pg-near-symbiosis-viman-nagar': 1, 'working-women-pg-viman-nagar': 2, faq: 0,
 };
 
+/** The quick answers a page shows: the PG's wording for that page. /pg-in-kharadi swaps the "rooms available now" answer, which asserted availability, for one that only says how to find out. */
+export const quickFor = (property, page) => quick(property, VARIANT[page]).map((f) => (page === 'pg-in-kharadi' && /available now/.test(f.q + f.a)
+  ? { q: 'How do I find out which rooms are open at Housed Infinity?', a: `Message us on WhatsApp or call ${PHONE} and we will tell you which rooms are open and arrange a visit.` }
+  : f));
+
 /** Where an answer names a page of the site, link it (the text stays plain in the structured data). */
 export const linkify = (a) => a
   .replace(/&/g, '&amp;').replace(/</g, '&lt;')

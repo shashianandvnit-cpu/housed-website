@@ -4,8 +4,8 @@ import gclidRef from '../scripts/gclid-ref.js?raw';
 import '../styles/global.css';
 import { SITE, sameAs, ping, PHONE_E164, PREVIEW } from '../data/site.js';
 import { lodgingRef } from '../data/schema.js';
-interface Props { title: string; description: string; path: string; noindex?: boolean; schema?: object | object[]; breadcrumb?: [string, string][]; wide?: boolean; wa?: string; preload?: { href: string; srcset: string; sizes: string; type?: string } }
-const { title, description, path, noindex = false, schema, breadcrumb, wide = false, wa = 'https://wa.me/918000580800?text=Hi%20Housed', preload } = Astro.props;
+interface Props { title: string; description: string; path: string; noindex?: boolean; schema?: object | object[]; breadcrumb?: [string, string][]; wide?: boolean; wa?: string; infinityOnly?: boolean; preload?: { href: string; srcset: string; sizes: string; type?: string } }
+const { title, description, path, noindex = false, schema, breadcrumb, wide = false, wa = 'https://wa.me/918000580800?text=Hi%20Housed', infinityOnly = false, preload } = Astro.props;
 const canonical = new URL(path, Astro.site).toString();
 // Google Ads tag for customer 4923367529: the tag ID and the two conversion labels (send_to) live here and nowhere else. If any of them is not a real value,
 // or on a PREVIEW build, no tag is written and nothing is sent to Google.
@@ -18,7 +18,9 @@ const gadsTag = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer
 
 const current = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/\/$/, '') || '/';
 const ogImage = new URL('/img/brand/og.png', Astro.site).toString();
-const nav = [['/pg-in-kharadi', 'Kharadi'], ['/ac-pg-in-kharadi', 'AC PG'], ['/girls-pg-in-viman-nagar', 'Viman Nagar'], ['/working-women-pg-viman-nagar', 'Working Women'], ['/pg-near-eon-it-park', 'Near EON IT Park'], ['/pg-near-symbiosis-viman-nagar', 'Near Symbiosis'], ['/faq', 'FAQ']];
+const allNav = [['/pg-in-kharadi', 'Kharadi'], ['/ac-pg-in-kharadi', 'AC PG'], ['/girls-pg-in-viman-nagar', 'Viman Nagar'], ['/working-women-pg-viman-nagar', 'Working Women'], ['/pg-near-eon-it-park', 'Near EON IT Park'], ['/pg-near-symbiosis-viman-nagar', 'Near Symbiosis'], ['/faq', 'FAQ']];
+// A page of the Infinity PG alone links no Viman Nagar page.
+const nav = infinityOnly ? allNav.filter(([href]) => !/viman|symbiosis/.test(href)) : allNav;
 
 // Site-wide structured data on every page: Organization and WebSite. Page-specific blocks come from the page.
 const BUILD_DATE = new Date().toISOString().slice(0, 10); // WebSite.dateModified is the build date, not a typed one
@@ -93,7 +95,7 @@ const blocks = [organization, website, ...(schema ? (Array.isArray(schema) ? sch
         </nav>
         <a class="hd-wa" href={wa} ping={ping('wa', Astro.url.pathname)}>
           <span class="m-only"><Icon name="whatsapp" /></span>
-          <span class="m-only t">WhatsApp</span><span class="d-only">WhatsApp +91 80005 80800</span>
+          <span class="t">WhatsApp<span class="d-only"> +91 80005 80800</span></span>
         </a>
         <details class="menu">
           <summary aria-label="Menu"></summary>

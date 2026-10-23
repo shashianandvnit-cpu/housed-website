@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { offers } from '../src/data/offers.js';
 import { placeOf } from '../src/data/landmarks.js';
 import { gallery } from '../src/data/gallery.js';
-import { quick, VARIANT } from '../src/data/quick-answers.js';
+import { quick, quickFor, VARIANT } from '../src/data/quick-answers.js';
 
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-pass-'));
 const INFINITY = ['pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-eon-it-park'];
@@ -156,7 +156,7 @@ test('A8: each of the seven pages has exactly one FAQPage, every block parses, a
     assert.equal(faqs.length, 1, `${p}: ${faqs.length} FAQPage objects`);
     const names = faqs[0].mainEntity.map((e) => e.name);
     if (p !== 'faq') assert.equal(new Set(names.map((n) => n.toLowerCase())).size, names.length, `${p}: a question appears twice`); // /faq lists two PGs, and a question both word the same is asked once for each
-    for (const q of prop ? quick(prop, VARIANT[p]) : [...quick('infinity', VARIANT.faq), ...quick('goodluck', VARIANT.faq)]) {
+    for (const q of prop ? quickFor(prop, p) : [...quick('infinity', VARIANT.faq), ...quick('goodluck', VARIANT.faq)]) {
       const hit = faqs[0].mainEntity.find((e) => e.name === q.q);
       assert.ok(hit, `${p}: FAQPage lacks "${q.q}"`);
       assert.equal(hit.acceptedAnswer.text, q.a, `${p}: FAQPage answer differs from the page for "${q.q}"`);
@@ -195,7 +195,7 @@ test('A8: the eight answers are in the page body as prose, not only in an accord
     assert.equal([...qa[0][0].matchAll(/<div class="qa">/g)].length, 8, `${p}: eight Q and A`);
     assert.ok(!/<details/.test(qa[0][0]), `${p}: the block is not an accordion`);
     const t = bodyText(p);
-    for (const q of quick(prop, VARIANT[p])) {
+    for (const q of quickFor(prop, p)) {
       assert.ok(t.includes(norm(q.q)), `${p}: question missing: ${q.q}`);
       assert.ok(t.includes(norm(q.a)), `${p}: answer missing: ${q.a}`);
     }
@@ -308,7 +308,8 @@ test('item 1: Infinity says "all three meals" on Saturday and Sunday wherever it
 
 test('item 2: the Infinity "what is included" answer is the operator\'s, and the existing included-items copy is still there', () => {
   assert.equal(quick('infinity', 0)[2].a, 'Rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking. Electricity is billed on actuals. There is no other monthly charge.');
-  assert.match(bodyText('pg-in-kharadi'), /Breakfast and dinner \(home-cooked vegetarian, with all three meals on Saturday and Sunday\), WiFi, daily housekeeping, maintenance and security are included/);
+  // B3 (23 Oct 2026): /pg-in-kharadi no longer repeats the included-items question below the Quick answers; the operator's answer above is the one copy there.
+  assert.ok(bodyText('pg-in-kharadi').includes(norm(quick('infinity', 0)[2].a)));
 });
 
 test('item 3: "immediate move-in" is gone from every served file; the price strip says "move in at short notice"', () => {
@@ -331,7 +332,8 @@ test('item 5: every terms answer carries the ₹1,000 pre-booking fee sentence, 
 
 test('item 6: the Kharadi distance standard (17 Oct 2026) is on every Infinity page; no Global Business Hub, ITPL or AP4 on any served page, and no stale Gera or ITPP minutes', () => {
   const STD = '6 minutes by drive to EON IT Park. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are within 2 km, 4 to 5 minutes by drive. ITPP and BNY (Prestige Alphatech) are 5 minutes, and Gera Commerzone is 6 minutes.';
-  for (const p of INFINITY) assert.ok(bodyText(p).includes(STD), `${p}: the standard sentence`);
+  // B3 (23 Oct 2026): /pg-in-kharadi asks the distance question once, in its Quick answers; the repeat below them, which carried this sentence, is gone.
+  for (const p of INFINITY.filter((x) => x !== 'pg-in-kharadi')) assert.ok(bodyText(p).includes(STD), `${p}: the standard sentence`);
   for (const f of fs.readdirSync(OUT, { recursive: true }).filter((x) => /\.(html|txt|json|md|xml)$/.test(x))) {
     const t = serveFile(f);
     assert.ok(!/\b(?:ITPL|AP4)\b/.test(t), `${f}: ITPL or AP4`);

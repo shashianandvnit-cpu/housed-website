@@ -130,11 +130,11 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
         <div class="hr"></div>
       </div>
       <h2><span class="m-only">Book a visit</span><span class="d-only or">Or book a visit</span></h2>
-      <WhatsAppForm property={places[c.key].formName} wa={c.wa} pingWa={waPing} />
+      <WhatsAppForm property={places[c.key].formName} wa={c.wa} pingWa={waPing} only={meta.infinityOnly ? places[c.key].formName : undefined} />
     </aside>
   </div>
 
-  <SiteFooter />
+  <SiteFooter infinityOnly={meta.infinityOnly} />
   <script is:inline set:html={deferImages} />
   <StickyBar wa={c.wa} tel="tel:+918000580800" />
 </Base>

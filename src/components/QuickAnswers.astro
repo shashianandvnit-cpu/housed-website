@@ -1,12 +1,12 @@
 ---
 // The eight quick answers of one PG (src/data/quick-answers.js), as plain prose: a heading and a paragraph each, not an accordion.
-import { quick, VARIANT, linkify } from '../data/quick-answers.js';
+import { quickFor, linkify } from '../data/quick-answers.js';
 const { property, page, level = 3, id = `quick-${property}`, heading = 'Quick answers' } = Astro.props;
 const H = `h${level}`, Q = `h${level + 1}`;
 ---
 <section class="quick" aria-labelledby={id}>
   <H id={id} class="qh">{heading}</H>
-  {quick(property, VARIANT[page]).map((f) => (
+  {quickFor(property, page).map((f) => (
     <div class="qa">
       <Q>{f.q}</Q>
       <p set:html={linkify(f.a)} />

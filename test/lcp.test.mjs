@@ -44,7 +44,7 @@ test('the property page holds its room photos and the map, runs the release scri
   const p = read('src/components/PropertyPage.astro');
   assert.match(p, /<img data-src=\{`\$\{r\.base\}-800\.webp`\}/);
   assert.match(p, /<noscript><img src=\{`\$\{r\.base\}-800\.webp`\}/);
-  assert.match(p, /<CommuteCard which=\{c\.key\} defer \/>/);
+  assert.match(p, /<CommuteCard which=\{c\.key\} defer noTimes=\{c\.noTimes\} note=\{c\.commuteNote\} \/>/);
   assert.equal((p.match(/defer-images\.js\?raw/g) || []).length, 1);
   assert.match(p, /type: 'image\/avif'/);
   const base = read('src/layouts/Base.astro');

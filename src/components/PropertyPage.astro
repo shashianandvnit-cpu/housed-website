@@ -96,7 +96,7 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
         </ul>
       </section>
 
-      <CommuteCard which={c.key} defer />
+      <CommuteCard which={c.key} defer noTimes={c.noTimes} note={c.commuteNote} />
 
       <section class="sec" aria-labelledby="suits">
         <h2 id="suits">Who it suits and where it is</h2>

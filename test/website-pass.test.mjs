@@ -47,6 +47,12 @@ test('A3: one price order everywhere (Single AC, Single non-AC, Double Sharing A
     // The price cards sit in the page header, above <main>; start at the first card so an earlier mention in prose cannot decide the order.
     const from = Math.max(html[p].indexOf('class="pc-row'), html[p].indexOf('class="pcard'));
     assert.ok(from > 0, `${p}: no price cards found`);
+    // /pg-in-kharadi shows no Single non-AC card (24 Oct 2026, operator): its cards are 17,000 then 10,000.
+    if (p === 'pg-in-kharadi') {
+      const cards = strip(html[p].slice(from, html[p].indexOf('<main')));
+      assert.ok(cards.indexOf('₹17,000') >= 0 && cards.indexOf('₹17,000') < cards.indexOf('₹10,000') && !cards.includes('₹14,000'), `${p}: price cards`);
+      continue;
+    }
     const body = strip(html[p].slice(from));
     const at = order(body);
     assert.ok(at.every((i) => i >= 0), `${p}: a price is missing`);
@@ -314,7 +320,7 @@ test('item 2: the Infinity "what is included" answer is the operator\'s, and the
 
 test('item 3: "immediate move-in" is gone from every served file; the price strip says "move in at short notice"', () => {
   for (const f of fs.readdirSync(OUT, { recursive: true }).filter((x) => /\.(html|txt|json|md|xml)$/.test(x))) assert.ok(!/immediate move/i.test(serveFile(f)), f);
-  assert.match(html['pg-in-kharadi'], /move in at short notice/);
+  assert.doesNotMatch(html['pg-in-kharadi'], /short notice/); // removed from the price strip on 24 Oct 2026 (operator)
   assert.ok(!/same[- ]day/i.test(SERVED.map((p) => bodyText(p)).join(' ')), 'same day');
 });
 

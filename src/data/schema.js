@@ -44,8 +44,11 @@ const FACTS = {
 };
 
 /** The full LodgingBusiness of one PG. Emitted on that PG's own property page and on the home page (same @id, same content); every other page uses lodgingRef. */
-export const lodging = (key) => {
-  const p = places[key], f = FACTS[key], { origin } = commute[key];
+export const lodging = (key, { without } = {}) => {
+  // without: a word to leave out of this page's copy of the offer (Infinity's Single non-AC on /pg-in-kharadi); omitted, the shared content, the same everywhere.
+  const p = places[key], { origin } = commute[key];
+  const f0 = FACTS[key];
+  const f = without ? { ...f0, description: f0.description.replace('Single AC, Single non-AC and Double Sharing AC rooms', 'Single AC and Double Sharing AC rooms'), makesOffer: f0.makesOffer?.filter((o) => !o.name.includes(without)) } : f0;
   return {
     '@context': 'https://schema.org',
     '@type': 'LodgingBusiness',

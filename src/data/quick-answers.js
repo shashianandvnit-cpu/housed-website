@@ -119,9 +119,14 @@ export const VARIANT = {
 };
 
 /** The quick answers a page shows: the PG's wording for that page. /pg-in-kharadi swaps the "rooms available now" answer, which asserted availability, for one that only says how to find out. */
-export const quickFor = (property, page) => quick(property, VARIANT[page]).map((f) => (page === 'pg-in-kharadi' && /available now/.test(f.q + f.a)
-  ? { q: 'How do I find out which rooms are open at Housed Infinity?', a: `Message us on WhatsApp or call ${PHONE} and we will tell you which rooms are open and arrange a visit.` }
-  : f));
+export const quickFor = (property, page) => quick(property, VARIANT[page]).map((f) => {
+  if (page !== 'pg-in-kharadi') return f;
+  // 24 Oct 2026 (operator): /pg-in-kharadi gives no travel time, no Single non-AC and no availability claim; its own wording for those three answers.
+  if (/available now/.test(f.q + f.a)) return { q: 'How do I find out which rooms are open at Housed Infinity?', a: `Message us on WhatsApp or call ${PHONE} and we will tell you which rooms are open and arrange a visit.` };
+  if (/non-AC/.test(f.a) && /prices/.test(f.q)) return { q: f.q, a: `A single AC room is ${rate('Single AC')} a month and a double sharing AC room is ${rate('Double Sharing AC')} per person a month. Both rooms are air-conditioned.` };
+  if (/How far/.test(f.q)) return { q: 'Which offices is Housed Infinity near?', a: 'Housed Infinity is near EON IT Park. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are nearby too.' };
+  return f;
+});
 
 /** Where an answer names a page of the site, link it (the text stays plain in the structured data). */
 export const linkify = (a) => a

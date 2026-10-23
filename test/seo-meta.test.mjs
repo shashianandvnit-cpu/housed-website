@@ -63,16 +63,18 @@ test('Kharadi pages may say "pure veg" in the description only, never in the tit
 
 test('no page claims a Google Maps weekday 9 am source for the drive times, and the Kharadi card says "Approximate drive times by car." (amendment a)', () => {
   for (const p of PAGES) assert.ok(!/weekday 9 am|Google Maps at weekday/i.test(text(html[p])), `${p} still claims a Google Maps 9 am source`);
-  for (const p of ['pg-in-kharadi', 'pg-near-eon-it-park']) assert.ok(text(html[p]).includes('Approximate drive times by car.'), `${p} commute card note`);
+  assert.ok(text(html['pg-near-eon-it-park']).includes('Approximate drive times by car.'), 'pg-near-eon-it-park commute card note');
+  // 24 Oct 2026 (operator): /pg-in-kharadi shows distances only.
+  assert.ok(text(html['pg-in-kharadi']).includes('Approximate distances by road from the PG.') && !/drive times/i.test(text(html['pg-in-kharadi'])), 'pg-in-kharadi commute card note');
 });
 
 test('EON IT Park is 6 min everywhere it is stated with a time, and never 8 (DC15)', () => {
-  for (const p of ['index', 'pg-in-kharadi', 'pg-near-eon-it-park', 'ac-pg-in-kharadi']) {
+  for (const p of ['index', 'pg-near-eon-it-park', 'ac-pg-in-kharadi']) {
     const t = text(html[p]);
     assert.ok(/EON IT Park[^.]{0,60}\b6 min|\b6 min[^.]{0,30}EON IT Park|EON IT Park is 6 minutes/.test(t), `${p} states EON IT Park at 6 min`);
     assert.ok(!/EON IT Park[^.]{0,60}\b8 min|\b8 min[^.]{0,30}EON|EON IT Park is 8 minutes|EON IT Park about 2\.3 km \(8 min/.test(t), `${p} still says 8 min for EON`);
   }
-  assert.ok(/<span class="t"><strong>6 min<\/strong> · 2\.3 km<\/span>/.test(html['pg-in-kharadi']), 'the card row reads 6 min · 2.3 km');
+  assert.ok(/<span class="t">2\.3 km<\/span>/.test(html['pg-in-kharadi']), 'the card row on /pg-in-kharadi reads 2.3 km, with no minutes (24 Oct 2026, operator)');
   assert.ok(!/<strong>8 min<\/strong>/.test(html['pg-in-kharadi']), 'no 8 min row on the card');
 });
 
@@ -303,7 +305,9 @@ test('each property is one LodgingBusiness with a stable @id, geo and image, def
   for (const [k, page] of [['infinity', 'pg-in-kharadi'], ['infinity', 'ac-pg-in-kharadi'], ['infinity', 'pg-near-eon-it-park'], ['goodluck', 'girls-pg-in-viman-nagar'], ['goodluck', 'pg-near-symbiosis-viman-nagar'], ['goodluck', 'working-women-pg-viman-nagar']]) {
     // The property page carries its LodgingBusiness inside one @graph with its FAQPage (A8), so it has no @context of its own; the entity is the same.
     const f = (p) => { const { '@context': _, ...n } = nodes(p).find((n) => n['@id'] === ID[k] && Object.keys(n).length > 2); return n; };
-    assert.deepEqual(f('index'), f(page), `${k}: / and ${page} define one entity`);
+    // /pg-in-kharadi leaves Single non-AC out of its description and offers (24 Oct 2026, operator); everything else is the same entity.
+    const same = (n) => (page === 'pg-in-kharadi' ? { ...n, description: n.description.replace('Single AC, Single non-AC and Double Sharing AC rooms', 'Single AC and Double Sharing AC rooms'), makesOffer: n.makesOffer.filter((o) => !o.name.includes('non-AC')) } : n);
+    assert.deepEqual(same(f('index')), f(page), `${k}: / and ${page} define one entity`);
   }
   const full = (p, id) => nodes(p).find((n) => n['@id'] === id && Object.keys(n).length > 2);
   const inf = full('pg-in-kharadi', ID.infinity), gl = full('girls-pg-in-viman-nagar', ID.goodluck);

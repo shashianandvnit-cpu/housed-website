@@ -44,7 +44,9 @@ test('every figure in the line is the site\'s own: prices from offers.js, minute
   const eon = placeOf('infinity', 'eon-it-park').min, law = placeOf('goodluck', 'symbiosis-law-school').min;
   for (const p of PATHS.slice(0, 2)) {
     assert.ok(lede[p].includes(card('infinity', 'Single AC')) && lede[p].includes(card('infinity', 'Double Sharing AC')), `${p} prices`);
-    assert.ok(lede[p].includes(`${eon} minutes by drive`), `${p} EON minutes`);
+    // 24 Oct 2026 (operator): /pg-in-kharadi carries no travel time; its line says "near EON IT Park".
+    if (p === '/pg-in-kharadi') assert.ok(lede[p].endsWith('meals included, near EON IT Park.'), `${p} says near EON IT Park`);
+    else assert.ok(lede[p].includes(`${eon} minutes by drive`), `${p} EON minutes`);
   }
   assert.ok(lede['/girls-pg-in-viman-nagar'].includes(card('goodluck', 'Triple sharing')));
   assert.ok(lede['/girls-pg-in-viman-nagar'].includes(`${law} minutes by drive`));

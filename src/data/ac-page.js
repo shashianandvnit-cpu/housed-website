@@ -16,9 +16,9 @@ export const acPage = {
   parentLabel: 'PG in Kharadi',
   short: 'AC PG in Kharadi',
   title: `AC PG in Kharadi: Single AC ${singleAc}, Double ${doubleAc} | Housed`,
-  description: `AC PG in Kharadi with pure veg meals: Single AC ${singleAc} and Double Sharing AC ${doubleAc} per person a month, ${eon.min} min by drive from EON IT Park.`,
+  description: `AC PG in Kharadi with pure veg meals: Single AC ${singleAc} and Double Sharing AC ${doubleAc} per person a month, near EON IT Park.`,
   h1: 'AC PG in Kharadi near EON IT Park',
-  intro: `Housed Infinity has two air-conditioned rooms: Single AC at ${singleAc} a month and Double Sharing AC at ${doubleAc} per person a month, with meals included. The PG is in Tulaja Bhawani Nagar, Kharadi, ${eon.min} minutes by drive from EON IT Park.`,
+  intro: `Housed Infinity has two air-conditioned rooms: Single AC at ${singleAc} a month and Double Sharing AC at ${doubleAc} per person a month, with meals included. The PG is in Tulaja Bhawani Nagar, Kharadi, near EON IT Park.`,
   waText: 'Hi Housed Infinity, I am looking for an AC room in Kharadi',
   // The two room cards on this page describe the air conditioning; the other facts about the rooms are in the lists below and on the PG in Kharadi page.
   roomDesc: { 'Single AC room': 'Your own air-conditioned room, with no roommates.', 'Double sharing AC': 'Air-conditioned, for 2 people only.' },
@@ -60,10 +60,10 @@ export const acPage = {
   // Where the AC page stops on the commute: the EON figure and a pointer; the seven-row table and the map belong to the EON page.
   commute: {
     heading: 'Getting to EON IT Park',
-    text: `EON IT Park is ${eon.min} minutes by drive and about ${km(eon)} by road from the PG. The map and directions to each office are on the`,
+    text: `EON IT Park is about ${km(eon)} by road from the PG. The map and directions to each office are on the`,
     link: ['/pg-near-eon-it-park', 'PG near EON IT Park'],
   },
-  commuteLead: `By drive from the PG: ${kharadiDistance()}`,
+  commuteLead: `Nearby offices: ${kharadiDistance()}`,
   faqs: [
     { q: 'How much is an AC room at Housed Infinity in Kharadi?', a: `Single AC is ${singleAc} a month and Double Sharing AC is ${doubleAc} per person a month. Meals are included in both, and electricity is billed on actuals.` },
     { q: 'Are the rooms in Kharadi air-conditioned?', a: 'Two of the three are: the Single AC room and the Double Sharing AC room. The Single non-AC room is not.' },

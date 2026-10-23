@@ -7,7 +7,7 @@ export const about = {
     'As a premium PG, the rent includes breakfast and dinner, pure vegetarian and home-cooked, served from 7:30 to 9:00 am and from 7:30 to 9:30 pm, with all three meals on Saturday and Sunday.',
     'The deposit is one month and the lock-in is three months. Visitors are allowed in common areas only. Laundry is not included.',
     kharadiDistance(),
-    'Zensar and the Kharadi bypass are in the same part of Kharadi as the PG; message us on WhatsApp for the drive time to either.',
+    'Zensar and the Kharadi bypass are in the same part of Kharadi as the PG; message us on WhatsApp for directions to either.',
     'To book or arrange a visit, message the PG on WhatsApp or use the WhatsApp form on the Infinity page.',
   ],
   goodluck: [

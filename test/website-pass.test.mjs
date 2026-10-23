@@ -217,7 +217,7 @@ test('A8: the answer sheet facts are in the answers: prices from offers.js, term
   assert.match(inf, /Meals are pure vegetarian\./);
   assert.match(inf, /Monday to Friday you get breakfast and dinner\. On Saturday and Sunday you get all three meals/);
   assert.match(inf, /residents can cook/);
-  assert.match(inf, /6 minutes by drive/);
+  assert.match(inf, /near EON IT Park, 2\.3 km by road/); // distances only since 24 Oct 2026 (operator)
   assert.match(inf, /Rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking\. Electricity is billed on actuals\. There is no other monthly charge\./);
   for (const t of [inf, gld]) assert.match(t, /A ₹1,000 pre-booking fee holds the room and is adjusted against rent\./);
   assert.match(inf, /rooms are available now/);
@@ -337,7 +337,7 @@ test('item 5: every terms answer carries the ₹1,000 pre-booking fee sentence, 
 });
 
 test('item 6: the Kharadi distance standard (17 Oct 2026) is on every Infinity page; no Global Business Hub, ITPL or AP4 on any served page, and no stale Gera or ITPP minutes', () => {
-  const STD = '6 minutes by drive to EON IT Park. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are within 2 km, 4 to 5 minutes by drive. ITPP and BNY (Prestige Alphatech) are 5 minutes, and Gera Commerzone is 6 minutes.';
+  const STD = 'Near EON IT Park, 2.3 km by road. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are within 2 km. ITPP 1.8 km, BNY (Prestige Alphatech) 1.4 km and Gera Commerzone 2.1 km by road.'; // 24 Oct 2026 (operator): distances only
   // B3 (23 Oct 2026): /pg-in-kharadi asks the distance question once, in its Quick answers; the repeat below them, which carried this sentence, is gone.
   for (const p of INFINITY.filter((x) => x !== 'pg-in-kharadi')) assert.ok(bodyText(p).includes(STD), `${p}: the standard sentence`);
   for (const f of fs.readdirSync(OUT, { recursive: true }).filter((x) => /\.(html|txt|json|md|xml)$/.test(x))) {

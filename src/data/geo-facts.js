@@ -37,7 +37,7 @@ export const propertiesMarkdown = () => ['## Properties', '', ...['infinity', 'g
     `- Meals: ${MEALS[key]}`,
     ...(key === 'goodluck' ? ['- AC: available on request at an extra charge; the listed prices are without AC.'] : []),
     '- Deposit: one month. Lock-in: 3 months.',
-    `- By drive: ${key === 'infinity' ? kharadiDistance() : aboutDrive(key)}`,
+    `- ${key === 'infinity' ? 'Nearby' : 'By drive'}: ${key === 'infinity' ? kharadiDistance() : aboutDrive(key)}`,
     '',
   ];
 })].join('\n');

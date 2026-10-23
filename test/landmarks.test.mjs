@@ -52,7 +52,7 @@ test('copy helpers read the same data: minutes, km, the FAQ list and the About s
   assert.equal(faqDrive('infinity', ['gera-commerzone']), `Gera Commerzone ${placeOf('infinity', 'gera-commerzone').min} min`);
   assert.match(aboutDrive('goodluck'), /^Symbiosis Law School is \d+ minutes away by drive, Symbiosis Centre for Media and Communication \d+, .* and Panchshil Business Park Tower B \d+\.$/);
   assert.equal(driveNote('goodluck'), 'Drive times are for typical daytime traffic.');
-  assert.equal(driveNote('infinity'), 'Approximate drive times by car.');
+  assert.equal(driveNote('infinity'), 'Approximate distances by road from the PG.');
 });
 
 test('Goodluck drive times: the free-flow OSRM time x 1.6, rounded up; factor and source are in the file (Kharadi comes from the CSV, see commute-csv.test.mjs)', () => {
@@ -87,7 +87,8 @@ test('landmark pins are near-black, the property pin is teal (no navy)', () => {
 });
 
 test('kharadiDistance() is exactly the operator sentence of 17 Oct 2026, and the Kharadi pins the map draws are the ones in this file', () => {
-  assert.equal(kharadiDistance(), '6 minutes by drive to EON IT Park. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are within 2 km, 4 to 5 minutes by drive. ITPP and BNY (Prestige Alphatech) are 5 minutes, and Gera Commerzone is 6 minutes.');
+  // 24 Oct 2026 (operator): the Infinity pages carry distances only, no travel time.
+  assert.equal(kharadiDistance(), 'Near EON IT Park, 2.3 km by road. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are within 2 km. ITPP 1.8 km, BNY (Prestige Alphatech) 1.4 km and Gera Commerzone 2.1 km by road.');
   // the /map function draws its pins from staticMapUrl(), which reads commute.infinity: every place, in card order, at its own lat and lng, and nothing else
   const markers = new URL(staticMapUrl('infinity', 'K')).searchParams.getAll('markers');
   assert.equal(markers.length, 1 + commute.infinity.places.length);

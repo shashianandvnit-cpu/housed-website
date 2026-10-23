@@ -18,9 +18,8 @@ test('every price on the AC page is a price in offers.js, and the rooms are the 
   assert.deepEqual(offers.infinity.rooms.map((r) => r.price), ['₹17,000', '₹10,000']);
 });
 
-test('the title, description and intro carry the real EON drive time and both AC prices', () => {
-  const eon = placeOf('infinity', 'eon-it-park').min;
-  for (const s of [acPage.description, acPage.intro]) assert.ok(s.includes(`${eon} min`), s);
+test('the title, description and intro say near EON IT Park, with no travel time (24 Oct 2026, operator), and carry both AC prices', () => {
+  for (const s of [acPage.description, acPage.intro]) assert.ok(s.includes('near EON IT Park') && !/\bmin(?:utes)?\b|by drive/.test(s), s);
   assert.ok(acPage.title.includes('₹17,000') && acPage.title.includes('₹10,000'));
   assert.ok(acPage.path === '/ac-pg-in-kharadi' && acPage.url === 'https://www.housed.co.in/ac-pg-in-kharadi');
 });
@@ -38,7 +37,7 @@ test('what AC means, who takes which room, meals and the FAQ are all present and
   // The AC page words its own answers (WB2); the facts in them still come from the data files.
   const eon = placeOf('infinity', 'eon-it-park');
   const drive = acPage.faqs.find((f) => f.q === 'How far is the PG from EON IT Park?');
-  assert.ok(drive.a.includes(`${eon.min} minutes by drive`) && drive.a.includes(`${eon.km.toFixed(1)} km`), drive.a);
+  assert.ok(!/\bmin(?:utes)?\b|by drive/.test(drive.a) && drive.a.includes(`${eon.km.toFixed(1)} km`), drive.a);
   const book = acPage.faqs.find((f) => f.q === 'How do I book or visit?');
   assert.match(book.a, /WhatsApp form on this page/);
   assert.match(book.a, /080005 80800/);
@@ -47,7 +46,7 @@ test('what AC means, who takes which room, meals and the FAQ are all present and
   assert.ok(q('Who is the Double Sharing AC room for?').includes(offers.infinity.priceCards.find((c) => c.l === 'Double Sharing AC').v));
   assert.match(q('Is the food vegetarian?'), /no eggs and no meat/);
   assert.equal(acPage.commute.link[0], '/pg-near-eon-it-park');
-  assert.ok(acPage.commute.text.includes(`${eon.min} minutes by drive`));
+  assert.ok(acPage.commute.text.includes(`${eon.km.toFixed(1)} km by road`) && !/\bmin(?:utes)?\b|by drive/.test(acPage.commute.text));
 });
 
 test('the links in the "what AC means" list point at pages that exist', () => {

@@ -63,15 +63,15 @@ test('Kharadi pages may say "pure veg" in the description only, never in the tit
 
 test('no page claims a Google Maps weekday 9 am source for the drive times, and the Kharadi card says "Approximate drive times by car." (amendment a)', () => {
   for (const p of PAGES) assert.ok(!/weekday 9 am|Google Maps at weekday/i.test(text(html[p])), `${p} still claims a Google Maps 9 am source`);
-  assert.ok(text(html['pg-near-eon-it-park']).includes('Approximate drive times by car.'), 'pg-near-eon-it-park commute card note');
-  // 24 Oct 2026 (operator): /pg-in-kharadi shows distances only.
-  assert.ok(text(html['pg-in-kharadi']).includes('Approximate distances by road from the PG.') && !/drive times/i.test(text(html['pg-in-kharadi'])), 'pg-in-kharadi commute card note');
+  // 24 Oct 2026 (operator): the Infinity pages show distances only.
+  for (const p of ['pg-in-kharadi', 'pg-near-eon-it-park']) assert.ok(text(html[p]).includes('Approximate distances by road from the PG.') && !/drive times/i.test(text(html[p])), `${p} commute card note`);
 });
 
 test('EON IT Park is 6 min everywhere it is stated with a time, and never 8 (DC15)', () => {
+  // 24 Oct 2026 (operator): the Infinity pages state no travel time for EON IT Park at all.
   for (const p of ['index', 'pg-near-eon-it-park', 'ac-pg-in-kharadi']) {
     const t = text(html[p]);
-    assert.ok(/EON IT Park[^.]{0,60}\b6 min|\b6 min[^.]{0,30}EON IT Park|EON IT Park is 6 minutes/.test(t), `${p} states EON IT Park at 6 min`);
+    if (p !== 'index') assert.ok(!/\b\d+ min(?:utes)?\b|by drive/.test(t), `${p} states a travel time`);
     assert.ok(!/EON IT Park[^.]{0,60}\b8 min|\b8 min[^.]{0,30}EON|EON IT Park is 8 minutes|EON IT Park about 2\.3 km \(8 min/.test(t), `${p} still says 8 min for EON`);
   }
   assert.ok(/<span class="t">2\.3 km<\/span>/.test(html['pg-in-kharadi']), 'the card row on /pg-in-kharadi reads 2.3 km, with no minutes (24 Oct 2026, operator)');
@@ -362,9 +362,9 @@ test('titles, H1s and descriptions of the three Kharadi pages are as they were b
     'pg-in-kharadi': ['PG in Kharadi, Pune near EON IT Park, from ₹10,000 | Housed', 'PG in Kharadi near EON IT Park, for working professionals',
       'Housed Infinity, a PG in Kharadi near EON IT Park, from ₹10,000 a month. Pure veg meals, 300 Mbps WiFi and AC rooms for working professionals. Call or WhatsApp.'],
     'ac-pg-in-kharadi': ['AC PG in Kharadi: Single AC ₹17,000, Double ₹10,000 | Housed', 'AC PG in Kharadi near EON IT Park',
-      'AC PG in Kharadi with pure veg meals: Single AC ₹17,000 and Double Sharing AC ₹10,000 per person a month, 6 min by drive from EON IT Park.'],
-    'pg-near-eon-it-park': ['PG near EON IT Park, Kharadi: 6 min by drive | Housed', 'PG near EON IT Park, Kharadi',
-      'PG for working professionals 6 min by drive from EON IT Park, Kharadi, with drive times to seven offices and tech parks, pure veg meals included.'],
+      'AC PG in Kharadi with pure veg meals: Single AC ₹17,000 and Double Sharing AC ₹10,000 per person a month, near EON IT Park.'],
+    'pg-near-eon-it-park': ['PG near EON IT Park, Kharadi, for professionals | Housed', 'PG near EON IT Park, Kharadi',
+      'PG for working professionals near EON IT Park, Kharadi, with distances to seven offices and tech parks, pure veg meals included.'],
   };
   for (const [p, [t, h, d]] of Object.entries(want)) assert.deepEqual([title(p), h1(p).replace(/ ,/g, ','), desc(p)], [t, h, d], p);
 });
@@ -411,8 +411,9 @@ test('"How do I book or visit?" points to the form on this page wherever the pag
 
 test('the EON page states the Kharadi distance standard (17 Oct 2026) in its FAQ and its band, worked out from the commute data (WB2)', () => {
   const t = text(html['pg-near-eon-it-park']);
-  assert.ok(t.includes('6 minutes by drive to EON IT Park. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are within 2 km, 4 to 5 minutes by drive. ITPP and BNY (Prestige Alphatech) are 5 minutes, and Gera Commerzone is 6 minutes.'));
-  assert.ok(t.includes('World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are each within 2 km of the PG, 4 to 5 minutes by drive. By drive, ITPP and BNY (Prestige Alphatech) take 5 minutes and Gera Commerzone takes 6 minutes.'));
+  // 24 Oct 2026 (operator): distances only, no travel time.
+  assert.ok(t.includes('Near EON IT Park, 2.3 km by road. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are within 2 km. ITPP 1.8 km, BNY (Prestige Alphatech) 1.4 km and Gera Commerzone 2.1 km by road.'));
+  assert.ok(t.includes('World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are each within 2 km of the PG. By road from the PG, ITPP 1.8 km, BNY (Prestige Alphatech) 1.4 km and Gera Commerzone 2.1 km.'));
 });
 
 // ---- geo-2026-10-10: GE1, GE2, GE10, GE12 ----

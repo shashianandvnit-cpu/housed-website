@@ -21,7 +21,7 @@ export const commuteMeta = {
   },
   // The line shown with drive times, per PG (the card, the FAQ answers, llms.txt and the ai files all read it through driveNote).
   notes: {
-    infinity: 'Approximate drive times by car.',
+    infinity: 'Approximate distances by road from the PG.',
     goodluck: 'Drive times are for typical daytime traffic.',
   },
 };
@@ -107,24 +107,20 @@ export const aboutDrive = (key) => {
  *  WTC is said in its long form so the abbreviation is introduced where it is first used (GE1); BNY goes by its long form, "BNY (Prestige Alphatech)". */
 const NEAR_KHARADI = ['wtc-kharadi', 'city-vista', 'panchshil-business-hub'];
 const FAR_KHARADI = ['itpp', 'bny', 'gera-commerzone'];
-/** The Kharadi offices within 2 km, as { list: "WTC ..., City Vista and ...", lo, hi, range } (minutes by drive). */
+/** The Kharadi offices within 2 km, as { list: "WTC ..., City Vista and ..." }. No travel time: the Infinity pages carry distances only (operator, 24 Oct 2026). */
 export const kharadiNear = () => {
   const near = NEAR_KHARADI.map((id) => at('infinity', id));
   if (near.some((p) => p.km > 2)) throw new Error('kharadiNear: a named office is no longer within 2 km');
-  const lo = Math.min(...near.map((p) => p.min)), hi = Math.max(...near.map((p) => p.min));
-  return { list: joinAnd(near.map(said)), lo, hi, range: lo === hi ? `${lo} minutes` : `${lo} to ${hi} minutes` };
+  return { list: joinAnd(near.map(said)) };
 };
 /** The offices given by minutes only, grouped by minutes, nearest group first: { sentence: "ITPP and BNY (Prestige Alphatech) are 5 minutes, and Gera Commerzone is 6 minutes.",
  *  byDrive: "By drive, ITPP and BNY (Prestige Alphatech) take 5 minutes and Gera Commerzone takes 6 minutes." } (the second wording is for a page's own paragraphs, so the three Kharadi pages do not share it, WB2). */
 export const kharadiFar = () => {
   const far = FAR_KHARADI.map((id) => at('infinity', id));
-  const mins = [...new Set(far.map((p) => p.min))].sort((x, y) => x - y);
-  const groups = mins.map((m) => ({ m, g: far.filter((p) => p.min === m) }));
-  const parts = groups.map(({ m, g }) => `${joinAnd(g.map(said))} ${g.length > 1 ? 'are' : 'is'} ${m} minutes`);
-  const drive = groups.map(({ m, g }) => `${joinAnd(g.map(said))} ${g.length > 1 ? 'take' : 'takes'} ${m} minutes`);
-  return { sentence: `${parts.length > 1 ? `${parts.slice(0, -1).join(', ')}, and ${parts.at(-1)}` : parts[0]}.`, byDrive: `By drive, ${joinAnd(drive)}.` };
+  const dist = (p) => `${said(p)} ${km(p)}`;
+  return { sentence: `${joinAnd(far.map(dist))} by road.`, byRoad: `By road from the PG, ${joinAnd(far.map(dist))}.` };
 };
 export const kharadiDistance = () => {
-  const { list, range } = kharadiNear();
-  return `${at('infinity', 'eon-it-park').min} minutes by drive to EON IT Park. ${list} are within 2 km, ${range} by drive. ${kharadiFar().sentence}`;
+  const { list } = kharadiNear();
+  return `Near EON IT Park, ${km(at('infinity', 'eon-it-park'))} by road. ${list} are within 2 km. ${kharadiFar().sentence}`;
 };

@@ -50,9 +50,9 @@ const infinity = [
     ['Can residents cook near EON IT Park?', 'Yes. Residents can cook in the pantry room, following the House rules.'],
   ],
   [
-    ['How far is Housed Infinity from EON IT Park and other offices?', `Housed Infinity is ${eon} minutes by drive from EON IT Park. ${NEAR.list} are each within 2 km, ${NEAR.range} by drive.`],
-    ['How far is the AC PG from EON IT Park?', `The PG is ${eon} minutes by drive from EON IT Park. ${NEAR.list} are all within 2 km and ${NEAR.range} by drive.`],
-    ['Which offices are close to the PG near EON IT Park?', `EON IT Park is ${eon} minutes away by drive. Within 2 km and ${NEAR.range} by drive are ${NEAR.list}.`],
+    ['How far is Housed Infinity from EON IT Park and other offices?', `Housed Infinity is near EON IT Park, ${km(placeOf('infinity', 'eon-it-park'))} by road. ${NEAR.list} are each within 2 km.`],
+    ['How far is the AC PG from EON IT Park?', `The PG is near EON IT Park, about ${km(placeOf('infinity', 'eon-it-park'))} by road. ${NEAR.list} are all within 2 km.`],
+    ['Which offices are close to the PG near EON IT Park?', `EON IT Park is close, about ${km(placeOf('infinity', 'eon-it-park'))} by road. Within 2 km are ${NEAR.list}.`],
   ],
   [
     ['Are rooms available now at Housed Infinity?', `Yes, rooms are available now, and we can move you in at short notice. Message us on WhatsApp or call ${PHONE} to arrange a visit.`],

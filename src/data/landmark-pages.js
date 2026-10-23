@@ -18,12 +18,11 @@ export const trust = [
 // The EON page's distance text is kharadiDistance() in landmarks.js, worked out from the commute data so it can never disagree with the card.
 const rate = (label) => offers.infinity.priceCards.find((c) => c.l === label).v;
 const answer = (list, start) => list.find((f) => f.q.startsWith(start)).a;
-// The offices within 2 km other than WTC Kharadi (which has its own question above), named and timed from the commute data.
+// The offices within 2 km other than WTC Kharadi (which has its own question above), named from the commute data.
 const otherNear = (() => {
   const ps = ['city-vista', 'panchshil-business-hub'].map((id) => placeOf('infinity', id));
   if (ps.some((p) => p.km > 2)) throw new Error('otherNear: a named office is no longer within 2 km');
-  const lo = Math.min(...ps.map((p) => p.min)), hi = Math.max(...ps.map((p) => p.min));
-  return { names: ps.map((p) => p.name).join(' and '), range: lo === hi ? `${lo} minutes` : `${lo} to ${hi} minutes` };
+  return { names: ps.map((p) => p.name).join(' and ') };
 })();
 
 export const landmarks = {
@@ -33,28 +32,28 @@ export const landmarks = {
     parent: '/pg-in-kharadi',
     parentLabel: 'PG in Kharadi',
     short: 'PG near EON IT Park',
-    title: `PG near EON IT Park, Kharadi: ${eon.min} min by drive | Housed`,
-    description: `PG for working professionals ${eon.min} min by drive from EON IT Park, Kharadi, with drive times to seven offices and tech parks, pure veg meals included.`,
+    title: 'PG near EON IT Park, Kharadi, for professionals | Housed',
+    description: 'PG for working professionals near EON IT Park, Kharadi, with distances to seven offices and tech parks, pure veg meals included.',
     h1: 'PG near EON IT Park, Kharadi',
     waText: 'Hi, I am enquiring about Housed Infinity near EON IT Park. Please share availability.',
-    summary: `Housed Infinity is a PG for working professionals on Pune Nagar Road in Tulaja Bhawani Nagar, Kharadi, ${eon.min} minutes by drive from EON IT Park.`,
+    summary: `Housed Infinity is a PG for working professionals on Pune Nagar Road in Tulaja Bhawani Nagar, Kharadi, near EON IT Park.`,
     rooms: false, // this page leads on the commute; rooms and prices are on the PG in Kharadi page, and the price cards at the top carry the figures
     // The line under the commute card, in this page's own words (the property page's card keeps the standard one).
-    cardNote: `${driveNote('infinity')} Each distance is by road from the PG, and each row opens directions in Google Maps.`,
-    // How far each office is, in the order of the drive time (shown under the commute card).
+    cardNote: `${driveNote('infinity')} Each row opens directions in Google Maps.`,
+    // How far each office is, as distances by road (shown under the commute card).
     bands: {
       heading: 'How far is the PG from EON IT Park and the other offices?',
       paragraphs: [
-        `${kharadiNear().list} are each within 2 km of the PG, ${kharadiNear().range} by drive. ${kharadiFar().byDrive}`,
+        `${kharadiNear().list} are each within 2 km of the PG. ${kharadiFar().byRoad}`,
         'The commute card above lists each office with its distance by road, and each row opens directions in Google Maps.',
       ],
     },
-    intro: `The PG is on Pune Nagar Road in Tulaja Bhawani Nagar, Kharadi. EON IT Park is ${eon.min} minutes away by drive and ${km(eon)} by road, and this page gives the drive time and the distance to seven offices and tech parks. Rooms, photos and reviews are on the`,
-    nearNote: 'Zensar and the Kharadi bypass are in the same part of Kharadi; message us on WhatsApp for the drive time to either.',
+    intro: `The PG is on Pune Nagar Road in Tulaja Bhawani Nagar, Kharadi. EON IT Park is ${km(eon)} away by road, and this page gives the distance to seven offices and tech parks. Rooms, photos and reviews are on the`,
+    nearNote: 'Zensar and the Kharadi bypass are in the same part of Kharadi; message us on WhatsApp for directions to either.',
     faqs: [
-      { q: 'Is there a PG near EON IT Park?', a: `Yes. Housed Infinity is a PG for working professionals on Pune Nagar Road, in Tulaja Bhawani Nagar, Kharadi. EON IT Park is ${eon.min} minutes by drive and about ${km(eon)} by road from it.` },
+      { q: 'Is there a PG near EON IT Park?', a: `Yes. Housed Infinity is a PG for working professionals on Pune Nagar Road, in Tulaja Bhawani Nagar, Kharadi. EON IT Park is about ${km(eon)} by road from it.` },
       { q: 'How far is the PG from EON IT Park and WTC Kharadi?', a: `${kharadiDistance()} By road, EON IT Park is about ${km(eon)} from the PG. ${driveNote('infinity')}` },
-      { q: 'Which other offices are near the PG?', a: `${otherNear.names} are within 2 km of the PG, ${otherNear.range} by drive. ${kharadiFar().byDrive} For Zensar and the Kharadi bypass, message us on WhatsApp for the drive time.` },
+      { q: 'Which other offices are near the PG?', a: `${otherNear.names} are within 2 km of the PG. ${kharadiFar().byRoad} For Zensar and the Kharadi bypass, message us on WhatsApp for directions.` },
       { q: 'Where is the PG?', a: `${places.infinity.address}. Each row of the commute list opens Google Maps directions from the PG.` },
       { q: 'What does the PG near EON IT Park cost?', a: `A Single AC room is ${rate('Single AC')} a month, a Single non-AC room ${rate('Single non-AC')} and a Double Sharing AC room ${rate('Double Sharing AC')} per person, with meals included and electricity on actuals.` },
       { q: 'Are meals included?', a: 'Yes. Breakfast and dinner, home-cooked vegetarian, are included in the rent, with all three meals on Saturday and Sunday.' },

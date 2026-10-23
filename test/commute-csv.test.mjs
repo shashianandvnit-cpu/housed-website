@@ -85,7 +85,7 @@ test('the data file carries the source line for Kharadi, and Goodluck keeps its 
 });
 
 test('the Kharadi caveat is true for every landmark shown (EON 6 min is not a Google Maps 9 am figure); Goodluck keeps "typical daytime traffic"', () => {
-  assert.equal(driveNote('infinity'), 'Approximate drive times by car.');
+  assert.equal(driveNote('infinity'), 'Approximate distances by road from the PG.'); // distances only since 24 Oct 2026 (operator)
   assert.ok(!/Google Maps|9 am/.test(driveNote('infinity')), 'the note makes no source or time-of-day claim');
   assert.equal(driveNote('goodluck'), 'Drive times are for typical daytime traffic.');
   assert.ok(!/typical daytime traffic/.test(driveNote('infinity')));

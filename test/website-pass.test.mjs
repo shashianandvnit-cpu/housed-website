@@ -9,6 +9,7 @@ import { offers } from '../src/data/offers.js';
 import { placeOf } from '../src/data/landmarks.js';
 import { gallery } from '../src/data/gallery.js';
 import { quick, quickFor, VARIANT } from '../src/data/quick-answers.js';
+import { acQuick } from '../src/data/ac-quick.js'; // W-AI1: the AC page's quick answers carry no Single non-AC
 
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-pass-'));
 const INFINITY = ['pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-eon-it-park'];
@@ -48,7 +49,7 @@ test('A3: one price order everywhere (Single AC, Single non-AC, Double Sharing A
     const from = Math.max(html[p].indexOf('class="pc-row'), html[p].indexOf('class="pcard'));
     assert.ok(from > 0, `${p}: no price cards found`);
     // /pg-in-kharadi shows no Single non-AC card (24 Oct 2026, operator): its cards are 17,000 then 10,000.
-    if (p === 'pg-in-kharadi') {
+    if (p === 'pg-in-kharadi' || p === 'ac-pg-in-kharadi') { // 26 Oct 2026 (operator): the AC page shows no Single non-AC card either
       const cards = strip(html[p].slice(from, html[p].indexOf('<main')));
       assert.ok(cards.indexOf('₹17,000') >= 0 && cards.indexOf('₹17,000') < cards.indexOf('₹10,000') && !cards.includes('₹14,000'), `${p}: price cards`);
       continue;
@@ -162,7 +163,7 @@ test('A8: each of the seven pages has exactly one FAQPage, every block parses, a
     assert.equal(faqs.length, 1, `${p}: ${faqs.length} FAQPage objects`);
     const names = faqs[0].mainEntity.map((e) => e.name);
     if (p !== 'faq') assert.equal(new Set(names.map((n) => n.toLowerCase())).size, names.length, `${p}: a question appears twice`); // /faq lists two PGs, and a question both word the same is asked once for each
-    for (const q of prop ? quickFor(prop, p) : [...quick('infinity', VARIANT.faq), ...quick('goodluck', VARIANT.faq)]) {
+    for (const q of prop ? (p === 'ac-pg-in-kharadi' ? acQuick() : quickFor(prop, p)) : [...quick('infinity', VARIANT.faq), ...quick('goodluck', VARIANT.faq)]) {
       const hit = faqs[0].mainEntity.find((e) => e.name === q.q);
       assert.ok(hit, `${p}: FAQPage lacks "${q.q}"`);
       assert.equal(hit.acceptedAnswer.text, q.a, `${p}: FAQPage answer differs from the page for "${q.q}"`);
@@ -201,7 +202,7 @@ test('A8: the eight answers are in the page body as prose, not only in an accord
     assert.equal([...qa[0][0].matchAll(/<div class="qa">/g)].length, 8, `${p}: eight Q and A`);
     assert.ok(!/<details/.test(qa[0][0]), `${p}: the block is not an accordion`);
     const t = bodyText(p);
-    for (const q of quickFor(prop, p)) {
+    for (const q of (p === 'ac-pg-in-kharadi' ? acQuick() : quickFor(prop, p))) {
       assert.ok(t.includes(norm(q.q)), `${p}: question missing: ${q.q}`);
       assert.ok(t.includes(norm(q.a)), `${p}: answer missing: ${q.a}`);
     }

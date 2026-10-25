@@ -6,6 +6,7 @@ import { offers } from '../data/offers.js';
 import { placeOf } from '../data/landmarks.js';
 import { lodging, faqPage, dedupeFaqs, inGraph } from '../data/schema.js';
 import { quickFor } from '../data/quick-answers.js';
+import { ledeKharadi } from '../data/lede-kharadi.js';
 const eon = placeOf('infinity', 'eon-it-park');
 
 const place = places.infinity;
@@ -24,17 +25,18 @@ faqs.push({ t: 'prices', q: 'Is there a single room without AC?', a: `A single r
 // One FAQPage: the quick answers shown on the page first, then the questions below them, each question once.
 const faqSchema = faqPage(dedupeFaqs(quickFor('infinity', 'pg-in-kharadi'), faqs), ['infinity']);
 const meta = {
-  title: 'PG in Kharadi, Pune near EON IT Park, from ₹10,000 | Housed',
+  title: 'PG in Kharadi, Pune from ₹10,000, meals included | Housed',
   description: 'Housed Infinity, a PG in Kharadi near EON IT Park, from ₹10,000 a month. Pure veg meals, 300 Mbps WiFi and AC rooms for working professionals. Call or WhatsApp.',
   infinityOnly: true, // no Viman Nagar link, no Goodluck form option on this page
   path: '/pg-in-kharadi',
+  lede: ledeKharadi, // W-AI1: the opening paragraph, from lede-kharadi.js
   schema: inGraph(lodging('infinity', { without: 'non-AC' }), faqSchema), // one @graph: the LodgingBusiness and its FAQPage
   breadcrumb: [['Home', '/'], ['PG in Kharadi', '/pg-in-kharadi']],
 };
 const H1 = 'PG in Kharadi near EON IT Park';
 const c = {
   key: 'infinity', wa: waNamed('infinity', H1), faqs,
-  h1: H1, h1Wide: ', for working professionals',
+  h1: 'PG in Kharadi, Pune near EON IT Park', h1Wide: ', for working professionals', // H1 above stays the WhatsApp prefill name (waNamed), so the enquiry text is unchanged
   roomsHeading: 'What does a PG in Kharadi cost?',
   sub: 'Housed Infinity · working professionals · near EON IT Park',
   addrShort: 'Pune - Nagar Rd, near Chandan Marbles, Kharadi',

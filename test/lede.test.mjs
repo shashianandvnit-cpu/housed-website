@@ -8,6 +8,9 @@ import { spawnSync } from 'node:child_process';
 import { offers } from '../src/data/offers.js';
 import { placeOf } from '../src/data/landmarks.js';
 import { lede } from '../src/data/lede.js';
+import { ledeKharadi } from '../src/data/lede-kharadi.js';
+// W-AI1 (26 Oct 2026): /pg-in-kharadi's opening line is in lede-kharadi.js (lede.js is shared, so editing it would move other pages' sitemap lastmod).
+const ledeOf = (p) => (p === '/pg-in-kharadi' ? ledeKharadi : lede[p]);
 
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-lede-'));
 const PATHS = ['/pg-in-kharadi', '/pg-near-eon-it-park', '/girls-pg-in-viman-nagar'];
@@ -25,17 +28,17 @@ before(() => {
 
 test('each of the three pages carries its opening line, exactly once, as a visible paragraph', () => {
   for (const p of PATHS) {
-    assert.ok(lede[p], `${p} has a line`);
-    const n = html[p].split(`<p class="lede">${lede[p]}</p>`).length - 1;
+    assert.ok(ledeOf(p), `${p} has a line`);
+    const n = html[p].split(`<p class="lede">${ledeOf(p)}</p>`).length - 1;
     assert.equal(n, 1, `${p}: the line appears once`);
   }
 });
 
 test('the line is one sentence, and the first 150 words of the page text hold its figures', () => {
   for (const p of PATHS) {
-    assert.equal((lede[p].match(/[.!?](\s|$)/g) ?? []).length, 1, `${p}: one sentence`);
+    assert.equal((ledeOf(p).match(/[.!?](\s|$)/g) ?? []).length, 1, `${p}: one sentence`);
     const first150 = text(html[p]).split(' ').slice(0, 150).join(' ');
-    assert.ok(first150.includes(lede[p]), `${p}: the whole line sits within the first 150 words of the page text`);
+    assert.ok(first150.includes(ledeOf(p)), `${p}: the whole line sits within the first 150 words of the page text`);
   }
 });
 
@@ -43,10 +46,10 @@ test('every figure in the line is the site\'s own: prices from offers.js, minute
   const card = (k, l) => offers[k].priceCards.find((c) => c.l === l).v;
   const eon = placeOf('infinity', 'eon-it-park').min, law = placeOf('goodluck', 'symbiosis-law-school').min;
   for (const p of PATHS.slice(0, 2)) {
-    assert.ok(lede[p].includes(card('infinity', 'Single AC')) && lede[p].includes(card('infinity', 'Double Sharing AC')), `${p} prices`);
+    assert.ok(ledeOf(p).includes(card('infinity', 'Single AC')) && ledeOf(p).includes(card('infinity', 'Double Sharing AC')), `${p} prices`);
     // 24 Oct 2026 (operator): /pg-in-kharadi carries no travel time; its line says "near EON IT Park".
-    if (p === '/pg-in-kharadi') assert.ok(lede[p].endsWith('meals included, near EON IT Park.'), `${p} says near EON IT Park`);
-    else assert.ok(lede[p].includes('near EON IT Park') && !/minutes|by drive/.test(lede[p]), `${p} says near EON IT Park, with no travel time`); // 24 Oct 2026 (operator)
+    if (p === '/pg-in-kharadi') assert.ok(ledeOf(p).endsWith('meals included, near EON IT Park.'), `${p} says near EON IT Park`);
+    else assert.ok(ledeOf(p).includes('near EON IT Park') && !/minutes|by drive/.test(ledeOf(p)), `${p} says near EON IT Park, with no travel time`); // 24 Oct 2026 (operator)
   }
   assert.ok(lede['/girls-pg-in-viman-nagar'].includes(card('goodluck', 'Triple sharing')));
   assert.ok(lede['/girls-pg-in-viman-nagar'].includes(`${law} minutes by drive`));
@@ -54,19 +57,24 @@ test('every figure in the line is the site\'s own: prices from offers.js, minute
 });
 
 test('the search phrases are in, once each, and nothing the site does not already say', () => {
-  for (const [p, phrases] of Object.entries(REQUIRED)) for (const ph of phrases) assert.equal(lede[p].split(ph).length - 1, 1, `${p}: "${ph}" once`);
+  for (const [p, phrases] of Object.entries(REQUIRED)) for (const ph of phrases) assert.equal(ledeOf(p).split(ph).length - 1, 1, `${p}: "${ph}" once`);
   for (const p of PATHS) {
-    assert.ok(!/avishya|updated|as of|9,850|four|upgrade|offer|discount|free|cheapest|premium|luxury|best|top|finest|leading/i.test(lede[p].replace('EON Free Zone', '')), `${p}: a banned word`);
-    if (p !== '/girls-pg-in-viman-nagar') assert.ok(!/\b(girls?|women|woman|ladies|female)\b/i.test(lede[p]), `${p}: no gender word on an Infinity page`);
+    assert.ok(!/avishya|updated|as of|9,850|four|upgrade|offer|discount|free|cheapest|premium|luxury|best|top|finest|leading/i.test(ledeOf(p).replace('EON Free Zone', '')), `${p}: a banned word`);
+    if (p !== '/girls-pg-in-viman-nagar') assert.ok(!/\b(girls?|women|woman|ladies|female)\b/i.test(ledeOf(p)), `${p}: no gender word on an Infinity page`);
   }
 });
 
 test('the opening line is not a duplicate of any sentence on the other Kharadi pages (WB2) and keeps the title and H1', () => {
-  assert.notEqual(lede['/pg-in-kharadi'], lede['/pg-near-eon-it-park']);
-  assert.match(html['/pg-in-kharadi'], /<title>PG in Kharadi, Pune near EON IT Park, from ₹10,000 \| Housed<\/title>/);
+  assert.notEqual(ledeKharadi, lede['/pg-near-eon-it-park']);
+  assert.match(html['/pg-in-kharadi'], /<title>PG in Kharadi, Pune from ₹10,000, meals included \| Housed<\/title>/);
   assert.match(html['/girls-pg-in-viman-nagar'], /<h1[^>]*>PG in Viman Nagar for Women/);
 });
 
 test('v3: on a phone the opening line replaces the one-line subtitle on both property pages (the subtitle is not rendered, the line is)', () => {
   for (const p of ['/pg-in-kharadi', '/girls-pg-in-viman-nagar']) assert.ok(!/<div class="sub m-only">/.test(html[p]), `${p}: old subtitle gone`);
+});
+
+test('W-AI1: the /pg-in-kharadi opening paragraph is 50 words or fewer and states the starting price', () => {
+  assert.ok(ledeKharadi.split(/\s+/).length <= 50, ledeKharadi);
+  assert.ok(ledeKharadi.includes(`from ${offers.infinity.priceCards.find((c) => c.l === 'Double Sharing AC').v}`), 'the starting price is the Double Sharing AC price, as "from"');
 });

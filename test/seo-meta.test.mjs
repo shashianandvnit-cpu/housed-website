@@ -99,7 +99,7 @@ test('the two main property pages name the property, by their H1 name, in every 
   assert.ok(k.length >= 4 && g.length >= 4);
   for (const t of k) assert.match(t, /^Hi Housed Infinity, I am enquiring about PG in Kharadi near EON IT Park$/);
   for (const t of g) assert.match(t, /^Hi Housed Goodluck, I am enquiring about PG in Viman Nagar for Women$/);
-  assert.match(h1('pg-in-kharadi'), /^PG in Kharadi near EON IT Park/);
+  assert.match(h1('pg-in-kharadi'), /^PG in Kharadi, Pune near EON IT Park/); // W-AI1 (26 Oct 2026): ', Pune' added; the WhatsApp prefill name above is unchanged
   assert.match(h1('girls-pg-in-viman-nagar'), /^PG in Viman Nagar for Women/);
 });
 
@@ -306,7 +306,7 @@ test('each property is one LodgingBusiness with a stable @id, geo and image, def
     // The property page carries its LodgingBusiness inside one @graph with its FAQPage (A8), so it has no @context of its own; the entity is the same.
     const f = (p) => { const { '@context': _, ...n } = nodes(p).find((n) => n['@id'] === ID[k] && Object.keys(n).length > 2); return n; };
     // /pg-in-kharadi leaves Single non-AC out of its description and offers (24 Oct 2026, operator); everything else is the same entity.
-    const same = (n) => (page === 'pg-in-kharadi' ? { ...n, description: n.description.replace('Single AC, Single non-AC and Double Sharing AC rooms', 'Single AC and Double Sharing AC rooms'), makesOffer: n.makesOffer.filter((o) => !o.name.includes('non-AC')) } : n);
+    const same = (n) => (page === 'pg-in-kharadi' || page === 'ac-pg-in-kharadi' ? { ...n, description: n.description.replace('Single AC, Single non-AC and Double Sharing AC rooms', 'Single AC and Double Sharing AC rooms'), makesOffer: n.makesOffer.filter((o) => !o.name.includes('non-AC')) } : n);
     assert.deepEqual(same(f('index')), f(page), `${k}: / and ${page} define one entity`);
   }
   const full = (p, id) => nodes(p).find((n) => n['@id'] === id && Object.keys(n).length > 2);
@@ -359,7 +359,7 @@ test('exact-sentence duplication between any two of the three Kharadi pages is u
 test('titles, H1s and descriptions of the three Kharadi pages are as they were before the rewrite (WB2)', () => {
   const want = {
     // 23 Oct 2026 (B3): the description is 160 characters and carries the price and EON IT Park.
-    'pg-in-kharadi': ['PG in Kharadi, Pune near EON IT Park, from ₹10,000 | Housed', 'PG in Kharadi near EON IT Park, for working professionals',
+    'pg-in-kharadi': ['PG in Kharadi, Pune from ₹10,000, meals included | Housed', 'PG in Kharadi, Pune near EON IT Park, for working professionals', // W-AI1 (26 Oct 2026): title and H1 rewritten for the query "pg in kharadi pune"
       'Housed Infinity, a PG in Kharadi near EON IT Park, from ₹10,000 a month. Pure veg meals, 300 Mbps WiFi and AC rooms for working professionals. Call or WhatsApp.'],
     'ac-pg-in-kharadi': ['AC PG in Kharadi: Single AC ₹17,000, Double ₹10,000 | Housed', 'AC PG in Kharadi near EON IT Park',
       'AC PG in Kharadi with pure veg meals: Single AC ₹17,000 and Double Sharing AC ₹10,000 per person a month, near EON IT Park.'],

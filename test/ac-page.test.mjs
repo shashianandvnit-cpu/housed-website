@@ -26,7 +26,7 @@ test('the title, description and intro say near EON IT Park, with no travel time
 
 test('what AC means, who takes which room, meals and the FAQ are all present and say what the other pages say', () => {
   assert.equal(acPage.meaning.items.length >= 4, true);
-  assert.deepEqual(acPage.whom.rows.map((r) => r.k), ['Single AC room', 'Single non-AC room', 'Double Sharing AC room']); // the one site-wide price order: Single AC, Single non-AC, Double Sharing AC
+  assert.deepEqual(acPage.whom.rows.map((r) => r.k), ['Single AC room', 'Double Sharing AC room']); // 26 Oct 2026 (operator): no Single non-AC on this page
   assert.match(acPage.meals.text, /100% pure vegetarian/);
   assert.match(acPage.meals.text, /7:30 to 9:00 am/);
   assert.match(text(acPage.meaning), /generator backup/);
@@ -57,4 +57,16 @@ test('no Place block of its own: the page refers to the one Housed Infinity Lodg
   const mod = await import('../src/data/ac-page.js');
   assert.equal(mod.acPlaceSchema, undefined);
   assert.equal(acPage.key, 'infinity');
+});
+
+test('W-AI1: no Single non-AC anywhere in the AC page data; the comparison table is Single AC and Double Sharing AC only, from facts already on the page', () => {
+  assert.ok(!/non-?\s?AC|without AC/i.test(text(acPage)), 'no non-AC wording in ac-page.js');
+  assert.deepEqual(acPage.compare.cols, ['Room', 'Single AC', 'Double Sharing AC']);
+  assert.ok(acPage.compare.rows.length >= 4 && acPage.compare.rows.every((r) => r.length === 3));
+  const price = (l) => offers.infinity.priceCards.find((c) => c.l === l).v;
+  assert.ok(acPage.compare.rows[0][1].includes(price('Single AC')) && acPage.compare.rows[0][2].includes(price('Double Sharing AC')));
+  const qs = acPage.faqs.map((f) => f.q);
+  assert.ok(qs.includes('Is the room single or sharing?') && qs.includes('How do I give my move-in date?'));
+  const values = []; JSON.stringify(acPage, (k, v) => { if (typeof v === 'string') values.push(v); return v; });
+  assert.ok(!/\bmin(?:utes)?\b|by drive|commut/i.test(values.join(' ')), 'no travel time in any text value');
 });

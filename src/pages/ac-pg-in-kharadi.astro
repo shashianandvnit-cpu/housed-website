@@ -8,8 +8,8 @@ import Rating from '../components/Rating.astro';
 import HeroPhoto from '../components/HeroPhoto.astro';
 import WhatsAppForm from '../components/WhatsAppForm.astro';
 import { faqPage, dedupeFaqs, lodging, inGraph } from '../data/schema.js';
-import QuickAnswers from '../components/QuickAnswers.astro';
-import { quick, VARIANT } from '../data/quick-answers.js';
+import { linkify } from '../data/quick-answers.js';
+import { acQuick } from '../data/ac-quick.js';
 import { acPage as a } from '../data/ac-page.js';
 import { gallery, roomPhotos } from '../data/gallery.js';
 import { offers } from '../data/offers.js';
@@ -24,15 +24,20 @@ const rooms = offers.infinity.rooms.map((r) => {
   if (!img) throw new Error(`Room "${r.name}": photo "${r.photo}" is not in gallery.js`);
   return { ...r, desc: a.roomDesc[r.name] ?? r.desc, img, base: `/img/g/infinity/${r.photo}` };
 });
-const faqSchema = faqPage(dedupeFaqs(quick('infinity', VARIANT['ac-pg-in-kharadi']), a.faqs), ['infinity']);
+// The FAQPage is built from the same lists the page shows (the quick answers as the page words them, then the questions below), so it never disagrees with the visible text.
+// The quick answers as this page words them, with no Single non-AC (src/data/ac-quick.js).
+const quickAnswers = acQuick();
+const faqSchema = faqPage(dedupeFaqs(quickAnswers, a.faqs), ['infinity']);
+// 26 Oct 2026 (operator): Single non-AC is not marketed on this page, in the visible text or in the structured data.
+const priceCards = offers.infinity.priceCards.filter((c) => c.l !== 'Single non-AC');
 ---
-<Base title={a.title} description={a.description} path={a.path} wa={wa} schema={inGraph(lodging('infinity'), faqSchema)} preload={heroPreload('infinity')}
+<Base title={a.title} description={a.description} path={a.path} wa={wa} schema={inGraph(lodging('infinity', { without: 'non-AC' }), faqSchema)} preload={heroPreload('infinity')}
   breadcrumb={[['Home', '/'], [a.parentLabel, a.parent], [a.short, a.path]]}>
   <section class="page-h">
     <h1>{a.h1}</h1>
     <Rating rating={place.rating} reviewCount={place.reviewCount} />
     <HeroPhoto property="infinity" />
-    <div class="pc-row">{offers.infinity.priceCards.map((c) => <div class="pc"><div class="l">{c.l}</div><div class="v">{c.v}</div><div class="n">{c.n}</div></div>)}</div>
+    <div class="pc-row">{priceCards.map((c) => <div class="pc"><div class="l">{c.l}</div><div class="v">{c.v}</div><div class="n">{c.n}</div></div>)}</div>
     <p>{a.intro}</p>
     <p class="cta-row">
       <a class="btn" href={wa} ping={waPing}>WhatsApp us</a>
@@ -54,6 +59,17 @@ const faqSchema = faqPage(dedupeFaqs(quick('infinity', VARIANT['ac-pg-in-kharadi
           </li>
         ))}
       </ul>
+    </section>
+
+    <section class="prose" aria-labelledby="compare">
+      <h2 id="compare">{a.compare.heading}</h2>
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <caption>{a.compare.caption}</caption>
+          <thead><tr>{a.compare.cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+          <tbody>{a.compare.rows.map((r) => <tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
+        </table>
+      </div>
     </section>
 
     <section class="prose" aria-labelledby="meaning">
@@ -97,7 +113,15 @@ const faqSchema = faqPage(dedupeFaqs(quick('infinity', VARIANT['ac-pg-in-kharadi
       <WhatsAppForm property={place.formName} wa={wa} pingWa={waPing} />
     </aside>
 
-    <QuickAnswers property="infinity" page="ac-pg-in-kharadi" level={2} />
+    <section class="quick" aria-labelledby="quick-infinity">
+      <h2 id="quick-infinity" class="qh">Quick answers</h2>
+      {quickAnswers.map((f) => (
+        <div class="qa">
+          <h3>{f.q}</h3>
+          <p set:html={linkify(f.a)} />
+        </div>
+      ))}
+    </section>
 
     <section class="sec faq" aria-labelledby="faqs">
       <h2 id="faqs">Questions about AC rooms in Kharadi</h2>
@@ -114,3 +138,12 @@ const faqSchema = faqPage(dedupeFaqs(quick('infinity', VARIANT['ac-pg-in-kharadi
   <SiteFooter />
   <StickyBar wa={wa} tel="tel:+918000580800" />
 </Base>
+
+<style is:global>
+  .cmp-wrap { overflow-x: auto; }
+  .cmp { border-collapse: collapse; width: 100%; max-width: 46rem; font-size: var(--f-n); }
+  .cmp caption { text-align: left; color: var(--muted); padding-bottom: 8px; }
+  .cmp th, .cmp td { border-bottom: 1px solid var(--rule); padding: 10px 12px 10px 0; text-align: left; vertical-align: top; color: var(--body-2); }
+  .cmp thead th { color: var(--text); font-weight: 700; }
+  .cmp tbody th { font-weight: 600; color: var(--muted); white-space: nowrap; }
+</style>

@@ -19,7 +19,7 @@ import { HERO_SIZES } from '../data/gallery-sizes.js';
 import { lede } from '../data/lede.js';
 const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
 const { meta, c } = Astro.props;
-const ledeText = lede[meta.path];
+const ledeText = meta.lede ?? lede[meta.path]; // a page may pass its own opening line (meta.lede); the rest read lede.js
 const variants = (base) => [400, 800, 1200].map((w) => `${base}-${w}.webp ${w}w`).join(', ');
 const first = gallery[c.key][0];
 const firstBase = `/img/g/${c.key}/${first.id}`;

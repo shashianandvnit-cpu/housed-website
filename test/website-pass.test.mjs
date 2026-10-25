@@ -10,6 +10,7 @@ import { placeOf } from '../src/data/landmarks.js';
 import { gallery } from '../src/data/gallery.js';
 import { quick, quickFor, VARIANT } from '../src/data/quick-answers.js';
 import { acQuick } from '../src/data/ac-quick.js'; // W-AI1: the AC page's quick answers carry no Single non-AC
+import { faqInfinityQuick } from '../src/data/faq-infinity.js';
 
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-pass-'));
 const INFINITY = ['pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-eon-it-park'];
@@ -163,7 +164,7 @@ test('A8: each of the seven pages has exactly one FAQPage, every block parses, a
     assert.equal(faqs.length, 1, `${p}: ${faqs.length} FAQPage objects`);
     const names = faqs[0].mainEntity.map((e) => e.name);
     if (p !== 'faq') assert.equal(new Set(names.map((n) => n.toLowerCase())).size, names.length, `${p}: a question appears twice`); // /faq lists two PGs, and a question both word the same is asked once for each
-    for (const q of prop ? (p === 'ac-pg-in-kharadi' ? acQuick() : quickFor(prop, p)) : [...quick('infinity', VARIANT.faq), ...quick('goodluck', VARIANT.faq)]) {
+    for (const q of prop ? (p === 'ac-pg-in-kharadi' ? acQuick() : quickFor(prop, p)) : [...faqInfinityQuick(), ...quick('goodluck', VARIANT.faq)]) {
       const hit = faqs[0].mainEntity.find((e) => e.name === q.q);
       assert.ok(hit, `${p}: FAQPage lacks "${q.q}"`);
       assert.equal(hit.acceptedAnswer.text, q.a, `${p}: FAQPage answer differs from the page for "${q.q}"`);
@@ -349,4 +350,18 @@ test('item 6: the Kharadi distance standard (17 Oct 2026) is on every Infinity p
     assert.ok(!/Gera Commerzone[^.\n]{0,40}\b(?:9 min|9 minutes)\b|\b(?:9 min|9 minutes)\b[^.\n]{0,40}Gera Commerzone/.test(t), `${f}: a stale 9 min next to Gera Commerzone`);
     assert.ok(!/ITPP[^.\n]{0,40}\b(?:7 min|7 minutes)\b|\b(?:7 min|7 minutes)\b[^.\n]{0,40}ITPP/.test(t), `${f}: a stale 7 min next to ITPP`);
   }
+});
+
+test('W-AI2: the Infinity section of /faq, its JSON-LD, the meta description and the lede have no travel-time, commute or non-AC wording and no room price but Single AC and Double Sharing AC', () => {
+  const vis = html.faq.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
+  const text = (t) => decode(t.replace(/<[^>]+>/g, ' ')); // tags stripped: ids and hrefs are not visible text
+  const sec = text(vis.slice(vis.indexOf('id="kharadi"'), vis.indexOf('id="viman"')));
+  const head = text(vis.slice(vis.indexOf('<section class="page-h">'), vis.indexOf('<main'))) + ' ' + decode(html.faq.match(/<meta name="description" content="([^"]*)"/)[1]);
+  const ld = flat(ldBlocks('faq')).filter((b) => b['@type'] === 'FAQPage')[0].mainEntity
+    .filter((e) => !/Goodluck|Viman|Symbiosis|girls|Mhada/i.test(e.name + e.acceptedAnswer.text)).map((e) => e.name + ' ' + e.acceptedAnswer.text).join(' ');
+  for (const [where, t] of [['Infinity section', sec], ['head, meta and lede', head], ['Infinity JSON-LD', ld]]) {
+    assert.doesNotMatch(t, /minute|drive|commute|non-?AC|\bmins?\b/i, `${where}`);
+  }
+  const prices = new Set(sec.match(/₹[\d,]+/g));
+  assert.deepEqual([...prices].sort(), ['₹1,000', '₹10,000', '₹17,000'], 'the only amounts are the two room prices and the pre-booking fee');
 });

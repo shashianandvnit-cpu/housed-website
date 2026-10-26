@@ -9,16 +9,11 @@ import { placeOf, km, kharadiNear } from './landmarks.js';
 
 const rate = (label) => offers.infinity.priceCards.find((c) => c.l === label).v;
 const gl = (label) => offers.goodluck.rows.find((r) => r.k === label).v;
-const m = (key, id) => placeOf(key, id).min;
-const eon = m('infinity', 'eon-it-park'), city = m('infinity', 'city-vista'), pbh = m('infinity', 'panchshil-business-hub');
-const scmc = m('goodluck', 'symbiosis-scmc'), law = m('goodluck', 'symbiosis-law-school');
-const near = ['poloroche-business-avenue', 'panchshil-business-park-tower-b', 'sky-one-corporate-park', 'weikfield-it-citi-info-park', 'solitaire-business-hub'].map((id) => m('goodluck', id));
-const lo = Math.min(...near), hi = Math.max(...near);
-const NEAR = kharadiNear(); // the offices within 2 km (the long form of WTC at its first mention on a page, GE1), and their minutes
-const range = (a, b) => (a === b ? `${a} minutes` : `${a} to ${b} minutes`);
+const kmNear = ['poloroche-business-avenue', 'panchshil-business-park-tower-b', 'sky-one-corporate-park', 'weikfield-it-citi-info-park', 'solitaire-business-hub'].map((id) => placeOf('goodluck', id).km);
+const kmRange = `${Math.min(...kmNear).toFixed(1)} to ${Math.max(...kmNear).toFixed(1)} km`; // kilometres by road, no travel time (26 Oct 2026)
+const NEAR = kharadiNear(); // the offices within 2 km (the long form of WTC at its first mention on a page, GE1)
 const skyKm = km(placeOf('goodluck', 'sky-one-corporate-park'));
 const FEE = ['A ₹1,000 pre-booking fee holds the room and is adjusted against rent.', 'A ₹1,000 pre-booking fee holds the room, and the amount is adjusted against rent.', 'The room is held with a ₹1,000 pre-booking fee, which is adjusted against rent.'];
-const same = (a, b) => (a === b ? `${a} minutes` : `${a} and ${b} minutes`);
 const PHONE = '080005 80800';
 
 // [question, answer] x 3 wordings per topic. The Infinity pages: /pg-in-kharadi, /ac-pg-in-kharadi, /pg-near-eon-it-park.
@@ -93,9 +88,9 @@ const goodluck = [
     ['Can I do mini cooking at Housed Goodluck?', 'Mini cooking is allowed for residents, following the House rules.'],
   ],
   [
-    ['How far is Housed Goodluck from Symbiosis and the offices nearby?', `Both Symbiosis campuses are within walking distance. Sky One Corporate Park is about ${skyKm}, a 20-minute walk. By drive, Symbiosis Centre for Media and Communication is ${scmc} minutes and Symbiosis Law School ${law} minutes. Weikfield IT Citi Info Park, Sky One and the other Viman Nagar business parks are ${range(lo, hi)} by drive.`],
-    ['Can I walk to Symbiosis from the PG?', `Yes. Both Symbiosis campuses are within walking distance. Sky One Corporate Park is about ${skyKm}, a 20-minute walk. By drive, the Centre for Media and Communication is ${scmc} minutes and Symbiosis Law School ${law} minutes away.`],
-    ['How far are Sky One and the offices from the PG?', `Both Symbiosis campuses are within walking distance. Sky One Corporate Park is about ${skyKm} away, a 20-minute walk. Weikfield IT Citi Info Park and the other Viman Nagar business parks are ${range(lo, hi)} by drive.`],
+    ['How far is Housed Goodluck from Symbiosis and the offices nearby?', `Symbiosis Law School is about ${km(placeOf('goodluck', 'symbiosis-law-school'))} and the Symbiosis Centre for Media and Communication about ${km(placeOf('goodluck', 'symbiosis-scmc'))} from the PG, by road. Sky One Corporate Park is about ${skyKm}, and Weikfield IT Citi Info Park and the other Viman Nagar business parks are ${kmRange} away.`],
+    ['Which Symbiosis campus is closest to the PG?', `By road from the PG, the Symbiosis Centre for Media and Communication is about ${km(placeOf('goodluck', 'symbiosis-scmc'))} and Symbiosis Law School about ${km(placeOf('goodluck', 'symbiosis-law-school'))}. Sky One Corporate Park is about ${skyKm} away.`],
+    ['How far are Sky One and the offices from the PG?', `Sky One Corporate Park is about ${skyKm} from the PG by road. Weikfield IT Citi Info Park and the other Viman Nagar business parks are ${kmRange} away, and the Symbiosis campuses are ${km(placeOf('goodluck', 'symbiosis-scmc'))} and ${km(placeOf('goodluck', 'symbiosis-law-school'))} away.`],
   ],
   [
     ['Are beds available now at Housed Goodluck?', `Yes, beds are available now. Message us on WhatsApp or call ${PHONE} to arrange a visit.`],

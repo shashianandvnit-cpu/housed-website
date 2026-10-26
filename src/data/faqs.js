@@ -1,6 +1,6 @@
 // a: answer text, or null for a bare CONFIRM. c: true appends a visible CONFIRM after the text (none in use now).
 // x: true = shown on /faq only, not on the property page.
-import { faqDrive, placeOf, driveNote, kharadiDistance } from './landmarks.js';
+import { faqDrive, placeOf, driveNote, kharadiDistance, km } from './landmarks.js';
 import { places } from './site.js';
 
 export const topics = [
@@ -62,7 +62,7 @@ export const vimanFaqs = [
   { t: 'prices', q: 'Is there a lock-in period?', a: 'Yes. The lock-in is 3 months.' },
   { t: 'prices', q: 'Is there a booking fee?', a: 'Yes. There is a one-time pre-booking fee of ₹1,000. It is non-refundable if you cancel or do not move in on the date you gave, and it is adjusted against your first month\'s rent when you move in.' },
   { t: 'policies', q: 'What is the notice period?', a: 'The notice period is one month.' },
-  { t: 'commute', q: 'How far is the PG from Symbiosis and other places?', a: `By drive: ${faqDrive('goodluck')}. ${driveNote('goodluck')}` },
+  { t: 'commute', q: 'How far is the PG from Symbiosis and other places?', a: `${faqDrive('goodluck')}. ${driveNote('goodluck')}` },
   { t: 'policies', q: 'What room types are available?', a: 'Single, double and triple sharing rooms. AC is available on request at an extra charge; the listed prices are without AC.' },
   { t: 'policies', q: 'Is laundry available?', a: 'Laundry is not included. Self-service machines are available.' },
   { t: 'policies', q: 'Is parking available?', a: 'Yes. Legal two-wheeler parking is available inside the society.' },
@@ -73,5 +73,5 @@ export const vimanFaqs = [
   { x: true, t: 'booking', q: 'What phone number can I call for the Viman Nagar PG?', a: '+91-80005-80800, or message on WhatsApp.' },
   { x: true, t: 'policies', q: 'Are the rooms in Viman Nagar air-conditioned?', a: 'AC is available on request at an extra charge. The listed prices are without AC: Triple sharing ₹11,500, Double from ₹15,000 and Single from ₹22,000.' },
   { x: true, t: 'prices', q: 'Is housekeeping included in the Viman Nagar rent?', a: 'Yes. Housekeeping is daily and included, along with meals and WiFi.' },
-  { x: true, t: 'commute', q: 'How far is Symbiosis from the Viman Nagar PG?', a: `By drive, the Symbiosis Centre for Media and Communication is ${placeOf('goodluck', 'symbiosis-scmc').min} min away and Symbiosis Law School ${placeOf('goodluck', 'symbiosis-law-school').min} min. ${driveNote('goodluck')}` },
+  { x: true, t: 'commute', q: 'How far is Symbiosis from the Viman Nagar PG?', a: `The Symbiosis Centre for Media and Communication is ${km(placeOf('goodluck', 'symbiosis-scmc'))} away and Symbiosis Law School ${km(placeOf('goodluck', 'symbiosis-law-school'))}, by road. ${driveNote('goodluck')}` },
 ];

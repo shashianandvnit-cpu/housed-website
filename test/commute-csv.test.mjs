@@ -84,28 +84,28 @@ test('the data file carries the source line for Kharadi, and Goodluck keeps its 
   assert.ok(!/locked operator values/.test(JSON.stringify(commuteMeta)), 'the hand-set EON and WTC values are gone');
 });
 
-test('the Kharadi caveat is true for every landmark shown (EON 6 min is not a Google Maps 9 am figure); Goodluck keeps "typical daytime traffic"', () => {
+test('the Kharadi caveat is true for every landmark shown (EON 6 min is not a Google Maps 9 am figure); Goodluck gives distances too (26 Oct 2026)', () => {
   assert.equal(driveNote('infinity'), 'Approximate distances by road from the PG.'); // distances only since 24 Oct 2026 (operator)
   assert.ok(!/Google Maps|9 am/.test(driveNote('infinity')), 'the note makes no source or time-of-day claim');
-  assert.equal(driveNote('goodluck'), 'Drive times are for typical daytime traffic.');
+  assert.equal(driveNote('goodluck'), 'Approximate distances by road from the PG.'); // distances only since 26 Oct 2026 (operator)
   assert.ok(!/typical daytime traffic/.test(driveNote('infinity')));
   const kharadi = kharadiFaqs.find((f) => f.q.startsWith('How far is the PG from EON IT Park and other offices'));
   assert.ok(kharadi.a.endsWith(driveNote('infinity')), 'the Kharadi FAQ answer ends with the Kharadi caveat');
   assert.ok(!/typical daytime traffic/.test(kharadi.a));
   const viman = vimanFaqs.find((f) => f.q.startsWith('How far is the PG from Symbiosis and other places'));
-  assert.ok(viman.a.endsWith('Drive times are for typical daytime traffic.'), 'the Goodluck FAQ answer is unchanged');
+  assert.ok(viman.a.endsWith(driveNote('goodluck')), 'the Goodluck FAQ answer ends with the Goodluck note');
 });
 
 test('copy that reads the Kharadi data follows the CSV (FAQ list, About sentence) and cites no place that is not on the card', () => {
   const list = faqDrive('infinity');
-  for (const p of places) assert.ok(list.includes(`${p.long ?? p.name} ${p.min} min`), p.name);
-  assert.ok(list.includes('World Trade Center (WTC) Kharadi 5 min'), 'WTC is named in full where the sentence introduces it');
-  assert.ok(list.includes('Gera Commerzone 6 min'));
-  assert.ok(list.includes('BNY (Prestige Alphatech) 5 min'), 'BNY is named in full where it is listed');
+  for (const p of places) assert.ok(list.includes(`${p.long ?? p.name} ${p.km.toFixed(1)} km`), p.name); // kilometres only since 26 Oct 2026
+  assert.ok(list.includes('World Trade Center (WTC) Kharadi 1.8 km'), 'WTC is named in full where the sentence introduces it');
+  assert.ok(list.includes('Gera Commerzone 2.1 km'));
+  assert.ok(list.includes('BNY (Prestige Alphatech) 1.4 km'), 'BNY is named in full where it is listed');
   assert.ok(!/AP4|Global Business Hub/.test(list), 'no AP4 or Global Business Hub in the FAQ list');
   assert.ok(!/AP4|Global Business Hub/.test(aboutDrive('infinity')), 'no AP4 or Global Business Hub in the About sentence');
-  assert.match(aboutDrive('infinity'), /^EON IT Park is 6 minutes away by drive, /);
-  assert.match(aboutDrive('infinity'), / and Gera Commerzone 6\.$/);
+  assert.match(aboutDrive('infinity'), /^EON IT Park is 2\.3 km away by road, /);
+  assert.match(aboutDrive('infinity'), / and Gera Commerzone 2\.1 km\.$/);
 });
 
 test('no source file still points at a place that left the card (Global Business Hub, AP4 Tech Park)', () => {

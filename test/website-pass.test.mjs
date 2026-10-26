@@ -230,7 +230,8 @@ test('A8: the answer sheet facts are in the answers: prices from offers.js, term
   assert.match(inf, /we will tell you which rooms are open and arrange a visit/); // no availability claim on an Infinity page since 24 Oct 2026 (operator)
   assert.doesNotMatch(inf, /available now|short notice/);
   assert.match(gld, /Meals are pure vegetarian, with Jain options\./);
-  assert.match(gld, /Both Symbiosis campuses are within walking distance\. Sky One Corporate Park is about 1\.8 km, a 20-minute walk\./);
+  assert.match(gld, /Sky One Corporate Park is about 1\.8 km/); // kilometres by road, no walk or drive time (26 Oct 2026, operator)
+  assert.doesNotMatch(gld, /walk|drive|minutes?/i);
   assert.match(gld, /Mini cooking is allowed/);
   assert.match(gld, /beds are available now/);
   assert.match(gld, /AC is available on request at an extra charge/);
@@ -338,9 +339,7 @@ test('item 4: Sky One is "about 1.8 km, a 20-minute walk"; "walking distance" is
     assert.ok(!/Sky One[^.?!]*walking distance|walking distance[^.?!]*Sky One/.test(t), `${p}: Sky One walkable`);
   }
   // SEO W1 (26 Oct 2026): /girls-pg-in-viman-nagar gives no walk or drive time, only kilometres by road.
-  for (const p of ['pg-near-symbiosis-viman-nagar', 'working-women-pg-viman-nagar']) assert.match(bodyText(p), /Sky One Corporate Park is about 1\.8 km(?: away)?, a 20-minute walk/, p);
-  assert.match(bodyText('girls-pg-in-viman-nagar'), /Sky One Corporate Park is about 1\.8 km/);
-  assert.doesNotMatch(bodyText('girls-pg-in-viman-nagar'), /20-minute walk/);
+  for (const p of GOODLUCK) { assert.match(bodyText(p), /Sky One Corporate Park is about 1\.8 km/, p); assert.doesNotMatch(bodyText(p), /20-minute walk|walking distance/, p); }
 });
 
 test('item 5: every terms answer carries the ₹1,000 pre-booking fee sentence, in its three wordings', () => {

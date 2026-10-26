@@ -22,7 +22,7 @@ export const commuteMeta = {
   // The line shown with drive times, per PG (the card, the FAQ answers, llms.txt and the ai files all read it through driveNote).
   notes: {
     infinity: 'Approximate distances by road from the PG.',
-    goodluck: 'Drive times are for typical daytime traffic.',
+    goodluck: 'Approximate distances by road from the PG.',
   },
 };
 export const commute = {
@@ -94,12 +94,12 @@ export const driveNote = (key) => commuteMeta.notes[key];
 export const DRIVE_NOTE = commuteMeta.notes.goodluck;
 // In sentences a place goes by its `long` name where it has one (World Trade Center (WTC) Kharadi), so the abbreviation is introduced before it is used; the card rows keep the short name.
 const said = (p) => p.long ?? p.name;
-/** "EON IT Park 5 min, World Trade Center (WTC) Kharadi 3 min, ..." for the PG's whole list, in card order. */
-export const faqDrive = (key, ids) => commute[key].places.filter((p) => !ids || ids.includes(p.id)).map((p) => `${said(p)} ${p.min} min`).join(', ');
-/** "EON IT Park is 5 minutes away by drive, WTC Kharadi 3, ..." for the About paragraph. */
+/** "Symbiosis Law School 1.3 km, Symbiosis Centre for Media and Communication 0.7 km, ..." for the PG's list (or the named places), in card order. Kilometres by road; no travel time anywhere (operator, 26 Oct 2026). */
+export const faqDrive = (key, ids) => commute[key].places.filter((p) => !ids || ids.includes(p.id)).map((p) => `${said(p)} ${km(p)}`).join(', ');
+/** "Symbiosis Law School is 1.3 km away by road, the Symbiosis Centre ... 0.7 km, ..." for the About paragraph. */
 export const aboutDrive = (key) => {
   const [f, ...rest] = commute[key].places;
-  return `${said(f)} is ${f.min} minutes away by drive, ${joinAnd(rest.map((p) => `${said(p)} ${p.min}`))}.`;
+  return `${said(f)} is ${km(f)} away by road, ${joinAnd(rest.map((p) => `${said(p)} ${km(p)}`))}.`;
 };
 
 /** The Kharadi distance standard every Kharadi page, answer and FAQ uses (operator standard, 16 Oct 2026, reworded 17 Oct 2026): the EON figure, the offices within 2 km, then the

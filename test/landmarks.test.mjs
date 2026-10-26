@@ -49,9 +49,9 @@ test('the Static Maps URL: 600x300 at scale 2, the PG pin in teal, the places as
 test('copy helpers read the same data: minutes, km, the FAQ list and the About sentence', () => {
   assert.equal(minutes('infinity', 'eon-it-park'), `${commute.infinity.places[0].min} min`);
   assert.equal(km({ km: 2 }), '2.0 km');
-  assert.equal(faqDrive('infinity', ['gera-commerzone']), `Gera Commerzone ${placeOf('infinity', 'gera-commerzone').min} min`);
-  assert.match(aboutDrive('goodluck'), /^Symbiosis Law School is \d+ minutes away by drive, Symbiosis Centre for Media and Communication \d+, .* and Panchshil Business Park Tower B \d+\.$/);
-  assert.equal(driveNote('goodluck'), 'Drive times are for typical daytime traffic.');
+  assert.equal(faqDrive('infinity', ['gera-commerzone']), `Gera Commerzone ${km(placeOf('infinity', 'gera-commerzone'))}`); // kilometres by road since 26 Oct 2026
+  assert.match(aboutDrive('goodluck'), /^Symbiosis Law School is 1\.3 km away by road, Symbiosis Centre for Media and Communication 0\.7 km, .* and Panchshil Business Park Tower B 1\.1 km\.$/);
+  assert.equal(driveNote('goodluck'), 'Approximate distances by road from the PG.');
   assert.equal(driveNote('infinity'), 'Approximate distances by road from the PG.');
 });
 

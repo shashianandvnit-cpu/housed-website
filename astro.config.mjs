@@ -7,7 +7,7 @@ import geoReady from './integrations/astro-geoready/index.mjs';
 import { infinity as w1Infinity, goodluck as w1Goodluck } from './src/data/w1-pages.js';
 import { kharadiFaqs, vimanFaqs } from './src/data/faqs.js';
 import { landmarks } from './src/data/landmark-pages.js';
-import { placeOf } from './src/data/landmarks.js';
+import { placeOf, km } from './src/data/landmarks.js';
 import { acPage } from './src/data/ac-page.js';
 import { workingWomenPage } from './src/data/working-women-page.js';
 import { goodluckHead } from './src/data/goodluck-title.js';
@@ -111,7 +111,7 @@ export default defineConfig({
         'ac-pg-in-kharadi': acPage.title,
         'working-women-pg-viman-nagar': workingWomenPage.title,
         'pg-near-eon-it-park': 'PG near EON IT Park, Kharadi: Housed Infinity', // no travel time on the Infinity pages (operator, 24 Oct 2026)
-        'pg-near-symbiosis-viman-nagar': `Girls PG near Symbiosis, Viman Nagar: Housed Goodluck, ${placeOf('goodluck', 'symbiosis-scmc').min} to ${placeOf('goodluck', 'symbiosis-law-school').min} min by drive`,
+        'pg-near-symbiosis-viman-nagar': `Girls PG near Symbiosis, Viman Nagar: Housed Goodluck, ${km(placeOf('goodluck', 'symbiosis-scmc'))} to ${km(placeOf('goodluck', 'symbiosis-law-school'))} by road`,
         'girls-pg-in-viman-nagar': goodluckHead.title,
         faq: 'FAQ: both PGs, by topic',
         privacy: 'Privacy Policy',

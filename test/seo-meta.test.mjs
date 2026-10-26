@@ -454,7 +454,7 @@ test('GE1: the Symbiosis page intro leads with the food: pure veg, cooked in our
   assert.ok(intro, 'an intro paragraph that starts with Pure veg');
   assert.match(intro[1], /^Pure veg, cooked in our own kitchen, with Jain options\./);
   const head = html[p].match(/<section class="page-h">([\s\S]*?)<\/section>/)[1];
-  assert.ok(head.indexOf('Pure veg, cooked') < head.indexOf('minutes by drive'), 'food before the drive times');
+  assert.ok(head.indexOf('Pure veg, cooked') < head.indexOf('by road from the Symbiosis'), 'food before the distances'); // distances only since 26 Oct 2026
 });
 
 const fileText = (f) => fs.readFileSync(path.join(OUT, f), 'utf8');

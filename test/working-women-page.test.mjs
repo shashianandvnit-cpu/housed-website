@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { workingWomenPage as w } from '../src/data/working-women-page.js';
 import { goodluckHead, goodluckTitleH1 } from '../src/data/goodluck-title.js';
 import { offers } from '../src/data/offers.js';
-import { commute, placeOf } from '../src/data/landmarks.js';
+import { commute, placeOf, km } from '../src/data/landmarks.js';
 import { places } from '../src/data/site.js';
 import { vimanFaqs } from '../src/data/faqs.js';
 
@@ -32,10 +32,10 @@ test('every price on the working-women page is a price in offers.js', () => {
   for (const p of found) assert.ok(allowed.has(p), `${p} is not a Goodluck price`);
 });
 
-test('title, description and intro carry the real drive times from landmarks.js', () => {
-  const sky = placeOf('goodluck', 'sky-one-corporate-park').min, wf = placeOf('goodluck', 'weikfield-it-citi-info-park').min;
-  assert.ok(w.description.includes(`${sky} min`));
-  assert.ok(w.intro.includes(`${sky} min`) && w.intro.includes(`${wf} min`));
+test('description and intro carry the real distances from landmarks.js (kilometres by road, no travel time since 26 Oct 2026)', () => {
+  const sky = km(placeOf('goodluck', 'sky-one-corporate-park')), wf = km(placeOf('goodluck', 'weikfield-it-citi-info-park'));
+  assert.ok(w.description.includes(sky));
+  assert.ok(w.intro.includes(sky) && w.intro.includes(wf));
   assert.equal(w.path, '/working-women-pg-viman-nagar');
   assert.equal(w.url, 'https://www.housed.co.in/working-women-pg-viman-nagar');
   assert.ok(w.title.length <= 95);
@@ -64,9 +64,9 @@ test('FAQ: unique questions, answers reused from the Goodluck FAQ word for word,
   }
   const drive = w.faqs.find((f) => f.q.startsWith('How far is the PG from the Viman Nagar tech parks'));
   for (const id of ['poloroche-business-avenue', 'sky-one-corporate-park', 'weikfield-it-citi-info-park', 'solitaire-business-hub', 'panchshil-business-park-tower-b']) {
-    const p = placeOf('goodluck', id); assert.ok(drive.a.includes(`${p.name} ${p.min} min`), p.name);
+    const p = placeOf('goodluck', id); assert.ok(drive.a.includes(`${p.name} ${km(p)}`), p.name);
   }
-  assert.match(drive.a, /typical daytime traffic/);
+  assert.match(drive.a, /Approximate distances by road from the PG/);
 });
 
 test('no Place block of its own: the page refers to the one Housed Goodluck LodgingBusiness by @id (WB3, WB16)', async () => {

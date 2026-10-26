@@ -2,8 +2,10 @@
 // LodgingBusiness geo in schema.js), Google rating, phone, prices and meals. Everything is read from the data files the pages use; nothing is typed here.
 // Not carried: curfew or visiting rules (decision DC2).
 import { SITE, PHONE_E164, phone, places } from './site.js';
-import { commute, aboutDrive, kharadiDistance } from './landmarks.js';
+import { commute, kharadiDistance, km } from './landmarks.js';
 import { offers } from './offers.js';
+
+const goodluckDistance = () => `${commute.goodluck.places.map((p) => `${p.name} ${km(p)}`).join(', ')}, by road from the PG.`;
 
 const MEALS = {
   infinity: 'Breakfast and dinner are included, pure vegetarian and home-cooked, with all three meals on Saturday and Sunday.',
@@ -37,7 +39,8 @@ export const propertiesMarkdown = () => ['## Properties', '', ...['infinity', 'g
     `- Meals: ${MEALS[key]}`,
     ...(key === 'goodluck' ? ['- AC: available on request at an extra charge; the listed prices are without AC.'] : []),
     '- Deposit: one month. Lock-in: 3 months.',
-    `- ${key === 'infinity' ? 'Nearby' : 'By drive'}: ${key === 'infinity' ? kharadiDistance() : aboutDrive(key)}`,
+    // SEO W1 (26 Oct 2026): no travel time in the AI-facing files either; Goodluck's places are given in kilometres by road, like Infinity's.
+    `- Nearby: ${key === 'infinity' ? kharadiDistance() : goodluckDistance()}`,
     '',
   ];
 })].join('\n');

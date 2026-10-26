@@ -9,6 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { measure as measureDup, PAGES as DUP_PAGES, sentences as pageSentences } from '../scripts/kharadi-duplication.mjs';
 import { commute } from '../src/data/landmarks.js';
 import { places } from '../src/data/site.js';
+import { infinity as w1Infinity } from '../src/data/w1-pages.js';
 
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-build-'));
 const PAGES = ['index', 'pg-in-kharadi', 'ac-pg-in-kharadi', 'girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-eon-it-park', 'pg-near-symbiosis-viman-nagar', 'faq', 'terms', 'rules', 'privacy', '404'];
@@ -271,7 +272,9 @@ test('one visible name per property: Housed Infinity and Housed Goodluck; the li
   }
   assert.match(html['girls-pg-in-viman-nagar'], /<option value="Housed Goodluck, Viman Nagar"/);
   // B3 (23 Oct 2026): /pg-in-kharadi is an Infinity-only page: its footer names Infinity alone, with no Viman Nagar link.
-  for (const p of PAGES.filter((x) => x !== 'pg-in-kharadi')) assert.ok(html[p].includes('<div class="n">Housed Infinity</div>') && html[p].includes('<div class="n">Housed Goodluck</div>'), `${p} footer names both PGs`);
+  // SEO W1 (26 Oct 2026): /girls-pg-in-viman-nagar is the Goodluck-only counterpart.
+  for (const p of PAGES.filter((x) => !['pg-in-kharadi', 'girls-pg-in-viman-nagar'].includes(x))) assert.ok(html[p].includes('<div class="n">Housed Infinity</div>') && html[p].includes('<div class="n">Housed Goodluck</div>'), `${p} footer names both PGs`);
+  assert.ok(html['girls-pg-in-viman-nagar'].includes('<div class="n">Housed Goodluck</div>') && !html['girls-pg-in-viman-nagar'].includes('Housed Infinity</div>'), 'girls-pg-in-viman-nagar footer names Goodluck alone');
   assert.ok(html['pg-in-kharadi'].includes('<div class="n">Housed Infinity</div>') && !html['pg-in-kharadi'].includes('Housed Goodluck</div>'), 'pg-in-kharadi footer names Infinity alone');
 });
 
@@ -297,14 +300,15 @@ test('each property is one LodgingBusiness with a stable @id, geo and image, def
     'girls-pg-in-viman-nagar': ['goodluck'], 'pg-near-symbiosis-viman-nagar': ['goodluck'], 'working-women-pg-viman-nagar': ['goodluck'] };
   for (const p of PAGES) {
     for (const n of nodes(p)) assert.ok(n['@type'] !== 'Place', `${p} has a Place node`);
-    const full = nodes(p).filter((n) => n['@type'] === 'LodgingBusiness' && Object.keys(n).length > 2);
+    const full = nodes(p).filter((n) => [n['@type']].flat().includes('LodgingBusiness') && Object.keys(n).length > 2);
     const mine = (def[p] ?? []).map((k) => ID[k]);
     assert.deepEqual(full.map((n) => n['@id']).sort(), mine.sort(), `${p}: full LodgingBusiness definitions`);
   }
   // the home page and every page of the PG define the same @id with the same content
   for (const [k, page] of [['infinity', 'pg-in-kharadi'], ['infinity', 'ac-pg-in-kharadi'], ['infinity', 'pg-near-eon-it-park'], ['goodluck', 'girls-pg-in-viman-nagar'], ['goodluck', 'pg-near-symbiosis-viman-nagar'], ['goodluck', 'working-women-pg-viman-nagar']]) {
     // The property page carries its LodgingBusiness inside one @graph with its FAQPage (A8), so it has no @context of its own; the entity is the same.
-    const f = (p) => { const { '@context': _, ...n } = nodes(p).find((n) => n['@id'] === ID[k] && Object.keys(n).length > 2); return n; };
+    // SEO W1 (26 Oct 2026): the two property pages type their LodgingBusiness LodgingBusiness + LocalBusiness and /girls-pg-in-viman-nagar lists its offers; the entity (id, name, address, geo, phone) is the same.
+    const f = (p) => { const { '@context': _, ...n } = nodes(p).find((n) => n['@id'] === ID[k] && Object.keys(n).length > 2); const t = { ...n, '@type': [n['@type']].flat()[0] }; if (page === 'girls-pg-in-viman-nagar') delete t.makesOffer; delete t.openingHours; return t; }; // the property pages add openingHours (operator, 26 Oct 2026)
     // /pg-in-kharadi leaves Single non-AC out of its description and offers (24 Oct 2026, operator); everything else is the same entity.
     const same = (n) => (page === 'pg-in-kharadi' || page === 'ac-pg-in-kharadi' ? { ...n, description: n.description.replace('Single AC, Single non-AC and Double Sharing AC rooms', 'Single AC and Double Sharing AC rooms'), makesOffer: n.makesOffer.filter((o) => !o.name.includes('non-AC')) } : n);
     assert.deepEqual(same(f('index')), f(page), `${k}: / and ${page} define one entity`);
@@ -314,7 +318,7 @@ test('each property is one LodgingBusiness with a stable @id, geo and image, def
   assert.equal(inf.name, 'Housed Infinity');
   assert.equal(gl.name, 'Housed Goodluck');
   for (const n of [inf, gl]) {
-    assert.equal(n['@type'], 'LodgingBusiness');
+    assert.deepEqual([n['@type']].flat(), ['LodgingBusiness', 'LocalBusiness']); // SEO W1 (26 Oct 2026)
     assert.equal(typeof n.geo.latitude, 'number');
     assert.equal(typeof n.geo.longitude, 'number');
     assert.match(n.image, /^https:\/\/www\.housed\.co\.in\/img\/.+\.(webp|jpg|png)$/);
@@ -359,8 +363,8 @@ test('exact-sentence duplication between any two of the three Kharadi pages is u
 test('titles, H1s and descriptions of the three Kharadi pages are as they were before the rewrite (WB2)', () => {
   const want = {
     // 23 Oct 2026 (B3): the description is 160 characters and carries the price and EON IT Park.
-    'pg-in-kharadi': ['PG in Kharadi, Pune from ₹10,000, meals included | Housed', 'PG in Kharadi, Pune near EON IT Park, for working professionals', // W-AI1 (26 Oct 2026): title and H1 rewritten for the query "pg in kharadi pune"
-      'Housed Infinity, a PG in Kharadi near EON IT Park, from ₹10,000 a month. Pure veg meals, 300 Mbps WiFi and AC rooms for working professionals. Call or WhatsApp.'],
+    'pg-in-kharadi': [w1Infinity.title, 'PG in Kharadi, Pune near EON IT Park, for working professionals', // W-AI1 (26 Oct 2026): title and H1 rewritten for the query "pg in kharadi pune"; SEO W1 (26 Oct 2026): title and description from w1-pages.js
+      w1Infinity.description],
     'ac-pg-in-kharadi': ['AC PG in Kharadi: Single AC ₹17,000, Double ₹10,000 | Housed', 'AC PG in Kharadi near EON IT Park',
       'AC PG in Kharadi with pure veg meals: Single AC ₹17,000 and Double Sharing AC ₹10,000 per person a month, near EON IT Park.'],
     'pg-near-eon-it-park': ['PG near EON IT Park, Kharadi, for professionals | Housed', 'PG near EON IT Park, Kharadi',
@@ -630,7 +634,7 @@ test('DC11: the Infinity and Goodluck deposit FAQs state the deposit with its re
   const t = text(html['pg-in-kharadi']);
   assert.ok(t.includes('The deposit is one month. It is refundable once you have cleared your dues, returned the items given to you at onboarding, caused no damage, completed the 30-day notice period and paid on time.'));
   assert.ok(t.includes('Refunds are made online only, never in cash, by the 15th of the month after you leave, provided your bank details are correct and complete.'));
-  assert.ok(t.includes('Is electricity charged separately? Yes. Electricity is charged on actuals.'));
+  assert.ok(/Electricity is billed on actuals/.test(t), 'electricity on actuals (in the quick answers since SEO W1, 26 Oct 2026)');
   // the refund wording is the one /terms uses
   const terms = text(html.terms);
   for (const s of ['It is refundable once you have cleared your dues, returned the items given to you at onboarding, caused no damage, completed the 30-day notice period and paid on time.',

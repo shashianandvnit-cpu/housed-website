@@ -1,34 +1,35 @@
 ---
 import PropertyPage from '../components/PropertyPage.astro';
-import { vimanFaqs } from '../data/faqs.js';
 import { places, waNamed } from '../data/site.js';
 import { offers } from '../data/offers.js';
 import { trust } from '../data/landmark-pages.js';
-import { placeOf } from '../data/landmarks.js';
 import { goodluckHead } from '../data/goodluck-title.js';
 import { lodging, faqPage, dedupeFaqs, inGraph } from '../data/schema.js';
-import { quick, VARIANT } from '../data/quick-answers.js';
-const law = placeOf('goodluck', 'symbiosis-law-school'), scmc = placeOf('goodluck', 'symbiosis-scmc'), sky = placeOf('goodluck', 'sky-one-corporate-park');
+import { goodluck as w1, goodluckQuick, asLocalBusiness, goodluckOffers } from '../data/w1-pages.js';
 
 const place = places.goodluck;
 
-// This page has the booking form, so its answer says "this page"; the home and FAQ pages, which have no form, keep "the Goodluck page".
-const faqs = vimanFaqs.filter((f) => !f.x).map((f) => (f.q === 'How do I book or visit?' ? { ...f, a: f.a.replace('form on the Goodluck page', 'form on this page') } : f));
-// FAQPage structured data is built from the same list that is rendered, so the two always match.
-// One FAQPage: the quick answers shown on the page first, then the questions below them, each question once.
-const faqSchema = faqPage(dedupeFaqs(quick('goodluck', VARIANT['girls-pg-in-viman-nagar']), faqs), ['goodluck']);
+// SEO W1 (26 Oct 2026): the page's FAQ is its own ten questions (src/data/w1-pages.js); the quick answers above it are the shared eight, with the distance answer in kilometres by road.
+const faqs = w1.faqs;
+const quick = goodluckQuick();
+// FAQPage structured data is built from the lists that are rendered, so the two always match: the quick answers first, then the questions below them, each question once.
+const faqSchema = faqPage(dedupeFaqs(quick, faqs), ['goodluck']);
 const meta = {
   title: goodluckHead.title,
   description: goodluckHead.description,
+  goodluckOnly: true, // no Kharadi form option, address or footer link on this page; the header keeps one Kharadi link
+  noOrganization: true, // the Organization names both PGs; this page carries its own LodgingBusiness
+  lede: w1.lede, // no travel time
   path: '/girls-pg-in-viman-nagar',
-  schema: inGraph(lodging('goodluck'), faqSchema), // one @graph: the LodgingBusiness and its FAQPage
+  schema: inGraph(asLocalBusiness(lodging('goodluck'), goodluckOffers), faqSchema), // one @graph: the LodgingBusiness and its FAQPage
   breadcrumb: [['Home', '/'], ['Girls PG in Viman Nagar', '/girls-pg-in-viman-nagar']],
 };
 const c = {
-  key: 'goodluck', wa: waNamed('goodluck', goodluckHead.h1), faqs,
+  key: 'goodluck', wa: waNamed('goodluck', goodluckHead.h1), faqs, quick, glance: w1.glance,
+  noTimes: true, commuteNote: w1.commuteNote, commuteHeading: w1.commuteHeading,
   h1: goodluckHead.h1, h1Tag: goodluckHead.h1Tag, h1Sub: goodluckHead.h1Sub, h1Wide: goodluckHead.h1Wide,
   roomsHeading: 'What does a girls PG in Viman Nagar cost?',
-  sub: `Housed Goodluck · girls only · ${law.min} min to Symbiosis Law School`,
+  sub: w1.sub,
   addrShort: 'Ganga Nebula, B4, Mhada Colony, Viman Nagar',
   rating: place.rating, reviewCount: place.reviewCount, origin: place.address,
   priceCards: offers.goodluck.priceCards,
@@ -48,7 +49,7 @@ const c = {
   ],
   landmark: { href: '/pg-near-symbiosis-viman-nagar', label: 'Commute to Symbiosis Law School and six more places: girls PG near Symbiosis' },
   more: { href: '/working-women-pg-viman-nagar', label: 'Girls-only PG for working women, near the Viman Nagar tech parks: Working Women PG in Viman Nagar' },
-  suits: `Housed Goodluck is a ladies PG in Viman Nagar, a girls-only PG for working women and Symbiosis students, with breakfast and dinner included. Triple sharing is ₹11,500 with electricity on actuals; Double sharing starts from ₹15,000 and Single from ₹22,000. It is near Symbiosis Law School at ${law.min} minutes by drive, the Symbiosis Centre for Media and Communication at ${scmc.min} and Sky One Corporate Park at ${sky.min}. Residents are 100% female, with a boom barrier, biometric entry, 24/7 CCTV and a guard on duty.`,
+  suits: w1.suits,
   roomSizes: '(min-width: 1024px) 270px, 110px',
   rooms: [
     { name: 'Triple sharing', photo: null, // no photo shows three beds; the card is text only (a two-bed photo would show the wrong room type)

@@ -17,7 +17,7 @@ before(() => {
 const blocks = (h) => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 
 test('every page carries one Organization named Housed with alternateName "Housed PG in Pune"', () => {
-  for (const p of PAGES) {
+  for (const p of PAGES.filter((x) => !['pg-in-kharadi', 'girls-pg-in-viman-nagar'].includes(x))) { // the two property pages carry no Organization (SEO W1, 26 Oct 2026)
     const orgs = blocks(html[p]).filter((b) => b['@type'] === 'Organization');
     assert.equal(orgs.length, 1, p);
     assert.equal(orgs[0].name, 'Housed', p);

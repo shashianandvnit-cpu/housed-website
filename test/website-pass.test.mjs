@@ -11,6 +11,10 @@ import { gallery } from '../src/data/gallery.js';
 import { quick, quickFor, VARIANT } from '../src/data/quick-answers.js';
 import { acQuick } from '../src/data/ac-quick.js'; // W-AI1: the AC page's quick answers carry no Single non-AC
 import { faqInfinityQuick } from '../src/data/faq-infinity.js';
+import { infinityQuick, goodluckQuick } from '../src/data/w1-pages.js';
+// SEO W1 (26 Oct 2026): the two property pages have their own quick-answer lists (src/data/w1-pages.js).
+const PROPERTY_PAGES = ['pg-in-kharadi', 'girls-pg-in-viman-nagar'];
+const quickOf = (p, prop) => (p === 'ac-pg-in-kharadi' ? acQuick() : p === 'pg-in-kharadi' ? infinityQuick() : p === 'girls-pg-in-viman-nagar' ? goodluckQuick() : quickFor(prop, p));
 
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-pass-'));
 const INFINITY = ['pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-eon-it-park'];
@@ -164,7 +168,7 @@ test('A8: each of the seven pages has exactly one FAQPage, every block parses, a
     assert.equal(faqs.length, 1, `${p}: ${faqs.length} FAQPage objects`);
     const names = faqs[0].mainEntity.map((e) => e.name);
     if (p !== 'faq') assert.equal(new Set(names.map((n) => n.toLowerCase())).size, names.length, `${p}: a question appears twice`); // /faq lists two PGs, and a question both word the same is asked once for each
-    for (const q of prop ? (p === 'ac-pg-in-kharadi' ? acQuick() : quickFor(prop, p)) : [...faqInfinityQuick(), ...quick('goodluck', VARIANT.faq)]) {
+    for (const q of prop ? quickOf(p, prop) : [...faqInfinityQuick(), ...quick('goodluck', VARIANT.faq)]) {
       const hit = faqs[0].mainEntity.find((e) => e.name === q.q);
       assert.ok(hit, `${p}: FAQPage lacks "${q.q}"`);
       assert.equal(hit.acceptedAnswer.text, q.a, `${p}: FAQPage answer differs from the page for "${q.q}"`);
@@ -178,7 +182,8 @@ test('A8 and AEO pass: on every page of a PG, and on the home page, the LodgingB
   for (const [p, types] of Object.entries(graphs)) {
     const g = ldBlocks(p).filter((b) => b['@graph']);
     assert.equal(g.length, 1, p);
-    assert.deepEqual(g[0]['@graph'].map((n) => n['@type']).sort(), ['FAQPage', ...types].sort(), p);
+    assert.deepEqual(g[0]['@graph'].map((n) => [n['@type']].flat()[0]).sort(), // a property page's LodgingBusiness is also typed LocalBusiness (SEO W1)
+       ['FAQPage', ...types].sort(), p);
     assert.equal(ldBlocks(p).filter((b) => b['@type'] === 'FAQPage').length, 0, `${p}: no FAQPage outside the graph`);
   }
   assert.equal(ldBlocks('faq').filter((b) => b['@type'] === 'FAQPage').length, 1, 'faq');
@@ -203,7 +208,7 @@ test('A8: the eight answers are in the page body as prose, not only in an accord
     assert.equal([...qa[0][0].matchAll(/<div class="qa">/g)].length, 8, `${p}: eight Q and A`);
     assert.ok(!/<details/.test(qa[0][0]), `${p}: the block is not an accordion`);
     const t = bodyText(p);
-    for (const q of (p === 'ac-pg-in-kharadi' ? acQuick() : quickFor(prop, p))) {
+    for (const q of quickOf(p, prop)) {
       assert.ok(t.includes(norm(q.q)), `${p}: question missing: ${q.q}`);
       assert.ok(t.includes(norm(q.a)), `${p}: answer missing: ${q.a}`);
     }
@@ -248,7 +253,7 @@ test('A8 rules: no gender word in Infinity answers; no bed counts, "same day", o
 });
 
 test('Decision 4: the Organization says "a PG for women in Viman Nagar", not "girls only"', () => {
-  for (const p of PAGES) {
+  for (const p of PAGES.filter((x) => !PROPERTY_PAGES.includes(x))) { // the two property pages carry no Organization (SEO W1, 26 Oct 2026)
     const org = flat(ldBlocks(p)).find((b) => b['@type'] === 'Organization');
     assert.match(org.description, /Housed Goodluck, a PG for women in Viman Nagar from ₹11,500/, p);
     assert.ok(!/girls only/i.test(org.description), p);
@@ -332,7 +337,10 @@ test('item 4: Sky One is "about 1.8 km, a 20-minute walk"; "walking distance" is
     const t = bodyText(p);
     assert.ok(!/Sky One[^.?!]*walking distance|walking distance[^.?!]*Sky One/.test(t), `${p}: Sky One walkable`);
   }
-  for (const p of ['girls-pg-in-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'working-women-pg-viman-nagar']) assert.match(bodyText(p), /Sky One Corporate Park is about 1\.8 km(?: away)?, a 20-minute walk/, p);
+  // SEO W1 (26 Oct 2026): /girls-pg-in-viman-nagar gives no walk or drive time, only kilometres by road.
+  for (const p of ['pg-near-symbiosis-viman-nagar', 'working-women-pg-viman-nagar']) assert.match(bodyText(p), /Sky One Corporate Park is about 1\.8 km(?: away)?, a 20-minute walk/, p);
+  assert.match(bodyText('girls-pg-in-viman-nagar'), /Sky One Corporate Park is about 1\.8 km/);
+  assert.doesNotMatch(bodyText('girls-pg-in-viman-nagar'), /20-minute walk/);
 });
 
 test('item 5: every terms answer carries the ₹1,000 pre-booking fee sentence, in its three wordings', () => {

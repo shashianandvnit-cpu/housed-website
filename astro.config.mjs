@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import geoReady from './integrations/astro-geoready/index.mjs';
+import { infinity as w1Infinity, goodluck as w1Goodluck } from './src/data/w1-pages.js';
 import { kharadiFaqs, vimanFaqs } from './src/data/faqs.js';
 import { landmarks } from './src/data/landmark-pages.js';
 import { placeOf } from './src/data/landmarks.js';
@@ -14,9 +15,13 @@ import { properties, propertiesMarkdown } from './src/data/geo-facts.js';
 import { pageMarkdown, withoutDc2 } from './scripts/page-text.mjs';
 
 // Questions for /ai/faq.json come from the same data as the visible FAQs, prefixed with the property; curfew and visiting rules are left out (DC2).
+// The property page's own ten questions first (the text its page shows), then the shared list's other questions, so the AI files keep every fact the page still shows; an answer with a travel time is left out (SEO W1).
+const TRAVEL = /\bminutes?\b|\bmins?\b(?!-)|by drive|\bdrive\b|-minute/i;
+const mirrored = (label, own, shared) => [...own, ...shared.filter((f) => !own.some((o) => o.q === f.q) && !TRAVEL.test(f.q + f.a))].map((f) => ({ q: `${label}: ${f.q}`, a: f.a }));
 const faqs = withoutDc2([
-  ...kharadiFaqs.filter((f) => !f.x).map((f) => ({ q: `Housed Infinity, Kharadi: ${f.q}`, a: f.a })),
-  ...vimanFaqs.filter((f) => !f.x).map((f) => ({ q: `Housed Goodluck, Viman Nagar: ${f.q}`, a: f.a })),
+  // SEO W1 (26 Oct 2026): the two property pages' own ten questions, the same text the pages show (src/data/w1-pages.js); the shared lists no longer feed these two entries.
+  ...mirrored('Housed Infinity, Kharadi', w1Infinity.faqs, kharadiFaqs.filter((f) => !f.x)),
+  ...mirrored('Housed Goodluck, Viman Nagar', w1Goodluck.faqs, vimanFaqs.filter((f) => !f.x)),
   ...acPage.faqs.map((f) => ({ q: `AC PG in Kharadi: ${f.q}`, a: f.a })),
   ...workingWomenPage.faqs.map((f) => ({ q: `Working women PG in Viman Nagar: ${f.q}`, a: f.a })),
   ...landmarks.infinity.faqs.map((f) => ({ q: `PG near EON IT Park: ${f.q}`, a: f.a })),

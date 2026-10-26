@@ -9,8 +9,10 @@ import { offers } from '../src/data/offers.js';
 import { placeOf } from '../src/data/landmarks.js';
 import { lede } from '../src/data/lede.js';
 import { ledeKharadi } from '../src/data/lede-kharadi.js';
+import { goodluck as w1Goodluck, infinity as w1Infinity } from '../src/data/w1-pages.js';
 // W-AI1 (26 Oct 2026): /pg-in-kharadi's opening line is in lede-kharadi.js (lede.js is shared, so editing it would move other pages' sitemap lastmod).
-const ledeOf = (p) => (p === '/pg-in-kharadi' ? ledeKharadi : lede[p]);
+// SEO W1 (26 Oct 2026): /girls-pg-in-viman-nagar's line carries no travel time and is in w1-pages.js.
+const ledeOf = (p) => (p === '/pg-in-kharadi' ? ledeKharadi : p === '/girls-pg-in-viman-nagar' ? w1Goodluck.lede : lede[p]);
 
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-lede-'));
 const PATHS = ['/pg-in-kharadi', '/pg-near-eon-it-park', '/girls-pg-in-viman-nagar'];
@@ -51,9 +53,9 @@ test('every figure in the line is the site\'s own: prices from offers.js, minute
     if (p === '/pg-in-kharadi') assert.ok(ledeOf(p).endsWith('meals included, near EON IT Park.'), `${p} says near EON IT Park`);
     else assert.ok(ledeOf(p).includes('near EON IT Park') && !/minutes|by drive/.test(ledeOf(p)), `${p} says near EON IT Park, with no travel time`); // 24 Oct 2026 (operator)
   }
-  assert.ok(lede['/girls-pg-in-viman-nagar'].includes(card('goodluck', 'Triple sharing')));
-  assert.ok(lede['/girls-pg-in-viman-nagar'].includes(`${law} minutes by drive`));
-  for (const v of Object.values(lede)) assert.ok(!/\d/.test(v.replace(/₹[\d,]+|\b\d+ minutes/g, '')), `no other number in: ${v}`);
+  assert.ok(ledeOf('/girls-pg-in-viman-nagar').includes(card('goodluck', 'Triple sharing')));
+  assert.ok(!/minutes|by drive|\bmin\b/.test(ledeOf('/girls-pg-in-viman-nagar')), 'no travel time on the Goodluck line (SEO W1)');
+  for (const v of [...Object.values(lede), ledeOf('/girls-pg-in-viman-nagar')]) assert.ok(!/\d/.test(v.replace(/₹[\d,]+|\b\d+ minutes/g, '')), `no other number in: ${v}`);
 });
 
 test('the search phrases are in, once each, and nothing the site does not already say', () => {
@@ -66,7 +68,7 @@ test('the search phrases are in, once each, and nothing the site does not alread
 
 test('the opening line is not a duplicate of any sentence on the other Kharadi pages (WB2) and keeps the title and H1', () => {
   assert.notEqual(ledeKharadi, lede['/pg-near-eon-it-park']);
-  assert.match(html['/pg-in-kharadi'], /<title>PG in Kharadi, Pune from ₹10,000, meals included \| Housed<\/title>/);
+  assert.equal((html['/pg-in-kharadi'].match(/<title>(.*?)<\/title>/) ?? [])[1], w1Infinity.title);
   assert.match(html['/girls-pg-in-viman-nagar'], /<h1[^>]*>PG in Viman Nagar for Women/);
 });
 

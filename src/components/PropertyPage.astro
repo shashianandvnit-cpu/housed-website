@@ -17,6 +17,7 @@ import { gallery, roomPhotos } from '../data/gallery.js';
 import { ping, places } from '../data/site.js';
 import { HERO_SIZES } from '../data/gallery-sizes.js';
 import { lede } from '../data/lede.js';
+import { linkify } from '../data/quick-answers.js';
 const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
 const { meta, c } = Astro.props;
 const ledeText = meta.lede ?? lede[meta.path]; // a page may pass its own opening line (meta.lede); the rest read lede.js
@@ -48,6 +49,12 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
       <Rating rating={c.rating} reviewCount={c.reviewCount} class="m-only" />
       <div class="addr d-only"><span>{c.addrShort}</span><span class="rating"><span class="st" aria-hidden="true">★</span>{c.rating} <span>· {c.reviewCount} Google reviews</span></span></div>
       {ledeText && <p class="lede">{ledeText}</p>}
+      {c.glance && (
+        <section class="glance" aria-labelledby="glance">
+          <h2 id="glance">At a glance</h2>
+          <ul>{c.glance.map((g) => <li>{g}</li>)}</ul>
+        </section>
+      )}
     </section>
     <Gallery property={c.key} />
   </div>
@@ -71,7 +78,17 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
 
   <div class="grid">
     <main id="main" tabindex="-1" class="col">
-      <QuickAnswers property={c.key} page={meta.path.slice(1)} level={2} />
+      {c.quick ? (
+        <section class="quick" aria-labelledby={`quick-${c.key}`}>
+          <h2 id={`quick-${c.key}`} class="qh">Quick answers</h2>
+          {c.quick.map((f) => (
+            <div class="qa">
+              <h3>{f.q}</h3>
+              <p set:html={linkify(f.a)} />
+            </div>
+          ))}
+        </section>
+      ) : <QuickAnswers property={c.key} page={meta.path.slice(1)} level={2} />}
 
       <section class="sec" aria-labelledby="inc">
         <h2 id="inc">{c.tilesHeading ?? 'What is included'}</h2>
@@ -96,7 +113,7 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
         </ul>
       </section>
 
-      <CommuteCard which={c.key} defer noTimes={c.noTimes} note={c.commuteNote} />
+      <CommuteCard which={c.key} defer noTimes={c.noTimes} note={c.commuteNote} heading={c.commuteHeading} />
 
       <section class="sec" aria-labelledby="suits">
         <h2 id="suits">Who it suits and where it is</h2>
@@ -130,11 +147,19 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
         <div class="hr"></div>
       </div>
       <h2><span class="m-only">Book a visit</span><span class="d-only or">Or book a visit</span></h2>
-      <WhatsAppForm property={places[c.key].formName} wa={c.wa} pingWa={waPing} only={meta.infinityOnly ? places[c.key].formName : undefined} />
+      <WhatsAppForm property={places[c.key].formName} wa={c.wa} pingWa={waPing} only={meta.infinityOnly || meta.goodluckOnly ? places[c.key].formName : undefined} />
     </aside>
   </div>
 
-  <SiteFooter infinityOnly={meta.infinityOnly} />
+  <SiteFooter infinityOnly={meta.infinityOnly} goodluckOnly={meta.goodluckOnly} />
   <script is:inline set:html={deferImages} />
   <StickyBar wa={c.wa} tel="tel:+918000580800" />
 </Base>
+<style is:global>
+  /* "At a glance" (SEO W1, 26 Oct 2026): six facts under the opening line of the two property pages. Here, not in global.css, so no other page's HTML changes. */
+  .glance{margin-top:12px;max-width:46rem}
+  .glance h2{font-size:.8125rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+  .glance ul{margin:0;padding-left:1.1rem;display:grid;gap:2px}
+  .glance li{font-size:.9375rem;line-height:1.4}
+  .title .glance{color:var(--on-dark)}
+</style>

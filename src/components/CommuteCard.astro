@@ -6,14 +6,14 @@
 import { commute, directionsUrl, km, mapVersion, driveNote } from '../data/landmarks.js';
 import { places } from '../data/site.js';
 // defer: on the property pages the map is held until the page has loaded (src/scripts/defer-images.js); elsewhere it loads lazily as before.
-const { which, band = 'alt', defer = false, note, noTimes: noTimesProp = false } = Astro.props;
+const { which, band = 'alt', defer = false, note, heading, noTimes: noTimesProp = false } = Astro.props; // heading: a page's own title for the card
 const noTimes = noTimesProp || which === 'infinity'; // the Infinity pages give distances only (operator, 24 Oct 2026) // note: replaces the closing line when a page words it itself; noTimes: distances only, no minutes
 const stops = commute[which].places, pg = places[which];
 const mapSrc = `/map/${which}.png?v=${mapVersion(which)}`;
 const mapAlt = `Map of ${pg.short} and the ${stops.length} places in the list below, numbered 1 to ${stops.length}. Opens the PG in Google Maps.`;
 ---
 <section class={`sec sec--commute${band ? ` ${band}` : ''}`} aria-labelledby="commute">
-  <h2 id="commute">{noTimes ? 'Offices nearby' : 'Commute from the PG'}</h2>
+  <h2 id="commute">{heading ?? (noTimes ? 'Offices nearby' : 'Commute from the PG')}</h2>
   <a class="map" href={pg.maps}>
     {/* Below the fold: lazy, async decode, low priority; width and height fix the 2:1 box so it cannot shift the layout or compete for LCP. */}
     {defer ? (

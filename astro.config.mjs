@@ -65,7 +65,8 @@ const lastmodOf = (slug, today) => {
     const files = sourceFiles(path.join(ROOT, 'src/pages', `${slug === '/' ? 'index' : slug.slice(1)}.astro`));
     const git = (...args) => execFileSync('git', args, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
     if (git('status', '--porcelain', '--', ...files)) return today;
-    const ts = git('log', '-1', '--format=%ct', '--', ...files); // commit time, as a UTC date like the build date
+    // A commit whose message carries [lastmod-skip] (a change to a shared layout or component that changes no page's content) does not move a page's date.
+    const ts = git('log', '-1', '--format=%ct', '--invert-grep', '--grep=\\[lastmod-skip\\]', '--', ...files); // commit time, as a UTC date like the build date
     return ts ? new Date(Number(ts) * 1000).toISOString().slice(0, 10) : today;
   } catch { return today; }
 };

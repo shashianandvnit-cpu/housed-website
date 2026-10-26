@@ -4,8 +4,8 @@ import gclidRef from '../scripts/gclid-ref.js?raw';
 import '../styles/global.css';
 import { SITE, sameAs, ping, PHONE_E164, PREVIEW } from '../data/site.js';
 import { lodgingRef } from '../data/schema.js';
-interface Props { title: string; description: string; path: string; noindex?: boolean; schema?: object | object[]; breadcrumb?: [string, string][]; wide?: boolean; wa?: string; infinityOnly?: boolean; preload?: { href: string; srcset: string; sizes: string; type?: string } }
-const { title, description, path, noindex = false, schema, breadcrumb, wide = false, wa = 'https://wa.me/918000580800?text=Hi%20Housed', infinityOnly = false, preload } = Astro.props;
+interface Props { title: string; description: string; path: string; noindex?: boolean; schema?: object | object[]; breadcrumb?: [string, string][]; wide?: boolean; wa?: string; infinityOnly?: boolean; goodluckOnly?: boolean; noOrganization?: boolean; preload?: { href: string; srcset: string; sizes: string; type?: string } }
+const { title, description, path, noindex = false, schema, breadcrumb, wide = false, wa = 'https://wa.me/918000580800?text=Hi%20Housed', infinityOnly = false, goodluckOnly = false, noOrganization = false, preload } = Astro.props;
 const canonical = new URL(path, Astro.site).toString();
 // Google Ads tag for customer 4923367529: the tag ID and the two conversion labels (send_to) live here and nowhere else. If any of them is not a real value,
 // or on a PREVIEW build, no tag is written and nothing is sent to Google.
@@ -20,7 +20,8 @@ const current = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/\/$/,
 const ogImage = new URL('/img/brand/og.png', Astro.site).toString();
 const allNav = [['/pg-in-kharadi', 'Kharadi'], ['/ac-pg-in-kharadi', 'AC PG'], ['/girls-pg-in-viman-nagar', 'Viman Nagar'], ['/working-women-pg-viman-nagar', 'Working Women'], ['/pg-near-eon-it-park', 'Near EON IT Park'], ['/pg-near-symbiosis-viman-nagar', 'Near Symbiosis'], ['/faq', 'FAQ']];
 // A page of the Infinity PG alone links no Viman Nagar page.
-const nav = infinityOnly ? allNav.filter(([href]) => !/viman|symbiosis/.test(href)) : allNav;
+// A page of the Goodluck PG alone links the Infinity PG once (the Kharadi link), and no AC or EON page.
+const nav = infinityOnly ? allNav.filter(([href]) => !/viman|symbiosis/.test(href)) : goodluckOnly ? allNav.filter(([href]) => !/ac-pg|eon/.test(href)) : allNav;
 
 // Site-wide structured data on every page: Organization and WebSite. Page-specific blocks come from the page.
 const BUILD_DATE = new Date().toISOString().slice(0, 10); // WebSite.dateModified is the build date, not a typed one
@@ -38,8 +39,9 @@ const organization = {
   sameAs,
   subOrganization: [lodgingRef('infinity'), lodgingRef('goodluck')], // defined in full on each PG's own page (src/data/schema.js)
 };
-const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Housed', inLanguage: 'en-IN', author: { '@id': `${SITE}/#organization` }, dateModified: BUILD_DATE, publisher: { '@id': `${SITE}/#organization` } };
-const blocks = [organization, website, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Housed', inLanguage: 'en-IN', ...(noOrganization ? {} : { author: { '@id': `${SITE}/#organization` } }), dateModified: BUILD_DATE, ...(noOrganization ? {} : { publisher: { '@id': `${SITE}/#organization` } }) };
+// noOrganization: a property page carries its own LodgingBusiness and not the Organization, which names both PGs (SEO W1, 26 Oct 2026); the home page and the rest keep it.
+const blocks = [...(noOrganization ? [] : [organization]), website, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
 // No BreadcrumbList: the pages show no breadcrumb trail, and structured data must describe what the visitor sees. (`breadcrumb` stays an accepted prop.)
 ---
 <!doctype html>

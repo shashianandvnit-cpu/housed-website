@@ -12,7 +12,7 @@ const text = (o) => JSON.stringify(o);
 
 test('Goodluck title, description and H1 (WB4): "Girls PG in Viman Nagar" first, pure veg and Jain stated, within 60 and 155, H1 name unchanged', () => {
   const triple = offers.goodluck.rows.find((r) => r.k === 'Triple sharing').v;
-  assert.equal(goodluckHead.title, 'Girls PG in Viman Nagar: Pure Veg, Jain Options | Housed');
+  assert.equal(goodluckHead.title, `Girls PG in Viman Nagar, Pure Veg & Jain, ${triple} | Housed`); // SEO W1 (26 Oct 2026): the price joins the title
   assert.ok(goodluckHead.title.length <= 60, `title is ${goodluckHead.title.length} characters`);
   assert.ok(goodluckHead.description.length <= 155, `description is ${goodluckHead.description.length} characters`);
   assert.match(goodluckHead.description, /pure veg/);

@@ -32,8 +32,9 @@ export const goodluckTitleH1 = {
 /** What the Goodluck page, the llms files and the catalog use. Since 10 Oct 2026 (WB4): "Girls PG in Viman Nagar" leads the title, and pure veg and Jain are in the
  *  title, the H1 and the description; the H1 name (`h1`) is what the WhatsApp prefill quotes, `h1Tag` follows it on every screen, `h1Sub` is the line under it, `h1Wide` is the desktop-only tail. */
 export const goodluckHead = {
-  title: 'Girls PG in Viman Nagar: Pure Veg, Jain Options | Housed',
-  description: `Girls PG in Viman Nagar for working women and Symbiosis students: pure veg kitchen with Jain options, breakfast and dinner included, from ${triple}.`,
+  // SEO W1 (26 Oct 2026): query first, then pure veg and Jain (WB4), the price and the cohort.
+  title: `Girls PG in Viman Nagar, Pure Veg & Jain, ${triple} | Housed`,
+  description: `Girls PG in Viman Nagar for working women and Symbiosis students: pure veg, Jain options, breakfast and dinner included, from ${triple}. Call or WhatsApp.`,
   h1: 'PG in Viman Nagar for Women',
   h1Tag: ', pure veg',
   h1Sub: 'Jain options available.', // the line directly under the H1; keeps the H1 at 2 lines on a 390 px phone

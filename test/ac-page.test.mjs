@@ -42,7 +42,7 @@ test('what AC means, who takes which room, meals and the FAQ are all present and
   assert.match(book.a, /WhatsApp form on this page/);
   assert.match(book.a, /080005 80800/);
   const q = (t) => acPage.faqs.find((f) => f.q === t).a;
-  assert.ok(q('How much is an AC room at Housed Infinity in Kharadi?').includes(offers.infinity.priceCards[0].v));
+  assert.ok(q('How much is an AC room at Housed Infinity PG in Kharadi?').includes(offers.infinity.priceCards[0].v));
   assert.ok(q('Who is the Double Sharing AC room for?').includes(offers.infinity.priceCards.find((c) => c.l === 'Double Sharing AC').v));
   assert.match(q('Is the food vegetarian?'), /no eggs and no meat/);
   assert.equal(acPage.commute.link[0], '/pg-near-eon-it-park');
@@ -53,7 +53,7 @@ test('the links in the "what AC means" list point at pages that exist', () => {
   for (const i of acPage.meaning.items) if (i.link) assert.ok(fs.existsSync(`src/pages${i.link[0]}.astro`), i.link[0]);
 });
 
-test('no Place block of its own: the page refers to the one Housed Infinity LodgingBusiness by @id (WB3, WB16)', async () => {
+test('no Place block of its own: the page refers to the one Housed Infinity PG LodgingBusiness by @id (WB3, WB16)', async () => {
   const mod = await import('../src/data/ac-page.js');
   assert.equal(mod.acPlaceSchema, undefined);
   assert.equal(acPage.key, 'infinity');

@@ -20,8 +20,8 @@ const TRAVEL = /\bminutes?\b|\bmins?\b(?!-)|by drive|\bdrive\b|-minute/i;
 const mirrored = (label, own, shared) => [...own, ...shared.filter((f) => !own.some((o) => o.q === f.q) && !TRAVEL.test(f.q + f.a))].map((f) => ({ q: `${label}: ${f.q}`, a: f.a }));
 const faqs = withoutDc2([
   // SEO W1 (26 Oct 2026): the two property pages' own ten questions, the same text the pages show (src/data/w1-pages.js); the shared lists no longer feed these two entries.
-  ...mirrored('Housed Infinity, Kharadi', w1Infinity.faqs, kharadiFaqs.filter((f) => !f.x)),
-  ...mirrored('Housed Goodluck, Viman Nagar', w1Goodluck.faqs, vimanFaqs.filter((f) => !f.x)),
+  ...mirrored('Housed Infinity PG, Kharadi', w1Infinity.faqs, kharadiFaqs.filter((f) => !f.x)),
+  ...mirrored('Goodluck Girls PG, Viman Nagar', w1Goodluck.faqs, vimanFaqs.filter((f) => !f.x)),
   ...acPage.faqs.map((f) => ({ q: `AC PG in Kharadi: ${f.q}`, a: f.a })),
   ...workingWomenPage.faqs.map((f) => ({ q: `Working women PG in Viman Nagar: ${f.q}`, a: f.a })),
   ...landmarks.infinity.faqs.map((f) => ({ q: `PG near EON IT Park: ${f.q}`, a: f.a })),
@@ -105,13 +105,13 @@ export default defineConfig({
     geoReady({
       siteName: 'Housed',
       description:
-        'Housed runs two PGs in Pune: Housed Infinity in Kharadi for working professionals, and Housed Goodluck in Viman Nagar for women only. Meals are included.',
+        'Housed runs two PGs in Pune: Housed Infinity PG in Kharadi for working professionals, and Goodluck Girls PG in Viman Nagar for women only. Meals are included.',
       titles: {
-        'pg-in-kharadi': 'PG in Kharadi, Pune near EON IT Park: Housed Infinity, from ₹10,000',
+        'pg-in-kharadi': 'PG in Kharadi, Pune near EON IT Park: Housed Infinity PG, from ₹10,000',
         'ac-pg-in-kharadi': acPage.title,
         'working-women-pg-viman-nagar': workingWomenPage.title,
-        'pg-near-eon-it-park': 'PG near EON IT Park, Kharadi: Housed Infinity', // no travel time on the Infinity pages (operator, 24 Oct 2026)
-        'pg-near-symbiosis-viman-nagar': `Girls PG near Symbiosis, Viman Nagar: Housed Goodluck, ${km(placeOf('goodluck', 'symbiosis-scmc'))} to ${km(placeOf('goodluck', 'symbiosis-law-school'))} by road`,
+        'pg-near-eon-it-park': 'PG near EON IT Park, Kharadi: Housed Infinity PG', // no travel time on the Infinity pages (operator, 24 Oct 2026)
+        'pg-near-symbiosis-viman-nagar': `Girls PG near Symbiosis, Viman Nagar: Goodluck Girls PG, ${km(placeOf('goodluck', 'symbiosis-scmc'))} to ${km(placeOf('goodluck', 'symbiosis-law-school'))} by road`,
         'girls-pg-in-viman-nagar': goodluckHead.title,
         faq: 'FAQ: both PGs, by topic',
         privacy: 'Privacy Policy',
@@ -125,18 +125,18 @@ export default defineConfig({
         type: 'Paying guest (PG) accommodation with meals',
         provider: 'Housed',
         offers: [
-          { property: 'Housed Infinity, Kharadi', room: 'Single AC', price: '₹17,000 per month' },
-          { property: 'Housed Infinity, Kharadi', room: 'Single non-AC', price: '₹14,000 per month, meals included' },
-          { property: 'Housed Infinity, Kharadi', room: 'Double Sharing AC (2 people only)', price: '₹10,000 per person per month' },
-          { property: 'Housed Goodluck, Viman Nagar', room: 'Triple sharing', price: '₹11,500 per month, electricity on actuals' },
-          { property: 'Housed Goodluck, Viman Nagar', room: 'Double sharing', price: 'from ₹15,000 per month' },
-          { property: 'Housed Goodluck, Viman Nagar', room: 'Single', price: 'from ₹22,000 per month' },
+          { property: 'Housed Infinity PG, Kharadi', room: 'Single AC', price: '₹17,000 per month' },
+          { property: 'Housed Infinity PG, Kharadi', room: 'Single non-AC', price: '₹14,000 per month, meals included' },
+          { property: 'Housed Infinity PG, Kharadi', room: 'Double Sharing AC (2 people only)', price: '₹10,000 per person per month' },
+          { property: 'Goodluck Girls PG, Viman Nagar', room: 'Triple sharing', price: '₹11,500 per month, electricity on actuals' },
+          { property: 'Goodluck Girls PG, Viman Nagar', room: 'Double sharing', price: 'from ₹15,000 per month' },
+          { property: 'Goodluck Girls PG, Viman Nagar', room: 'Single', price: 'from ₹22,000 per month' },
         ],
         features: [
           'Breakfast and dinner included, vegetarian and home-cooked',
           'Deposit of one month',
           'Lock-in of 3 months at both properties',
-          'Housed Goodluck is women only',
+          'Goodluck Girls PG is women only',
         ],
       },
     }),

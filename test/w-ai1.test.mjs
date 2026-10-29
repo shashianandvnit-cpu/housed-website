@@ -46,7 +46,7 @@ test('/ac-pg-in-kharadi: a real HTML table of Single AC and Double Sharing AC on
 
 test('/ac-pg-in-kharadi: the FAQ answers the renter filters it has facts for, and the FAQPage matches the visible questions', () => {
   const h = html['ac-pg-in-kharadi'];
-  for (const q of ['Is the room single or sharing?', 'How do I give my move-in date?', 'Is the food vegetarian?', 'Are the rooms in Kharadi air-conditioned?', 'How much is an AC room at Housed Infinity in Kharadi?']) {
+  for (const q of ['Is the room single or sharing?', 'How do I give my move-in date?', 'Is the food vegetarian?', 'Are the rooms in Kharadi air-conditioned?', 'How much is an AC room at Housed Infinity PG in Kharadi?']) {
     assert.ok(visible(h).includes(q), q);
     assert.ok(jsonld(h).includes(JSON.stringify(q).slice(1, -1)), `JSON-LD has "${q}"`);
   }

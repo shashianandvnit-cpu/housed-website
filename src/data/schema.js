@@ -9,8 +9,8 @@ const IDS = { infinity: `${SITE}/#housed-infinity`, goodluck: `${SITE}/#housed-g
 export const lodgingRef = (key) => ({ '@id': IDS[key] });
 
 // What is specific to each PG; everything else (name, url, phone, pin, image, map) is read from the shared data files.
-// alternateName is the name the Google listing carries; the site itself says Housed Infinity / Housed Goodluck everywhere a visitor reads.
-const ALTERNATE = { infinity: 'Housed Infinity PG - Kharadi Branch', goodluck: 'Goodluck Girls PG - Viman Nagar Branch' };
+// name is the Google listing name exactly (places[key].gbp); alternateName is the earlier site name, so both resolve to the one entity. Visitors read the short display name in copy.
+const ALTERNATE = { infinity: 'Housed Infinity', goodluck: 'Housed Goodluck' };
 
 const FACTS = {
   infinity: {
@@ -53,7 +53,7 @@ export const lodging = (key, { without } = {}) => {
     '@context': 'https://schema.org',
     '@type': 'LodgingBusiness',
     '@id': IDS[key],
-    name: p.short,
+    name: p.gbp,
     alternateName: ALTERNATE[key],
     url: `${SITE}${p.page}`,
     description: f.description,

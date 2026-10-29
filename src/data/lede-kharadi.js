@@ -4,4 +4,4 @@ import { offers } from './offers.js';
 
 const card = (label) => offers.infinity.priceCards.find((c) => c.l === label).v;
 
-export const ledeKharadi = `Housed Infinity is a PG in Kharadi, Pune for working professionals: Double Sharing AC from ${card('Double Sharing AC')} per person a month and Single AC ${card('Single AC')}, meals included, near EON IT Park.`;
+export const ledeKharadi = `Housed Infinity PG is a PG in Kharadi, Pune for working professionals: Double Sharing AC from ${card('Double Sharing AC')} per person a month and Single AC ${card('Single AC')}, meals included, near EON IT Park.`;

@@ -7,7 +7,7 @@ import vm from 'node:vm';
 const code = fs.readFileSync(new URL('../src/scripts/gclid-ref.js', import.meta.url), 'utf8');
 const DAY = 24 * 60 * 60 * 1000;
 const T0 = 1_790_000_000_000;
-const WA = 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity';
+const WA = 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity%20PG';
 const PING_WA = 'https://api.housed.co.in/c?k=wa&p=home';
 const PING_CALL = 'https://api.housed.co.in/c?k=call&p=pg-in-kharadi';
 

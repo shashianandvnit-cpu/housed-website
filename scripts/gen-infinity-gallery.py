@@ -17,7 +17,7 @@ BUDGET_B = {400: 17936, 800: 58936, 1200: 123546, 1600: 199144}  # largest Infin
 
 # file -> (gallery id, alt). Gallery order is ORDER: files in name order, the two collages last. Nothing is left out and no frame is cropped.
 PHOTOS = {
-    '01_exterior.png': ('01_exterior', 'Housed Infinity building with the vertical Housed sign'),
+    '01_exterior.png': ('01_exterior', 'Housed Infinity PG building with the vertical Housed sign'),
     '02_single_ac_room.png': ('02_room', 'Room with one large bed in white linen with a padded headboard, a bedside table, a wall-mounted AC and beige curtains at the window'),
     '03_reception_dining.png': ('03_common-area', 'Reception counter in front of a black and white swirl wall graphic with the Housed logo, a wooden slat wall and dining tables with benches on the right'),
     '04_lounge_sofa.png': ('04_common-area', 'Lounge with a purple corner sofa, wooden coffee tables, a hexagon shelf on a wooden slat wall and two water dispensers beside a white wall with hanging planters'),

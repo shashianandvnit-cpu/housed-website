@@ -4,7 +4,7 @@ export const gallery = {
   {
    "id": "01_exterior",
    "avif": true,
-   "alt": "Housed Infinity building with the vertical Housed sign",
+   "alt": "Housed Infinity PG building with the vertical Housed sign",
    "w": 800,
    "h": 584,
    "hw": 1184,

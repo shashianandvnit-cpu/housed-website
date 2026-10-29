@@ -1,4 +1,4 @@
-// /ac-pg-in-kharadi: what AC means at Housed Infinity, which room is for whom, meals, the EON commute and an FAQ. Every sentence restates a fact that is
+// /ac-pg-in-kharadi: what AC means at Housed Infinity PG, which room is for whom, meals, the EON commute and an FAQ. Every sentence restates a fact that is
 // already published on the Kharadi page, the FAQ, the Terms or the House rules; the prices and drive times are read from offers.js and landmarks.js.
 import { placeOf, km, kharadiDistance } from './landmarks.js';
 import { offers } from './offers.js';
@@ -18,8 +18,8 @@ export const acPage = {
   title: `AC PG in Kharadi: Single AC ${singleAc}, Double ${doubleAc} | Housed`,
   description: `AC PG in Kharadi with pure veg meals: Single AC ${singleAc} and Double Sharing AC ${doubleAc} per person a month, near EON IT Park.`,
   h1: 'AC PG in Kharadi near EON IT Park',
-  intro: `Housed Infinity has two air-conditioned rooms: Single AC at ${singleAc} a month and Double Sharing AC at ${doubleAc} per person a month, with meals included. The PG is in Tulaja Bhawani Nagar, Kharadi, near EON IT Park.`,
-  waText: 'Hi Housed Infinity, I am looking for an AC room in Kharadi',
+  intro: `Housed Infinity PG has two air-conditioned rooms: Single AC at ${singleAc} a month and Double Sharing AC at ${doubleAc} per person a month, with meals included. The PG is in Tulaja Bhawani Nagar, Kharadi, near EON IT Park.`,
+  waText: 'Hi Housed Infinity PG, I am looking for an AC room in Kharadi',
   // The two room cards on this page describe the air conditioning; the other facts about the rooms are in the lists below and on the PG in Kharadi page.
   roomDesc: { 'Single AC room': 'Your own air-conditioned room, with no roommates.', 'Double sharing AC': 'Air-conditioned, for 2 people only.' },
   // What AC means here: each line carries the page it comes from.
@@ -46,7 +46,7 @@ export const acPage = {
     heading: 'Deposit, lock-in and the pre-booking fee',
     items: [
       'The security deposit is one month.',
-      'The lock-in is 3 months at both Housed Infinity and Housed Goodluck.',
+      'The lock-in is 3 months at both Housed Infinity PG and Goodluck Girls PG.',
       'There is a one-time pre-booking fee of ₹1,000. It is non-refundable.',
       "On move-in, the ₹1,000 is adjusted against your first month's rent.",
     ],
@@ -65,7 +65,7 @@ export const acPage = {
   // Single AC and Double Sharing AC side by side (an HTML table on the page). Every cell restates a fact already on this page or on /terms.
   compare: {
     heading: 'Single AC and Double Sharing AC compared',
-    caption: 'Single AC and Double Sharing AC at Housed Infinity, Kharadi',
+    caption: 'Single AC and Double Sharing AC at Housed Infinity PG, Kharadi',
     cols: ['Room', 'Single AC', 'Double Sharing AC'],
     rows: [
       ['Rent', `${singleAc} a month`, `${doubleAc} per person a month`],
@@ -81,7 +81,7 @@ export const acPage = {
   },
   commuteLead: `Nearby offices: ${kharadiDistance()}`,
   faqs: [
-    { q: 'How much is an AC room at Housed Infinity in Kharadi?', a: `Single AC is ${singleAc} a month and Double Sharing AC is ${doubleAc} per person a month. Meals are included in both, and electricity is billed on actuals.` },
+    { q: 'How much is an AC room at Housed Infinity PG in Kharadi?', a: `Single AC is ${singleAc} a month and Double Sharing AC is ${doubleAc} per person a month. Meals are included in both, and electricity is billed on actuals.` },
     { q: 'Are the rooms in Kharadi air-conditioned?', a: 'Yes. Both rooms are air-conditioned: the Single AC room and the Double Sharing AC room.' },
     { q: 'Is AC included in the rent, or charged extra?', a: 'The rent includes AC in the AC rooms, with breakfast and dinner (all three meals on Saturday and Sunday), WiFi, daily housekeeping, maintenance and security. Electricity is charged separately, on actuals.' },
     { q: 'Does the AC run when the power goes?', a: 'Power backup is 100%. When power runs on generator backup, use of ACs, geysers, washing machines and lifts is restricted, and management may switch them off temporarily to save backup power.' },
@@ -92,5 +92,5 @@ export const acPage = {
     { q: 'How do I give my move-in date?', a: 'Add your move-in date and your visit date in the WhatsApp form on this page, and it opens WhatsApp with your message ready to send. The one-time pre-booking fee of ₹1,000 is non-refundable if you do not move in on the date you gave, and it is adjusted against your first month\'s rent when you move in.' },
     { q: 'How do I book or visit?', a: 'Use the WhatsApp form on this page: add your name and your move-in and visit dates, and it opens WhatsApp with your message ready to send. You can also message us on WhatsApp or call 080005 80800.' },
   ],
-  summary: `Housed Infinity has two AC rooms: Single AC at ${singleAc} and Double Sharing AC at ${doubleAc} per person, both per month with meals included and electricity on actuals.`,
+  summary: `Housed Infinity PG has two AC rooms: Single AC at ${singleAc} and Double Sharing AC at ${doubleAc} per person, both per month with meals included and electricity on actuals.`,
 };

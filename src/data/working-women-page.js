@@ -1,4 +1,4 @@
-// /working-women-pg-viman-nagar: who Housed Goodluck is for, safety, meals, rent, the Viman Nagar tech-park commute and an FAQ. Same shape as ac-page.js. Every sentence
+// /working-women-pg-viman-nagar: who Goodluck Girls PG is for, safety, meals, rent, the Viman Nagar tech-park commute and an FAQ. Same shape as ac-page.js. Every sentence
 // restates a fact already published on the Goodluck page, the FAQ, the rules or the commute card; prices and drive times are READ from offers.js, landmarks.js and faqs.js, never retyped.
 // Not stated, because the site does not publish it: curfew and visiting rules (DC2), the number of rooms, the age of residents, any claim about other PGs. (Drafted 8 Oct on branch goodluck-1, built 8 Oct.)
 import { placeOf, faqDrive, driveNote, km } from './landmarks.js';
@@ -33,12 +33,12 @@ export const workingWomenPage = {
   h1Tag: ', pure veg',
   h1Sub: goodluckHead.h1Sub,
   h1Wide: ', girls only',
-  intro: `Housed Goodluck is a girls-only PG in Viman Nagar for working women and Symbiosis students; residents are 100% female. Triple sharing is ${triple} a month, Double sharing starts from ${dbl} and Single from ${single}, with breakfast and dinner included and electricity on actuals. Sky One Corporate Park is ${km(sky)} away by road and Weikfield IT Citi Info Park ${km(wf)}.`,
-  waText: 'Hi Housed Goodluck, I am looking for a PG in Viman Nagar for a working woman',
+  intro: `Goodluck Girls PG is a girls-only PG in Viman Nagar for working women and Symbiosis students; residents are 100% female. Triple sharing is ${triple} a month, Double sharing starts from ${dbl} and Single from ${single}, with breakfast and dinner included and electricity on actuals. Sky One Corporate Park is ${km(sky)} away by road and Weikfield IT Citi Info Park ${km(wf)}.`,
+  waText: 'Hi Goodluck Girls PG, I am looking for a PG in Viman Nagar for a working woman',
   whom: {
     heading: 'Who it is for',
     items: [
-      { t: 'Housed Goodluck is 100% female only. No males, no co-ed. Working women and Symbiosis students stay here.' },
+      { t: 'Goodluck Girls PG is 100% female only. No males, no co-ed. Working women and Symbiosis students stay here.' },
       { t: `The rent covers breakfast and dinner, WiFi and daily housekeeping. AC is available on request at an extra charge; the listed prices are without AC.` },
       { t: 'The kitchen is in-house and pure vegetarian, with Jain options.' },
     ],
@@ -56,7 +56,7 @@ export const workingWomenPage = {
   commuteLead: `Nearby from the PG: ${faqDrive('goodluck', TECH)}. ${driveNote('goodluck')}`,
   rent: { heading: `What does a working women PG in Viman Nagar cost?`, rows: offers.goodluck.rows, note: offers.goodluck.note, terms: offers.goodluck.terms },
   faqs: [
-    vfaq('Who stays at Housed Goodluck'),
+    vfaq('Who stays at Goodluck Girls PG'),
     vfaq('Is this PG only for girls'),
     vfaq('Is the PG safe for my daughter'),
     vfaq('What food is served'),
@@ -68,5 +68,5 @@ export const workingWomenPage = {
     vfaq('Is there a lock-in period'),
     vfaq('How do I book or visit'),
   ],
-  summary: `Housed Goodluck is a girls-only PG for working women and Symbiosis students at Ganga Nebula, Mhada Colony, Viman Nagar, Pune ${places.goodluck.address.slice(-6)}. Triple sharing is ${triple}, Double sharing from ${dbl} and Single from ${single} per month, with breakfast and dinner included (pure veg, cooked in our own kitchen). Sky One Corporate Park is ${km(sky)} away by road and Symbiosis Law School ${km(law)}.`,
+  summary: `Goodluck Girls PG is a girls-only PG for working women and Symbiosis students at Ganga Nebula, Mhada Colony, Viman Nagar, Pune ${places.goodluck.address.slice(-6)}. Triple sharing is ${triple}, Double sharing from ${dbl} and Single from ${single} per month, with breakfast and dinner included (pure veg, cooked in our own kitchen). Sky One Corporate Park is ${km(sky)} away by road and Symbiosis Law School ${km(law)}.`,
 };

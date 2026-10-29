@@ -20,42 +20,42 @@ const PHONE = '080005 80800';
 // The Goodluck pages: /girls-pg-in-viman-nagar, /pg-near-symbiosis-viman-nagar, /working-women-pg-viman-nagar.
 const infinity = [
   [
-    ['Who is Housed Infinity in Kharadi for?', 'Housed Infinity is a co-living PG for working professionals in Kharadi, Pune.'],
-    ['Who can stay at the Housed Infinity AC PG?', 'The AC PG is open to working professionals who live together in a co-living house in Kharadi.'],
-    ['Who stays at the PG near EON IT Park?', 'Working professionals live here: Housed Infinity is a co-living PG close to EON IT Park.'],
+    ['Who is Housed Infinity PG in Kharadi for?', 'Housed Infinity PG is a co-living PG for working professionals in Kharadi, Pune.'],
+    ['Who can stay at the Housed Infinity PG AC PG?', 'The AC PG is open to working professionals who live together in a co-living house in Kharadi.'],
+    ['Who stays at the PG near EON IT Park?', 'Working professionals live here: Housed Infinity PG is a co-living PG close to EON IT Park.'],
   ],
   [
-    ['What are the room types and prices at Housed Infinity?', `A single AC room is ${rate('Single AC')} a month, a single non-AC room is ${rate('Single non-AC')} a month and a double sharing AC room is ${rate('Double Sharing AC')} per person a month. The two AC rooms are air-conditioned; the single non-AC room is not.`],
+    ['What are the room types and prices at Housed Infinity PG?', `A single AC room is ${rate('Single AC')} a month, a single non-AC room is ${rate('Single non-AC')} a month and a double sharing AC room is ${rate('Double Sharing AC')} per person a month. The two AC rooms are air-conditioned; the single non-AC room is not.`],
     ['Which rooms have AC, and what do they cost?', `Single AC is ${rate('Single AC')} a month and double sharing AC is ${rate('Double Sharing AC')} per person a month. The single non-AC room, at ${rate('Single non-AC')} a month, has no AC.`],
     ['What does a room cost at the PG near EON IT Park?', `Rent is ${rate('Single AC')} for a single AC room, ${rate('Single non-AC')} for a single non-AC room and ${rate('Double Sharing AC')} per person for a double sharing AC room, each by the month.`],
   ],
   [
-    ['What is included in the rent at Housed Infinity?', 'Rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking. Electricity is billed on actuals. There is no other monthly charge.'],
+    ['What is included in the rent at Housed Infinity PG?', 'Rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking. Electricity is billed on actuals. There is no other monthly charge.'],
     ['What does the rent cover at the AC PG?', 'The rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking. Electricity is billed on actuals, and there is no other monthly charge.'],
     ['What do I get for the rent near EON IT Park?', 'For the rent you get meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking. You pay for electricity on actuals, and there is no other monthly charge.'],
   ],
   [
-    ['What meals does Housed Infinity serve?', 'Meals are pure vegetarian. From Monday to Friday you get breakfast and dinner. On Saturday and Sunday you get all three meals.'],
+    ['What meals does Housed Infinity PG serve?', 'Meals are pure vegetarian. From Monday to Friday you get breakfast and dinner. On Saturday and Sunday you get all three meals.'],
     ['Is the food at the AC PG vegetarian, and how many meals are there?', 'The food is pure vegetarian. Breakfast and dinner are served Monday to Friday, and all three meals are served on Saturday and Sunday.'],
     ['What food do residents get near EON IT Park?', 'Pure vegetarian meals are served. Weekdays have breakfast and dinner, and weekends have breakfast, lunch and dinner.'],
   ],
   [
-    ['Can I cook at Housed Infinity?', 'Yes, residents can cook. Cooking is in the pantry room, as set out in the House rules.'],
+    ['Can I cook at Housed Infinity PG?', 'Yes, residents can cook. Cooking is in the pantry room, as set out in the House rules.'],
     ['Is cooking allowed at the AC PG?', 'Residents are allowed to cook, in the pantry room. The House rules say how to use it.'],
     ['Can residents cook near EON IT Park?', 'Yes. Residents can cook in the pantry room, following the House rules.'],
   ],
   [
-    ['How far is Housed Infinity from EON IT Park and other offices?', `Housed Infinity is near EON IT Park, ${km(placeOf('infinity', 'eon-it-park'))} by road. ${NEAR.list} are each within 2 km.`],
+    ['How far is Housed Infinity PG from EON IT Park and other offices?', `Housed Infinity PG is near EON IT Park, ${km(placeOf('infinity', 'eon-it-park'))} by road. ${NEAR.list} are each within 2 km.`],
     ['How far is the AC PG from EON IT Park?', `The PG is near EON IT Park, about ${km(placeOf('infinity', 'eon-it-park'))} by road. ${NEAR.list} are all within 2 km.`],
     ['Which offices are close to the PG near EON IT Park?', `EON IT Park is close, about ${km(placeOf('infinity', 'eon-it-park'))} by road. Within 2 km are ${NEAR.list}.`],
   ],
   [
-    ['How do I find out which rooms are open at Housed Infinity?', `Message us on WhatsApp or call ${PHONE} and we will tell you which rooms are open and arrange a visit.`],
+    ['How do I find out which rooms are open at Housed Infinity PG?', `Message us on WhatsApp or call ${PHONE} and we will tell you which rooms are open and arrange a visit.`],
     ['How do I find out which rooms are open at the AC PG?', `WhatsApp us or call ${PHONE}: we will tell you which rooms are open, and arrange a visit.`],
     ['How can I check which rooms are open near EON IT Park?', `Contact us on WhatsApp or at ${PHONE}. We will say which rooms are open and set up a visit.`],
   ],
   [
-    ['What are the deposit, lock-in and notice terms at Housed Infinity?', 'The deposit is one month\'s rent, the lock-in is 3 months and the notice period is one month. There is no brokerage. The deposit is refunded as per the Terms page. ' + FEE[0]],
+    ['What are the deposit, lock-in and notice terms at Housed Infinity PG?', 'The deposit is one month\'s rent, the lock-in is 3 months and the notice period is one month. There is no brokerage. The deposit is refunded as per the Terms page. ' + FEE[0]],
     ['What are the lock-in, notice and deposit at the AC PG?', 'There is a 3-month lock-in and a 1-month notice period. The deposit is one month\'s rent, refunded as per the Terms page, and there is no brokerage. ' + FEE[1]],
     ['Is there brokerage, and what is the deposit near EON IT Park?', 'There is no brokerage. The deposit is one month\'s rent and is refunded as per the Terms page, with a 3-month lock-in and one month\'s notice. ' + FEE[2]],
   ],
@@ -63,44 +63,44 @@ const infinity = [
 
 const goodluck = [
   [
-    ['Who is Housed Goodluck in Viman Nagar for?', 'Housed Goodluck is a PG for women in Viman Nagar, Pune. Students and working professionals stay here in about equal numbers.'],
-    ['Who stays at the PG near Symbiosis?', 'Housed Goodluck is a PG for women near Symbiosis. Students and working professionals live here in about equal numbers.'],
-    ['Is Housed Goodluck for working women or students?', 'Both. It is a PG for women, and working professionals and students live here in about equal numbers.'],
+    ['Who is Goodluck Girls PG in Viman Nagar for?', 'Goodluck Girls PG is a PG for women in Viman Nagar, Pune. Students and working professionals stay here in about equal numbers.'],
+    ['Who stays at the PG near Symbiosis?', 'Goodluck Girls PG is a PG for women near Symbiosis. Students and working professionals live here in about equal numbers.'],
+    ['Is Goodluck Girls PG for working women or students?', 'Both. It is a PG for women, and working professionals and students live here in about equal numbers.'],
   ],
   [
-    ['What are the room types and prices at Housed Goodluck?', `Triple sharing is ${gl('Triple sharing')} a month, double sharing is from ${gl('Double from')} and single is from ${gl('Single from')}. The prices are without AC. AC is available on request at an extra charge.`],
+    ['What are the room types and prices at Goodluck Girls PG?', `Triple sharing is ${gl('Triple sharing')} a month, double sharing is from ${gl('Double from')} and single is from ${gl('Single from')}. The prices are without AC. AC is available on request at an extra charge.`],
     ['What does a bed cost at the PG near Symbiosis?', `A triple sharing room is ${gl('Triple sharing')} a month. Double sharing rooms start from ${gl('Double from')} and single rooms from ${gl('Single from')}. The prices are without AC, which can be added on request at an extra charge.`],
     ['Which rooms can a working woman choose, and at what price?', `Choose triple sharing at ${gl('Triple sharing')} a month, double sharing from ${gl('Double from')} or single from ${gl('Single from')}. The prices are without AC; AC is on request, at an extra charge.`],
   ],
   [
-    ['What is included in the rent at Housed Goodluck?', 'Meals, WiFi and housekeeping are included in the rent. Electricity is charged on actuals.'],
+    ['What is included in the rent at Goodluck Girls PG?', 'Meals, WiFi and housekeeping are included in the rent. Electricity is charged on actuals.'],
     ['What does the rent include near Symbiosis?', 'The rent includes meals, WiFi and housekeeping, and electricity is charged on actuals.'],
     ['What is covered by the rent for working women?', 'Rent covers meals, WiFi and housekeeping. Electricity is billed on actuals.'],
   ],
   [
-    ['What meals does Housed Goodluck serve?', 'Meals are pure vegetarian, with Jain options. Breakfast and dinner are included.'],
+    ['What meals does Goodluck Girls PG serve?', 'Meals are pure vegetarian, with Jain options. Breakfast and dinner are included.'],
     ['Is the food pure veg, and are Jain meals served?', 'The food is pure vegetarian, and Jain options are available. Breakfast and dinner are part of the rent.'],
-    ['What do meals look like at Housed Goodluck?', 'Pure vegetarian meals with Jain options are served. Breakfast and dinner come with the room.'],
+    ['What do meals look like at Goodluck Girls PG?', 'Pure vegetarian meals with Jain options are served. Breakfast and dinner come with the room.'],
   ],
   [
-    ['Can I cook at Housed Goodluck?', 'Mini cooking is allowed, as set out in the House rules.'],
+    ['Can I cook at Goodluck Girls PG?', 'Mini cooking is allowed, as set out in the House rules.'],
     ['Is cooking allowed near Symbiosis?', 'Yes, mini cooking is allowed, in line with the House rules.'],
-    ['Can I do mini cooking at Housed Goodluck?', 'Mini cooking is allowed for residents, following the House rules.'],
+    ['Can I do mini cooking at Goodluck Girls PG?', 'Mini cooking is allowed for residents, following the House rules.'],
   ],
   [
-    ['How far is Housed Goodluck from Symbiosis and the offices nearby?', `Symbiosis Law School is about ${km(placeOf('goodluck', 'symbiosis-law-school'))} and the Symbiosis Centre for Media and Communication about ${km(placeOf('goodluck', 'symbiosis-scmc'))} from the PG, by road. Sky One Corporate Park is about ${skyKm}, and Weikfield IT Citi Info Park and the other Viman Nagar business parks are ${kmRange} away.`],
+    ['How far is Goodluck Girls PG from Symbiosis and the offices nearby?', `Symbiosis Law School is about ${km(placeOf('goodluck', 'symbiosis-law-school'))} and the Symbiosis Centre for Media and Communication about ${km(placeOf('goodluck', 'symbiosis-scmc'))} from the PG, by road. Sky One Corporate Park is about ${skyKm}, and Weikfield IT Citi Info Park and the other Viman Nagar business parks are ${kmRange} away.`],
     ['Which Symbiosis campus is closest to the PG?', `By road from the PG, the Symbiosis Centre for Media and Communication is about ${km(placeOf('goodluck', 'symbiosis-scmc'))} and Symbiosis Law School about ${km(placeOf('goodluck', 'symbiosis-law-school'))}. Sky One Corporate Park is about ${skyKm} away.`],
     ['How far are Sky One and the offices from the PG?', `Sky One Corporate Park is about ${skyKm} from the PG by road. Weikfield IT Citi Info Park and the other Viman Nagar business parks are ${kmRange} away, and the Symbiosis campuses are ${km(placeOf('goodluck', 'symbiosis-scmc'))} and ${km(placeOf('goodluck', 'symbiosis-law-school'))} away.`],
   ],
   [
-    ['Are beds available now at Housed Goodluck?', `Yes, beds are available now. Message us on WhatsApp or call ${PHONE} to arrange a visit.`],
+    ['Are beds available now at Goodluck Girls PG?', `Yes, beds are available now. Message us on WhatsApp or call ${PHONE} to arrange a visit.`],
     ['Is a bed available near Symbiosis now?', `Yes, beds are available now. WhatsApp us or call ${PHONE} to arrange a visit.`],
     ['Can a working woman move in now?', `Beds are available now. Contact us on WhatsApp or at ${PHONE} to visit.`],
   ],
   [
-    ['What are the deposit, lock-in and notice terms at Housed Goodluck?', 'The deposit is one month\'s rent, the lock-in is 3 months and the notice period is one month. There is no brokerage. The deposit is refunded as per the Terms page. ' + FEE[0]],
+    ['What are the deposit, lock-in and notice terms at Goodluck Girls PG?', 'The deposit is one month\'s rent, the lock-in is 3 months and the notice period is one month. There is no brokerage. The deposit is refunded as per the Terms page. ' + FEE[0]],
     ['What are the lock-in, notice and deposit near Symbiosis?', 'There is a 3-month lock-in and a 1-month notice period. The deposit is one month\'s rent, refunded as per the Terms page, and there is no brokerage. ' + FEE[1]],
-    ['Is there brokerage at Housed Goodluck, and what is the deposit?', 'There is no brokerage. The deposit is one month\'s rent and is refunded as per the Terms page, with a 3-month lock-in and one month\'s notice. ' + FEE[2]],
+    ['Is there brokerage at Goodluck Girls PG, and what is the deposit?', 'There is no brokerage. The deposit is one month\'s rent and is refunded as per the Terms page, with a 3-month lock-in and one month\'s notice. ' + FEE[2]],
   ],
 ];
 
@@ -118,7 +118,7 @@ export const quickFor = (property, page) => quick(property, VARIANT[page]).map((
   if (page !== 'pg-in-kharadi') return f;
   // 24 Oct 2026 (operator): /pg-in-kharadi gives no Single non-AC and its own distance wording; no Infinity page makes an availability claim (see the "How do I find out which rooms are open" answer above).
   if (/non-AC/.test(f.a) && /prices/.test(f.q)) return { q: f.q, a: `A single AC room is ${rate('Single AC')} a month and a double sharing AC room is ${rate('Double Sharing AC')} per person a month. Both rooms are air-conditioned.` };
-  if (/How far/.test(f.q)) return { q: 'Which offices is Housed Infinity near?', a: 'Housed Infinity is near EON IT Park. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are nearby too.' };
+  if (/How far/.test(f.q)) return { q: 'Which offices is Housed Infinity PG near?', a: 'Housed Infinity PG is near EON IT Park. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are nearby too.' };
   return f;
 });
 

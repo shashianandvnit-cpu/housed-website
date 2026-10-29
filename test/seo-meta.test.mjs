@@ -98,8 +98,8 @@ test('no typed review counts: "50+" and "170+" instead of 55 and 171, ratings un
 test('the two main property pages name the property, by their H1 name, in every WhatsApp prefill (WB10)', () => {
   const k = waTexts('pg-in-kharadi'), g = waTexts('girls-pg-in-viman-nagar');
   assert.ok(k.length >= 4 && g.length >= 4);
-  for (const t of k) assert.match(t, /^Hi Housed Infinity, I am enquiring about PG in Kharadi near EON IT Park$/);
-  for (const t of g) assert.match(t, /^Hi Housed Goodluck, I am enquiring about PG in Viman Nagar for Women$/);
+  for (const t of k) assert.match(t, /^Hi Housed Infinity PG, I am enquiring about PG in Kharadi near EON IT Park$/);
+  for (const t of g) assert.match(t, /^Hi Goodluck Girls PG, I am enquiring about PG in Viman Nagar for Women$/);
   assert.match(h1('pg-in-kharadi'), /^PG in Kharadi, Pune near EON IT Park/); // W-AI1 (26 Oct 2026): ', Pune' added; the WhatsApp prefill name above is unchanged
   assert.match(h1('girls-pg-in-viman-nagar'), /^PG in Viman Nagar for Women/);
 });
@@ -118,7 +118,7 @@ test('the "Ref G-" append still works on the new prefill, with gclid-ref.js unto
     };
     vm.runInNewContext(code, sandbox);
     const t = new URL(link.href).searchParams.get('text');
-    assert.match(t, /^Hi Housed Infinity, I am enquiring about PG in Kharadi near EON IT Park Ref G-[A-Z0-9]{6}$/);
+    assert.match(t, /^Hi Housed Infinity PG, I am enquiring about PG in Kharadi near EON IT Park Ref G-[A-Z0-9]{6}$/);
   }
 });
 
@@ -203,7 +203,7 @@ test('AC and EON pages carry the same rating block and booking form as /pg-in-kh
   for (const p of ['ac-pg-in-kharadi', 'pg-near-eon-it-park']) {
     assert.equal(ratingOf(p), want, `${p} rating block`);
     assert.match(html[p], /<div id="wa-form" class="waf"/, `${p} booking form`);
-    assert.match(html[p], /<option value="Housed Infinity, Kharadi" selected>/, `${p} form preselects Housed Infinity`);
+    assert.match(html[p], /<option value="Housed Infinity PG, Kharadi" selected>/, `${p} form preselects Housed Infinity PG`);
   }
 });
 
@@ -218,11 +218,11 @@ test('the AC, EON and Symbiosis sticky bars are WhatsApp us, Call and Book a vis
   }
 });
 
-test('Symbiosis has the rating block, price cards and Housed Goodluck booking form, preselected (fixes 3)', () => {
+test('Symbiosis has the rating block, price cards and Goodluck Girls PG booking form, preselected (fixes 3)', () => {
   const p = 'pg-near-symbiosis-viman-nagar';
   assert.match(html[p], /<div class="rating"><span class="st"[^>]*>★<\/span>4\.6 <span>· 170\+ Google reviews<\/span><\/div>/);
-  assert.match(html[p], /<option value="Housed Goodluck, Viman Nagar" selected>/);
-  assert.match(html[p], /<option value="Housed Infinity, Kharadi">/);
+  assert.match(html[p], /<option value="Goodluck Girls PG, Viman Nagar" selected>/);
+  assert.match(html[p], /<option value="Housed Infinity PG, Kharadi">/);
   const head = html[p].match(/<section class="page-h">([\s\S]*?)<\/section>/)[1];
   assert.match(head, /class="pc-row"/);
   assert.match(text(head), /₹11,500/);
@@ -249,7 +249,7 @@ test('the first price sits in the page header block, before the intro, on the AC
 
 test('the AC page states the deposit, the lock-in and the pre-booking fee in the exact words /terms uses (WB1)', () => {
   const terms = text(html.terms), ac = text(html['ac-pg-in-kharadi']);
-  for (const s of ['The security deposit is one month.', 'The lock-in is 3 months at both Housed Infinity and Housed Goodluck.',
+  for (const s of ['The security deposit is one month.', 'The lock-in is 3 months at both Housed Infinity PG and Goodluck Girls PG.',
     'There is a one-time pre-booking fee of ₹1,000. It is non-refundable.', "On move-in, the ₹1,000 is adjusted against your first month's rent."]) {
     assert.ok(terms.includes(s), `/terms has: ${s}`);
     assert.ok(ac.includes(s), `AC page has: ${s}`);
@@ -264,22 +264,22 @@ test('one locality spelling, "Tulaja Bhawani Nagar", in every served file and ev
   assert.ok(allText().some(([f, t]) => f === 'index.html' || /Tulaja Bhawani Nagar/.test(t)));
 });
 
-test('one visible name per property: Housed Infinity and Housed Goodluck; the listing names exist only as alternateName in JSON-LD (WB3, WB16, fixes 3)', () => {
-  const LIST = /Goodluck Girls PG|PG - Kharadi Branch|PG - Viman Nagar Branch/;
+test('one visible name per property: Housed Infinity PG and Goodluck Girls PG; the full listing names ("... Branch") exist only as the schema name in JSON-LD (WB3, WB16, fixes 3; GBP names decision 29 Oct 2026)', () => {
+  const LIST = /PG - Kharadi Branch|PG - Viman Nagar Branch/;
   for (const [f, t] of allText()) {
     const visible = f.endsWith('.html') ? t.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '') : t;
     assert.ok(!LIST.test(visible), `${f} carries a listing name outside JSON-LD`);
   }
-  assert.match(html['girls-pg-in-viman-nagar'], /<option value="Housed Goodluck, Viman Nagar"/);
+  assert.match(html['girls-pg-in-viman-nagar'], /<option value="Goodluck Girls PG, Viman Nagar"/);
   // B3 (23 Oct 2026): /pg-in-kharadi is an Infinity-only page: its footer names Infinity alone, with no Viman Nagar link.
   // SEO W1 (26 Oct 2026): /girls-pg-in-viman-nagar is the Goodluck-only counterpart.
-  for (const p of PAGES.filter((x) => !['pg-in-kharadi', 'girls-pg-in-viman-nagar'].includes(x))) assert.ok(html[p].includes('<div class="n">Housed Infinity</div>') && html[p].includes('<div class="n">Housed Goodluck</div>'), `${p} footer names both PGs`);
-  assert.ok(html['girls-pg-in-viman-nagar'].includes('<div class="n">Housed Goodluck</div>') && !html['girls-pg-in-viman-nagar'].includes('Housed Infinity</div>'), 'girls-pg-in-viman-nagar footer names Goodluck alone');
-  assert.ok(html['pg-in-kharadi'].includes('<div class="n">Housed Infinity</div>') && !html['pg-in-kharadi'].includes('Housed Goodluck</div>'), 'pg-in-kharadi footer names Infinity alone');
+  for (const p of PAGES.filter((x) => !['pg-in-kharadi', 'girls-pg-in-viman-nagar'].includes(x))) assert.ok(html[p].includes('<div class="n">Housed Infinity PG</div>') && html[p].includes('<div class="n">Goodluck Girls PG</div>'), `${p} footer names both PGs`);
+  assert.ok(html['girls-pg-in-viman-nagar'].includes('<div class="n">Goodluck Girls PG</div>') && !html['girls-pg-in-viman-nagar'].includes('Housed Infinity PG</div>'), 'girls-pg-in-viman-nagar footer names Goodluck alone');
+  assert.ok(html['pg-in-kharadi'].includes('<div class="n">Housed Infinity PG</div>') && !html['pg-in-kharadi'].includes('Goodluck Girls PG</div>'), 'pg-in-kharadi footer names Infinity alone');
 });
 
-test('each LodgingBusiness has alternateName = the Google listing name, name stays Housed Infinity / Housed Goodluck (fixes 3)', () => {
-  const want = { [ID.infinity]: ['Housed Infinity', 'Housed Infinity PG - Kharadi Branch'], [ID.goodluck]: ['Housed Goodluck', 'Goodluck Girls PG - Viman Nagar Branch'] };
+test('each LodgingBusiness has name = the Google listing name exactly, alternateName = the earlier site name (fixes 3; GBP names decision 29 Oct 2026)', () => {
+  const want = { [ID.infinity]: ['Housed Infinity PG - Kharadi Branch', 'Housed Infinity'], [ID.goodluck]: ['Goodluck Girls PG - Viman Nagar Branch', 'Housed Goodluck'] };
   for (const p of ['index', 'pg-in-kharadi', 'girls-pg-in-viman-nagar']) {
     for (const n of nodes(p).filter((x) => x['@type'] === 'LodgingBusiness' && Object.keys(x).length > 2)) {
       assert.deepEqual([n.name, n.alternateName], want[n['@id']], `${p} ${n['@id']}`);
@@ -287,7 +287,7 @@ test('each LodgingBusiness has alternateName = the Google listing name, name sta
   }
 });
 
-test('hasMap and sameAs of Housed Infinity are the t31Mgh listing link; the nxQCnB link is gone (fixes 3)', () => {
+test('hasMap and sameAs of Housed Infinity PG are the t31Mgh listing link; the nxQCnB link is gone (fixes 3)', () => {
   const inf = nodes('pg-in-kharadi').find((n) => n['@id'] === ID.infinity && Object.keys(n).length > 2);
   assert.equal(inf.hasMap, 'https://share.google/t31MghNS1W03l5l4L');
   assert.deepEqual(inf.sameAs, ['https://share.google/t31MghNS1W03l5l4L']);
@@ -315,8 +315,8 @@ test('each property is one LodgingBusiness with a stable @id, geo and image, def
   }
   const full = (p, id) => nodes(p).find((n) => n['@id'] === id && Object.keys(n).length > 2);
   const inf = full('pg-in-kharadi', ID.infinity), gl = full('girls-pg-in-viman-nagar', ID.goodluck);
-  assert.equal(inf.name, 'Housed Infinity');
-  assert.equal(gl.name, 'Housed Goodluck');
+  assert.equal(inf.name, 'Housed Infinity PG - Kharadi Branch');
+  assert.equal(gl.name, 'Goodluck Girls PG - Viman Nagar Branch');
   for (const n of [inf, gl]) {
     assert.deepEqual([n['@type']].flat(), ['LodgingBusiness', 'LocalBusiness']); // SEO W1 (26 Oct 2026)
     assert.equal(typeof n.geo.latitude, 'number');
@@ -431,7 +431,7 @@ test('GE1: /pg-in-kharadi has a rating sentence in its body, with the rating in 
   const m = html['pg-in-kharadi'].match(/<div class="rating[^"]*"><span class="st"[^>]*>★<\/span>([\d.]+) <span>· ([\d+]+) Google reviews/);
   assert.ok(m, 'rating block');
   assert.equal([m[1], m[2]].join(' '), `${places.infinity.rating} ${places.infinity.reviewCount}`);
-  assert.ok(text(html['pg-in-kharadi']).includes(`Housed Infinity is rated ${m[1]} on Google from ${m[2]} reviews.`));
+  assert.ok(text(html['pg-in-kharadi']).includes(`Housed Infinity PG is rated ${m[1]} on Google from ${m[2]} reviews.`));
 });
 
 test('GE1: "WTC" is introduced as "World Trade Center (WTC) Kharadi" at its first mention on every page that mentions it', () => {
@@ -460,7 +460,7 @@ test('GE1: the Symbiosis page intro leads with the food: pure veg, cooked in our
 const fileText = (f) => fs.readFileSync(path.join(OUT, f), 'utf8');
 test('GE2: llms.txt, llms-full.txt and ai/summary.json carry each street address, the coordinates of the LodgingBusiness geo and the Google rating', () => {
   const summary = JSON.parse(fileText('ai/summary.json'));
-  for (const [k, who] of [['infinity', 'Housed Infinity'], ['goodluck', 'Housed Goodluck']]) {
+  for (const [k, who] of [['infinity', 'Housed Infinity PG'], ['goodluck', 'Goodluck Girls PG']]) {
     const o = commute[k].origin, pl = places[k];
     for (const f of ['llms.txt', 'llms-full.txt']) {
       const t = fileText(f);
@@ -473,7 +473,7 @@ test('GE2: llms.txt, llms-full.txt and ai/summary.json carry each street address
     assert.equal(prop.address, pl.address);
     assert.deepEqual([prop.geo.latitude, prop.geo.longitude], [o.lat, o.lng]);
     assert.deepEqual([prop.rating.value, prop.rating.reviews], [pl.rating, pl.reviewCount]);
-    const node = nodes('index').find((n) => n['@type'] === 'LodgingBusiness' && n.name === who && n.geo);
+    const node = nodes('index').find((n) => n['@type'] === 'LodgingBusiness' && n.name === places[k].gbp && n.geo);
     assert.deepEqual([node.geo.latitude, node.geo.longitude], [prop.geo.latitude, prop.geo.longitude], `${who}: same coordinates as the LodgingBusiness geo`);
   }
 });
@@ -501,7 +501,7 @@ test('GE2 / DC2: no curfew or visiting rules in llms.txt, llms-full.txt or ai/su
   for (const f of ['llms.txt', 'llms-full.txt', 'ai/summary.json']) assert.ok(!/curfew|visitor|visiting rule/i.test(fileText(f)), `${f}`);
 });
 
-test('GE10: on / no price is attached to Housed Goodluck or Viman Nagar that belongs to Kharadi; prices are given per property', () => {
+test('GE10: on / no price is attached to Goodluck Girls PG or Viman Nagar that belongs to Kharadi; prices are given per property', () => {
   const metas = ['<title>([^<]*)</title>', 'property="og:title" content="([^"]*)"', 'name="twitter:title" content="([^"]*)"', 'name="description" content="([^"]*)"',
     'property="og:description" content="([^"]*)"', 'name="twitter:description" content="([^"]*)"'].map((r) => decode(html.index.match(new RegExp(r))[1]));
   const fields = [...metas, ...pageSentences(html.index), ...JSON.stringify(ld('index')).split(/(?<=[.!?])\s+/)];
@@ -515,7 +515,7 @@ test('GE10: on / no price is attached to Housed Goodluck or Viman Nagar that bel
   assert.match(title('index'), /Kharadi from ₹10,000/);
   assert.match(title('index'), /Viman Nagar[^₹]*₹11,500/);
   assert.ok(!/Viman Nagar[^₹]*₹10,000/.test(title('index')));
-  assert.match(desc('index'), /Housed Infinity in Kharadi from ₹10,000 and Housed Goodluck, girls only, in Viman Nagar from ₹11,500/);
+  assert.match(desc('index'), /Housed Infinity PG in Kharadi from ₹10,000 and Goodluck Girls PG, girls only, in Viman Nagar from ₹11,500/);
 });
 
 test('GE10: the home page words Goodluck food as "pure veg, cooked in our own kitchen"', () => {
@@ -546,7 +546,7 @@ test('Goodluck food is worded "pure veg, cooked in our own kitchen" on every Goo
     assert.ok(!/home-cooked|home cooked/i.test(text(html[p])), `${p} says home-cooked`);
     assert.match(text(html[p]), /pure veg, cooked in our own kitchen/i, p);
   }
-  const faq = JSON.parse(fileText('ai/faq.json')).questions.filter((x) => /^Housed Goodluck/.test(x.question) || /Viman Nagar/.test(x.question));
+  const faq = JSON.parse(fileText('ai/faq.json')).questions.filter((x) => /^Goodluck Girls PG/.test(x.question) || /Viman Nagar/.test(x.question));
   assert.ok(faq.length > 10);
   for (const x of faq) assert.ok(!/home-cooked/i.test(x.answer), x.question);
   for (const n of nodes('girls-pg-in-viman-nagar').filter((x) => x['@id'] === ID.goodluck && x.description)) assert.ok(!/home-cooked/i.test(JSON.stringify(n)), 'schema');
@@ -556,7 +556,7 @@ test('Goodluck food is worded "pure veg, cooked in our own kitchen" on every Goo
 
 test('/pg-in-kharadi: the opening line takes the place of the one-line subtitle (gsc-v3), and the first WTC mention stays the long form', () => {
   assert.ok(!/<div class="sub m-only">/.test(html['pg-in-kharadi']), 'the old subtitle is gone from the page');
-  assert.match(html['pg-in-kharadi'], /<p class="lede">Housed Infinity is a PG in Kharadi, Pune for working professionals: /);
+  assert.match(html['pg-in-kharadi'], /<p class="lede">Housed Infinity PG is a PG in Kharadi, Pune for working professionals: /);
   const t = text(html['pg-in-kharadi']), i = t.indexOf('WTC');
   assert.equal(t.slice(i - 'World Trade Center ('.length, i + 'WTC) Kharadi'.length), 'World Trade Center (WTC) Kharadi');
 });
@@ -565,14 +565,14 @@ test('WB9: at Goodluck, AC is an optional extra-charge upgrade on request; no se
   const FORBID = [/covers AC/i, /also covers AC/i, /AC in (Triple|select)/i, /AC is in select/i, /AC, WiFi/i, /AC covered/i, /\bAC\b[^.]*\bincluded\b/i, /included[^.]*\bAC\b/i, /select rooms/i];
   const goodluckSentences = [];
   for (const p of GOODLUCK_PAGES) goodluckSentences.push(...pageSentences(html[p]).map((x) => [p, x]));
-  const faq = JSON.parse(fileText('ai/faq.json')).questions.filter((x) => /^Housed Goodluck|Viman Nagar/.test(x.question));
+  const faq = JSON.parse(fileText('ai/faq.json')).questions.filter((x) => /^Goodluck Girls PG|Viman Nagar/.test(x.question));
   for (const x of faq) goodluckSentences.push(['ai/faq.json', x.question], ...sentencesOf(x.answer).map((y) => ['ai/faq.json', y]));
   const home = pageSentences(html.index).filter((x) => /goodluck|triple sharing|viman nagar/.test(x));
   home.forEach((x) => goodluckSentences.push(['index', x]));
   const fq = pageSentences(html.faq).filter((x) => /triple sharing|goodluck|double and single/.test(x));
   fq.forEach((x) => goodluckSentences.push(['faq', x]));
   for (const f of ['llms.txt', 'llms-full.txt']) {
-    const t = fileText(f), i = t.indexOf('### Housed Goodluck, Viman Nagar'), end = t.indexOf('\n## ', i);
+    const t = fileText(f), i = t.indexOf('### Goodluck Girls PG, Viman Nagar'), end = t.indexOf('\n## ', i);
     sentencesOf(t.slice(i, end)).forEach((x) => goodluckSentences.push([f, x]));
   }
   for (const [where, sent] of goodluckSentences) for (const re of FORBID) assert.ok(!re.test(sent), `${where}: "${sent}" matches ${re}`);
@@ -618,7 +618,7 @@ test('DC2: no Goodluck curfew or visiting-rule sentence is published on any page
 });
 
 test('Infinity parking: 4 covered two-wheeler spots, otherwise street or open parking, two-wheelers only, no car parking (11 Oct 2026)', () => {
-  const want = 'Housed Infinity has 4 covered two-wheeler parking spots. Otherwise parking is on the street or in the open. Parking is for two-wheelers only; there is no car parking.';
+  const want = 'Housed Infinity PG has 4 covered two-wheeler parking spots. Otherwise parking is on the street or in the open. Parking is for two-wheelers only; there is no car parking.';
   assert.ok(text(html['pg-in-kharadi']).includes(want), 'FAQ answer on the property page');
   assert.ok(text(html.index).includes(want) && text(html.faq).includes(want), 'FAQ answer on / and /faq');
   assert.match(text(html['pg-in-kharadi']), /4 covered two-wheeler spots, no car parking/);

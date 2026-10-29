@@ -11,17 +11,17 @@ import { quick, linkify, VARIANT } from '../data/quick-answers.js';
 import { faqInfinityQuick, card } from '../data/faq-infinity.js';
 
 // Both PGs word twelve questions alike; the Goodluck copies carry the PG's name so every question name on the page, and in its FAQPage, is unique.
-const vimanShown = prefixRepeats(kharadiFaqs, vimanFaqs, 'Housed Goodluck: ');
+const vimanShown = prefixRepeats(kharadiFaqs, vimanFaqs, 'Goodluck Girls PG: ');
 // 26 Oct 2026 (operator, W-AI2): the Infinity section gives no travel-time word and no Single non-AC. The same list feeds the visible answers and the FAQPage, so the two match; the shared data (home, /pg-in-kharadi) is untouched.
 const infinityShown = kharadiFaqs.map((f) => {
-  if (f.q === 'What does a PG in Kharadi cost at Housed Infinity?') return { ...f, a: `A Single AC room is ${card('Single AC')} per month and a Double Sharing AC room is ${card('Double Sharing AC')} per person per month. Meals are included in both. Electricity is charged on actuals.` };
+  if (f.q === 'What does a PG in Kharadi cost at Housed Infinity PG?') return { ...f, a: `A Single AC room is ${card('Single AC')} per month and a Double Sharing AC room is ${card('Double Sharing AC')} per person per month. Meals are included in both. Electricity is charged on actuals.` };
   if (f.q === 'What is the room sharing like?') return { ...f, a: 'The Single AC room is private, with no roommates. The Double Sharing AC room is for 2 people only.' };
   if (f.q === 'Are the rooms in Kharadi air-conditioned?') return { ...f, a: 'Yes. The Single AC and Double Sharing AC rooms are air-conditioned.' };
   return f;
 });
 const groups = [
-  { id: 'kharadi', key: 'infinity', name: 'Housed Infinity, Kharadi', page: '/pg-in-kharadi', faqs: infinityShown, topics: topics.map(([k, l]) => (k === 'commute' ? [k, 'Location'] : [k, l])), wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity', cta: 'WhatsApp Infinity' },
-  { id: 'viman', key: 'goodluck', topics, name: 'Housed Goodluck, Viman Nagar (girls only)', page: '/girls-pg-in-viman-nagar', faqs: vimanShown, wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Goodluck', cta: 'WhatsApp Goodluck' },
+  { id: 'kharadi', key: 'infinity', name: 'Housed Infinity PG, Kharadi', page: '/pg-in-kharadi', faqs: infinityShown, topics: topics.map(([k, l]) => (k === 'commute' ? [k, 'Location'] : [k, l])), wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity%20PG', cta: 'WhatsApp Infinity' },
+  { id: 'viman', key: 'goodluck', topics, name: 'Goodluck Girls PG, Viman Nagar (girls only)', page: '/girls-pg-in-viman-nagar', faqs: vimanShown, wa: 'https://wa.me/918000580800?text=Hi%20Goodluck%20Girls%20PG', cta: 'WhatsApp Goodluck' },
 ];
 // Render order is topic by topic; the first six questions of each property start open.
 const OPEN = 6;
@@ -39,7 +39,7 @@ const faqSchema = faqPage([...dedupeFaqs(faqInfinityQuick(), infinityShown), ...
 ---
 <Base
   title="FAQ: Housed PG in Kharadi and Girls PG in Viman Nagar"
-  description="Answers on prices, food, security, location, booking and policies for Housed Infinity in Kharadi and Housed Goodluck in Viman Nagar, Pune."
+  description="Answers on prices, food, security, location, booking and policies for Housed Infinity PG in Kharadi and Goodluck Girls PG in Viman Nagar, Pune."
   path="/faq"
   schema={faqSchema}
   breadcrumb={[['Home', '/'], ['FAQ', '/faq']]}

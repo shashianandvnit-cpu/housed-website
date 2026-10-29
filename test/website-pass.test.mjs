@@ -123,7 +123,7 @@ test('A7: between 700 and 1023px the photo strip grows with the viewport so the 
   assert.match(css, /@media \(min-width:700px\) and \(max-width:1023\.98px\)\{\.gallery,\.hero-photo\{height:calc\(\(100vw - 2\*var\(--gx\)\)\*\.36\)\}\}/);
 });
 
-test('A9: the EON IT Park drive time from Housed Infinity is 6 minutes, everywhere it is stated', () => {
+test('A9: the EON IT Park drive time from Housed Infinity PG is 6 minutes, everywhere it is stated', () => {
   assert.equal(placeOf('infinity', 'eon-it-park').min, 6);
   for (const p of ['pg-in-kharadi', 'pg-near-eon-it-park', 'ac-pg-in-kharadi']) {
     const t = strip(html[p]);
@@ -256,7 +256,7 @@ test('A8 rules: no gender word in Infinity answers; no bed counts, "same day", o
 test('Decision 4: the Organization says "a PG for women in Viman Nagar", not "girls only"', () => {
   for (const p of PAGES.filter((x) => !PROPERTY_PAGES.includes(x))) { // the two property pages carry no Organization (SEO W1, 26 Oct 2026)
     const org = flat(ldBlocks(p)).find((b) => b['@type'] === 'Organization');
-    assert.match(org.description, /Housed Goodluck, a PG for women in Viman Nagar from ₹11,500/, p);
+    assert.match(org.description, /Goodluck Girls PG, a PG for women in Viman Nagar from ₹11,500/, p);
     assert.ok(!/girls only/i.test(org.description), p);
   }
 });
@@ -276,7 +276,7 @@ test('/faq: every visible question, in both PGs, is in the one FAQPage with its 
   const t = bodyText('faq');
   for (const e of faq.mainEntity) assert.ok(t.includes(norm(e.acceptedAnswer.text)), `answer not visible: ${e.name}`);
   // the Goodluck answer to a question the Kharadi list also asks is still there
-  assert.ok(faq.mainEntity.some((e) => e.name === 'Housed Goodluck: What is included in the rent?' && /AC is available on request/.test(e.acceptedAnswer.text)));
+  assert.ok(faq.mainEntity.some((e) => e.name === 'Goodluck Girls PG: What is included in the rent?' && /AC is available on request/.test(e.acceptedAnswer.text)));
   assert.ok(faq.mainEntity.some((e) => e.name === 'What is included in the rent?' && !/AC is available on request/.test(e.acceptedAnswer.text)), 'the Infinity copy keeps its name');
 });
 
@@ -285,7 +285,7 @@ test('AEO pass: no question name repeats within the FAQPage of the home page or 
     const faq = flat(ldBlocks(p)).find((b) => b['@type'] === 'FAQPage');
     const names = faq.mainEntity.map((e) => e.name.trim().toLowerCase());
     assert.equal(new Set(names).size, names.length, `${p}: repeated question names`);
-    const prefixed = faq.mainEntity.filter((e) => e.name.startsWith('Housed Goodluck: '));
+    const prefixed = faq.mainEntity.filter((e) => e.name.startsWith('Goodluck Girls PG: '));
     assert.equal(prefixed.length, 12, `${p}: twelve Goodluck copies are prefixed`);
     const t = bodyText(p);
     for (const e of prefixed) assert.ok(t.includes(norm(e.name)), `${p}: prefixed question is visible: ${e.name}`);
@@ -294,7 +294,7 @@ test('AEO pass: no question name repeats within the FAQPage of the home page or 
 
 test('/faq: the two quick-answer regions have different names and the chip nav links to them', () => {
   const labels = [...html.faq.matchAll(/<h3 id="quick-[a-z]+" class="qh">([^<]*)<\/h3>/g)].map((m) => m[1]);
-  assert.deepEqual(labels, ['Quick answers: Housed Infinity', 'Quick answers: Housed Goodluck']);
+  assert.deepEqual(labels, ['Quick answers: Housed Infinity PG', 'Quick answers: Goodluck Girls PG']);
   assert.match(html.faq, /href="#quick-kharadi"/);
   assert.match(html.faq, /href="#quick-viman"/);
 });
@@ -309,7 +309,7 @@ test('item 1: Infinity says "all three meals" on Saturday and Sunday wherever it
   assert.ok(!/2 a day|twice daily/.test(html['pg-in-kharadi']), 'old tile text');
   for (const p of INFINITY) assert.match(t(p), /all three meals/i, `${p}`);
   const terms = decode(strip(serveFile('terms.html')).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
-  assert.match(terms, /At Housed Infinity all three meals are served on Saturday and Sunday/);
+  assert.match(terms, /At Housed Infinity PG all three meals are served on Saturday and Sunday/);
   const full = serveFile('llms-full.txt');
   assert.match(full, /all three meals/i);
   assert.match(serveFile('llms.txt') + full, /Breakfast and dinner are included, pure vegetarian and home-cooked, with all three meals on Saturday and Sunday/);

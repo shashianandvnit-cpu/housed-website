@@ -7,20 +7,20 @@ const triple = offers.goodluck.rows.find((r) => r.k === 'Triple sharing').v;
 export const goodluckTitleH1 = {
   path: '/girls-pg-in-viman-nagar',
   live: {
-    title: `Girls PG in Viman Nagar near Symbiosis, from ${triple} | Housed Goodluck`,
+    title: `Girls PG in Viman Nagar near Symbiosis, from ${triple} | Goodluck Girls PG`,
     description: 'Ladies PG in Viman Nagar for working women, near Symbiosis and the Viman Nagar tech parks. Triple sharing ₹11,500, meals included, 24/7 CCTV.',
     h1: 'Girls PG in Viman Nagar near Symbiosis',
     h1Wide: ', for working women and Symbiosis students',
   },
   proposed: {
-    title: `PG in Viman Nagar for Women, from ${triple} | Housed Goodluck`,
+    title: `PG in Viman Nagar for Women, from ${triple} | Goodluck Girls PG`,
     description: `PG in Viman Nagar for women: girls only, for working women and Symbiosis students. Triple sharing ${triple}, breakfast and dinner included, 24/7 CCTV and a guard on duty.`,
     h1: 'PG in Viman Nagar for Women',
     h1Wide: ', near Symbiosis and the Viman Nagar tech parks',
   },
   alternative: {
     // Keeps the literal phrase of the query where Goodluck already ranks (girls pg in viman nagar, median 4; ladies pg and female pg, median 2) while the H1 carries the requested wording.
-    title: `PG in Viman Nagar for Women: Girls PG near Symbiosis, from ${triple} | Housed Goodluck`,
+    title: `PG in Viman Nagar for Women: Girls PG near Symbiosis, from ${triple} | Goodluck Girls PG`,
   },
   why: [
     'The weakest of the twelve Viman Nagar queries for Goodluck is the plain `pg in viman nagar` (median rank 14 on 7 Oct), which the requested H1 names; the three queries where Goodluck is already top 5 (`girls pg in viman nagar` 4, `ladies pg viman nagar` 2, `female pg viman nagar` 2) are carried today by the words girls, ladies and female.',

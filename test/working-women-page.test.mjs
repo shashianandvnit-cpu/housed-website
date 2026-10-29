@@ -69,7 +69,7 @@ test('FAQ: unique questions, answers reused from the Goodluck FAQ word for word,
   assert.match(drive.a, /Approximate distances by road from the PG/);
 });
 
-test('no Place block of its own: the page refers to the one Housed Goodluck LodgingBusiness by @id (WB3, WB16)', async () => {
+test('no Place block of its own: the page refers to the one Goodluck Girls PG LodgingBusiness by @id (WB3, WB16)', async () => {
   const mod = await import('../src/data/working-women-page.js');
   assert.equal(mod.workingWomenPlaceSchema, undefined);
 });

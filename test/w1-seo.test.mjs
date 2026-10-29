@@ -54,7 +54,7 @@ test('W1 (3): every page is its own canonical (a utm or www variant collapses to
 });
 
 test('W1 (4): eight to ten FAQ rows in the page and in the FAQPage, the same text; the two owed Infinity facts are "ask" placeholders; ai/faq.json carries the same questions', () => {
-  for (const [p, w1, label] of [['pg-in-kharadi', infinity, 'Housed Infinity, Kharadi'], ['girls-pg-in-viman-nagar', goodluck, 'Housed Goodluck, Viman Nagar']]) {
+  for (const [p, w1, label] of [['pg-in-kharadi', infinity, 'Housed Infinity PG, Kharadi'], ['girls-pg-in-viman-nagar', goodluck, 'Goodluck Girls PG, Viman Nagar']]) {
     assert.ok(w1.faqs.length >= 8 && w1.faqs.length <= 10, `${p}: ${w1.faqs.length} questions`);
     const faqPage = nodes(html[p]).find((n) => n['@type'] === 'FAQPage');
     const t = visible(html[p]);
@@ -68,7 +68,7 @@ test('W1 (4): eight to ten FAQ rows in the page and in the FAQPage, the same tex
   // the one owed Infinity fact, the move-in date, is an "ask" placeholder; cooking is confirmed (operator, 26 Oct 2026) and keeps its site answer
   const ask = infinity.faqs.find((f) => /move-in date/.test(f.q));
   assert.match(ask.a, /^Please ask us on WhatsApp or call 080005 80800\.$/);
-  assert.match(visible(html['pg-in-kharadi']), /Can I cook at Housed Infinity\? Yes, residents can cook\. Cooking is in the pantry room/);
+  assert.match(visible(html['pg-in-kharadi']), /Can I cook at Housed Infinity PG\? Yes, residents can cook\. Cooking is in the pantry room/);
 });
 
 test('W1 (5): an "At a glance" block of six facts at the top of each page', () => {

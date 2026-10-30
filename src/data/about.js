@@ -3,7 +3,7 @@ import { aboutDrive, kharadiDistance } from './landmarks.js';
 export const about = {
   infinity: [
     'Housed Infinity PG is a PG in Kharadi, Pune for working professionals, close to EON IT Park.',
-    'A Single AC room costs ₹17,000, a Single non-AC room costs ₹14,000 and a Double Sharing AC room costs ₹10,000 per person, all billed monthly, with electricity on actuals.',
+    'A Single AC room costs ₹17,000 and a Double Sharing AC room costs ₹10,000 per person, all billed monthly, with electricity on actuals.',
     'As a premium PG, the rent includes breakfast and dinner, pure vegetarian and home-cooked, served from 7:30 to 9:00 am and from 7:30 to 9:30 pm, with all three meals on Saturday and Sunday.',
     'The deposit is one month and the lock-in is three months. Visitors are allowed in common areas only. Laundry is not included.',
     kharadiDistance(),

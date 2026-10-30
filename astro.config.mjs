@@ -95,12 +95,39 @@ const sitemap = {
   },
 };
 
+// Every h2 to h4 in the built pages gets a slug id from its text (kept if it already has one), so a section can be linked and quoted directly (web bundle, 30 Oct 2026).
+const slugOf = (html) => html.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, 'and').replace(/&[#\w]+;/g, ' ').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+const headingIds = {
+  name: 'housed-heading-ids',
+  hooks: {
+    'astro:build:done': async ({ dir }) => {
+      const out = fileURLToPath(dir);
+      for (const f of fs.readdirSync(out).filter((n) => n.endsWith('.html'))) {
+        const used = new Set();
+        const file = path.join(out, f);
+        const html = fs.readFileSync(file, 'utf8');
+        for (const m of html.matchAll(/<h[2-4]\b[^>]*\sid="([^"]+)"/g)) used.add(m[1]);
+        const next = html.replace(/<(h[2-4])\b((?:\s[^>]*)?)>([\s\S]*?)<\/\1>/g, (all, tag, attrs, inner) => {
+          if (/\sid=/.test(attrs)) return all;
+          const base = slugOf(inner) || 'section';
+          let id = base, n = 2;
+          while (used.has(id)) id = `${base}-${n++}`;
+          used.add(id);
+          return `<${tag}${attrs} id="${id}">${inner}</${tag}>`;
+        });
+        if (next !== html) fs.writeFileSync(file, next);
+      }
+    },
+  },
+};
+
 export default defineConfig({
   site: 'https://www.housed.co.in',
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file', inlineStylesheets: 'always' },
   integrations: [
+    headingIds,
     sitemap,
     geoReady({
       siteName: 'Housed',
@@ -126,7 +153,6 @@ export default defineConfig({
         provider: 'Housed',
         offers: [
           { property: 'Housed Infinity PG, Kharadi', room: 'Single AC', price: '₹17,000 per month' },
-          { property: 'Housed Infinity PG, Kharadi', room: 'Single non-AC', price: '₹14,000 per month, meals included' },
           { property: 'Housed Infinity PG, Kharadi', room: 'Double Sharing AC (2 people only)', price: '₹10,000 per person per month' },
           { property: 'Goodluck Girls PG, Viman Nagar', room: 'Triple sharing', price: '₹11,500 per month, electricity on actuals' },
           { property: 'Goodluck Girls PG, Viman Nagar', room: 'Double sharing', price: 'from ₹15,000 per month' },

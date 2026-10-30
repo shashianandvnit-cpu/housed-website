@@ -10,11 +10,12 @@ export const lodgingRef = (key) => ({ '@id': IDS[key] });
 
 // What is specific to each PG; everything else (name, url, phone, pin, image, map) is read from the shared data files.
 // name is the Google listing name exactly (places[key].gbp); alternateName is the earlier site name, so both resolve to the one entity. Visitors read the short display name in copy.
+const AREA = { infinity: 'Kharadi, Pune', goodluck: 'Viman Nagar, Pune' }; // the locality each PG's own page already states
 const ALTERNATE = { infinity: 'Housed Infinity', goodluck: 'Housed Goodluck' };
 
 const FACTS = {
   infinity: {
-    description: 'Paying guest accommodation in Kharadi, Pune with Single AC, Single non-AC and Double Sharing AC rooms and 300 Mbps Airtel Fiber WiFi.',
+    description: 'Paying guest accommodation in Kharadi, Pune with Single AC and Double Sharing AC rooms and 300 Mbps Airtel Fiber WiFi.',
     priceRange: '₹10,000 to ₹17,000',
     streetAddress: 'Pune Nagar Rd, near Chandan Marbles, Tulaja Bhawani Nagar, Kharadi',
     amenityFeature: [
@@ -23,7 +24,6 @@ const FACTS = {
     ],
     makesOffer: [
       ['Single AC room', '17000', 'per month'],
-      ['Single non-AC room', '14000', 'per month'],
       ['Double Sharing AC room, per person', '10000', 'per month'],
     ].map(([name, price, per]) => ({
       '@type': 'Offer', name, description: `${name}: ₹${Number(price).toLocaleString('en-IN')} ${per}, meals included`,
@@ -63,6 +63,8 @@ export const lodging = (key, { without } = {}) => {
     address: { '@type': 'PostalAddress', streetAddress: f.streetAddress, addressLocality: 'Pune', addressRegion: 'Maharashtra', postalCode: '411014', addressCountry: 'IN' },
     geo: { '@type': 'GeoCoordinates', latitude: origin.lat, longitude: origin.lng },
     hasMap: p.maps,
+    areaServed: AREA[key],
+    openingHours: 'Mo-Su 00:00-24:00', // operator, 26 Oct 2026: both Business Profiles read open 24 hours (also set in asLocalBusiness, w1-pages.js)
     amenityFeature: f.amenityFeature,
     ...(f.makesOffer ? { makesOffer: f.makesOffer } : {}),
     sameAs: [p.maps],

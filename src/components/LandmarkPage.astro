@@ -26,6 +26,7 @@ const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url
 const faqSchema = faqPage(dedupeFaqs(quick(l.key, VARIANT[l.path.slice(1)]), faqs), [l.key]);
 ---
 <Base title={l.title} description={l.description} path={l.path} wa={wa} schema={inGraph(lodging(l.key), faqSchema)} preload={heroPreload(l.key)}
+  infinityOnly={l.key === 'infinity'} goodluckOnly={l.key === 'goodluck'}
   breadcrumb={[['Home', '/'], [l.parentLabel, l.parent], [l.short, l.path]]}>
   <section class="page-h">
     <h1>{l.h1}{l.h1Tag}</h1>
@@ -82,7 +83,7 @@ const faqSchema = faqPage(dedupeFaqs(quick(l.key, VARIANT[l.path.slice(1)]), faq
 
     <aside class="side" id="visit" aria-labelledby="book">
       <h2 id="book">Book a visit</h2>
-      <WhatsAppForm property={place.formName} wa={wa} pingWa={waPing} />
+      <WhatsAppForm property={place.formName} wa={wa} pingWa={waPing} only={place.formName} />
     </aside>
 
     <QuickAnswers property={l.key} page={l.path.slice(1)} level={2} />
@@ -101,6 +102,6 @@ const faqSchema = faqPage(dedupeFaqs(quick(l.key, VARIANT[l.path.slice(1)]), faq
       </address>
     </section>
   </main>
-  <SiteFooter />
+  <SiteFooter infinityOnly={l.key === 'infinity'} goodluckOnly={l.key === 'goodluck'} />
   <StickyBar wa={wa} tel="tel:+918000580800" />
 </Base>

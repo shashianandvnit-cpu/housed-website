@@ -32,6 +32,7 @@ const faqSchema = faqPage(dedupeFaqs(quickAnswers, a.faqs), ['infinity']);
 const priceCards = offers.infinity.priceCards.filter((c) => c.l !== 'Single non-AC');
 ---
 <Base title={a.title} description={a.description} path={a.path} wa={wa} schema={inGraph(lodging('infinity', { without: 'non-AC' }), faqSchema)} preload={heroPreload('infinity')}
+  infinityOnly
   breadcrumb={[['Home', '/'], [a.parentLabel, a.parent], [a.short, a.path]]}>
   <section class="page-h">
     <h1>{a.h1}</h1>
@@ -110,7 +111,7 @@ const priceCards = offers.infinity.priceCards.filter((c) => c.l !== 'Single non-
 
     <aside class="side" id="visit" aria-labelledby="book">
       <h2 id="book">Book a visit</h2>
-      <WhatsAppForm property={place.formName} wa={wa} pingWa={waPing} />
+      <WhatsAppForm property={place.formName} wa={wa} pingWa={waPing} only={place.formName} />
     </aside>
 
     <section class="quick" aria-labelledby="quick-infinity">
@@ -135,7 +136,7 @@ const priceCards = offers.infinity.priceCards.filter((c) => c.l !== 'Single non-
       <p><a href={a.parent}>Rooms, photos and reviews: {a.parentLabel}</a> · <a href="/pg-near-eon-it-park">PG near EON IT Park</a> · <a href="/">Home</a></p>
     </section>
   </main>
-  <SiteFooter />
+  <SiteFooter infinityOnly />
   <StickyBar wa={wa} tel="tel:+918000580800" />
 </Base>
 

@@ -55,7 +55,7 @@ export const landmarks = {
       { q: 'How far is the PG from EON IT Park and WTC Kharadi?', a: `${kharadiDistance()} By road, EON IT Park is about ${km(eon)} from the PG. ${driveNote('infinity')}` },
       { q: 'Which other offices are near the PG?', a: `${otherNear.names} are within 2 km of the PG. ${kharadiFar().byRoad} For Zensar and the Kharadi bypass, message us on WhatsApp for directions.` },
       { q: 'Where is the PG?', a: `${places.infinity.address}. Each row of the commute list opens Google Maps directions from the PG.` },
-      { q: 'What does the PG near EON IT Park cost?', a: `A Single AC room is ${rate('Single AC')} a month, a Single non-AC room ${rate('Single non-AC')} and a Double Sharing AC room ${rate('Double Sharing AC')} per person, with meals included and electricity on actuals.` },
+      { q: 'What does the PG near EON IT Park cost?', a: `A Single AC room is ${rate('Single AC')} a month and a Double Sharing AC room ${rate('Double Sharing AC')} per person, with meals included and electricity on actuals.` },
       { q: 'Are meals included?', a: 'Yes. Breakfast and dinner, home-cooked vegetarian, are included in the rent, with all three meals on Saturday and Sunday.' },
       { q: 'Who is this PG for?', a: 'Working professionals. The PG is open to all of them.' },
       { q: 'How do I book or visit?', a: 'To book or visit, fill in the WhatsApp form on this page with your name and your move-in and visit dates: it opens WhatsApp with your message ready to send. Or send a WhatsApp message or call 080005 80800.' },

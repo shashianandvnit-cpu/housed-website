@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process';
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-wai1-'));
 const html = {};
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
-const visible = (h) => decode(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
+const visible = (h) => decode(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').replace('Updated 30 Oct 2026', ''); // the footer's Updated line is the one allowed year (web bundle W-2, 30 Oct 2026)
 const jsonld = (h) => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]).join(' ');
 const BANNED = /\bminutes?\b|\bmin\b|\bdrive\b|commut|non-?\s?AC|2026|2027/i;
 

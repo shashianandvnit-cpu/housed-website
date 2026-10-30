@@ -222,7 +222,7 @@ test('Symbiosis has the rating block, price cards and Goodluck Girls PG booking 
   const p = 'pg-near-symbiosis-viman-nagar';
   assert.match(html[p], /<div class="rating"><span class="st"[^>]*>★<\/span>4\.6 <span>· 170\+ Google reviews<\/span><\/div>/);
   assert.match(html[p], /<option value="Goodluck Girls PG, Viman Nagar" selected>/);
-  assert.match(html[p], /<option value="Housed Infinity PG, Kharadi">/);
+  assert.doesNotMatch(html[p], /<option value="Housed Infinity PG, Kharadi">/); // web bundle W-1 (30 Oct 2026): a Goodluck page offers Goodluck alone
   const head = html[p].match(/<section class="page-h">([\s\S]*?)<\/section>/)[1];
   assert.match(head, /class="pc-row"/);
   assert.match(text(head), /₹11,500/);
@@ -273,7 +273,12 @@ test('one visible name per property: Housed Infinity PG and Goodluck Girls PG; t
   assert.match(html['girls-pg-in-viman-nagar'], /<option value="Goodluck Girls PG, Viman Nagar"/);
   // B3 (23 Oct 2026): /pg-in-kharadi is an Infinity-only page: its footer names Infinity alone, with no Viman Nagar link.
   // SEO W1 (26 Oct 2026): /girls-pg-in-viman-nagar is the Goodluck-only counterpart.
-  for (const p of PAGES.filter((x) => !['pg-in-kharadi', 'girls-pg-in-viman-nagar'].includes(x))) assert.ok(html[p].includes('<div class="n">Housed Infinity PG</div>') && html[p].includes('<div class="n">Goodluck Girls PG</div>'), `${p} footer names both PGs`);
+  const ONE_PG = ['pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-eon-it-park', 'girls-pg-in-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'working-women-pg-viman-nagar']; // web bundle W-1 (30 Oct 2026): every property page names one PG alone
+  for (const p of ONE_PG) {
+    const infinity = ['pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-eon-it-park'].includes(p);
+    assert.ok(html[p].includes(`<div class="n">${infinity ? 'Housed Infinity PG' : 'Goodluck Girls PG'}</div>`) && !html[p].includes(`${infinity ? 'Goodluck Girls PG' : 'Housed Infinity PG'}</div>`), `${p} footer names one PG alone`);
+  }
+  for (const p of PAGES.filter((x) => !ONE_PG.includes(x))) assert.ok(html[p].includes('<div class="n">Housed Infinity PG</div>') && html[p].includes('<div class="n">Goodluck Girls PG</div>'), `${p} footer names both PGs`);
   assert.ok(html['girls-pg-in-viman-nagar'].includes('<div class="n">Goodluck Girls PG</div>') && !html['girls-pg-in-viman-nagar'].includes('Housed Infinity PG</div>'), 'girls-pg-in-viman-nagar footer names Goodluck alone');
   assert.ok(html['pg-in-kharadi'].includes('<div class="n">Housed Infinity PG</div>') && !html['pg-in-kharadi'].includes('Goodluck Girls PG</div>'), 'pg-in-kharadi footer names Infinity alone');
 });

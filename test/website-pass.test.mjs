@@ -46,9 +46,9 @@ test('A4: the muted text token is at least 7:1 on the page ground and 7:1 on the
   assert.ok(contrast(tok('muted'), tok('surface')) >= 7, `muted on surface ${contrast(tok('muted'), tok('surface')).toFixed(2)}`);
 });
 
-test('A3: one price order everywhere (Single AC, Single non-AC, Double Sharing AC), with the same figures', () => {
-  assert.deepEqual(offers.infinity.priceCards.map((c) => [c.l, c.v]), [['Single AC', '₹17,000'], ['Single non-AC', '₹14,000'], ['Double Sharing AC', '₹10,000']]);
-  const order = (s) => ['₹17,000', '₹14,000', '₹10,000'].map((v) => s.indexOf(v));
+test('A3: one price order everywhere (Single AC, Double Sharing AC), with the same figures; no Single non-AC price anywhere (operator, 30 Oct 2026)', () => {
+  assert.deepEqual(offers.infinity.priceCards.map((c) => [c.l, c.v]), [['Single AC', '₹17,000'], ['Double Sharing AC', '₹10,000']]);
+  const order = (s) => ['₹17,000', '₹10,000'].map((v) => s.indexOf(v));
   for (const p of ['index', 'pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-eon-it-park']) {
     // The price cards sit in the page header, above <main>; start at the first card so an earlier mention in prose cannot decide the order.
     const from = Math.max(html[p].indexOf('class="pc-row'), html[p].indexOf('class="pcard'));
@@ -62,7 +62,8 @@ test('A3: one price order everywhere (Single AC, Single non-AC, Double Sharing A
     const body = strip(html[p].slice(from));
     const at = order(body);
     assert.ok(at.every((i) => i >= 0), `${p}: a price is missing`);
-    assert.ok(at[0] < at[1] && at[1] < at[2], `${p}: prices are not in the order 17,000 / 14,000 / 10,000 (${at})`);
+    assert.ok(at[0] < at[1], `${p}: prices are not in the order 17,000 / 10,000 (${at})`);
+    assert.ok(!body.includes('₹14,000'), `${p}: a non-AC price is shown`);
   }
 });
 
@@ -219,7 +220,8 @@ test('A8: the eight answers are in the page body as prose, not only in an accord
 
 test('A8: the answer sheet facts are in the answers: prices from offers.js, terms, meals, walkable, move-in', () => {
   const inf = quick('infinity').map((x) => x.a).join(' '), gld = quick('goodluck').map((x) => x.a).join(' ');
-  for (const v of ['₹17,000', '₹14,000', '₹10,000']) assert.ok(inf.includes(v), v);
+  for (const v of ['₹17,000', '₹10,000']) assert.ok(inf.includes(v), v);
+  assert.ok(!inf.includes('₹14,000'), 'no non-AC price in the Infinity answers (operator, 30 Oct 2026)');
   for (const v of ['₹11,500', '₹15,000', '₹22,000']) assert.ok(gld.includes(v), v);
   assert.match(inf, /Meals are pure vegetarian\./);
   assert.match(inf, /Monday to Friday you get breakfast and dinner\. On Saturday and Sunday you get all three meals/);
@@ -270,7 +272,7 @@ test('Decision 5: the home bar reads Kharadi / Viman Nagar / Call on one line ea
 });
 
 test('/faq: every visible question, in both PGs, is in the one FAQPage with its own answer (a question both PGs share keeps both answers)', () => {
-  const visible = (html.faq.match(/<summary><h4>/g) || []).length + (html.faq.match(/<div class="qa">/g) || []).length;
+  const visible = (html.faq.match(/<summary><h4[^>]*>/g) || []).length + (html.faq.match(/<div class="qa">/g) || []).length;
   const faq = flat(ldBlocks('faq')).find((b) => b['@type'] === 'FAQPage');
   assert.equal(faq.mainEntity.length, visible, `${faq.mainEntity.length} in the FAQPage, ${visible} visible`);
   const t = bodyText('faq');

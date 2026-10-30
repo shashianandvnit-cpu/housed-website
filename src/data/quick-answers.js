@@ -25,9 +25,9 @@ const infinity = [
     ['Who stays at the PG near EON IT Park?', 'Working professionals live here: Housed Infinity PG is a co-living PG close to EON IT Park.'],
   ],
   [
-    ['What are the room types and prices at Housed Infinity PG?', `A single AC room is ${rate('Single AC')} a month, a single non-AC room is ${rate('Single non-AC')} a month and a double sharing AC room is ${rate('Double Sharing AC')} per person a month. The two AC rooms are air-conditioned; the single non-AC room is not.`],
-    ['Which rooms have AC, and what do they cost?', `Single AC is ${rate('Single AC')} a month and double sharing AC is ${rate('Double Sharing AC')} per person a month. The single non-AC room, at ${rate('Single non-AC')} a month, has no AC.`],
-    ['What does a room cost at the PG near EON IT Park?', `Rent is ${rate('Single AC')} for a single AC room, ${rate('Single non-AC')} for a single non-AC room and ${rate('Double Sharing AC')} per person for a double sharing AC room, each by the month.`],
+    ['What are the room types and prices at Housed Infinity PG?', `A single AC room is ${rate('Single AC')} a month and a double sharing AC room is ${rate('Double Sharing AC')} per person a month. Both rooms are air-conditioned.`],
+    ['Which rooms have AC, and what do they cost?', `Single AC is ${rate('Single AC')} a month and double sharing AC is ${rate('Double Sharing AC')} per person a month. Both are air-conditioned.`],
+    ['What does a room cost at the PG near EON IT Park?', `Rent is ${rate('Single AC')} for a single AC room and ${rate('Double Sharing AC')} per person for a double sharing AC room, each by the month.`],
   ],
   [
     ['What is included in the rent at Housed Infinity PG?', 'Rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking. Electricity is billed on actuals. There is no other monthly charge.'],

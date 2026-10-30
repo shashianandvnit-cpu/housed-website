@@ -19,7 +19,7 @@ test('every route has a 200 line; the property, landmark, AC and FAQ pages also 
   for (const r of routes) {
     assert.ok(lines.has(`${r} ${r} 200`), `${r} has no 200 line`);
     if (r === '/') { assert.ok(lines.has('/index.html / 301')); continue; }
-    if (!['/pg-in-kharadi', '/ac-pg-in-kharadi', '/girls-pg-in-viman-nagar', '/working-women-pg-viman-nagar', '/faq', '/pg-near-eon-it-park', '/pg-near-symbiosis-viman-nagar', '/contact', '/pg-in-viman-nagar', '/pg-near-business-parks-viman-nagar', '/boys-pg-in-kharadi', '/pg-near-offices-kharadi', '/pg-guide-kharadi-viman-nagar'].includes(r)) continue; // the others have no variants today
+    if (!['/pg-in-kharadi', '/ac-pg-in-kharadi', '/girls-pg-in-viman-nagar', '/working-women-pg-viman-nagar', '/faq', '/pg-near-eon-it-park', '/pg-near-symbiosis-viman-nagar', '/contact', '/pg-in-viman-nagar', '/pg-near-business-parks-viman-nagar', '/working-professionals-pg-kharadi', '/pg-near-offices-kharadi', '/pg-guide-kharadi-viman-nagar'].includes(r)) continue; // the others have no variants today
     assert.ok(lines.has(`${r}/ ${r} 301`), `${r}/ has no 301`);
     assert.ok(lines.has(`${r}.html ${r} 301`), `${r}.html has no 301`);
   }

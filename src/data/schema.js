@@ -21,6 +21,7 @@ const FACTS = {
     amenityFeature: [
       { '@type': 'LocationFeatureSpecification', name: 'Free WiFi (300 Mbps Airtel Fiber)', value: true },
       { '@type': 'LocationFeatureSpecification', name: 'Air-conditioned rooms', value: true },
+      { '@type': 'LocationFeatureSpecification', name: 'Attached washroom in every room', value: true },
     ],
     makesOffer: [
       ['Single AC room', '17000', 'per month'],
@@ -39,6 +40,7 @@ const FACTS = {
       { '@type': 'LocationFeatureSpecification', name: 'Pure veg meals, cooked in our own kitchen, included', value: true },
       { '@type': 'LocationFeatureSpecification', name: 'Security: boom barrier, biometric entry, 24/7 CCTV, guard on duty', value: true },
       { '@type': 'LocationFeatureSpecification', name: 'WiFi included', value: true },
+      { '@type': 'LocationFeatureSpecification', name: 'Attached washroom in every room', value: true },
     ],
   },
 };

@@ -21,9 +21,9 @@ const TERMS = [
   'Rent: monthly in advance through the Housed app, by the 5th.',
   'Electricity: on actuals; meter readings by the 28th; split between residents by how long each stayed.',
 ];
-const INCLUDED_I = ['Meals', '300 Mbps WiFi', 'AC', 'Daily housekeeping', 'Maintenance', 'Security (biometric, CCTV, guard)', '100% power backup', '4 covered two-wheeler spots, no car parking'];
+const INCLUDED_I = ['Meals', '300 Mbps WiFi', 'AC', 'Daily housekeeping', 'Attached washroom in every room', 'Maintenance', 'Security (biometric, CCTV, guard)', '100% power backup', '4 covered two-wheeler spots, no car parking'];
 const MEALS_I = 'Pure vegetarian. Breakfast and dinner Monday to Friday; all three meals Saturday and Sunday. Residents may cook in the pantry room.';
-const INCLUDED_G = ['Meals (2 a day)', '100 Mbps WiFi', 'Daily housekeeping', 'Power backup in common areas', 'Boom barrier, biometric, CCTV, 24-hour female guard', 'Self-service laundry', 'Two-wheeler parking'];
+const INCLUDED_G = ['Meals (2 a day)', '100 Mbps WiFi', 'Daily housekeeping', 'Attached washroom in every room', 'Power backup in common areas', 'Boom barrier, biometric, CCTV, 24-hour female guard', 'Self-service laundry', 'Two-wheeler parking'];
 const MEALS_G = 'Pure vegetarian with Jain options; breakfast and dinner. Mini cooking allowed per house rules.';
 const PRICES_I = `Single AC ${rateI('Single AC')} a month and Double Sharing AC ${rateI('Double Sharing AC')} per person a month, both with meals included.`;
 const PRICES_G = `Triple sharing ${rateG('Triple sharing')} a month, double sharing from ${rateG('Double from')} and single from ${rateG('Single from')}. ${GOODLUCK_AC} Electricity on actuals.`;
@@ -99,8 +99,8 @@ export const localPages = {
       { q: 'Is Jain food available?', a: `Yes. ${MEALS_G}` },
     ],
   },
-  'boys-pg-in-kharadi': {
-    key: 'infinity', path: '/boys-pg-in-kharadi', parent: '/pg-in-kharadi', parentLabel: 'PG in Kharadi',
+  'working-professionals-pg-kharadi': {
+    key: 'infinity', path: '/working-professionals-pg-kharadi', parent: '/pg-in-kharadi', parentLabel: 'PG in Kharadi',
     short: 'PG for working professionals in Kharadi',
     title: 'Working Professionals PG in Kharadi: Meals, WiFi, AC',
     description: `PG in Kharadi for working professionals: Single AC ${rateI('Single AC')} and Double Sharing AC ${rateI('Double Sharing AC')} per person, meals included, 300 Mbps WiFi.`,
@@ -119,7 +119,7 @@ export const localPages = {
       { q: 'Is there a PG for working professionals in Kharadi?', a: `Yes. Housed Infinity PG is a PG for working professionals in Kharadi, Pune, and it has a Single AC room at ${rateI('Single AC')} per month with meals included.` },
       { q: 'What is the rent at Housed Infinity PG?', a: `Single AC: ${rateI('Single AC')} per month, meals included. Double Sharing AC: ${rateI('Double Sharing AC')} per person per month, meals included.` },
       { q: 'Are meals included?', a: 'Yes. Pure vegetarian meals are included: breakfast and dinner Monday to Friday and all three meals Saturday and Sunday, and residents can cook in the pantry room.' },
-      { q: 'What is included in the rent?', a: 'The rent includes meals, 300 Mbps WiFi, AC, daily housekeeping, maintenance, 100% power backup, four covered two-wheeler spots (no car parking), and security with biometric entry, CCTV and a guard. Electricity is on actuals.' },
+      { q: 'What is included in the rent?', a: 'The rent includes meals, 300 Mbps WiFi, AC, daily housekeeping, maintenance, 100% power backup, four covered two-wheeler spots (no car parking), and security with biometric entry, CCTV and a guard. Every room has an attached washroom. Electricity is on actuals.' },
       { q: 'How far is EON IT Park from the PG?', a: `${eonIs(' from the PG')}.` },
       { q: 'Which offices are near the PG?', a: `Near the PG, by road: ${eonKm()}, City Vista ${inf('city-vista')}, Panchshil Business Hub ${inf('panchshil-business-hub')}, BNY (Prestige Alphatech) ${inf('bny')}, WTC Kharadi ${inf('wtc-kharadi')}, ITPP ${inf('itpp')} and Gera Commerzone ${inf('gera-commerzone')}.` },
       { q: 'Is there parking?', a: 'Parking: 4 covered two-wheeler spots, no car parking.' },
@@ -141,7 +141,7 @@ export const localPages = {
       section('closest', 'Which office is closest', { paragraphs: [closestI()] }),
       section('included', 'Meals and what is included', { paragraphs: [MEALS_I], items: INCLUDED_I }),
     ],
-    links: [['/pg-in-kharadi', 'PG in Kharadi: rooms, photos and reviews'], ['/pg-near-eon-it-park', 'PG near EON IT Park'], ['/boys-pg-in-kharadi', 'PG for working professionals in Kharadi']],
+    links: [['/pg-in-kharadi', 'PG in Kharadi: rooms, photos and reviews'], ['/pg-near-eon-it-park', 'PG near EON IT Park'], ['/working-professionals-pg-kharadi', 'PG for working professionals in Kharadi']],
     faqs: [
       { q: 'Is there a PG near WTC Kharadi?', a: `Yes. Housed Infinity PG is a PG for working professionals at ${ADDR_I}, and WTC Kharadi is ${inf('wtc-kharadi')} from the PG.` },
       { q: 'Is there a PG near Gera Commerzone?', a: `Yes. Housed Infinity PG is a PG for working professionals at ${ADDR_I}, and Gera Commerzone is ${inf('gera-commerzone')} from the PG.` },

@@ -38,6 +38,7 @@ export const propertiesMarkdown = () => ['## Properties', '', ...['infinity', 'g
     `- For: ${FOR[key]}`,
     `- Prices: ${prices}`,
     `- Meals: ${MEALS[key]}`,
+    '- Rooms: every room has an attached washroom.',
     ...(key === 'goodluck' ? [`- AC: ${GOODLUCK_AC}`] : []),
     '- Deposit: one month. Lock-in: 3 months.',
     // SEO W1 (26 Oct 2026): no travel time in the AI-facing files either; Goodluck's places are given in kilometres by road, like Infinity's.

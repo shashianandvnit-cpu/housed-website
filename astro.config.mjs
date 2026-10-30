@@ -164,6 +164,7 @@ export default defineConfig({
         ],
         features: [
           'Breakfast and dinner included, vegetarian and home-cooked',
+          'Attached washroom in every room at both properties',
           'Deposit of one month',
           'Lock-in of 3 months at both properties',
           'Goodluck Girls PG is women only',

@@ -34,9 +34,9 @@ const infinity = [
     ['What does a room cost at the PG near EON IT Park?', `Rent is ${rate('Single AC')} for a single AC room and ${rate('Double Sharing AC')} per person for a double sharing AC room, each by the month. Both rooms have AC, and meals are included in both. Electricity is billed on actuals.`],
   ],
   [
-    ['What is included in the rent at Housed Infinity PG?', 'Rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking. Electricity is billed on actuals. There is no other monthly charge. There is no brokerage, and the ₹1,000 pre-booking fee is adjusted against rent.'],
-    ['What does the rent cover at the AC PG?', 'The rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking. Electricity is billed on actuals, and there is no other monthly charge. The ₹1,000 pre-booking fee is adjusted against rent, and there is no brokerage.'],
-    ['What do I get for the rent near EON IT Park?', 'For the rent you get meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking. You pay for electricity on actuals, and there is no other monthly charge. There is no brokerage.'],
+    ['What is included in the rent at Housed Infinity PG?', 'Rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking. Electricity is billed on actuals. There is no other monthly charge. There is no brokerage, and the ₹1,000 pre-booking fee is adjusted against rent. Every room has an attached washroom.'],
+    ['What does the rent cover at the AC PG?', 'The rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking. Electricity is billed on actuals, and there is no other monthly charge. The ₹1,000 pre-booking fee is adjusted against rent, and there is no brokerage. Each room comes with an attached washroom.'],
+    ['What do I get for the rent near EON IT Park?', 'For the rent you get meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking. You pay for electricity on actuals, and there is no other monthly charge. There is no brokerage. All rooms have an attached washroom.'],
   ],
   [
     ['What meals does Housed Infinity PG serve?', 'Meals are pure vegetarian. From Monday to Friday you get breakfast and dinner. On Saturday and Sunday you get all three meals. The meals are included in the rent, and residents can also cook in the pantry room.'],
@@ -77,9 +77,9 @@ const goodluck = [
     ['Which rooms can a working woman choose, and at what price?', `Choose triple sharing at ${gl('Triple sharing')} a month, double sharing from ${gl('Double from')} or single from ${gl('Single from')}. ${GOODLUCK_AC} Meals, WiFi and housekeeping are covered by the rent.`],
   ],
   [
-    ['What is included in the rent at Goodluck Girls PG?', `Meals, WiFi and housekeeping are included in the rent. Electricity is charged on actuals. Meals are breakfast and dinner, pure vegetarian with Jain options. ${GOODLUCK_AC}`],
-    ['What does the rent include near Symbiosis?', `The rent includes meals, WiFi and housekeeping, and electricity is charged on actuals. Meals are breakfast and dinner, pure vegetarian with Jain options. ${GOODLUCK_AC}`],
-    ['What is covered by the rent for working women?', `Rent covers meals, WiFi and housekeeping. Electricity is billed on actuals. Breakfast and dinner are the meals, pure vegetarian with Jain options. ${GOODLUCK_AC}`],
+    ['What is included in the rent at Goodluck Girls PG?', `Meals, WiFi and housekeeping are included in the rent. Electricity is charged on actuals. Meals are breakfast and dinner, pure vegetarian with Jain options. ${GOODLUCK_AC} Every room has an attached washroom.`],
+    ['What does the rent include near Symbiosis?', `The rent includes meals, WiFi and housekeeping, and electricity is charged on actuals. Meals are breakfast and dinner, pure vegetarian with Jain options. ${GOODLUCK_AC} Every room has an attached washroom.`],
+    ['What is covered by the rent for working women?', `Rent covers meals, WiFi and housekeeping. Electricity is billed on actuals. Breakfast and dinner are the meals, pure vegetarian with Jain options. ${GOODLUCK_AC} Every room has an attached washroom.`],
   ],
   [
     ['What meals does Goodluck Girls PG serve?', 'Meals are pure vegetarian, with Jain options. Breakfast and dinner are included in the rent, and mini cooking is also allowed for residents, as set out in the House rules.'],

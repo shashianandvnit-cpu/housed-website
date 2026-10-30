@@ -73,6 +73,7 @@ export const acPage = {
       ['Air conditioning', 'Yes', 'Yes'],
       ['Meals', 'Breakfast and dinner, all three meals on Saturday and Sunday', 'Breakfast and dinner, all three meals on Saturday and Sunday'],
       ['Also in the rent', 'WiFi, daily housekeeping, maintenance and security', 'WiFi, daily housekeeping, maintenance and security'],
+      ['Washroom', 'Attached washroom in every room', 'Attached washroom in every room'],
       ['Electricity', 'Billed separately, on actuals', 'Billed separately, on actuals'],
       ['Security deposit', 'One month', 'One month'],
       ['Lock-in', '3 months', '3 months'],

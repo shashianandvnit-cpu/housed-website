@@ -42,6 +42,7 @@ export const workingWomenPage = {
       { t: 'Goodluck Girls PG is 100% female only. No males, no co-ed. Working women and Symbiosis students stay here.' },
       { t: `The rent covers breakfast and dinner, WiFi and daily housekeeping. ${GOODLUCK_AC}` },
       { t: 'The kitchen is in-house and pure vegetarian, with Jain options.' },
+      { t: 'Every room has an attached washroom.' },
     ],
   },
   safety: {

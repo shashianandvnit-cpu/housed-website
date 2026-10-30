@@ -16,7 +16,7 @@
 /contact /contact 200
 /pg-in-viman-nagar /pg-in-viman-nagar 200
 /pg-near-business-parks-viman-nagar /pg-near-business-parks-viman-nagar 200
-/boys-pg-in-kharadi /boys-pg-in-kharadi 200
+/working-professionals-pg-kharadi /working-professionals-pg-kharadi 200
 /pg-near-offices-kharadi /pg-near-offices-kharadi 200
 /pg-guide-kharadi-viman-nagar /pg-guide-kharadi-viman-nagar 200
 /terms /terms 200
@@ -244,8 +244,9 @@
 /pg-in-viman-nagar.html /pg-in-viman-nagar 301
 /pg-near-business-parks-viman-nagar/ /pg-near-business-parks-viman-nagar 301
 /pg-near-business-parks-viman-nagar.html /pg-near-business-parks-viman-nagar 301
-/boys-pg-in-kharadi/ /boys-pg-in-kharadi 301
-/boys-pg-in-kharadi.html /boys-pg-in-kharadi 301
+/working-professionals-pg-kharadi/ /working-professionals-pg-kharadi 301
+/working-professionals-pg-kharadi.html /working-professionals-pg-kharadi 301
+/boys-pg-in-kharadi /working-professionals-pg-kharadi 301
 /pg-near-offices-kharadi/ /pg-near-offices-kharadi 301
 /pg-near-offices-kharadi.html /pg-near-offices-kharadi 301
 /pg-guide-kharadi-viman-nagar/ /pg-guide-kharadi-viman-nagar 301

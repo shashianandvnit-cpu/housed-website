@@ -30,7 +30,7 @@ const infinity = [
   ],
   [
     ['What are the room types and prices at Housed Infinity PG?', `A single AC room is ${rate('Single AC')} a month and a double sharing AC room is ${rate('Double Sharing AC')} per person a month. Both rooms are air-conditioned. Meals are included in both rooms, and electricity is billed on actuals.`],
-    ['Which rooms have AC, and what do they cost?', `Single AC is ${rate('Single AC')} a month and double sharing AC is ${rate('Double Sharing AC')} per person a month. Both are air-conditioned. Both include meals, and electricity is billed on actuals.`],
+    ['Which rooms have AC, and what do they cost?', `Single AC is ${rate('Single AC')} a month and double sharing AC is ${rate('Double Sharing AC')} per person a month. Both are air-conditioned. Both include meals, and electricity is billed on actuals. The Double Sharing AC room is shared by 2 people.`],
     ['What does a room cost at the PG near EON IT Park?', `Rent is ${rate('Single AC')} for a single AC room and ${rate('Double Sharing AC')} per person for a double sharing AC room, each by the month. Both rooms have AC, and meals are included in both. Electricity is billed on actuals.`],
   ],
   [

@@ -38,7 +38,7 @@ const c = {
   tilesHeading: 'What is included, and what is on request', // AC is on request at an extra charge, so it sits in this list but is not included
   tiles: [
     { icon: 'wifi', m: '100 Mbps WiFi' },
-    { icon: 'ac', m: 'AC on request, extra charge' },
+    { icon: 'ac', m: GOODLUCK_AC },
     { icon: 'meals', m: 'Veg meals, 2 a day', d: 'Veg meals, twice daily' },
     { icon: 'housekeeping', m: 'Daily housekeeping' },
     { icon: 'power', m: 'Power backup, common areas' },
@@ -62,5 +62,6 @@ const c = {
   sideRows: offers.goodluck.rows,
   sideNote: offers.goodluck.note,
 };
+import { GOODLUCK_AC } from '../data/goodluck-ac.js';
 ---
 <PropertyPage meta={meta} c={c} />

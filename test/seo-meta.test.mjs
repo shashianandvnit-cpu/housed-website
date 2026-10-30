@@ -583,7 +583,7 @@ test('WB9: at Goodluck, AC is an optional extra-charge upgrade on request; no se
   }
   for (const [where, sent] of goodluckSentences) for (const re of FORBID) assert.ok(!re.test(sent), `${where}: "${sent}" matches ${re}`);
   for (const [where, sent] of goodluckSentences) if (/extra charge/i.test(sent)) assert.ok(!/₹/.test(sent), `${where}: an upgrade price in "${sent}"`);
-  assert.match(text(html['girls-pg-in-viman-nagar']), /AC on request, extra charge/);
+  assert.match(text(html['girls-pg-in-viman-nagar']), /AC on request at extra charge; listed prices are without AC\./);
   assert.match(text(html['working-women-pg-viman-nagar']), /AC on request at extra charge; listed prices are without AC\./);
   assert.match(fileText('ai/faq.json'), /AC on request at extra charge/);
   assert.match(fileText('llms.txt'), /AC: AC on request at extra charge; listed prices are without AC\./);

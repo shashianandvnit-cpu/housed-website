@@ -33,7 +33,7 @@ const schema = faqPage(dedupeFaqs(guide.questions, guide.faqs), ['infinity', 'go
         </>
       ))}
     </section>
-    <section class="prose dark" aria-labelledby="glance">
+    <section class="prose dark" id="visit" aria-labelledby="glance">
       <h2 id="glance">Kharadi and Viman Nagar at a glance</h2>
       {guide.glance.map(([k, v]) => <div class="srow"><span class="k">{k}</span><span class="v">{v}</span></div>)}
       <p class="cta-row">

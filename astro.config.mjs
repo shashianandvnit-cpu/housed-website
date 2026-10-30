@@ -9,6 +9,7 @@ import { kharadiFaqs, vimanFaqs } from './src/data/faqs.js';
 import { landmarks } from './src/data/landmark-pages.js';
 import { placeOf, km } from './src/data/landmarks.js';
 import { acPage } from './src/data/ac-page.js';
+import { localPages, guide } from './src/data/local-pages.js';
 import { workingWomenPage } from './src/data/working-women-page.js';
 import { goodluckHead } from './src/data/goodluck-title.js';
 import { properties, propertiesMarkdown } from './src/data/geo-facts.js';
@@ -141,6 +142,9 @@ export default defineConfig({
         'pg-near-symbiosis-viman-nagar': `Girls PG near Symbiosis, Viman Nagar: Goodluck Girls PG, ${km(placeOf('goodluck', 'symbiosis-scmc'))} to ${km(placeOf('goodluck', 'symbiosis-law-school'))} by road`,
         'girls-pg-in-viman-nagar': goodluckHead.title,
         faq: 'FAQ: both PGs, by topic',
+        contact: 'Contact Housed: phone, WhatsApp, email, addresses',
+        ...Object.fromEntries(Object.entries(localPages).map(([slug, p]) => [slug, p.title])),
+        'pg-guide-kharadi-viman-nagar': guide.title,
         privacy: 'Privacy Policy',
       },
       details,

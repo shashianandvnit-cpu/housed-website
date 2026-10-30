@@ -15,15 +15,16 @@ import { quick, VARIANT } from '../data/quick-answers.js';
 import { places, ping } from '../data/site.js';
 import { offers } from '../data/offers.js';
 import { landmarks } from '../data/landmark-pages.js';
+import { localPages } from '../data/local-pages.js';
 import { heroPreload } from '../data/hero.js';
 import { lede } from '../data/lede.js';
 const { which } = Astro.props;
-const l = landmarks[which], place = places[l.key], o = offers[l.key];
+const l = landmarks[which] ?? localPages[which], place = places[l.key], o = offers[l.key];
 const ledeText = lede[l.path];
 const wa = `https://wa.me/918000580800?text=${encodeURIComponent(l.waText)}`;
 const faqs = [...l.faqs, ...(l.parentFaqs ?? [])];
 const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
-const faqSchema = faqPage(dedupeFaqs(quick(l.key, VARIANT[l.path.slice(1)]), faqs), [l.key]);
+const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quick(l.key, VARIANT[l.path.slice(1)]), faqs), [l.key]);
 ---
 <Base title={l.title} description={l.description} path={l.path} wa={wa} schema={inGraph(lodging(l.key), faqSchema)} preload={heroPreload(l.key)}
   infinityOnly={l.key === 'infinity'} goodluckOnly={l.key === 'goodluck'}
@@ -42,13 +43,20 @@ const faqSchema = faqPage(dedupeFaqs(quick(l.key, VARIANT[l.path.slice(1)]), faq
     </p>
   </section>
   <main id="main" tabindex="-1">
-    <CommuteCard which={l.key} note={l.cardNote} />
+    <CommuteCard which={l.key} note={l.cardNote} heading={l.cardHeading} />
     {l.bands && (
       <section class="prose" aria-labelledby="bands">
         <h2 id="bands">{l.bands.heading}</h2>
         {l.bands.paragraphs.map((t) => <p>{t}</p>)}
       </section>
     )}
+    {l.sections && l.sections.map((s) => (
+      <section class="prose" aria-labelledby={s.id}>
+        <h2 id={s.id}>{s.heading}</h2>
+        {s.paragraphs && s.paragraphs.map((t) => <p>{t}</p>)}
+        {s.items && <ul>{s.items.map((t) => <li>{t}</li>)}</ul>}
+      </section>
+    ))}
     {l.nearNote && (
       <section class="prose" aria-label="Also nearby">
         <p>{l.nearNote}</p>
@@ -86,7 +94,7 @@ const faqSchema = faqPage(dedupeFaqs(quick(l.key, VARIANT[l.path.slice(1)]), faq
       <WhatsAppForm property={place.formName} wa={wa} pingWa={waPing} only={place.formName} />
     </aside>
 
-    <QuickAnswers property={l.key} page={l.path.slice(1)} level={2} />
+    {l.quick !== false && <QuickAnswers property={l.key} page={l.path.slice(1)} level={2} />}
 
     <section class="sec faq" aria-labelledby="faqs">
       <h2 id="faqs">Questions about this PG</h2>
@@ -97,6 +105,7 @@ const faqSchema = faqPage(dedupeFaqs(quick(l.key, VARIANT[l.path.slice(1)]), faq
     <section class="prose alt" aria-label="About this PG">
       <p>{l.summary}</p>
       {l.rooms === false && <p><a href={l.parent}>Rooms, photos and reviews: {l.parentLabel}</a> · <a href="/">Home</a></p>}
+      {l.links && <p>{l.links.map(([href, label], i) => <>{i > 0 && ' · '}<a href={href}>{label}</a></>)}</p>}
       <address>
         <a href="tel:+918000580800" ping={callPing}>+91 80005 80800</a> · {place.address} · <a href={place.maps}>Google Maps</a>
       </address>

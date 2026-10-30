@@ -9,6 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { measure as measureDup, PAGES as DUP_PAGES, sentences as pageSentences } from '../scripts/kharadi-duplication.mjs';
 import { commute } from '../src/data/landmarks.js';
 import { places } from '../src/data/site.js';
+import { acPage } from '../src/data/ac-page.js';
 import { infinity as w1Infinity } from '../src/data/w1-pages.js';
 
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-build-'));
@@ -75,7 +76,7 @@ test('EON IT Park is 6 min everywhere it is stated with a time, and never 8 (DC1
     if (p !== 'index') assert.ok(!/\b\d+ min(?:utes)?\b|by drive/.test(t), `${p} states a travel time`);
     assert.ok(!/EON IT Park[^.]{0,60}\b8 min|\b8 min[^.]{0,30}EON|EON IT Park is 8 minutes|EON IT Park about 2\.3 km \(8 min/.test(t), `${p} still says 8 min for EON`);
   }
-  assert.ok(/<span class="t">2\.3 km<\/span>/.test(html['pg-in-kharadi']), 'the card row on /pg-in-kharadi reads 2.3 km, with no minutes (24 Oct 2026, operator)');
+  assert.ok(/<span class="t">Phase 1 1\.8 km, Phase 2 2\.2 km<\/span>/.test(html['pg-in-kharadi']), 'the card row on /pg-in-kharadi reads Phase 1 1.8 km, Phase 2 2.2 km, with no minutes (operator, 30 Oct 2026)');
   assert.ok(!/<strong>8 min<\/strong>/.test(html['pg-in-kharadi']), 'no 8 min row on the card');
 });
 
@@ -136,7 +137,7 @@ test('no BreadcrumbList is emitted: the pages have no visible trail (WB12)', () 
 test('sitemap: every URL has a lastmod that is a real date, not in the future: the last commit date of the page source, or the build date when that source has uncommitted changes (WB12, AEO pass 17 Oct)', () => {
   const sm = fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8');
   const urls = [...sm.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
-  assert.equal(urls.length, 11);
+  assert.equal(urls.length, 17);
   const today = new Date().toISOString().slice(0, 10);
   for (const u of urls) {
     const d = u.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/);
@@ -371,7 +372,7 @@ test('titles, H1s and descriptions of the three Kharadi pages are as they were b
     'pg-in-kharadi': [w1Infinity.title, 'PG in Kharadi, Pune near EON IT Park, for working professionals', // W-AI1 (26 Oct 2026): title and H1 rewritten for the query "pg in kharadi pune"; SEO W1 (26 Oct 2026): title and description from w1-pages.js
       w1Infinity.description],
     'ac-pg-in-kharadi': ['AC PG in Kharadi: Single AC ₹17,000, Double ₹10,000 | Housed', 'AC PG in Kharadi near EON IT Park',
-      'AC PG in Kharadi with pure veg meals: Single AC ₹17,000 and Double Sharing AC ₹10,000 per person a month, near EON IT Park.'],
+      acPage.description], // 30 Oct 2026 (operator, P2-3): the description names the nearby offices in km
     'pg-near-eon-it-park': ['PG near EON IT Park, Kharadi, for professionals | Housed', 'PG near EON IT Park, Kharadi',
       'PG for working professionals near EON IT Park, Kharadi, with distances to seven offices and tech parks, pure veg meals included.'],
   };
@@ -421,7 +422,7 @@ test('"How do I book or visit?" points to the form on this page wherever the pag
 test('the EON page states the Kharadi distance standard (17 Oct 2026) in its FAQ and its band, worked out from the commute data (WB2)', () => {
   const t = text(html['pg-near-eon-it-park']);
   // 24 Oct 2026 (operator): distances only, no travel time.
-  assert.ok(t.includes('Near EON IT Park, 2.3 km by road. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are within 2 km. ITPP 1.8 km, BNY (Prestige Alphatech) 1.4 km and Gera Commerzone 2.1 km by road.'));
+  assert.ok(t.includes('Near EON IT Park Phase 1 1.8 km, Phase 2 2.2 km by road. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are within 2 km. ITPP 1.8 km, BNY (Prestige Alphatech) 1.4 km and Gera Commerzone 2.1 km by road.'));
   assert.ok(t.includes('World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are each within 2 km of the PG. By road from the PG, ITPP 1.8 km, BNY (Prestige Alphatech) 1.4 km and Gera Commerzone 2.1 km.'));
 });
 
@@ -483,11 +484,11 @@ test('GE2: llms.txt, llms-full.txt and ai/summary.json carry each street address
   }
 });
 
-test('GE2: summary.json pages_count is the real count of pages (11), the same as the sitemap', () => {
+test('GE2: summary.json pages_count is the real count of pages (17), the same as the sitemap', () => {
   const real = fs.readdirSync(OUT).filter((f) => f.endsWith('.html') && f !== '404.html').length;
   const sm = (fileText('sitemap.xml').match(/<loc>/g) || []).length;
   assert.equal(JSON.parse(fileText('ai/summary.json')).pages_count, real);
-  assert.equal(real, 11);
+  assert.equal(real, 17);
   assert.equal(sm, real);
 });
 
@@ -583,9 +584,9 @@ test('WB9: at Goodluck, AC is an optional extra-charge upgrade on request; no se
   for (const [where, sent] of goodluckSentences) for (const re of FORBID) assert.ok(!re.test(sent), `${where}: "${sent}" matches ${re}`);
   for (const [where, sent] of goodluckSentences) if (/extra charge/i.test(sent)) assert.ok(!/₹/.test(sent), `${where}: an upgrade price in "${sent}"`);
   assert.match(text(html['girls-pg-in-viman-nagar']), /AC on request, extra charge/);
-  assert.match(text(html['working-women-pg-viman-nagar']), /AC is available on request at an extra charge; the listed prices are without AC\./);
-  assert.match(fileText('ai/faq.json'), /AC is available on request at an extra charge/);
-  assert.match(fileText('llms.txt'), /AC: available on request at an extra charge; the listed prices are without AC\./);
+  assert.match(text(html['working-women-pg-viman-nagar']), /AC on request at extra charge; listed prices are without AC\./);
+  assert.match(fileText('ai/faq.json'), /AC on request at extra charge/);
+  assert.match(fileText('llms.txt'), /AC: AC on request at extra charge; listed prices are without AC\./);
 });
 
 // ---- Goodluck tile heading and the Business Profile draft (DC2) ----

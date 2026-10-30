@@ -2,7 +2,8 @@
 // FAQ, and LocalBusiness data. It lives in this file, not in the shared data files, so no other page's content or sitemap <lastmod> changes. Every figure is read from offers.js,
 // landmarks.js and site.js, never typed here. No travel time anywhere: distances are kilometres by road. One Infinity fact is still owed by the operator (the move-in date); it is an "ask" placeholder and carries no fact.
 import { offers } from './offers.js';
-import { placeOf, km } from './landmarks.js';
+import { placeOf, km, eonKm, eonIs, officesNamed } from './landmarks.js';
+import { GOODLUCK_AC } from './goodluck-ac.js';
 import { places, phone } from './site.js';
 import { quick, quickFor } from './quick-answers.js';
 import { kharadiFaqs, vimanFaqs } from './faqs.js';
@@ -19,18 +20,19 @@ const ASK = `Please ask us on WhatsApp or call ${phone}.`;
 
 export const infinity = {
   title: `PG in Kharadi, Pune for Professionals from ${ic('Double Sharing AC')} | Housed`,
-  description: `PG in Kharadi near EON IT Park for working professionals: Single AC ${ic('Single AC')}, Double Sharing AC ${ic('Double Sharing AC')} a month, meals included. Call or WhatsApp.`,
+  description: `PG in Kharadi near ${officesNamed(['eon-it-park'], { firstPhaseOnly: true })}, ${officesNamed(['bny', 'wtc-kharadi'], { longIds: ['wtc-kharadi'] })}: Single AC ${ic('Single AC')}, Double Sharing AC ${ic('Double Sharing AC')}.`,
+  commuteHeading: `Offices near the PG: ${officesNamed(undefined, { longIds: ['wtc-kharadi', 'bny'] })}`, // used by /pg-in-kharadi
   glance: [
     `Double Sharing AC ${ic('Double Sharing AC')} per person a month`,
     `Single AC ${ic('Single AC')} a month`,
     'Breakfast and dinner included, all three meals on Saturday and Sunday',
-    `Near EON IT Park, ${km(eon)} by road`,
+    `Near ${eonKm()} by road`,
     "Deposit one month's rent, lock-in 3 months",
     `Rated ${places.infinity.rating} on Google from ${places.infinity.reviewCount} reviews`,
   ],
   faqs: [
     { q: 'How much is a PG in Kharadi?', a: `A Single AC room is ${ic('Single AC')} a month and a Double Sharing AC room is ${ic('Double Sharing AC')} per person a month, with meals included.` },
-    { q: 'Is there a PG near EON IT Park?', a: `Yes, Housed Infinity PG is about ${km(eon)} by road from EON IT Park.` },
+    { q: 'Is there a PG near EON IT Park?', a: `Yes. ${eonIs(' from Housed Infinity PG')}.` },
     // The one "without AC" line kept on this page by the operator's 24 Oct 2026 decision, for visitors who ask.
     { q: 'Is there a single room without AC?', a: `A single room without AC is also offered. ${ASK.replace('Please ask', 'Message')}` },
     { q: 'Does the PG in Kharadi include food?', a: 'Yes, breakfast and dinner are included in the rent, and all three meals are served on Saturday and Sunday.' },
@@ -51,7 +53,7 @@ export const goodluck = {
   commuteNote: 'Approximate distances by road from the PG. Tap a row for directions in Google Maps.',
   suits: `Goodluck Girls PG is a ladies PG in Viman Nagar, a girls-only PG for working women and Symbiosis students, with breakfast and dinner included. Triple sharing is ${gl('Triple sharing')} with electricity on actuals; Double sharing starts from ${gl('Double from')} and Single from ${gl('Single from')}. It is ${km(law)} from Symbiosis Law School, ${km(scmc)} from the Symbiosis Centre for Media and Communication and ${km(sky)} from Sky One Corporate Park, by road. Residents are 100% female, with a boom barrier, biometric entry, 24/7 CCTV and a guard on duty.`,
   glance: [
-    `Triple sharing ${gl('Triple sharing')} a month, without AC`,
+    `Triple sharing ${gl('Triple sharing')} a month. ${GOODLUCK_AC}`,
     `Double sharing from ${gl('Double from')}, single from ${gl('Single from')}`,
     'Girls only, for working women and Symbiosis students',
     'Breakfast and dinner included, pure veg with Jain options',
@@ -59,11 +61,11 @@ export const goodluck = {
     "Deposit one month's rent, lock-in 3 months",
   ],
   faqs: [
-    { q: 'How much is a girls PG in Viman Nagar?', a: `Triple sharing is ${gl('Triple sharing')} a month, double sharing starts from ${gl('Double from')} and single from ${gl('Single from')}, without AC.` },
+    { q: 'How much is a girls PG in Viman Nagar?', a: `Triple sharing is ${gl('Triple sharing')} a month, double sharing starts from ${gl('Double from')} and single from ${gl('Single from')}. ${GOODLUCK_AC}` },
     { q: 'Is there a girls PG near Symbiosis in Viman Nagar?', a: `Yes, Goodluck Girls PG is ${km(scmc)} from the Symbiosis Centre for Media and Communication and ${km(law)} from Symbiosis Law School, by road.` },
     { q: 'Is Goodluck Girls PG only for girls?', a: 'Yes, it is 100% female only, with no males and no co-ed.' },
     { q: 'Is food included at the girls PG?', a: 'Yes, breakfast and dinner are included, pure veg, cooked in our own kitchen, with Jain options.' },
-    { q: 'Does the PG have AC?', a: 'AC is available on request at an extra charge, and the listed prices are without AC.' },
+    { q: 'Does the PG have AC?', a: GOODLUCK_AC },
     { q: 'Is the PG safe for girls?', a: 'Entry is by biometric, there is a boom barrier at the gate, 24/7 CCTV and a guard on duty.' },
     std(vimanFaqs, 'What is the security deposit?'),
     std(vimanFaqs, 'Is there a booking fee?'),

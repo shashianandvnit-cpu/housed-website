@@ -13,6 +13,12 @@
 /robots.txt /robots.txt 200
 /sitemap.xml /sitemap.xml 200
 /privacy /privacy 200
+/contact /contact 200
+/pg-in-viman-nagar /pg-in-viman-nagar 200
+/pg-near-business-parks-viman-nagar /pg-near-business-parks-viman-nagar 200
+/boys-pg-in-kharadi /boys-pg-in-kharadi 200
+/pg-near-offices-kharadi /pg-near-offices-kharadi 200
+/pg-guide-kharadi-viman-nagar /pg-guide-kharadi-viman-nagar 200
 /terms /terms 200
 /rules /rules 200
 /favicon.ico /favicon.ico 200
@@ -232,6 +238,18 @@
 /index.html / 301
 /pg-near-eon-it-park/ /pg-near-eon-it-park 301
 /pg-near-eon-it-park.html /pg-near-eon-it-park 301
+/contact/ /contact 301
+/contact.html /contact 301
+/pg-in-viman-nagar/ /pg-in-viman-nagar 301
+/pg-in-viman-nagar.html /pg-in-viman-nagar 301
+/pg-near-business-parks-viman-nagar/ /pg-near-business-parks-viman-nagar 301
+/pg-near-business-parks-viman-nagar.html /pg-near-business-parks-viman-nagar 301
+/boys-pg-in-kharadi/ /boys-pg-in-kharadi 301
+/boys-pg-in-kharadi.html /boys-pg-in-kharadi 301
+/pg-near-offices-kharadi/ /pg-near-offices-kharadi 301
+/pg-near-offices-kharadi.html /pg-near-offices-kharadi 301
+/pg-guide-kharadi-viman-nagar/ /pg-guide-kharadi-viman-nagar 301
+/pg-guide-kharadi-viman-nagar.html /pg-guide-kharadi-viman-nagar 301
 /pg-near-symbiosis-viman-nagar/ /pg-near-symbiosis-viman-nagar 301
 /pg-near-symbiosis-viman-nagar.html /pg-near-symbiosis-viman-nagar 301
 

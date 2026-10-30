@@ -3,7 +3,7 @@
 // Schema checked against spec/schemas/ard-entry.schema.json and Lighthouse's ConformanceTester (specVersion, entries,
 // URN identifiers, exactly one of url/data, 2-5 representativeQueries).
 import fs from 'node:fs';
-import { placeOf, km } from '../src/data/landmarks.js';
+import { placeOf, km, eonKm } from '../src/data/landmarks.js';
 import { acPage } from '../src/data/ac-page.js';
 import { workingWomenPage } from '../src/data/working-women-page.js';
 import { goodluckHead } from '../src/data/goodluck-title.js';
@@ -36,7 +36,7 @@ const catalog = {
       workingWomenPage.description,
       ['working women PG in Viman Nagar', 'PG for working women near Sky One Corporate Park', 'girls only PG near Weikfield IT Citi Info Park']),
     entry('page', 'pg-near-eon-it-park', 'PG near EON IT Park, Kharadi: Housed Infinity PG', 'text/html', '/pg-near-eon-it-park',
-      `Housed Infinity PG is about ${km(eon)} by road from EON IT Park in Kharadi, with distances to seven offices and tech parks: Single AC ₹17,000 and Double Sharing AC ₹10,000 per person per month, meals included.`,
+      `Housed Infinity PG in Kharadi is near ${eonKm()} by road, with distances to seven offices and tech parks: Single AC ₹17,000 and Double Sharing AC ₹10,000 per person per month, meals included.`,
       ['PG near EON IT Park', 'how far is Housed Infinity PG from EON IT Park', 'PG near WTC Kharadi and City Vista']),
     entry('page', 'pg-near-symbiosis-viman-nagar', 'Girls PG near Symbiosis, Viman Nagar: Goodluck Girls PG', 'text/html', '/pg-near-symbiosis-viman-nagar',
       `Goodluck Girls PG, a girls-only PG, is ${km(scmc)} to ${km(law)} by road from the Symbiosis Centre for Media and Communication and Symbiosis Law School in Viman Nagar, with distances to seven places: Triple sharing ₹11,500, Double from ₹15,000, Single from ₹22,000, meals included.`,

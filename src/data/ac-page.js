@@ -1,6 +1,6 @@
 // /ac-pg-in-kharadi: what AC means at Housed Infinity PG, which room is for whom, meals, the EON commute and an FAQ. Every sentence restates a fact that is
 // already published on the Kharadi page, the FAQ, the Terms or the House rules; the prices and drive times are read from offers.js and landmarks.js.
-import { placeOf, km, kharadiDistance } from './landmarks.js';
+import { placeOf, km, kharadiDistance, eonIs, officesNamed } from './landmarks.js';
 import { offers } from './offers.js';
 import { places, SITE } from './site.js';
 
@@ -16,7 +16,7 @@ export const acPage = {
   parentLabel: 'PG in Kharadi',
   short: 'AC PG in Kharadi',
   title: `AC PG in Kharadi: Single AC ${singleAc}, Double ${doubleAc} | Housed`,
-  description: `AC PG in Kharadi with pure veg meals: Single AC ${singleAc} and Double Sharing AC ${doubleAc} per person a month, near EON IT Park.`,
+  description: `AC PG in Kharadi: Single AC ${singleAc}, Double ${doubleAc} per person, near ${officesNamed(['eon-it-park'], { firstPhaseOnly: true })}, ${officesNamed(['bny', 'wtc-kharadi'], { longIds: ['wtc-kharadi'] })}.`,
   h1: 'AC PG in Kharadi near EON IT Park',
   intro: `Housed Infinity PG has two air-conditioned rooms: Single AC at ${singleAc} a month and Double Sharing AC at ${doubleAc} per person a month, with meals included. The PG is in Tulaja Bhawani Nagar, Kharadi, near EON IT Park.`,
   waText: 'Hi Housed Infinity PG, I am looking for an AC room in Kharadi',
@@ -58,8 +58,8 @@ export const acPage = {
   },
   // Where the AC page stops on the commute: the EON figure and a pointer; the seven-row table and the map belong to the EON page.
   commute: {
-    heading: 'Getting to EON IT Park',
-    text: `EON IT Park is about ${km(eon)} by road from the PG. The map and directions to each office are on the`,
+    heading: `Offices near the PG: ${officesNamed(undefined, { longIds: ['wtc-kharadi', 'bny'] })}`,
+    text: `${eonIs(' from the PG')}. The map and directions to each office are on the`,
     link: ['/pg-near-eon-it-park', 'PG near EON IT Park'],
   },
   // Single AC and Double Sharing AC side by side (an HTML table on the page). Every cell restates a fact already on this page or on /terms.
@@ -88,7 +88,7 @@ export const acPage = {
     { q: 'Who is the Double Sharing AC room for?', a: `It is for 2 people only, at ${doubleAc} per person per month. Any working professional can take it.` },
     { q: 'Is the room single or sharing?', a: `The Single AC room is private, with no roommates, at ${singleAc} a month. The Double Sharing AC room is for 2 people only, at ${doubleAc} per person per month.` },
     { q: 'Is the food vegetarian?', a: 'Yes. Breakfast and dinner are pure vegetarian and cooked in-house every day, with no eggs and no meat. All three meals are served on Saturday and Sunday.' },
-    { q: 'How far is the PG from EON IT Park?', a: `${kharadiDistance()} EON IT Park is about ${km(eon)} by road from the PG. The PG near EON IT Park page has the map and directions.` },
+    { q: 'How far is the PG from EON IT Park?', a: `${kharadiDistance()} ${eonIs(' from the PG')}. The PG near EON IT Park page has the map and directions.` },
     { q: 'How do I give my move-in date?', a: 'Add your move-in date and your visit date in the WhatsApp form on this page, and it opens WhatsApp with your message ready to send. The one-time pre-booking fee of ₹1,000 is non-refundable if you do not move in on the date you gave, and it is adjusted against your first month\'s rent when you move in.' },
     { q: 'How do I book or visit?', a: 'Use the WhatsApp form on this page: add your name and your move-in and visit dates, and it opens WhatsApp with your message ready to send. You can also message us on WhatsApp or call 080005 80800.' },
   ],

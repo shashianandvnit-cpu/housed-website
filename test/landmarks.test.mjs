@@ -88,7 +88,7 @@ test('landmark pins are near-black, the property pin is teal (no navy)', () => {
 
 test('kharadiDistance() is exactly the operator sentence of 17 Oct 2026, and the Kharadi pins the map draws are the ones in this file', () => {
   // 24 Oct 2026 (operator): the Infinity pages carry distances only, no travel time.
-  assert.equal(kharadiDistance(), 'Near EON IT Park, 2.3 km by road. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are within 2 km. ITPP 1.8 km, BNY (Prestige Alphatech) 1.4 km and Gera Commerzone 2.1 km by road.');
+  assert.equal(kharadiDistance(), 'Near EON IT Park Phase 1 1.8 km, Phase 2 2.2 km by road. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are within 2 km. ITPP 1.8 km, BNY (Prestige Alphatech) 1.4 km and Gera Commerzone 2.1 km by road.');
   // the /map function draws its pins from staticMapUrl(), which reads commute.infinity: every place, in card order, at its own lat and lng, and nothing else
   const markers = new URL(staticMapUrl('infinity', 'K')).searchParams.getAll('markers');
   assert.equal(markers.length, 1 + commute.infinity.places.length);

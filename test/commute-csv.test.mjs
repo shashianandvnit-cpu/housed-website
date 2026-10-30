@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { commute, commuteMeta, faqDrive, aboutDrive, driveNote } from '../src/data/landmarks.js';
+import { commute, commuteMeta, faqDrive, aboutDrive, driveNote, km } from '../src/data/landmarks.js';
 import { kharadiFaqs, vimanFaqs } from '../src/data/faqs.js';
 
 const CSV = 'src/data/sources/Infinity_nearby_offices_2026-10-17.csv';
@@ -98,13 +98,13 @@ test('the Kharadi caveat is true for every landmark shown (EON 6 min is not a Go
 
 test('copy that reads the Kharadi data follows the CSV (FAQ list, About sentence) and cites no place that is not on the card', () => {
   const list = faqDrive('infinity');
-  for (const p of places) assert.ok(list.includes(`${p.long ?? p.name} ${p.km.toFixed(1)} km`), p.name); // kilometres only since 26 Oct 2026
+  for (const p of places) assert.ok(list.includes(`${p.long ?? p.name} ${p.phases ? km(p) : p.km.toFixed(1) + ' km'}`), p.name); // kilometres only since 26 Oct 2026
   assert.ok(list.includes('World Trade Center (WTC) Kharadi 1.8 km'), 'WTC is named in full where the sentence introduces it');
   assert.ok(list.includes('Gera Commerzone 2.1 km'));
   assert.ok(list.includes('BNY (Prestige Alphatech) 1.4 km'), 'BNY is named in full where it is listed');
   assert.ok(!/AP4|Global Business Hub/.test(list), 'no AP4 or Global Business Hub in the FAQ list');
   assert.ok(!/AP4|Global Business Hub/.test(aboutDrive('infinity')), 'no AP4 or Global Business Hub in the About sentence');
-  assert.match(aboutDrive('infinity'), /^EON IT Park is 2\.3 km away by road, /);
+  assert.match(aboutDrive('infinity'), /^EON IT Park Phase 1 is 1\.8 km and Phase 2 is 2\.2 km by road, /); // operator, 30 Oct 2026
   assert.match(aboutDrive('infinity'), / and Gera Commerzone 2\.1 km\.$/);
 });
 

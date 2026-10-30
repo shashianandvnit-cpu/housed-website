@@ -1,6 +1,7 @@
 // a: answer text, or null for a bare CONFIRM. c: true appends a visible CONFIRM after the text (none in use now).
 // x: true = shown on /faq only, not on the property page.
 import { faqDrive, placeOf, driveNote, kharadiDistance, km } from './landmarks.js';
+import { GOODLUCK_AC } from './goodluck-ac.js';
 import { places } from './site.js';
 
 export const topics = [
@@ -49,8 +50,8 @@ export const parentFaqs = [
 
 export const vimanFaqs = [
   { t: 'prices', q: 'What does a girls PG in Viman Nagar cost at Goodluck Girls PG?', a: 'Triple sharing is ₹11,500 per month, and electricity is on actuals. Double sharing prices start from ₹15,000 and Single prices start from ₹22,000.' },
-  { t: 'prices', q: 'What is included in the rent?', a: 'Breakfast and dinner (pure veg, cooked in our own kitchen), WiFi and daily housekeeping are included. AC is available on request at an extra charge; the listed prices are without AC.' },
-  { t: 'policies', q: 'Is this a premium or luxury PG?', a: 'The rent includes breakfast and dinner (pure veg, cooked in our own kitchen), daily housekeeping and WiFi. AC is available on request at an extra charge; the listed prices are without AC. Security is a boom barrier, biometric entry, 24/7 CCTV and a guard on duty. Prices start at ₹11,500 per month.' },
+  { t: 'prices', q: 'What is included in the rent?', a: 'Breakfast and dinner (pure veg, cooked in our own kitchen), WiFi and daily housekeeping are included. ' + GOODLUCK_AC },
+  { t: 'policies', q: 'Is this a premium or luxury PG?', a: 'The rent includes breakfast and dinner (pure veg, cooked in our own kitchen), daily housekeeping and WiFi. ' + GOODLUCK_AC + ' Security is a boom barrier, biometric entry, 24/7 CCTV and a guard on duty. Prices start at ₹11,500 per month.' },
   { t: 'prices', q: 'Is electricity charged separately?', a: 'Yes. Electricity is on actuals for every room type, including Triple sharing.' },
   { t: 'policies', q: 'Is this PG only for girls?', a: 'Yes. Goodluck Girls PG is 100% female only. No males, no co-ed.' },
   ...parentFaqs,
@@ -63,7 +64,7 @@ export const vimanFaqs = [
   { t: 'prices', q: 'Is there a booking fee?', a: 'Yes. There is a one-time pre-booking fee of ₹1,000. It is non-refundable if you cancel or do not move in on the date you gave, and it is adjusted against your first month\'s rent when you move in.' },
   { t: 'policies', q: 'What is the notice period?', a: 'The notice period is one month.' },
   { t: 'commute', q: 'How far is the PG from Symbiosis and other places?', a: `${faqDrive('goodluck')}. ${driveNote('goodluck')}` },
-  { t: 'policies', q: 'What room types are available?', a: 'Single, double and triple sharing rooms. AC is available on request at an extra charge; the listed prices are without AC.' },
+  { t: 'policies', q: 'What room types are available?', a: 'Single, double and triple sharing rooms. ' + GOODLUCK_AC },
   { t: 'policies', q: 'Is laundry available?', a: 'Laundry is not included. Self-service machines are available.' },
   { t: 'policies', q: 'Is parking available?', a: 'Yes. Legal two-wheeler parking is available inside the society.' },
   { t: 'policies', q: 'How fast is the WiFi, and is there power backup?', a: 'WiFi is 100 Mbps. Power backup is in common areas.' },
@@ -71,7 +72,7 @@ export const vimanFaqs = [
   { t: 'booking', q: 'How do I book or visit?', a: 'Message us on WhatsApp or call 080005 80800, or use the WhatsApp form on the Goodluck page: add your name and your move-in and visit dates, and it opens WhatsApp with your message ready to send.' },
   { x: true, t: 'commute', q: 'Where is Goodluck Girls PG located?', a: 'Ganga Nebula, B4, Mhada Colony, Viman Nagar, Pune, Maharashtra 411014.' },
   { x: true, t: 'booking', q: 'What phone number can I call for the Viman Nagar PG?', a: '+91-80005-80800, or message on WhatsApp.' },
-  { x: true, t: 'policies', q: 'Are the rooms in Viman Nagar air-conditioned?', a: 'AC is available on request at an extra charge. The listed prices are without AC: Triple sharing ₹11,500, Double from ₹15,000 and Single from ₹22,000.' },
+  { x: true, t: 'policies', q: 'Are the rooms in Viman Nagar air-conditioned?', a: GOODLUCK_AC + ' Triple sharing ₹11,500, Double from ₹15,000 and Single from ₹22,000.' },
   { x: true, t: 'prices', q: 'Is housekeeping included in the Viman Nagar rent?', a: 'Yes. Housekeeping is daily and included, along with meals and WiFi.' },
   { x: true, t: 'commute', q: 'How far is Symbiosis from the Viman Nagar PG?', a: `The Symbiosis Centre for Media and Communication is ${km(placeOf('goodluck', 'symbiosis-scmc'))} away and Symbiosis Law School ${km(placeOf('goodluck', 'symbiosis-law-school'))}, by road. ${driveNote('goodluck')}` },
 ];

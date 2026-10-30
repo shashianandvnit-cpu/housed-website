@@ -3,6 +3,7 @@
 // Not stated, because the site does not publish it: curfew and visiting rules (DC2), the number of rooms, the age of residents, any claim about other PGs. (Drafted 8 Oct on branch goodluck-1, built 8 Oct.)
 import { placeOf, faqDrive, driveNote, km } from './landmarks.js';
 import { offers } from './offers.js';
+import { GOODLUCK_AC } from './goodluck-ac.js';
 import { goodluckHead } from './goodluck-title.js';
 import { vimanFaqs } from './faqs.js';
 import { places, SITE } from './site.js';
@@ -39,7 +40,7 @@ export const workingWomenPage = {
     heading: 'Who it is for',
     items: [
       { t: 'Goodluck Girls PG is 100% female only. No males, no co-ed. Working women and Symbiosis students stay here.' },
-      { t: `The rent covers breakfast and dinner, WiFi and daily housekeeping. AC is available on request at an extra charge; the listed prices are without AC.` },
+      { t: `The rent covers breakfast and dinner, WiFi and daily housekeeping. ${GOODLUCK_AC}` },
       { t: 'The kitchen is in-house and pure vegetarian, with Jain options.' },
     ],
   },

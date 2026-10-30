@@ -1,0 +1,46 @@
+---
+// Contact: built only from facts already published on the site (addresses, phone, email, WhatsApp; src/data/site.js and the footer).
+import Base from '../layouts/Base.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { places, phone, ping } from '../data/site.js';
+const i = places.infinity, g = places.goodluck;
+const call = ping('call', Astro.url.pathname), wa = ping('wa', Astro.url.pathname);
+---
+<Base
+  title="Contact Housed: phone, WhatsApp, email, addresses"
+  description="Contact Housed, the PG operator behind Housed Infinity PG in Kharadi and Goodluck Girls PG in Viman Nagar: phone, WhatsApp, email and both addresses."
+  path="/contact"
+  breadcrumb={[['Home', '/'], ['Contact', '/contact']]}
+>
+  <section class="page-h">
+    <h1>Contact Housed</h1>
+    <p>Call or message us on WhatsApp, or write to us by email. The two PGs share one phone number and one email address.</p>
+    <p class="cta-row">
+      <a class="btn" href="https://wa.me/918000580800?text=Hi%20Housed" ping={wa}>WhatsApp us</a>
+      <a class="btn btn--ghost" href="tel:+918000580800" ping={call}>Call {phone}</a>
+    </p>
+  </section>
+  <main id="main" tabindex="-1" class="stripe">
+    <section class="prose" aria-labelledby="reach">
+      <h2 id="reach">Phone, WhatsApp and email</h2>
+      <p>Phone: <a href="tel:+918000580800" ping={call}>{phone}</a></p>
+      <p>WhatsApp: <a href="https://wa.me/918000580800" ping={wa}>wa.me/918000580800</a></p>
+      <p>Email: <!--email_off--><a href="mailto:housed.india@gmail.com">housed.india@gmail.com</a><!--/email_off--></p>
+    </section>
+    <section class="prose" aria-labelledby="infinity">
+      <h2 id="infinity">{i.short}, Kharadi</h2>
+      <address>{i.address}</address>
+      <p><a href={i.maps}>Google Maps</a> · <a href={i.page}>PG in Kharadi: rooms, photos and reviews</a></p>
+    </section>
+    <section class="prose" aria-labelledby="goodluck">
+      <h2 id="goodluck">{g.short}, Viman Nagar</h2>
+      <address>{g.address}</address>
+      <p><a href={g.maps}>Google Maps</a> · <a href={g.page}>Girls PG in Viman Nagar: rooms, photos and reviews</a></p>
+    </section>
+    <section class="prose" aria-labelledby="app">
+      <h2 id="app">Housed app</h2>
+      <p>Residents manage their stay on the Housed app: <a href="https://apps.apple.com/in/app/housed/id6702028353">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.crib.housed&hl=en_IN">Play Store</a></p>
+    </section>
+  </main>
+  <SiteFooter />
+</Base>

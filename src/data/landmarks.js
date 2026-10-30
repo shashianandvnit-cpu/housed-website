@@ -14,7 +14,7 @@ export const commuteMeta = {
   rounding: 'up to the whole minute', // Goodluck only
   csv: { infinity: 'src/data/sources/Infinity_nearby_offices_2026-10-17.csv' },
   // The one hand-set Kharadi number: the operator's decision overrides the CSV row (which says 8), and commute-from-csv.mjs keeps it.
-  overrides: { 'eon-it-park': 'DC15 (operator decision, 10 Oct 2026): EON IT Park is 6 min everywhere; the CSV row says 8' },
+  overrides: { 'eon-it-park': 'DC15 (operator decision, 10 Oct 2026): EON IT Park is 6 min everywhere; the CSV row says 8. Operator, 30 Oct 2026: EON IT Park distances are Phase 1 1.8 km and Phase 2 2.2 km (phases), not the CSV 2.3 km' },
   sources: {
     infinity: 'Google Maps, weekday 9 am, checked 9 Oct 2026, with Gera Commerzone, ITPP and BNY corrected on 17 Oct 2026 from the operator\'s Google Maps directions; EON IT Park is the operator figure (overrides)',
     goodluck: 'OSRM driving router (OpenStreetMap data), free-flow duration x trafficFactor, 7 Oct 2026',
@@ -29,7 +29,7 @@ export const commute = {
   infinity: {
     origin: { lat: 18.565598, lng: 73.945164, fid: '0x3bc2c345f8a20873:0xfb8985a584ac7c59' },
     places: [
-      { id: 'eon-it-park', csv: 'EON IT Park', name: 'EON IT Park', lat: 18.5510613, lng: 73.9508552, fid: '0x3bc2c3c50999945d:0xf045ba636617a089', km: 2.3, min: 6, minOverride: 6 },
+      { id: 'eon-it-park', csv: 'EON IT Park', name: 'EON IT Park', lat: 18.5510613, lng: 73.9508552, fid: '0x3bc2c3c50999945d:0xf045ba636617a089', km: 2.3, min: 6, minOverride: 6, phases: [{ label: 'Phase 1', km: 1.8 }, { label: 'Phase 2', km: 2.2 }] }, // operator, 30 Oct 2026: EON IT Park is Phase 1 at 1.8 km and Phase 2 at 2.2 km; `km` stays the CSV reading for the CSV check and is not shown
       { id: 'city-vista', csv: 'City Vista', name: 'City Vista', lat: 18.5613519, lng: 73.9448264, fid: '0x3bc2c390adb64e07:0x7a3379b70dfb3894', km: 1.5, min: 4 },
       { id: 'panchshil-business-hub', csv: 'Panchshil Business Hub', name: 'Panchshil Business Hub', lat: 18.5562366, lng: 73.9442003, fid: '0x3bc2c3f6ef7a3541:0x322a2b4241270dc8', km: 1.6, min: 4 },
       { id: 'bny', csv: 'BNY', name: 'BNY', long: 'BNY (Prestige Alphatech)', lat: 18.5562934, lng: 73.9385749, osm: 'way/1134553968', km: 1.4, min: 5 },
@@ -86,8 +86,22 @@ export const mapVersion = (key) => {
 const joinAnd = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
 /** One place of a PG, by id. */
 export const placeOf = (key, id) => at(key, id);
-/** "2.3 km" with one decimal, always. */
-export const km = (p) => `${p.km.toFixed(1)} km`;
+/** "2.3 km" with one decimal, always. A place with phases (EON IT Park) reads "Phase 1 1.8 km, Phase 2 2.2 km". */
+export const km = (p) => (p.phases ? p.phases.map((x) => `${x.label} ${x.km.toFixed(1)} km`).join(', ') : `${p.km.toFixed(1)} km`);
+/** The named offices for a title, meta description or heading, nearest first, km only: "BNY 1.4 km, WTC Kharadi 1.8 km, ITPP 1.8 km, EON IT Park Phase 1 1.8 km, Gera Commerzone 2.1 km, EON IT Park Phase 2 2.2 km".
+ *  `ids` picks places (default: the six the operator named on 30 Oct 2026); an EON IT Park entry is split into its phases. */
+export const officesNamed = (ids = ['bny', 'wtc-kharadi', 'itpp', 'eon-it-park', 'gera-commerzone'], { firstPhaseOnly = false, longIds = [] } = {}) => commute.infinity.places
+  .filter((p) => ids.includes(p.id))
+  .flatMap((p) => (p.phases ? (firstPhaseOnly ? p.phases.slice(0, 1) : p.phases).map((x) => ({ label: `${p.name} ${x.label}`, km: x.km })) : [{ label: longIds.includes(p.id) ? (p.long ?? p.name) : p.name, km: p.km }]))
+  .sort((a, b) => a.km - b.km)
+  .map((x) => `${x.label} ${x.km.toFixed(1)} km`).join(', ');
+/** EON IT Park in a sentence: "EON IT Park Phase 1 1.8 km, Phase 2 2.2 km". */
+export const eonKm = () => `${placeOf('infinity', 'eon-it-park').name} ${km(placeOf('infinity', 'eon-it-park'))}`;
+/** EON IT Park as a full clause: "EON IT Park Phase 1 is 1.8 km and Phase 2 is 2.2 km by road" (tail: " from the PG"). */
+export const eonIs = (tail = '') => {
+  const p = placeOf('infinity', 'eon-it-park');
+  return `${p.name} ${p.phases.map((x) => `${x.label} is ${x.km.toFixed(1)} km`).join(' and ')} by road${tail}`;
+};
 /** The line that goes wherever a PG's drive times are listed: Kharadi says "approximate, by car" (true for the CSV rows and the EON override alike), Goodluck keeps its own wording. */
 export const driveNote = (key) => commuteMeta.notes[key];
 /** Goodluck's line, kept for the Goodluck draft file that still imports it. Use driveNote(key) for anything new. */
@@ -99,7 +113,7 @@ export const faqDrive = (key, ids) => commute[key].places.filter((p) => !ids || 
 /** "Symbiosis Law School is 1.3 km away by road, the Symbiosis Centre ... 0.7 km, ..." for the About paragraph. */
 export const aboutDrive = (key) => {
   const [f, ...rest] = commute[key].places;
-  return `${said(f)} is ${km(f)} away by road, ${joinAnd(rest.map((p) => `${said(p)} ${km(p)}`))}.`;
+  return `${f.phases ? eonIs() : `${said(f)} is ${km(f)} away by road`}, ${joinAnd(rest.map((p) => `${said(p)} ${km(p)}`))}.`;
 };
 
 /** The Kharadi distance standard every Kharadi page, answer and FAQ uses (operator standard, 16 Oct 2026, reworded 17 Oct 2026): the EON figure, the offices within 2 km, then the
@@ -122,5 +136,5 @@ export const kharadiFar = () => {
 };
 export const kharadiDistance = () => {
   const { list } = kharadiNear();
-  return `Near EON IT Park, ${km(at('infinity', 'eon-it-park'))} by road. ${list} are within 2 km. ${kharadiFar().sentence}`;
+  return `Near ${eonKm()} by road. ${list} are within 2 km. ${kharadiFar().sentence}`;
 };

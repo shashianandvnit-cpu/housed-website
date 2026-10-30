@@ -226,8 +226,8 @@ test('A8: the answer sheet facts are in the answers: prices from offers.js, term
   assert.match(inf, /Meals are pure vegetarian\./);
   assert.match(inf, /Monday to Friday you get breakfast and dinner\. On Saturday and Sunday you get all three meals/);
   assert.match(inf, /residents can cook/);
-  assert.match(inf, /near EON IT Park, 2\.3 km by road/); // distances only since 24 Oct 2026 (operator)
-  assert.match(inf, /Rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking\. Electricity is billed on actuals\. There is no other monthly charge\./);
+  assert.match(inf, /near EON IT Park Phase 1 1\.8 km, Phase 2 2\.2 km by road/); // distances only since 24 Oct 2026; phases from 30 Oct 2026 (operator)
+  assert.match(inf, /Rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking\. Electricity is billed on actuals\. There is no other monthly charge\./); // P2-2 (30 Oct 2026) adds sentences after it
   for (const t of [inf, gld]) assert.match(t, /A ₹1,000 pre-booking fee holds the room and is adjusted against rent\./);
   assert.match(inf, /we will tell you which rooms are open and arrange a visit/); // no availability claim on an Infinity page since 24 Oct 2026 (operator)
   assert.doesNotMatch(inf, /available now|short notice/);
@@ -236,7 +236,7 @@ test('A8: the answer sheet facts are in the answers: prices from offers.js, term
   assert.doesNotMatch(gld, /walk|drive|minutes?/i);
   assert.match(gld, /Mini cooking is allowed/);
   assert.match(gld, /beds are available now/);
-  assert.match(gld, /AC is available on request at an extra charge/);
+  assert.match(gld, /AC on request at extra charge; listed prices are without AC\./);
   for (const t of [inf, gld]) assert.match(t, /deposit is one month's rent, the lock-in is 3 months and the notice period is one month\. There is no brokerage\. The deposit is refunded as per the Terms page\./);
   // the distances the card shows are the ones the answers give, and "within 2 km" holds for every place named with it
   for (const id of ['city-vista', 'panchshil-business-hub', 'wtc-kharadi']) assert.ok(placeOf('infinity', id).km <= 2, id);
@@ -278,8 +278,8 @@ test('/faq: every visible question, in both PGs, is in the one FAQPage with its 
   const t = bodyText('faq');
   for (const e of faq.mainEntity) assert.ok(t.includes(norm(e.acceptedAnswer.text)), `answer not visible: ${e.name}`);
   // the Goodluck answer to a question the Kharadi list also asks is still there
-  assert.ok(faq.mainEntity.some((e) => e.name === 'Goodluck Girls PG: What is included in the rent?' && /AC is available on request/.test(e.acceptedAnswer.text)));
-  assert.ok(faq.mainEntity.some((e) => e.name === 'What is included in the rent?' && !/AC is available on request/.test(e.acceptedAnswer.text)), 'the Infinity copy keeps its name');
+  assert.ok(faq.mainEntity.some((e) => e.name === 'Goodluck Girls PG: What is included in the rent?' && /AC on request/.test(e.acceptedAnswer.text)));
+  assert.ok(faq.mainEntity.some((e) => e.name === 'What is included in the rent?' && !/AC on request/.test(e.acceptedAnswer.text)), 'the Infinity copy keeps its name');
 });
 
 test('AEO pass: no question name repeats within the FAQPage of the home page or /faq; the Goodluck copies of the twelve shared questions are prefixed and shown prefixed', () => {
@@ -324,7 +324,7 @@ test('item 1: Infinity says "all three meals" on Saturday and Sunday wherever it
 });
 
 test('item 2: the Infinity "what is included" answer is the operator\'s, and the existing included-items copy is still there', () => {
-  assert.equal(quick('infinity', 0)[2].a, 'Rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking. Electricity is billed on actuals. There is no other monthly charge.');
+  assert.ok(quick('infinity', 0)[2].a.startsWith('Rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking. Electricity is billed on actuals. There is no other monthly charge.')); // P2-2 (30 Oct 2026) adds sentences after it
   // B3 (23 Oct 2026): /pg-in-kharadi no longer repeats the included-items question below the Quick answers; the operator's answer above is the one copy there.
   assert.ok(bodyText('pg-in-kharadi').includes(norm(quick('infinity', 0)[2].a)));
 });
@@ -349,7 +349,7 @@ test('item 5: every terms answer carries the ₹1,000 pre-booking fee sentence, 
 });
 
 test('item 6: the Kharadi distance standard (17 Oct 2026) is on every Infinity page; no Global Business Hub, ITPL or AP4 on any served page, and no stale Gera or ITPP minutes', () => {
-  const STD = 'Near EON IT Park, 2.3 km by road. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are within 2 km. ITPP 1.8 km, BNY (Prestige Alphatech) 1.4 km and Gera Commerzone 2.1 km by road.'; // 24 Oct 2026 (operator): distances only
+  const STD = 'Near EON IT Park Phase 1 1.8 km, Phase 2 2.2 km by road. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are within 2 km. ITPP 1.8 km, BNY (Prestige Alphatech) 1.4 km and Gera Commerzone 2.1 km by road.'; // 24 Oct 2026 (operator): distances only
   // B3 (23 Oct 2026): /pg-in-kharadi asks the distance question once, in its Quick answers; the repeat below them, which carried this sentence, is gone.
   for (const p of INFINITY.filter((x) => x !== 'pg-in-kharadi')) assert.ok(bodyText(p).includes(STD), `${p}: the standard sentence`);
   for (const f of fs.readdirSync(OUT, { recursive: true }).filter((x) => /\.(html|txt|json|md|xml)$/.test(x))) {

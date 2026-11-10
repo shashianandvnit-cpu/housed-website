@@ -137,7 +137,7 @@ test('no BreadcrumbList is emitted: the pages have no visible trail (WB12)', () 
 test('sitemap: every URL has a lastmod that is a real date, not in the future: the last commit date of the page source, or the build date when that source has uncommitted changes (WB12, AEO pass 17 Oct)', () => {
   const sm = fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8');
   const urls = [...sm.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
-  assert.equal(urls.length, 17);
+  assert.equal(urls.length, 18);
   const today = new Date().toISOString().slice(0, 10);
   for (const u of urls) {
     const d = u.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/);
@@ -484,11 +484,11 @@ test('GE2: llms.txt, llms-full.txt and ai/summary.json carry each street address
   }
 });
 
-test('GE2: summary.json pages_count is the real count of pages (17), the same as the sitemap', () => {
+test('GE2: summary.json pages_count is the real count of pages (18), the same as the sitemap', () => {
   const real = fs.readdirSync(OUT).filter((f) => f.endsWith('.html') && f !== '404.html').length;
   const sm = (fileText('sitemap.xml').match(/<loc>/g) || []).length;
   assert.equal(JSON.parse(fileText('ai/summary.json')).pages_count, real);
-  assert.equal(real, 17);
+  assert.equal(real, 18);
   assert.equal(sm, real);
 });
 

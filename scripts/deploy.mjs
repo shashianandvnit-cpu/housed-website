@@ -4,10 +4,12 @@
 //   3. wrangler pages deploy dist         (only if 1 and 2 passed; production is --branch main, the default)
 // A failed build or a failed guard stops the command with a non-zero exit BEFORE anything is uploaded. --check runs steps 1 and 2 and stops before the upload (exit 0 when clean).
 // A preview deploy (--branch other than main, built with PREVIEW=1 so it is noindex on purpose) skips the guard and says so; a PREVIEW build can never go to main.
+// After a production upload it writes the deploy record (scripts/deploy-record.mjs) to the mini and the Air; if the Air record fails the exit code is 4 and the message says the site is live.
 // Do not run `wrangler pages deploy` by hand: it skips the guard (see CLAUDE.md).
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { audit } from './dist-guard.mjs';
+import { MINI_DIR, AIR_DIR, productionList, buildRecord, writeRecord } from './deploy-record.mjs';
 
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
@@ -32,7 +34,27 @@ else {
 if (flag('--check')) { console.log('deploy: --check, stopping before the upload'); process.exit(0); }
 
 const git = (...a) => spawnSync('git', ['-C', root, ...a], { encoding: 'utf8' }).stdout?.trim() ?? '';
+const production = branch === 'main';
+const list = () => { const r = spawnSync('npx', ['wrangler', 'pages', 'deployment', 'list', '--project-name', 'housed-site', '--json'], { encoding: 'utf8', cwd: root }); if (r.status !== 0) throw new Error(`wrangler deployment list failed (exit ${r.status})`); return productionList(r.stdout); };
+let previous = null;
+if (production) { try { previous = list()[0]?.id ?? null; } catch (e) { fail(`could not read the current production deployment before uploading (${e.message}); the deploy record needs it`); } }
 const sha = git('rev-parse', 'HEAD'), subject = git('log', '-1', '--format=%s');
 console.log(`deploy: 3/3 upload to Cloudflare Pages (housed-site, branch ${branch}${sha ? `, source ${sha.slice(0, 7)}` : ''})`);
 const up = run('npx', ['wrangler', 'pages', 'deploy', 'dist', '--project-name', 'housed-site', '--branch', branch, ...(sha ? ['--commit-hash', sha, '--commit-message', subject.slice(0, 100)] : [])]);
-process.exit(up.status ?? 1);
+if (up.status !== 0) process.exit(up.status ?? 1);
+
+// A production upload is followed by the deploy record (the site watch compares the live site with it). Preview deploys leave no record.
+if (!production) process.exit(0);
+let rec;
+try {
+  const now = list().find((d) => sha && d.source === sha.slice(0, 7) && d.id !== previous);
+  if (!now) throw new Error(`no new production deployment with source ${sha.slice(0, 7)} is listed`);
+  rec = buildRecord({ id: now.id, source: sha.slice(0, 7), previous, dist: path.resolve(root, 'dist'), deployedAt: new Date().toISOString(), url: now.url });
+} catch (e) { console.error(`\ndeploy: the site is LIVE but no deploy record could be made (${e.message}). Write it with scripts/deploy-record.mjs --backfill.`); process.exit(3); }
+const dirs = { mini: process.env.DEPLOY_RECORD_MINI || MINI_DIR, air: process.env.DEPLOY_RECORD_AIR || AIR_DIR };
+let miniOk = true;
+try { writeRecord(dirs.mini, rec, path.resolve(root, 'dist')); console.log(`deploy: record written (mini): ${dirs.mini} (${rec.deployment_id}, previous ${rec.previous_deployment_id})`); }
+catch (e) { miniOk = false; console.error(`deploy: the site is LIVE (${rec.deployment_id}) but the mini record was not written: ${e.message}`); }
+try { writeRecord(dirs.air, rec, path.resolve(root, 'dist')); console.log(`deploy: record written (Air): ${dirs.air}`); }
+catch (e) { console.error(`\ndeploy: the site is LIVE (${rec.deployment_id}) but the Air record was not written: ${e.message}. The site watch on the Air will compare with an old record until it is written (scripts/deploy-record.mjs --backfill).`); process.exit(4); }
+process.exit(miniOk ? 0 : 4);

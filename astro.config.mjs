@@ -64,7 +64,9 @@ const sourceFiles = (entry) => {
       if (spec.startsWith('.')) stack.push(path.resolve(path.dirname(f), spec));
     }
   }
-  return [...seen].map((f) => path.relative(ROOT, f));
+  // The shared frame (layouts, the footer, global styles) is on every page, so a commit to it would give every page the same date: left out (AI-40 W1.4, 15 Nov 2026).
+  // What counts is the page file and the data and components that carry that page's own content.
+  return [...seen].map((f) => path.relative(ROOT, f)).filter((f) => !/^src\/(layouts\/|components\/SiteFooter\.astro$|styles\/)/.test(f));
 };
 const lastmodOf = (slug, today) => {
   try {

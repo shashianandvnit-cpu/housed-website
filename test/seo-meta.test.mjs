@@ -127,10 +127,17 @@ test('one phone format in all JSON-LD: +918000580800 (WB12)', () => {
   for (const p of PAGES) for (const b of ld(p)) for (const m of JSON.stringify(b).matchAll(/"(?:telephone|phone)":"([^"]+)"/g)) assert.equal(m[1], '+918000580800', `${p}: ${m[1]}`);
 });
 
-test('no BreadcrumbList is emitted: the pages have no visible trail (WB12)', () => {
+test('AI-40 W1.4: every inner page has one BreadcrumbList, Home first and the page itself last; the home page has none (replaces WB12, operator decision 15 Nov 2026)', () => {
   for (const p of PAGES) {
-    assert.ok(!ld(p).some((b) => b['@type'] === 'BreadcrumbList'), p);
-    assert.ok(!/BreadcrumbList/.test(html[p]), p);
+    const lists = ld(p).filter((b) => b['@type'] === 'BreadcrumbList');
+    if (p === 'index' || p === '404') { assert.equal(lists.length, 0, p); continue; }
+    assert.equal(lists.length, 1, p);
+    const items = lists[0].itemListElement;
+    assert.ok(items.length >= 2, p);
+    assert.deepEqual(items.map((x) => x.position), items.map((_, i) => i + 1), p);
+    assert.equal(items[0].item, 'https://www.housed.co.in/', p);
+    assert.equal(items.at(-1).item, `https://www.housed.co.in/${p}`, p);
+    for (const x of items) assert.ok(x.name && x.item.startsWith('https://www.housed.co.in/'), p);
   }
 });
 
@@ -662,4 +669,18 @@ test('AI-40 W1.1 title tests: the three pages carry the proposed title, the reco
   assert.match(titleTests.pages['/pg-in-kharadi'].proposed, /Housed Infinity PG, from ₹10,000$/);
   assert.match(titleTests.pages['/girls-pg-in-viman-nagar'].proposed, /Goodluck, Pure Veg & Jain, ₹11,500$/);
   assert.equal(titleTests.verdictDate, new Date(Date.parse(titleTests.startDate) + 28 * 864e5).toISOString().slice(0, 10), 'verdict is 28 days after the start');
+});
+
+test('AI-40 W1.4: the viewer image has alt text before it is opened; the strip photos after the first stop at 800 w, the first keeps 1200 w', () => {
+  for (const p of ['pg-in-kharadi', 'girls-pg-in-viman-nagar']) {
+    assert.match(html[p], /<img id="lb-img" alt="[^"]{10,}"/, p);
+    const gal = html[p].slice(html[p].indexOf('<section class="gallery"'), html[p].indexOf('</section>', html[p].indexOf('<section class="gallery"')));
+    const strip = [...gal.matchAll(/<img[^>]*(?:data-)?srcset="([^"]*)"[^>]*>/g)].map((m) => m[1]).filter((x) => /\/img\/g\//.test(x));
+    assert.ok(strip.length > 3 && strip[0].includes('-1200.webp 1200w'), `${p}: the first photo keeps 1200 w`);
+    for (const x of strip.slice(1)) assert.ok(!/1200w|-1200\./.test(x), `${p}: ${x}`);
+  }
+});
+
+test('AI-40 W1.4: the /privacy description says what is collected and is under 155 characters', () => {
+  const d = desc('privacy'); assert.ok(d.length > 100 && d.length < 155, `${d.length}: ${d}`); assert.match(d, /WhatsApp or Call/); assert.match(d, /ad click ID/);
 });

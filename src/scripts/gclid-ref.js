@@ -46,7 +46,10 @@
     return o;
   };
   window.housedRef = function () { return ref && !(s && !live()) ? 'G-' + ref : ''; };
-  if (!ref) return;
+  // U2 organic attribution (15 Nov 2026): a visit with no ad click tags WhatsApp links with the page's organic code,
+  // "Ref O-W-<page>" (home for /), so the Air and Magnet can credit the lead to the page. Ads keep "Ref G-<ref>".
+  var page = (location.pathname.replace(/^\/+|\/+$/g, '') || 'home').toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 40);
+  var code = ref ? 'G-' + ref : 'O-W-' + page;
   // The click counter links carry the stored click id too: ping=".../c?k=wa&p=home" becomes ".../c?k=wa&p=home&cid=<id>".
   function pings() {
     var a = window.housedAttr(), cid = a.gclid || a.gbraid || a.wbraid, links = document.querySelectorAll('a[ping]'), n, u;
@@ -68,8 +71,8 @@
         u = new URL(links[n].href);
         if (u.hostname !== 'wa.me') continue;
         t = u.searchParams.get('text') || '';
-        if (/Ref G-[A-Z0-9]{6}$/.test(t)) continue;
-        u.searchParams.set('text', (t ? t + ' ' : '') + 'Ref G-' + ref);
+        if (/Ref (G-[A-Z0-9]{6}|O-[A-Z]+-?[a-z0-9-]*)$/.test(t)) continue;
+        u.searchParams.set('text', (t ? t + ' ' : '') + 'Ref ' + code);
         links[n].href = u.toString().replace(/\+/g, '%20');
       } catch (e) {}
     }

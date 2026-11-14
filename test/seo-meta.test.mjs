@@ -13,7 +13,7 @@ import { acPage } from '../src/data/ac-page.js';
 import { infinity as w1Infinity } from '../src/data/w1-pages.js';
 
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-build-'));
-const PAGES = ['index', 'pg-in-kharadi', 'ac-pg-in-kharadi', 'girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-eon-it-park', 'pg-near-symbiosis-viman-nagar', 'faq', 'terms', 'rules', 'privacy', '404'];
+const PAGES = ['index', 'pg-in-kharadi', 'ac-pg-in-kharadi', 'girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-eon-it-park', 'pg-near-symbiosis-viman-nagar', 'faq', 'terms', 'rules', 'privacy', 'sitemap', '404'];
 const html = {};
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const text = (h) => decode(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
@@ -137,7 +137,7 @@ test('no BreadcrumbList is emitted: the pages have no visible trail (WB12)', () 
 test('sitemap: every URL has a lastmod that is a real date, not in the future: the last commit date of the page source, or the build date when that source has uncommitted changes (WB12, AEO pass 17 Oct)', () => {
   const sm = fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8');
   const urls = [...sm.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
-  assert.equal(urls.length, 18);
+  assert.equal(urls.length, 19);
   const today = new Date().toISOString().slice(0, 10);
   for (const u of urls) {
     const d = u.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/);
@@ -485,11 +485,11 @@ test('GE2: llms.txt, llms-full.txt and ai/summary.json carry each street address
   }
 });
 
-test('GE2: summary.json pages_count is the real count of pages (18), the same as the sitemap', () => {
+test('GE2: summary.json pages_count is the real count of pages (19), the same as the sitemap', () => {
   const real = fs.readdirSync(OUT).filter((f) => f.endsWith('.html') && f !== '404.html').length;
   const sm = (fileText('sitemap.xml').match(/<loc>/g) || []).length;
   assert.equal(JSON.parse(fileText('ai/summary.json')).pages_count, real);
-  assert.equal(real, 18);
+  assert.equal(real, 19);
   assert.equal(sm, real);
 });
 
@@ -676,4 +676,20 @@ test('AI-40 W1.4: the viewer image has alt text before it is opened; the strip p
 
 test('AI-40 W1.4: the /privacy description says what is collected and is under 155 characters', () => {
   const d = desc('privacy'); assert.ok(d.length > 100 && d.length < 155, `${d.length}: ${d}`); assert.match(d, /WhatsApp or Call/); assert.match(d, /ad click ID/);
+});
+
+test('AI-62 HTML sitemap: /sitemap lists every other page once, grouped by PG; every page links it from the footer; the XML sitemap lists it too', () => {
+  const pages = fs.readdirSync('src/pages').filter((f) => f.endsWith('.astro') && !['404.astro', 'sitemap.astro'].includes(f)).map((f) => (f === 'index.astro' ? '/' : `/${f.replace('.astro', '')}`)).sort();
+  assert.equal(pages.length, 18);
+  const h = html.sitemap;
+  const hrefs = [...h.slice(h.indexOf('<main'), h.indexOf('</main>')).matchAll(/<li><a href="([^"]+)">/g)].map((m) => m[1]);
+  assert.deepEqual([...hrefs].sort(), pages, 'the list is exactly the 18 other pages, each once');
+  const group = (id) => { const s = h.indexOf(`id="sm-${id}"`); const e = h.indexOf('</section>', s); return [...h.slice(s, e).matchAll(/<li><a href="([^"]+)">/g)].map((m) => m[1]); };
+  assert.ok(group('infinity').every((x) => /kharadi|eon/.test(x)) && group('infinity').length === 6, 'Infinity group: the 6 Kharadi pages');
+  assert.ok(group('goodluck').every((x) => /viman|symbiosis/.test(x)) && group('goodluck').length === 5, 'Goodluck group: the 5 Viman Nagar pages');
+  assert.equal(group('both').length, 7);
+  assert.match(h, /<link rel="canonical" href="https:\/\/www\.housed\.co\.in\/sitemap">/);
+  assert.equal((h.match(/<h1[\s>]/g) ?? []).length, 1);
+  for (const p of Object.keys(html)) if (p !== '404') assert.match(html[p], /<a href="\/sitemap">Sitemap<\/a>/, `${p}: footer link`);
+  assert.ok(fileText('sitemap.xml').includes('<loc>https://www.housed.co.in/sitemap</loc>'));
 });

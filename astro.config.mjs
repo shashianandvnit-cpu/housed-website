@@ -148,6 +148,7 @@ export default defineConfig({
         ...Object.fromEntries(Object.entries(localPages).map(([slug, p]) => [slug, p.title])),
         'pg-guide-kharadi-viman-nagar': guide.title,
         privacy: 'Privacy Policy',
+        sitemap: 'Sitemap: every page, by PG',
       },
       details,
       fullDetails,

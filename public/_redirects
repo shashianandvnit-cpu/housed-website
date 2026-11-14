@@ -13,6 +13,7 @@
 /robots.txt /robots.txt 200
 /sitemap.xml /sitemap.xml 200
 /privacy /privacy 200
+/sitemap /sitemap 200
 /contact /contact 200
 /pg-in-viman-nagar /pg-in-viman-nagar 200
 /pg-near-business-parks-viman-nagar /pg-near-business-parks-viman-nagar 200
@@ -35,6 +36,8 @@
 /privacy/ /privacy 301
 /privacy.html /privacy 301
 /privacy-policy /privacy 301
+/sitemap/ /sitemap 301
+/sitemap.html /sitemap 301
 # BEGIN generated: files under public/img (rewritten by scripts/gen-redirects.mjs on every build)
 /fonts/OFL-Manrope.txt /fonts/OFL-Manrope.txt 200
 /fonts/OFL-Newsreader.txt /fonts/OFL-Newsreader.txt 200

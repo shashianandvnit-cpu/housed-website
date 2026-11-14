@@ -53,11 +53,11 @@ test('W1 (3): every page is its own canonical (a utm or www variant collapses to
   assert.match(html['girls-pg-in-viman-nagar'], /<link rel="canonical" href="https:\/\/www\.housed\.co\.in\/girls-pg-in-viman-nagar">/);
 });
 
-test('W1 (4): eight to fourteen FAQ rows in the page and in the FAQPage, the same text; the two owed Infinity facts are "ask" placeholders; ai/faq.json carries the same questions', () => {
+test('W1 (4): eight to sixteen FAQ rows in the page and in the FAQPage, the same text; the two owed Infinity facts are "ask" placeholders; ai/faq.json carries the same questions', () => {
   for (const [p, w1, label] of [['pg-in-kharadi', infinity, 'Housed Infinity PG, Kharadi'], ['girls-pg-in-viman-nagar', goodluck, 'Goodluck Girls PG, Viman Nagar']]) {
-    assert.ok(w1.faqs.length >= 8 && w1.faqs.length <= 14, `${p}: ${w1.faqs.length} questions`); // 10 before AI-40 W2 (15 Nov 2026) added four upkeep and room-type questions
+    assert.ok(w1.faqs.length >= 8 && w1.faqs.length <= 16, `${p}: ${w1.faqs.length} questions`); // 10 before AI-40 W2 (15 Nov 2026) added six questions: four upkeep and room-type, two refund
     const faqPage = nodes(html[p]).find((n) => n['@type'] === 'FAQPage');
-    const t = visible(html[p]);
+    const t = visible(html[p]).replace(/ ([.,;])/g, '$1'); // a linked word (the Terms page) leaves a space before the full stop once the tags are stripped
     for (const f of w1.faqs) {
       assert.ok(faqPage.mainEntity.some((e) => e.name === f.q && e.acceptedAnswer.text === f.a), `${p}: JSON-LD lacks "${f.q}"`);
       assert.ok(t.includes(f.q) && t.includes(f.a), `${p}: page lacks "${f.q}"`);
@@ -96,7 +96,7 @@ test('W1 (6): no text about the other PG in the body, the form or the footer (th
 
 test('AI-40 W2: pest control, repairs in the Housed app with a resident technician, RO drinking water and the room types are answered on both property pages, in the page, the FAQPage and ai/faq.json', () => {
   const need = [['pg-in-kharadi', 'Housed Infinity PG', /Single and double sharing rooms: Single AC is ₹17,000 a month, and Double Sharing AC is ₹10,000 per person a month, for 2 people only/],
-                ['girls-pg-in-viman-nagar', 'Goodluck Girls PG', /Triple, double and single sharing rooms: Triple sharing is ₹11,500 a month, Double starts from ₹15,000 and Single from ₹22,000\. AC on request at extra charge; listed prices are without AC\./]];
+                ['girls-pg-in-viman-nagar', 'Goodluck Girls PG', /Triple, double and single sharing rooms: Triple sharing is ₹11,500 a month, Double starts from ₹15,000 and Single from ₹22,000\./]];
   for (const [p, name, rooms] of need) {
     const t = visible(html[p]), ldText = JSON.stringify(nodes(html[p]).find((n) => n['@type'] === 'FAQPage'));
     for (const frag of [`pest control is scheduled at ${name}`, 'Raise the repair in the Housed app. A technician is resident at the PG.', 'Drinking water is RO, bought from an authorised vendor.']) {
@@ -109,4 +109,20 @@ test('AI-40 W2: pest control, repairs in the Housed app with a resident technici
   const ai = JSON.parse(fs.readFileSync(new URL('../dist/ai/faq.json', import.meta.url), 'utf8'));
   const flat = JSON.stringify(ai);
   assert.ok(flat.includes('Is pest control done at Housed Infinity PG?') && flat.includes('Is pest control done at Goodluck Girls PG?'));
+});
+
+test('AI-40 W2 part 6: the advance and the deposit refund are answered on both property pages from the existing site wording, with the Terms page linked', () => {
+  for (const p of ['pg-in-kharadi', 'girls-pg-in-viman-nagar']) {
+    const t = visible(html[p]).replace(/ ([.,;])/g, '$1'), ldText = JSON.stringify(nodes(html[p]).find((n) => n['@type'] === 'FAQPage'));
+    const advance = "No. The ₹1,000 pre-booking fee is non-refundable if you cancel or do not move in on the date you gave. If you do move in, it is adjusted against your first month's rent.";
+    const refund = 'It is refunded online only, never in cash, by the 15th of the month after you leave, once you have cleared your dues, returned the items given to you at onboarding, caused no damage, completed the 30-day notice period and paid on time, and your bank details are correct and complete. Any excess payment is refunded with the deposit. The full terms are on the Terms page.';
+    for (const [q, a] of [['Is the advance refunded if I cannot move in?', advance], ['How is the security deposit refunded?', refund]]) {
+      assert.ok(t.includes(q) && t.includes(a), `${p}: ${q}`); assert.ok(ldText.includes(q) && ldText.includes(a.replace("'", "'")), `${p} FAQPage: ${q}`);
+    }
+    assert.match(html[p], /The full terms are on the <a href="\/terms">Terms page<\/a>\./, `${p}: the Terms page is linked`);
+    assert.doesNotMatch(ldText, /<a /, `${p}: no markup in the structured data`);
+  }
+  const flat = JSON.stringify(JSON.parse(fs.readFileSync(new URL('../dist/ai/faq.json', import.meta.url), 'utf8')));
+  for (const label of ['Housed Infinity PG, Kharadi', 'Goodluck Girls PG, Viman Nagar']) for (const q of ['Is the advance refunded if I cannot move in?', 'How is the security deposit refunded?']) assert.ok(flat.includes(`${label}: ${q}`), `${label}: ${q}`);
+  assert.doesNotMatch(visible(html['girls-pg-in-viman-nagar']), /What room types does Goodluck Girls PG have\? [^?]*AC on request/, 'the new Goodluck room answer carries no AC sentence');
 });

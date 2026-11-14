@@ -42,6 +42,11 @@ export const infinity = {
     { q: 'What is the earliest move-in date at Housed Infinity PG?', a: ASK },
     std(kharadiFaqs, 'Is parking available?'),
     std(kharadiFaqs, 'How do I book or visit?', true),
+    // AI-40 W2 (15 Nov 2026, operator facts): the three upkeep answers are the same at both PGs; the room types are not (Infinity has no triple room, Goodluck does).
+    { q: 'What room types does Housed Infinity PG have?', a: `Single and double sharing rooms: Single AC is ${ic('Single AC')} a month, and Double Sharing AC is ${ic('Double Sharing AC')} per person a month, for 2 people only, with meals included.` },
+    { q: 'Is pest control done at Housed Infinity PG?', a: 'Yes, pest control is scheduled at Housed Infinity PG.' },
+    { q: 'How do I get something repaired at Housed Infinity PG?', a: 'Raise the repair in the Housed app. A technician is resident at the PG.' },
+    { q: 'What drinking water does Housed Infinity PG provide?', a: 'Drinking water is RO, bought from an authorised vendor.' },
   ],
 };
 /** /pg-in-kharadi's quick answers: the shared list as it is. Cooking is confirmed by the operator (26 Oct 2026: the Business Profile and /rules say residents may cook in the pantry room), so its answer stays. */
@@ -72,6 +77,11 @@ export const goodluck = {
     std(vimanFaqs, 'Is there a booking fee?'),
     std(vimanFaqs, 'Is parking available?'),
     std(vimanFaqs, 'How do I book or visit?', true),
+    // AI-40 W2 (15 Nov 2026, operator facts): Goodluck has triple sharing as well as double and single, so its room answer never says "single and double only".
+    { q: 'What room types does Goodluck Girls PG have?', a: `Triple, double and single sharing rooms: Triple sharing is ${gl('Triple sharing')} a month, Double starts from ${gl('Double from')} and Single from ${gl('Single from')}. ${GOODLUCK_AC}` },
+    { q: 'Is pest control done at Goodluck Girls PG?', a: 'Yes, pest control is scheduled at Goodluck Girls PG.' },
+    { q: 'How do I get something repaired at Goodluck Girls PG?', a: 'Raise the repair in the Housed app. A technician is resident at the PG.' },
+    { q: 'What drinking water does Goodluck Girls PG provide?', a: 'Drinking water is RO, bought from an authorised vendor.' },
   ],
 };
 /** /girls-pg-in-viman-nagar's quick answers: the shared list, with the distance answer in kilometres by road (no walk time, no drive time). */

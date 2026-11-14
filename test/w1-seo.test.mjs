@@ -53,9 +53,9 @@ test('W1 (3): every page is its own canonical (a utm or www variant collapses to
   assert.match(html['girls-pg-in-viman-nagar'], /<link rel="canonical" href="https:\/\/www\.housed\.co\.in\/girls-pg-in-viman-nagar">/);
 });
 
-test('W1 (4): eight to ten FAQ rows in the page and in the FAQPage, the same text; the two owed Infinity facts are "ask" placeholders; ai/faq.json carries the same questions', () => {
+test('W1 (4): eight to fourteen FAQ rows in the page and in the FAQPage, the same text; the two owed Infinity facts are "ask" placeholders; ai/faq.json carries the same questions', () => {
   for (const [p, w1, label] of [['pg-in-kharadi', infinity, 'Housed Infinity PG, Kharadi'], ['girls-pg-in-viman-nagar', goodluck, 'Goodluck Girls PG, Viman Nagar']]) {
-    assert.ok(w1.faqs.length >= 8 && w1.faqs.length <= 10, `${p}: ${w1.faqs.length} questions`);
+    assert.ok(w1.faqs.length >= 8 && w1.faqs.length <= 14, `${p}: ${w1.faqs.length} questions`); // 10 before AI-40 W2 (15 Nov 2026) added four upkeep and room-type questions
     const faqPage = nodes(html[p]).find((n) => n['@type'] === 'FAQPage');
     const t = visible(html[p]);
     for (const f of w1.faqs) {
@@ -92,4 +92,21 @@ test('W1 (6): no text about the other PG in the body, the form or the footer (th
   const nonAc = (visible(html['pg-in-kharadi']).match(/non-?\s?AC|without AC/gi) ?? []).length;
   assert.equal(nonAc, 2, 'the question and the answer of the one "without AC" line');
   assert.doesNotMatch(visible(html['girls-pg-in-viman-nagar']), /non-?AC/i);
+});
+
+test('AI-40 W2: pest control, repairs in the Housed app with a resident technician, RO drinking water and the room types are answered on both property pages, in the page, the FAQPage and ai/faq.json', () => {
+  const need = [['pg-in-kharadi', 'Housed Infinity PG', /Single and double sharing rooms: Single AC is ₹17,000 a month, and Double Sharing AC is ₹10,000 per person a month, for 2 people only/],
+                ['girls-pg-in-viman-nagar', 'Goodluck Girls PG', /Triple, double and single sharing rooms: Triple sharing is ₹11,500 a month, Double starts from ₹15,000 and Single from ₹22,000\. AC on request at extra charge; listed prices are without AC\./]];
+  for (const [p, name, rooms] of need) {
+    const t = visible(html[p]), ldText = JSON.stringify(nodes(html[p]).find((n) => n['@type'] === 'FAQPage'));
+    for (const frag of [`pest control is scheduled at ${name}`, 'Raise the repair in the Housed app. A technician is resident at the PG.', 'Drinking water is RO, bought from an authorised vendor.']) {
+      assert.ok(t.includes(frag), `${p}: ${frag}`); assert.ok(ldText.includes(frag), `${p} FAQPage: ${frag}`);
+    }
+    assert.match(t, rooms, p); assert.match(ldText, rooms, `${p} FAQPage`);
+  }
+  assert.doesNotMatch(visible(html['girls-pg-in-viman-nagar']), /single and double (sharing )?(rooms )?only/i, 'Goodluck has triple sharing too');
+  assert.doesNotMatch(visible(html['pg-in-kharadi']), /triple|four[- ]?shar|same[- ]day/i, 'Infinity has no triple or four-sharing room and no same-day move-in');
+  const ai = JSON.parse(fs.readFileSync(new URL('../dist/ai/faq.json', import.meta.url), 'utf8'));
+  const flat = JSON.stringify(ai);
+  assert.ok(flat.includes('Is pest control done at Housed Infinity PG?') && flat.includes('Is pest control done at Goodluck Girls PG?'));
 });

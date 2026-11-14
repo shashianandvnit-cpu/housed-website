@@ -127,17 +127,10 @@ test('one phone format in all JSON-LD: +918000580800 (WB12)', () => {
   for (const p of PAGES) for (const b of ld(p)) for (const m of JSON.stringify(b).matchAll(/"(?:telephone|phone)":"([^"]+)"/g)) assert.equal(m[1], '+918000580800', `${p}: ${m[1]}`);
 });
 
-test('AI-40 W1.4: every inner page has one BreadcrumbList, Home first and the page itself last; the home page has none (replaces WB12, operator decision 15 Nov 2026)', () => {
+test('no BreadcrumbList is emitted: the pages have no visible trail (WB12)', () => {
   for (const p of PAGES) {
-    const lists = ld(p).filter((b) => b['@type'] === 'BreadcrumbList');
-    if (p === 'index' || p === '404') { assert.equal(lists.length, 0, p); continue; }
-    assert.equal(lists.length, 1, p);
-    const items = lists[0].itemListElement;
-    assert.ok(items.length >= 2, p);
-    assert.deepEqual(items.map((x) => x.position), items.map((_, i) => i + 1), p);
-    assert.equal(items[0].item, 'https://www.housed.co.in/', p);
-    assert.equal(items.at(-1).item, `https://www.housed.co.in/${p}`, p);
-    for (const x of items) assert.ok(x.name && x.item.startsWith('https://www.housed.co.in/'), p);
+    assert.ok(!ld(p).some((b) => b['@type'] === 'BreadcrumbList'), p);
+    assert.ok(!/BreadcrumbList/.test(html[p]), p);
   }
 });
 

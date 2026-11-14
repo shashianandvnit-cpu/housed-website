@@ -41,9 +41,8 @@ const organization = {
 };
 const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Housed', inLanguage: 'en-IN', ...(noOrganization ? {} : { author: { '@id': `${SITE}/#organization` } }), dateModified: BUILD_DATE, ...(noOrganization ? {} : { publisher: { '@id': `${SITE}/#organization` } }) };
 // noOrganization: a property page carries its own LodgingBusiness and not the Organization, which names both PGs (SEO W1, 26 Oct 2026); the home page and the rest keep it.
-// BreadcrumbList (AI-40 W1.4, 15 Nov 2026, operator decision; it replaces the WB12 rule that left it out): one per page that passes `breadcrumb`, Home first, the page last. The pages still show no breadcrumb trail.
-const breadcrumbList = breadcrumb && breadcrumb.length > 1 ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: breadcrumb.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(href, SITE).toString() })) } : null;
-const blocks = [...(noOrganization ? [] : [organization]), website, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : []), ...(breadcrumbList ? [breadcrumbList] : [])];
+const blocks = [...(noOrganization ? [] : [organization]), website, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
+// No BreadcrumbList: the pages show no breadcrumb trail, and structured data must describe what the visitor sees. (`breadcrumb` stays an accepted prop.)
 ---
 <!doctype html>
 <html lang="en-IN">

@@ -51,10 +51,13 @@ test('the property page holds its room photos and the map, runs the release scri
   assert.match(base, /type=\{preload\.type\}/);
 });
 
-test('the commute card holds the map only when asked: the landmark, AC and working-women pages keep their lazy map', () => {
+test('the commute card holds the map only when asked: the AC and working-women pages keep their lazy map; the landmark pages ask (AI-74 batch 2, 15 Nov 2026: their 100 KB+ map PNG no longer competes with the first photo)', () => {
   const c = read('src/components/CommuteCard.astro');
   assert.match(c, /defer = false/);
-  for (const f of ['src/components/LandmarkPage.astro', 'src/pages/ac-pg-in-kharadi.astro', 'src/pages/working-women-pg-viman-nagar.astro']) assert.ok(!/CommuteCard[^>]*defer/.test(read(f)), f);
+  for (const f of ['src/pages/ac-pg-in-kharadi.astro', 'src/pages/working-women-pg-viman-nagar.astro']) assert.ok(!/CommuteCard[^>]*defer/.test(read(f)), f);
+  const l = read('src/components/LandmarkPage.astro');
+  assert.match(l, /<CommuteCard which=\{l\.key\} defer /);
+  assert.match(l, /<script is:inline set:html=\{deferImages\} \/>/, 'the landmark page ships the release script');
 });
 
 test('held images are invisible boxes of their real size until released (no alt-text flash, no layout shift)', () => {

@@ -5,6 +5,7 @@ import StickyHome from '../components/StickyHome.astro';
 import FaqRow from '../components/FaqRow.astro';
 import { places, ping } from '../data/site.js';
 import { about } from '../data/about.js';
+import { titleTests } from '../data/title-tests.js';
 import { kharadiFaqs, vimanFaqs } from '../data/faqs.js';
 import { faqPage, lodging, inGraph, prefixRepeats } from '../data/schema.js';
 const kFaqs = kharadiFaqs.filter((f) => !f.x);
@@ -14,7 +15,7 @@ const faqSchema = faqPage(faqs, ['infinity', 'goodluck']);
 const i = places.infinity, g = places.goodluck;
 ---
 <Base
-  title="Housed PG in Pune: Kharadi from ₹10,000, Viman Nagar ₹11,500"
+  title={titleTests.pages['/'].proposed}
   description="Housed runs two PGs in Pune: Housed Infinity PG in Kharadi from ₹10,000 and Goodluck Girls PG, girls only, in Viman Nagar from ₹11,500."
   path="/"
   schema={inGraph(lodging('infinity'), lodging('goodluck'), faqSchema)}

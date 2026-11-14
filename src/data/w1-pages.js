@@ -7,6 +7,7 @@ import { GOODLUCK_AC } from './goodluck-ac.js';
 import { places, phone } from './site.js';
 import { quick, quickFor } from './quick-answers.js';
 import { kharadiFaqs, vimanFaqs } from './faqs.js';
+import { titleTests } from './title-tests.js';
 
 const ic = (label) => offers.infinity.priceCards.find((c) => c.l === label).v;
 const gl = (label) => offers.goodluck.rows.find((r) => r.k === label).v;
@@ -19,7 +20,7 @@ const std = (list, q, onPage = false) => { const f = list.find((x) => x.q === q)
 const ASK = `Please ask us on WhatsApp or call ${phone}.`;
 
 export const infinity = {
-  title: `PG in Kharadi, Pune for Professionals from ${ic('Double Sharing AC')} | Housed`,
+  title: titleTests.pages['/pg-in-kharadi'].proposed, // title test, 15 Nov 2026 (src/data/title-tests.js)
   description: `PG in Kharadi near ${officesNamed(['eon-it-park'], { firstPhaseOnly: true })}, ${officesNamed(['bny', 'wtc-kharadi'], { longIds: ['wtc-kharadi'] })}: Single AC ${ic('Single AC')}, Double Sharing AC ${ic('Double Sharing AC')}.`,
   commuteHeading: `Offices near the PG: ${officesNamed(undefined, { longIds: ['wtc-kharadi', 'bny'] })}`, // used by /pg-in-kharadi
   glance: [

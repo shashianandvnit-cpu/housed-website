@@ -519,9 +519,9 @@ test('GE10: on / no price is attached to Goodluck Girls PG or Viman Nagar that b
     }
   }
   assert.ok(title('index').length <= 60, title('index'));
-  assert.match(title('index'), /Kharadi from ₹10,000/);
-  assert.match(title('index'), /Viman Nagar[^₹]*₹11,500/);
-  assert.ok(!/Viman Nagar[^₹]*₹10,000/.test(title('index')));
+  assert.match(title('index'), /Infinity ₹10,000/); // title test, 15 Nov 2026 (src/data/title-tests.js): each property named with its own starting price
+  assert.match(title('index'), /Goodluck[^₹]*₹11,500/);
+  assert.ok(!/(Viman Nagar|Goodluck)[^₹]*₹10,000/.test(title('index')));
   assert.match(desc('index'), /Housed Infinity PG in Kharadi from ₹10,000 and Goodluck Girls PG, girls only, in Viman Nagar from ₹11,500/);
 });
 
@@ -646,4 +646,20 @@ test('DC11: the Infinity and Goodluck deposit FAQs state the deposit with its re
   const terms = text(html.terms);
   for (const s of ['It is refundable once you have cleared your dues, returned the items given to you at onboarding, caused no damage, completed the 30-day notice period and paid on time.',
     'Refunds are made online only, never in cash, by the 15th of the month after you leave, provided your bank details are correct and complete.']) assert.ok(terms.includes(s), s);
+});
+
+test('AI-40 W1.1 title tests: the three pages carry the proposed title, the record keeps the current one, and the prices come from offers.js', async () => {
+  const { titleTests } = await import('../src/data/title-tests.js');
+  const map = { '/': 'index', '/pg-in-kharadi': 'pg-in-kharadi', '/girls-pg-in-viman-nagar': 'girls-pg-in-viman-nagar' };
+  for (const [url, slug] of Object.entries(map)) {
+    const t = titleTests.pages[url];
+    assert.equal(title(slug), t.proposed, `${url} serves the proposed title`);
+    assert.notEqual(t.current, t.proposed);
+    assert.ok(t.proposed.length < 60, t.proposed);
+    assert.doesNotMatch(t.proposed + t.current, /\b(men|men's|boys?)\b/i);
+    assert.ok(titleTests.baseline.pages[url].impressions > 0 && titleTests.baseline.pages[url].ctr > 0);
+  }
+  assert.match(titleTests.pages['/pg-in-kharadi'].proposed, /Housed Infinity PG, from ₹10,000$/);
+  assert.match(titleTests.pages['/girls-pg-in-viman-nagar'].proposed, /Goodluck, Pure Veg & Jain, ₹11,500$/);
+  assert.equal(titleTests.verdictDate, new Date(Date.parse(titleTests.startDate) + 28 * 864e5).toISOString().slice(0, 10), 'verdict is 28 days after the start');
 });

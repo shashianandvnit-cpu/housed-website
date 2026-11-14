@@ -64,6 +64,7 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
       {c.priceCards.map((p) => <div class="pc"><div class="l">{p.l}</div><div class="v">{p.v}</div><div class="n">{p.n}</div></div>)}
     </div>
     <div class="terms">{c.terms}</div>
+    {c.roomsLink && <div class="terms"><a href={c.roomsLink.href}>{c.roomsLink.label}</a></div>}
     {c.trust && (
       <div class="terms">
         <strong>For parents</strong>

@@ -3,7 +3,7 @@ import Icon from '../components/Icon.astro';
 import gclidRef from '../scripts/gclid-ref.js?raw';
 import '../styles/global.css';
 import { SITE, sameAs, ping, PHONE_E164, PREVIEW } from '../data/site.js';
-import { lodgingRef } from '../data/schema.js';
+import { lodgingRef, resolveRefs } from '../data/schema.js';
 interface Props { title: string; description: string; path: string; noindex?: boolean; schema?: object | object[]; breadcrumb?: [string, string][]; wide?: boolean; wa?: string; infinityOnly?: boolean; goodluckOnly?: boolean; noOrganization?: boolean; preload?: { href: string; srcset: string; sizes: string; type?: string } }
 const { title, description, path, noindex = false, schema, breadcrumb, wide = false, wa = 'https://wa.me/918000580800?text=Hi%20Housed', infinityOnly = false, goodluckOnly = false, noOrganization = false, preload } = Astro.props;
 const canonical = new URL(path, Astro.site).toString();
@@ -41,7 +41,7 @@ const organization = {
 };
 const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Housed', inLanguage: 'en-IN', ...(noOrganization ? {} : { author: { '@id': `${SITE}/#organization` } }), dateModified: BUILD_DATE, ...(noOrganization ? {} : { publisher: { '@id': `${SITE}/#organization` } }) };
 // noOrganization: a property page carries its own LodgingBusiness and not the Organization, which names both PGs (SEO W1, 26 Oct 2026); the home page and the rest keep it.
-const blocks = [...(noOrganization ? [] : [organization]), website, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
+const blocks = resolveRefs([...(noOrganization ? [] : [organization]), website, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])]); // AI-74: only references to ids this page defines
 // No BreadcrumbList: the pages show no breadcrumb trail, and structured data must describe what the visitor sees. (`breadcrumb` stays an accepted prop.)
 ---
 <!doctype html>

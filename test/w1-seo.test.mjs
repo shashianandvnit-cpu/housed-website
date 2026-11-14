@@ -88,9 +88,10 @@ test('W1 (6): no text about the other PG in the body, the form or the footer (th
   assert.match(visible(html['girls-pg-in-viman-nagar']), /Kharadi/, 'the header keeps one link to the other property');
   const TIME = /\bminutes?\b|\bmins?\b(?!-)|by drive|drive time|\bdrive\b|-minute/i;
   for (const p of PAGES) { assert.doesNotMatch(visible(html[p]), TIME, `${p} text`); assert.doesNotMatch(JSON.stringify(ld(html[p])), TIME, `${p} JSON-LD`); }
-  // Single non-AC: only the one FAQ line the operator kept on /pg-in-kharadi (24 Oct 2026)
+  // Single non-AC: the one FAQ line kept on /pg-in-kharadi on 24 Oct 2026 was removed on 15 Nov 2026 (AI-74 batch 1): no Infinity room without AC anywhere on the page, in text or JSON-LD
   const nonAc = (visible(html['pg-in-kharadi']).match(/non-?\s?AC|without AC/gi) ?? []).length;
-  assert.equal(nonAc, 2, 'the question and the answer of the one "without AC" line');
+  assert.equal(nonAc, 0, 'no "without AC" on the Infinity page');
+  assert.ok(!/non-?\s?AC|without AC/i.test(html['pg-in-kharadi'].match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g).join('')), 'no "without AC" in the Infinity JSON-LD');
   assert.doesNotMatch(visible(html['girls-pg-in-viman-nagar']), /non-?AC/i);
 });
 

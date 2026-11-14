@@ -38,8 +38,6 @@ export const infinity = {
   faqs: [
     { q: 'How much is a PG in Kharadi?', a: `A Single AC room is ${ic('Single AC')} a month and a Double Sharing AC room is ${ic('Double Sharing AC')} per person a month, with meals included.` },
     { q: 'Is there a PG near EON IT Park?', a: `Yes. ${eonIs(' from Housed Infinity PG')}.` },
-    // The one "without AC" line kept on this page by the operator's 24 Oct 2026 decision, for visitors who ask.
-    { q: 'Is there a single room without AC?', a: `A single room without AC is also offered. ${ASK.replace('Please ask', 'Message')}` },
     { q: 'Does the PG in Kharadi include food?', a: 'Yes, breakfast and dinner are included in the rent, and all three meals are served on Saturday and Sunday.' },
     std(kharadiFaqs, 'What is the security deposit?'),
     std(kharadiFaqs, 'Is there a booking fee?'),

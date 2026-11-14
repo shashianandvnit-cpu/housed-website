@@ -17,7 +17,7 @@ const FACTS = {
   infinity: {
     description: 'Paying guest accommodation in Kharadi, Pune with Single AC and Double Sharing AC rooms and 300 Mbps Airtel Fiber WiFi.',
     priceRange: '₹10,000 to ₹17,000',
-    streetAddress: 'Pune Nagar Rd, near Chandan Marbles, Tulaja Bhawani Nagar, Kharadi',
+    streetAddress: 'Pune - Nagar Rd, near Chandan Marbles, Tulaja Bhawani Nagar, Kharadi', // exactly as on the Business Profile (AI-74, 15 Nov 2026)
     amenityFeature: [
       { '@type': 'LocationFeatureSpecification', name: 'Free WiFi (300 Mbps Airtel Fiber)', value: true },
       { '@type': 'LocationFeatureSpecification', name: 'Air-conditioned rooms', value: true },
@@ -93,6 +93,24 @@ export const prefixRepeats = (first, second, prefix) => {
   const key = (f) => f.q.trim().toLowerCase().replace(/\s+/g, ' ');
   const seen = new Set(first.map(key));
   return second.map((f) => (seen.has(key(f)) ? { ...f, q: `${prefix}${f.q}` } : f));
+};
+
+/** AI-74 (15 Nov 2026): a page's JSON-LD references only ids it defines. Reference-only entries ({ '@id' }) in `subOrganization` and `about` whose id no node on the page defines in full
+ *  are dropped, and the key goes with its last entry. The Organization names the PGs defined on that page; /faq and the guide, which define neither, carry no reference. */
+export const resolveRefs = (blocks) => {
+  const nodes = blocks.flatMap((b) => b['@graph'] ?? [b]);
+  const defined = new Set(nodes.filter((n) => n['@id'] && Object.keys(n).some((k) => k !== '@id' && k !== '@context')).map((n) => n['@id']));
+  const isRef = (x) => x && typeof x === 'object' && Object.keys(x).length === 1 && x['@id'];
+  const fix = (n) => {
+    const out = { ...n };
+    for (const k of ['subOrganization', 'about']) {
+      if (!Array.isArray(out[k])) continue;
+      const kept = out[k].filter((x) => !isRef(x) || defined.has(x['@id']));
+      if (kept.length) out[k] = kept; else delete out[k];
+    }
+    return out;
+  };
+  return blocks.map((b) => (b['@graph'] ? { ...b, '@graph': b['@graph'].map(fix) } : fix(b)));
 };
 
 /** One JSON-LD block holding several nodes as one @graph (the property pages: the LodgingBusiness and the FAQPage). */

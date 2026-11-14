@@ -87,13 +87,13 @@ test('the pre-booking fee line is in the visible price strip of both property pa
   }
 });
 
-test('no typed review counts: "50+" and "170+" instead of 55 and 171, ratings unchanged (WB8)', () => {
+test('no typed review counts: "50+" and "160+" instead of 55 and 169, ratings as on the Business Profiles: 4.7 (Infinity) and 4.6 (Goodluck) (WB8, AI-74 batch 1, 15 Nov 2026)', () => {
   const files = [...PAGES.map((p) => html[p]), fs.readFileSync(path.join(OUT, 'llms.txt'), 'utf8'), fs.readFileSync(path.join(OUT, 'ai/faq.json'), 'utf8')];
   for (const f of files) assert.ok(!/\b(55|171)\s+(Google\s+)?reviews?\b|from (55|171) reviews/.test(f), 'a typed review count is left');
-  assert.match(text(html['pg-in-kharadi']), /4\.6 · 50\+ Google reviews/);
-  assert.match(text(html['girls-pg-in-viman-nagar']), /4\.6 · 170\+ Google reviews/);
-  assert.match(text(html['index']), /Rated 4\.6 on Google from 50\+ reviews/);
-  assert.match(text(html['faq']), /rated 4\.6 on Google, from 170\+ reviews/);
+  assert.match(text(html['pg-in-kharadi']), /4\.7 · 50\+ Google reviews/);
+  assert.match(text(html['girls-pg-in-viman-nagar']), /4\.6 · 160\+ Google reviews/);
+  assert.match(text(html['index']), /Rated 4\.7 on Google from 50\+ reviews/);
+  assert.match(text(html['faq']), /rated 4\.6 on Google, from 160\+ reviews/);
 });
 
 test('the two main property pages name the property, by their H1 name, in every WhatsApp prefill (WB10)', () => {
@@ -201,7 +201,7 @@ const allText = () => {
 test('AC and EON pages carry the same rating block and booking form as /pg-in-kharadi (WB1)', () => {
   const ratingOf = (p) => (html[p].match(/<div class="rating[^"]*"><span class="st"[\s\S]*?<\/div>/) || [''])[0].replace(/ m-only/, '');
   const want = ratingOf('pg-in-kharadi');
-  assert.match(want, /★<\/span>4\.6 <span>· 50\+ Google reviews<\/span>/);
+  assert.match(want, /★<\/span>4\.7 <span>· 50\+ Google reviews<\/span>/);
   for (const p of ['ac-pg-in-kharadi', 'pg-near-eon-it-park']) {
     assert.equal(ratingOf(p), want, `${p} rating block`);
     assert.match(html[p], /<div id="wa-form" class="waf"/, `${p} booking form`);
@@ -222,7 +222,7 @@ test('the AC, EON and Symbiosis sticky bars are WhatsApp us, Call and Book a vis
 
 test('Symbiosis has the rating block, price cards and Goodluck Girls PG booking form, preselected (fixes 3)', () => {
   const p = 'pg-near-symbiosis-viman-nagar';
-  assert.match(html[p], /<div class="rating"><span class="st"[^>]*>★<\/span>4\.6 <span>· 170\+ Google reviews<\/span><\/div>/);
+  assert.match(html[p], /<div class="rating"><span class="st"[^>]*>★<\/span>4\.6 <span>· 160\+ Google reviews<\/span><\/div>/);
   assert.match(html[p], /<option value="Goodluck Girls PG, Viman Nagar" selected>/);
   assert.doesNotMatch(html[p], /<option value="Housed Infinity PG, Kharadi">/); // web bundle W-1 (30 Oct 2026): a Goodluck page offers Goodluck alone
   const head = html[p].match(/<section class="page-h">([\s\S]*?)<\/section>/)[1];
@@ -302,7 +302,7 @@ test('hasMap and sameAs of Housed Infinity PG are the t31Mgh listing link; the n
   for (const p of PAGES) assert.ok(!JSON.stringify(ld(p)).includes('nxQCnBb3TogOykPN2'), `${p} JSON-LD still has the dropped link`);
 });
 
-test('each property is one LodgingBusiness with a stable @id, geo and image, defined in full on the home page and on every page of its own PG, referenced by id on /faq (WB3, WB16, AEO pass 17 Oct)', () => {
+test('each property is one LodgingBusiness with a stable @id, geo and image, defined in full on the home page and on every page of its own PG, referenced by id only where the page defines it (WB3, WB16, AEO pass 17 Oct; AI-74 batch 1: /faq carries no reference)', () => {
   const def = { index: ['infinity', 'goodluck'], 'pg-in-kharadi': ['infinity'], 'ac-pg-in-kharadi': ['infinity'], 'pg-near-eon-it-park': ['infinity'],
     'girls-pg-in-viman-nagar': ['goodluck'], 'pg-near-symbiosis-viman-nagar': ['goodluck'], 'working-women-pg-viman-nagar': ['goodluck'] };
   for (const p of PAGES) {
@@ -332,7 +332,7 @@ test('each property is one LodgingBusiness with a stable @id, geo and image, def
     assert.ok(fs.existsSync(path.join(OUT, new URL(n.image).pathname)), `${n.image} is a served file`);
     assert.equal(n.telephone, '+918000580800');
   }
-  const refs = { index: ['infinity', 'goodluck'], faq: ['infinity', 'goodluck'], 'pg-in-kharadi': ['infinity'], 'ac-pg-in-kharadi': ['infinity'], 'pg-near-eon-it-park': ['infinity'],
+  const refs = { index: ['infinity', 'goodluck'], 'pg-in-kharadi': ['infinity'], 'ac-pg-in-kharadi': ['infinity'], 'pg-near-eon-it-park': ['infinity'],
     'girls-pg-in-viman-nagar': ['goodluck'], 'working-women-pg-viman-nagar': ['goodluck'], 'pg-near-symbiosis-viman-nagar': ['goodluck'] };
   for (const [p, keys] of Object.entries(refs)) {
     const ids = new Set(); nodes(p).forEach((n) => { if (n['@id']) ids.add(n['@id']); });

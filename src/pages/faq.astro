@@ -5,6 +5,7 @@ import FaqRow from '../components/FaqRow.astro';
 import StickyHome from '../components/StickyHome.astro';
 import { topics, kharadiFaqs, vimanFaqs } from '../data/faqs.js';
 import { ping } from '../data/site.js';
+import { offers } from '../data/offers.js';
 import { faqPage, dedupeFaqs, prefixRepeats } from '../data/schema.js';
 import QuickAnswers from '../components/QuickAnswers.astro';
 import { quick, linkify, VARIANT } from '../data/quick-answers.js';
@@ -47,6 +48,10 @@ const faqSchema = faqPage([...dedupeFaqs(faqInfinityQuick(), infinityShown), ...
   <section class="page-h">
     <h1>Frequently asked questions</h1>
     <p>Answers on prices, food, security, location, booking and policies for both PGs, grouped by topic under each PG.</p>
+    <p><strong>Housed Infinity PG, Kharadi</strong></p>
+    <div class="pc-row">{offers.infinity.priceCards.map((c) => <div class="pc"><div class="l">{c.l}</div><div class="v">{c.v}</div><div class="n">{c.n}</div></div>)}</div>
+    <p><strong>Goodluck Girls PG, Viman Nagar</strong></p>
+    <div class="pc-row">{offers.goodluck.priceCards.map((c) => <div class="pc"><div class="l">{c.l}</div><div class="v">{c.v}</div><div class="n">{c.n}</div></div>)}</div>
     <p>For the full terms and the house rules, read the <a href="/terms">Terms</a> and the <a href="/rules">House rules</a>.</p>
     <ul class="chips">
       {prepared.map((g) => <li><a href={`#${g.id}`}>{g.name.split(',')[0]}</a></li>)}

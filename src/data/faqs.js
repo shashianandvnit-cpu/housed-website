@@ -35,7 +35,7 @@ export const kharadiFaqs = [
   { t: 'policies', q: 'Who can stay at this PG?', a: 'Housed Infinity PG is open to all working professionals.' },
   { t: 'booking', q: 'How do I book or visit?', a: 'Message us on WhatsApp or call 080005 80800, or use the WhatsApp form on the Infinity page: add your name and your move-in and visit dates, and it opens WhatsApp with your message ready to send.' },
   { x: true, t: 'commute', q: 'Where is Housed Infinity PG in Kharadi?', a: 'Pune - Nagar Rd, near Chandan Marbles, Tulaja Bhawani Nagar, Kharadi, Pune, Maharashtra 411014.' },
-  { x: true, t: 'booking', q: 'What is the Google rating of Housed Infinity PG in Kharadi?', a: `It is rated 4.6 on Google, from ${places.infinity.reviewCount} reviews.` },
+  { x: true, t: 'booking', q: 'What is the Google rating of Housed Infinity PG in Kharadi?', a: `It is rated ${places.infinity.rating} on Google, from ${places.infinity.reviewCount} reviews.` },
   { x: true, t: 'policies', q: 'Are the rooms in Kharadi air-conditioned?', a: 'Yes, the Single AC and Double Sharing AC rooms are air-conditioned.' },
   { x: true, t: 'prices', q: 'Is housekeeping included in the Kharadi rent?', a: 'Yes. Housekeeping is daily and included, along with meals, WiFi, maintenance and security.' },
   { x: true, t: 'booking', q: 'What phone number can I call for the Kharadi PG?', a: '080005 80800, or message on WhatsApp.' },

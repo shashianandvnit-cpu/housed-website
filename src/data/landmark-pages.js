@@ -6,6 +6,10 @@ import { offers } from './offers.js';
 import { goodluckHead } from './goodluck-title.js';
 import { places } from './site.js';
 const eon = placeOf('infinity', 'eon-it-park');
+// AI-62 (15 Nov 2026): the one paragraph only each landmark page carries, worked out from the commute data.
+const gera = placeOf('infinity', 'gera-commerzone');
+const [phase1, phase2] = eon.phases;
+const eonPhases = `${eon.name} is built in two phases, and they are not the same distance from the PG: ${phase1.label} is ${phase1.km.toFixed(1)} km and ${phase2.label} is ${phase2.km.toFixed(1)} km by road from Housed Infinity PG, a difference of ${(phase2.km - phase1.km).toFixed(1)} km. ${gera.name} is ${km(gera)} by road, between the distances of the two phases.`;
 const law = placeOf('goodluck', 'symbiosis-law-school'), scmc = placeOf('goodluck', 'symbiosis-scmc');
 // The facts the operator confirmed for parents (the curfew and visitor-rule line was taken out on 11 Oct 2026, DC2: not published); shown on the Goodluck landmark page and the Goodluck property page.
 export const trust = [
@@ -48,6 +52,7 @@ export const landmarks = {
         'The commute card above lists each office with its distance by road, and each row opens directions in Google Maps.',
       ],
     },
+    sections: [{ id: 'phases', heading: 'The two phases of EON IT Park', paragraphs: [eonPhases] }],
     intro: `The PG is on Pune Nagar Road in Tulaja Bhawani Nagar, Kharadi. ${eonIs()}, and this page gives the distance to seven offices and tech parks. Rooms, photos and reviews are on the`,
     nearNote: 'Zensar and the Kharadi bypass are in the same part of Kharadi; message us on WhatsApp for directions to either.',
     faqs: [
@@ -75,6 +80,7 @@ export const landmarks = {
     waText: 'Hi, I am enquiring about Goodluck Girls PG near Symbiosis. Please share availability.',
     roomsHeading: 'What does a girls PG near Symbiosis cost?',
     summary: `Goodluck Girls PG is a girls-only PG for working women and Symbiosis students in Mhada Colony, Viman Nagar, ${km(scmc)} to ${km(law)} by road from the Symbiosis Centre for Media and Communication and Symbiosis Law School. It has Triple sharing at ₹11,500, Double sharing from ₹15,000 and Single from ₹22,000 per month, with breakfast and dinner included and electricity on actuals.`,
+    sections: [{ id: 'campuses', heading: 'The two Symbiosis campuses', paragraphs: [`Goodluck Girls PG is ${km(scmc)} by road from the Symbiosis Centre for Media and Communication and ${km(law)} from Symbiosis Law School, so the Law School is ${(law.km - scmc.km).toFixed(1)} km further from the PG than the Centre. Triple sharing is ${offers.goodluck.rows.find((r) => r.k === 'Triple sharing').v} a month.`] }],
     trust,
     parentFaqs,
     intro: `Pure veg, cooked in our own kitchen, with Jain options. Goodluck Girls PG is a girls-only PG for working women and Symbiosis students in Mhada Colony, Viman Nagar, ${km(scmc)} to ${km(law)} by road from the Symbiosis Centre for Media and Communication and Symbiosis Law School. This page gives the distances to seven places around it. Rooms, photos and reviews are on the`,

@@ -11,7 +11,7 @@ import HeroPhoto from './HeroPhoto.astro';
 import WhatsAppForm from './WhatsAppForm.astro';
 import { faqPage, dedupeFaqs, lodging, inGraph } from '../data/schema.js';
 import QuickAnswers from './QuickAnswers.astro';
-import { quick, VARIANT } from '../data/quick-answers.js';
+import { quick, VARIANT, linkify } from '../data/quick-answers.js';
 import { places, ping } from '../data/site.js';
 import { offers } from '../data/offers.js';
 import { landmarks } from '../data/landmark-pages.js';
@@ -54,7 +54,7 @@ const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quic
       <section class="prose" aria-labelledby={s.id}>
         <h2 id={s.id}>{s.heading}</h2>
         {s.paragraphs && s.paragraphs.map((t) => <p>{t}</p>)}
-        {s.items && <ul>{s.items.map((t) => <li>{t}</li>)}</ul>}
+        {s.items && <ul>{s.items.map((t) => (t.includes('Terms page') ? <li set:html={linkify(t)} /> : <li>{t}</li>))}</ul>}
       </section>
     ))}
     {l.nearNote && (

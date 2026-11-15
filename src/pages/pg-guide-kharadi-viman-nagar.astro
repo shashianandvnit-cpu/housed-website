@@ -7,6 +7,7 @@ import StickyBar from '../components/StickyBar.astro';
 import { guide } from '../data/local-pages.js';
 import { faqPage, dedupeFaqs } from '../data/schema.js';
 import { places, ping } from '../data/site.js';
+import { offers } from '../data/offers.js';
 const wa = `https://wa.me/918000580800?text=${encodeURIComponent(guide.waText)}`;
 const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
 const schema = faqPage(dedupeFaqs(guide.questions, guide.faqs), ['infinity', 'goodluck']);
@@ -17,6 +18,10 @@ const schema = faqPage(dedupeFaqs(guide.questions, guide.faqs), ['infinity', 'go
     <h1>{guide.h1}</h1>
     <p>{guide.sub}</p>
     <p>{guide.intro}</p>
+    <p><strong>Housed Infinity PG, Kharadi</strong></p>
+    <div class="pc-row">{offers.infinity.priceCards.map((c) => <div class="pc"><div class="l">{c.l}</div><div class="v">{c.v}</div><div class="n">{c.n}</div></div>)}</div>
+    <p><strong>Goodluck Girls PG, Viman Nagar</strong></p>
+    <div class="pc-row">{offers.goodluck.priceCards.map((c) => <div class="pc"><div class="l">{c.l}</div><div class="v">{c.v}</div><div class="n">{c.n}</div></div>)}</div>
     <p class="cta-row">
       <a class="btn" href={wa} ping={waPing}>Ask us on WhatsApp</a>
       <a class="btn btn--ghost" href="tel:+918000580800" ping={callPing}>Call 080005 80800</a>

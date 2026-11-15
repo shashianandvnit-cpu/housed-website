@@ -13,7 +13,7 @@ import { acPage } from '../src/data/ac-page.js';
 import { infinity as w1Infinity } from '../src/data/w1-pages.js';
 
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-build-'));
-const PAGES = ['index', 'pg-in-kharadi', 'ac-pg-in-kharadi', 'girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-eon-it-park', 'pg-near-symbiosis-viman-nagar', 'faq', 'terms', 'rules', 'privacy', '404'];
+const PAGES = ['index', 'pg-in-kharadi', 'ac-pg-in-kharadi', 'girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-eon-it-park', 'pg-near-symbiosis-viman-nagar', 'faq', 'terms', 'rules', 'privacy', 'sitemap', '404'];
 const html = {};
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const text = (h) => decode(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
@@ -87,13 +87,13 @@ test('the pre-booking fee line is in the visible price strip of both property pa
   }
 });
 
-test('no typed review counts: "50+" and "170+" instead of 55 and 171, ratings unchanged (WB8)', () => {
+test('no typed review counts: "50+" and "160+" instead of 55 and 169, ratings as on the Business Profiles: 4.7 (Infinity) and 4.6 (Goodluck) (WB8, AI-74 batch 1, 15 Nov 2026)', () => {
   const files = [...PAGES.map((p) => html[p]), fs.readFileSync(path.join(OUT, 'llms.txt'), 'utf8'), fs.readFileSync(path.join(OUT, 'ai/faq.json'), 'utf8')];
   for (const f of files) assert.ok(!/\b(55|171)\s+(Google\s+)?reviews?\b|from (55|171) reviews/.test(f), 'a typed review count is left');
-  assert.match(text(html['pg-in-kharadi']), /4\.6 · 50\+ Google reviews/);
-  assert.match(text(html['girls-pg-in-viman-nagar']), /4\.6 · 170\+ Google reviews/);
-  assert.match(text(html['index']), /Rated 4\.6 on Google from 50\+ reviews/);
-  assert.match(text(html['faq']), /rated 4\.6 on Google, from 170\+ reviews/);
+  assert.match(text(html['pg-in-kharadi']), /4\.7 · 50\+ Google reviews/);
+  assert.match(text(html['girls-pg-in-viman-nagar']), /4\.6 · 160\+ Google reviews/);
+  assert.match(text(html['index']), /Rated 4\.7 on Google from 50\+ reviews/);
+  assert.match(text(html['faq']), /rated 4\.6 on Google, from 160\+ reviews/);
 });
 
 test('the two main property pages name the property, by their H1 name, in every WhatsApp prefill (WB10)', () => {
@@ -137,7 +137,7 @@ test('no BreadcrumbList is emitted: the pages have no visible trail (WB12)', () 
 test('sitemap: every URL has a lastmod that is a real date, not in the future: the last commit date of the page source, or the build date when that source has uncommitted changes (WB12, AEO pass 17 Oct)', () => {
   const sm = fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8');
   const urls = [...sm.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
-  assert.equal(urls.length, 17);
+  assert.equal(urls.length, 19);
   const today = new Date().toISOString().slice(0, 10);
   for (const u of urls) {
     const d = u.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/);
@@ -147,7 +147,8 @@ test('sitemap: every URL has a lastmod that is a real date, not in the future: t
 });
 
 test('AEO pass: WebSite.dateModified is the build date on every page; the head links the sitemap; Organization sameAs carries the Housed Instagram and Facebook Page', () => {
-  const today = new Date().toISOString().slice(0, 10);
+  // WebSite.dateModified is the typed date of the last content change (BUILD_DATE in src/layouts/Base.astro since 30 Oct 2026), not the clock: this test read the clock and only passed on the day the constant was bumped.
+  const today = fs.readFileSync('src/layouts/Base.astro', 'utf8').match(/const BUILD_DATE = '(\d{4}-\d{2}-\d{2})'/)[1];
   for (const p of PAGES) {
     const web = ld(p).flatMap((b) => b['@graph'] ?? [b]).find((n) => n['@type'] === 'WebSite');
     assert.equal(web.dateModified, today, `${p}: dateModified`);
@@ -200,7 +201,7 @@ const allText = () => {
 test('AC and EON pages carry the same rating block and booking form as /pg-in-kharadi (WB1)', () => {
   const ratingOf = (p) => (html[p].match(/<div class="rating[^"]*"><span class="st"[\s\S]*?<\/div>/) || [''])[0].replace(/ m-only/, '');
   const want = ratingOf('pg-in-kharadi');
-  assert.match(want, /★<\/span>4\.6 <span>· 50\+ Google reviews<\/span>/);
+  assert.match(want, /★<\/span>4\.7 <span>· 50\+ Google reviews<\/span>/);
   for (const p of ['ac-pg-in-kharadi', 'pg-near-eon-it-park']) {
     assert.equal(ratingOf(p), want, `${p} rating block`);
     assert.match(html[p], /<div id="wa-form" class="waf"/, `${p} booking form`);
@@ -221,7 +222,7 @@ test('the AC, EON and Symbiosis sticky bars are WhatsApp us, Call and Book a vis
 
 test('Symbiosis has the rating block, price cards and Goodluck Girls PG booking form, preselected (fixes 3)', () => {
   const p = 'pg-near-symbiosis-viman-nagar';
-  assert.match(html[p], /<div class="rating"><span class="st"[^>]*>★<\/span>4\.6 <span>· 170\+ Google reviews<\/span><\/div>/);
+  assert.match(html[p], /<div class="rating"><span class="st"[^>]*>★<\/span>4\.6 <span>· 160\+ Google reviews<\/span><\/div>/);
   assert.match(html[p], /<option value="Goodluck Girls PG, Viman Nagar" selected>/);
   assert.doesNotMatch(html[p], /<option value="Housed Infinity PG, Kharadi">/); // web bundle W-1 (30 Oct 2026): a Goodluck page offers Goodluck alone
   const head = html[p].match(/<section class="page-h">([\s\S]*?)<\/section>/)[1];
@@ -301,7 +302,7 @@ test('hasMap and sameAs of Housed Infinity PG are the t31Mgh listing link; the n
   for (const p of PAGES) assert.ok(!JSON.stringify(ld(p)).includes('nxQCnBb3TogOykPN2'), `${p} JSON-LD still has the dropped link`);
 });
 
-test('each property is one LodgingBusiness with a stable @id, geo and image, defined in full on the home page and on every page of its own PG, referenced by id on /faq (WB3, WB16, AEO pass 17 Oct)', () => {
+test('each property is one LodgingBusiness with a stable @id, geo and image, defined in full on the home page and on every page of its own PG, referenced by id only where the page defines it (WB3, WB16, AEO pass 17 Oct; AI-74 batch 1: /faq carries no reference)', () => {
   const def = { index: ['infinity', 'goodluck'], 'pg-in-kharadi': ['infinity'], 'ac-pg-in-kharadi': ['infinity'], 'pg-near-eon-it-park': ['infinity'],
     'girls-pg-in-viman-nagar': ['goodluck'], 'pg-near-symbiosis-viman-nagar': ['goodluck'], 'working-women-pg-viman-nagar': ['goodluck'] };
   for (const p of PAGES) {
@@ -331,7 +332,7 @@ test('each property is one LodgingBusiness with a stable @id, geo and image, def
     assert.ok(fs.existsSync(path.join(OUT, new URL(n.image).pathname)), `${n.image} is a served file`);
     assert.equal(n.telephone, '+918000580800');
   }
-  const refs = { index: ['infinity', 'goodluck'], faq: ['infinity', 'goodluck'], 'pg-in-kharadi': ['infinity'], 'ac-pg-in-kharadi': ['infinity'], 'pg-near-eon-it-park': ['infinity'],
+  const refs = { index: ['infinity', 'goodluck'], 'pg-in-kharadi': ['infinity'], 'ac-pg-in-kharadi': ['infinity'], 'pg-near-eon-it-park': ['infinity'],
     'girls-pg-in-viman-nagar': ['goodluck'], 'working-women-pg-viman-nagar': ['goodluck'], 'pg-near-symbiosis-viman-nagar': ['goodluck'] };
   for (const [p, keys] of Object.entries(refs)) {
     const ids = new Set(); nodes(p).forEach((n) => { if (n['@id']) ids.add(n['@id']); });
@@ -484,11 +485,11 @@ test('GE2: llms.txt, llms-full.txt and ai/summary.json carry each street address
   }
 });
 
-test('GE2: summary.json pages_count is the real count of pages (17), the same as the sitemap', () => {
+test('GE2: summary.json pages_count is the real count of pages (19), the same as the sitemap', () => {
   const real = fs.readdirSync(OUT).filter((f) => f.endsWith('.html') && f !== '404.html').length;
   const sm = (fileText('sitemap.xml').match(/<loc>/g) || []).length;
   assert.equal(JSON.parse(fileText('ai/summary.json')).pages_count, real);
-  assert.equal(real, 17);
+  assert.equal(real, 19);
   assert.equal(sm, real);
 });
 
@@ -518,9 +519,9 @@ test('GE10: on / no price is attached to Goodluck Girls PG or Viman Nagar that b
     }
   }
   assert.ok(title('index').length <= 60, title('index'));
-  assert.match(title('index'), /Kharadi from ₹10,000/);
-  assert.match(title('index'), /Viman Nagar[^₹]*₹11,500/);
-  assert.ok(!/Viman Nagar[^₹]*₹10,000/.test(title('index')));
+  assert.match(title('index'), /Infinity ₹10,000/); // title test, 15 Nov 2026 (src/data/title-tests.js): each property named with its own starting price
+  assert.match(title('index'), /Goodluck[^₹]*₹11,500/);
+  assert.ok(!/(Viman Nagar|Goodluck)[^₹]*₹10,000/.test(title('index')));
   assert.match(desc('index'), /Housed Infinity PG in Kharadi from ₹10,000 and Goodluck Girls PG, girls only, in Viman Nagar from ₹11,500/);
 });
 
@@ -645,4 +646,50 @@ test('DC11: the Infinity and Goodluck deposit FAQs state the deposit with its re
   const terms = text(html.terms);
   for (const s of ['It is refundable once you have cleared your dues, returned the items given to you at onboarding, caused no damage, completed the 30-day notice period and paid on time.',
     'Refunds are made online only, never in cash, by the 15th of the month after you leave, provided your bank details are correct and complete.']) assert.ok(terms.includes(s), s);
+});
+
+test('AI-40 W1.1 title tests: the three pages carry the proposed title, the record keeps the current one, and the prices come from offers.js', async () => {
+  const { titleTests } = await import('../src/data/title-tests.js');
+  const map = { '/': 'index', '/pg-in-kharadi': 'pg-in-kharadi', '/girls-pg-in-viman-nagar': 'girls-pg-in-viman-nagar' };
+  for (const [url, slug] of Object.entries(map)) {
+    const t = titleTests.pages[url];
+    assert.equal(title(slug), t.proposed, `${url} serves the proposed title`);
+    assert.notEqual(t.current, t.proposed);
+    assert.ok(t.proposed.length < 60, t.proposed);
+    assert.doesNotMatch(t.proposed + t.current, /\b(men|men's|boys?)\b/i);
+    assert.ok(titleTests.baseline.pages[url].impressions > 0 && titleTests.baseline.pages[url].ctr > 0);
+  }
+  assert.match(titleTests.pages['/pg-in-kharadi'].proposed, /Housed Infinity PG, from ₹10,000$/);
+  assert.match(titleTests.pages['/girls-pg-in-viman-nagar'].proposed, /Goodluck, Pure Veg & Jain, ₹11,500$/);
+  assert.equal(titleTests.verdictDate, new Date(Date.parse(titleTests.startDate) + 28 * 864e5).toISOString().slice(0, 10), 'verdict is 28 days after the start');
+});
+
+test('AI-40 W1.4: the viewer image has alt text before it is opened; the strip photos after the first stop at 800 w, the first keeps 1200 w', () => {
+  for (const p of ['pg-in-kharadi', 'girls-pg-in-viman-nagar']) {
+    assert.match(html[p], /<img id="lb-img" alt="[^"]{10,}"/, p);
+    const gal = html[p].slice(html[p].indexOf('<section class="gallery"'), html[p].indexOf('</section>', html[p].indexOf('<section class="gallery"')));
+    const strip = [...gal.matchAll(/<img[^>]*(?:data-)?srcset="([^"]*)"[^>]*>/g)].map((m) => m[1]).filter((x) => /\/img\/g\//.test(x));
+    assert.ok(strip.length > 3 && strip[0].includes('-1200.webp 1200w'), `${p}: the first photo keeps 1200 w`);
+    for (const x of strip.slice(1)) assert.ok(!/1200w|-1200\./.test(x), `${p}: ${x}`);
+  }
+});
+
+test('AI-40 W1.4: the /privacy description says what is collected and is under 155 characters', () => {
+  const d = desc('privacy'); assert.ok(d.length > 100 && d.length < 155, `${d.length}: ${d}`); assert.match(d, /WhatsApp or Call/); assert.match(d, /ad click ID/);
+});
+
+test('AI-62 HTML sitemap: /sitemap lists every other page once, grouped by PG; every page links it from the footer; the XML sitemap lists it too', () => {
+  const pages = fs.readdirSync('src/pages').filter((f) => f.endsWith('.astro') && !['404.astro', 'sitemap.astro'].includes(f)).map((f) => (f === 'index.astro' ? '/' : `/${f.replace('.astro', '')}`)).sort();
+  assert.equal(pages.length, 18);
+  const h = html.sitemap;
+  const hrefs = [...h.slice(h.indexOf('<main'), h.indexOf('</main>')).matchAll(/<li><a href="([^"]+)">/g)].map((m) => m[1]);
+  assert.deepEqual([...hrefs].sort(), pages, 'the list is exactly the 18 other pages, each once');
+  const group = (id) => { const s = h.indexOf(`id="sm-${id}"`); const e = h.indexOf('</section>', s); return [...h.slice(s, e).matchAll(/<li><a href="([^"]+)">/g)].map((m) => m[1]); };
+  assert.ok(group('infinity').every((x) => /kharadi|eon/.test(x)) && group('infinity').length === 6, 'Infinity group: the 6 Kharadi pages');
+  assert.ok(group('goodluck').every((x) => /viman|symbiosis/.test(x)) && group('goodluck').length === 5, 'Goodluck group: the 5 Viman Nagar pages');
+  assert.equal(group('both').length, 7);
+  assert.match(h, /<link rel="canonical" href="https:\/\/www\.housed\.co\.in\/sitemap">/);
+  assert.equal((h.match(/<h1[\s>]/g) ?? []).length, 1);
+  for (const p of Object.keys(html)) if (p !== '404') assert.match(html[p], /<a href="\/sitemap">Sitemap<\/a>/, `${p}: footer link`);
+  assert.ok(fileText('sitemap.xml').includes('<loc>https://www.housed.co.in/sitemap</loc>'));
 });

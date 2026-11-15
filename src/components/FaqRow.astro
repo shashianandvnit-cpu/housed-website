@@ -1,8 +1,9 @@
 ---
+import { linkify } from '../data/quick-answers.js';
 const { q, a, open = false, level = 3 } = Astro.props;
 const H = `h${level}`;
 ---
 <details open={open}>
   <summary><H>{q}</H></summary>
-  <p>{a}</p>
+  {a.includes('Terms page') ? <p set:html={linkify(a)} /> : <p>{a}</p>}
 </details>

@@ -11,16 +11,17 @@ import HeroPhoto from './HeroPhoto.astro';
 import WhatsAppForm from './WhatsAppForm.astro';
 import { faqPage, dedupeFaqs, lodging, inGraph } from '../data/schema.js';
 import QuickAnswers from './QuickAnswers.astro';
-import { quick, VARIANT } from '../data/quick-answers.js';
+import { quick, VARIANT, linkify } from '../data/quick-answers.js';
 import { places, ping } from '../data/site.js';
 import { offers } from '../data/offers.js';
 import { landmarks } from '../data/landmark-pages.js';
 import { localPages } from '../data/local-pages.js';
 import { heroPreload } from '../data/hero.js';
 import { lede } from '../data/lede.js';
+import deferImages from '../scripts/defer-images.js?raw'; // AI-74 batch 2: the commute map (a 100 KB+ PNG) waits for the page's load event, so the first photo has the connection to itself
 const { which } = Astro.props;
 const l = landmarks[which] ?? localPages[which], place = places[l.key], o = offers[l.key];
-const ledeText = lede[l.path];
+const ledeText = l.lede ?? lede[l.path]; // a landmark entry may carry its own opening line (AI-74 batch 2: Symbiosis)
 const wa = `https://wa.me/918000580800?text=${encodeURIComponent(l.waText)}`;
 const faqs = [...l.faqs, ...(l.parentFaqs ?? [])];
 const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
@@ -43,7 +44,7 @@ const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quic
     </p>
   </section>
   <main id="main" tabindex="-1">
-    <CommuteCard which={l.key} note={l.cardNote} heading={l.cardHeading} />
+    <CommuteCard which={l.key} defer note={l.cardNote} heading={l.cardHeading} />
     {l.bands && (
       <section class="prose" aria-labelledby="bands">
         <h2 id="bands">{l.bands.heading}</h2>
@@ -54,7 +55,7 @@ const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quic
       <section class="prose" aria-labelledby={s.id}>
         <h2 id={s.id}>{s.heading}</h2>
         {s.paragraphs && s.paragraphs.map((t) => <p>{t}</p>)}
-        {s.items && <ul>{s.items.map((t) => <li>{t}</li>)}</ul>}
+        {s.items && <ul>{s.items.map((t) => (t.includes('Terms page') ? <li set:html={linkify(t)} /> : <li>{t}</li>))}</ul>}
       </section>
     ))}
     {l.nearNote && (
@@ -112,5 +113,6 @@ const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quic
     </section>
   </main>
   <SiteFooter infinityOnly={l.key === 'infinity'} goodluckOnly={l.key === 'goodluck'} />
+  <script is:inline set:html={deferImages} />
   <StickyBar wa={wa} tel="tel:+918000580800" />
 </Base>

@@ -84,6 +84,12 @@ export const mapVersion = (key) => {
 };
 
 const joinAnd = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
+/** The places of a PG, nearest first, as one sentence tail: "BNY (Prestige Alphatech) 1.4 km, City Vista 1.5 km, A and B 1.8 km each, ...". Distances in km by road; an entry with phases (EON IT Park) is split into its phases;
+. `ids` picks the places (default all); equal distances keep their alphabetical order. Built from the commute data, so it cannot disagree with the card (AI-62, 15 Nov 2026). */
+export const nearestFirst = (key, ids) => joinAnd(commute[key].places.filter((p) => !ids || ids.includes(p.id))
+  .flatMap((p) => (p.phases ? p.phases.map((x) => ({ label: `${p.name} ${x.label}`, km: x.km })) : [{ label: p.long ?? p.name, km: p.km }]))
+  .sort((a, b) => a.km - b.km || a.label.localeCompare(b.label))
+  .map((r) => `${r.label} ${r.km.toFixed(1)} km`));
 /** One place of a PG, by id. */
 export const placeOf = (key, id) => at(key, id);
 /** "2.3 km" with one decimal, always. A place with phases (EON IT Park) reads "Phase 1 1.8 km, Phase 2 2.2 km". */

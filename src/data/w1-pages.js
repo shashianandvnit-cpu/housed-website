@@ -7,6 +7,7 @@ import { GOODLUCK_AC } from './goodluck-ac.js';
 import { places, phone } from './site.js';
 import { quick, quickFor } from './quick-answers.js';
 import { kharadiFaqs, vimanFaqs } from './faqs.js';
+import { titleTests } from './title-tests.js';
 
 const ic = (label) => offers.infinity.priceCards.find((c) => c.l === label).v;
 const gl = (label) => offers.goodluck.rows.find((r) => r.k === label).v;
@@ -16,10 +17,14 @@ const parks = ['poloroche-business-avenue', 'panchshil-business-park-tower-b', '
 const kmRange = `${Math.min(...parks).toFixed(1)} to ${Math.max(...parks).toFixed(1)} km`;
 // The answers the site already words one way (the deposit with its refund terms, DC11; parking, 11 Oct 2026; how to book) are taken from faqs.js, so they cannot drift.
 const std = (list, q, onPage = false) => { const f = list.find((x) => x.q === q); if (!f) throw new Error(`w1-pages: faqs.js no longer has the question "${q}"`); return { q: f.q, a: onPage ? f.a.replace(/form on the (Infinity|Goodluck) page/, 'form on this page') : f.a }; };
+// AI-40 W2 (15 Nov 2026): the advance and the deposit refund, from the wording the site already states (offers.js terms, faqs.js, /terms).
+const FEE = offers.infinity.terms.match(/₹[\d,]+(?= pre-booking fee)/)[0];
+const advanceFaq = { q: 'Is the advance refunded if I cannot move in?', a: `No. The ${FEE} pre-booking fee is non-refundable if you cancel or do not move in on the date you gave. If you do move in, it is adjusted against your first month's rent.` };
+const depositRefundFaq = { q: 'How is the security deposit refunded?', a: 'The deposit is one month. It is refunded online only, never in cash, by the 15th of the month after you leave, once you have cleared your dues, returned the items given to you at onboarding, caused no damage, completed the 30-day notice period and paid on time, and your bank details are correct and complete. Any excess payment is refunded with the deposit. The full terms are on the Terms page.' };
 const ASK = `Please ask us on WhatsApp or call ${phone}.`;
 
 export const infinity = {
-  title: `PG in Kharadi, Pune for Professionals from ${ic('Double Sharing AC')} | Housed`,
+  title: titleTests.pages['/pg-in-kharadi'].proposed, // title test, 15 Nov 2026 (src/data/title-tests.js)
   description: `PG in Kharadi near ${officesNamed(['eon-it-park'], { firstPhaseOnly: true })}, ${officesNamed(['bny', 'wtc-kharadi'], { longIds: ['wtc-kharadi'] })}: Single AC ${ic('Single AC')}, Double Sharing AC ${ic('Double Sharing AC')}.`,
   commuteHeading: `Offices near the PG: ${officesNamed(undefined, { longIds: ['wtc-kharadi', 'bny'] })}`, // used by /pg-in-kharadi
   glance: [
@@ -33,14 +38,19 @@ export const infinity = {
   faqs: [
     { q: 'How much is a PG in Kharadi?', a: `A Single AC room is ${ic('Single AC')} a month and a Double Sharing AC room is ${ic('Double Sharing AC')} per person a month, with meals included.` },
     { q: 'Is there a PG near EON IT Park?', a: `Yes. ${eonIs(' from Housed Infinity PG')}.` },
-    // The one "without AC" line kept on this page by the operator's 24 Oct 2026 decision, for visitors who ask.
-    { q: 'Is there a single room without AC?', a: `A single room without AC is also offered. ${ASK.replace('Please ask', 'Message')}` },
     { q: 'Does the PG in Kharadi include food?', a: 'Yes, breakfast and dinner are included in the rent, and all three meals are served on Saturday and Sunday.' },
     std(kharadiFaqs, 'What is the security deposit?'),
     std(kharadiFaqs, 'Is there a booking fee?'),
     { q: 'What is the earliest move-in date at Housed Infinity PG?', a: ASK },
     std(kharadiFaqs, 'Is parking available?'),
     std(kharadiFaqs, 'How do I book or visit?', true),
+    // AI-40 W2 (15 Nov 2026, operator facts): the three upkeep answers are the same at both PGs; the room types are not (Infinity has no triple room, Goodluck does).
+    { q: 'What room types does Housed Infinity PG have?', a: `Single and double sharing rooms: Single AC is ${ic('Single AC')} a month, and Double Sharing AC is ${ic('Double Sharing AC')} per person a month, for 2 people only, with meals included.` },
+    { q: 'Is pest control done at Housed Infinity PG?', a: 'Yes, pest control is scheduled at Housed Infinity PG.' },
+    { q: 'How do I get something repaired at Housed Infinity PG?', a: 'Raise the repair in the Housed app. A technician is resident at the PG.' },
+    { q: 'What drinking water does Housed Infinity PG provide?', a: 'Drinking water is RO, bought from an authorised vendor.' },
+    advanceFaq,
+    depositRefundFaq,
   ],
 };
 /** /pg-in-kharadi's quick answers: the shared list as it is. Cooking is confirmed by the operator (26 Oct 2026: the Business Profile and /rules say residents may cook in the pantry room), so its answer stays. */
@@ -71,6 +81,13 @@ export const goodluck = {
     std(vimanFaqs, 'Is there a booking fee?'),
     std(vimanFaqs, 'Is parking available?'),
     std(vimanFaqs, 'How do I book or visit?', true),
+    // AI-40 W2 (15 Nov 2026, operator facts): Goodluck has triple sharing as well as double and single, so its room answer never says "single and double only".
+    { q: 'What room types does Goodluck Girls PG have?', a: `Triple, double and single sharing rooms: Triple sharing is ${gl('Triple sharing')} a month, Double starts from ${gl('Double from')} and Single from ${gl('Single from')}.` },
+    { q: 'Is pest control done at Goodluck Girls PG?', a: 'Yes, pest control is scheduled at Goodluck Girls PG.' },
+    { q: 'How do I get something repaired at Goodluck Girls PG?', a: 'Raise the repair in the Housed app. A technician is resident at the PG.' },
+    { q: 'What drinking water does Goodluck Girls PG provide?', a: 'Drinking water is RO, bought from an authorised vendor.' },
+    advanceFaq,
+    depositRefundFaq,
   ],
 };
 /** /girls-pg-in-viman-nagar's quick answers: the shared list, with the distance answer in kilometres by road (no walk time, no drive time). */

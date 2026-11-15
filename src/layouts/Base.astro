@@ -3,7 +3,7 @@ import Icon from '../components/Icon.astro';
 import gclidRef from '../scripts/gclid-ref.js?raw';
 import '../styles/global.css';
 import { SITE, sameAs, ping, PHONE_E164, PREVIEW } from '../data/site.js';
-import { lodgingRef } from '../data/schema.js';
+import { lodgingRef, resolveRefs } from '../data/schema.js';
 interface Props { title: string; description: string; path: string; noindex?: boolean; schema?: object | object[]; breadcrumb?: [string, string][]; wide?: boolean; wa?: string; infinityOnly?: boolean; goodluckOnly?: boolean; noOrganization?: boolean; preload?: { href: string; srcset: string; sizes: string; type?: string } }
 const { title, description, path, noindex = false, schema, breadcrumb, wide = false, wa = 'https://wa.me/918000580800?text=Hi%20Housed', infinityOnly = false, goodluckOnly = false, noOrganization = false, preload } = Astro.props;
 const canonical = new URL(path, Astro.site).toString();
@@ -11,10 +11,10 @@ const canonical = new URL(path, Astro.site).toString();
 // or on a PREVIEW build, no tag is written and nothing is sent to Google.
 const GADS = { tag: 'AW-17888936740', wa: 'AW-17888936740/RTvUCKzo36MdEKSGjtJC', call: 'AW-17888936740/z6gtCK_o36MdEKSGjtJC' };
 const gadsOn = !PREVIEW && /^AW-\d+$/.test(GADS.tag) && /^AW-\d+\/[\w-]+$/.test(GADS.wa) && /^AW-\d+\/[\w-]+$/.test(GADS.call);
-// The tag is queued at once and the click listener is live from the first paint, but the 169 KB gtag.js file is fetched only after the page's load event, so it never competes with the hero photo.
+// The tag is queued at once and the click listener is live from the first paint, but the 169 KB gtag.js file is fetched only after the visitor's first interaction (scroll, click, keypress or touch) or after 5 seconds, whichever comes first (AI-40 W1.2, 15 Nov 2026), so it never competes with the page's own load. It was fetched at the load event before; a bot that never interacts still loads it at 5 s. The click id is read by src/scripts/gclid-ref.js from the URL, which does not wait for this file.
 // A tap made before the file arrives waits in dataLayer and is sent when it loads. One delegated listener for every WhatsApp (a[href*="wa.me"]) and call (a[href^="tel:"]) tap; one conversion per link type (WhatsApp, call) per browser session (sessionStorage, in-memory fallback), and a tel: tap on a desktop (no coarse pointer, no mobile user agent) fires nothing because it dials nothing. 23-Oct-2026 (B4-1 of step01_audit).
 // allow_ad_personalization_signals:false keeps the config call from setting Google's remarketing (view-through) cookie.
-const gadsTag = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GADS.tag}',{allow_ad_personalization_signals:false});var seen={};function once(k){try{if(sessionStorage.getItem('hc_'+k))return false;sessionStorage.setItem('hc_'+k,'1')}catch(x){if(seen[k])return false;seen[k]=1}return true}function phone(){try{return matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="wa.me"],a[href^="tel:"]');if(!a)return;var tel=(a.getAttribute('href')||'').indexOf('tel:')===0;if(tel&&!phone())return;if(!once(tel?'call':'wa'))return;gtag('event','conversion',{send_to:tel?'${GADS.call}':'${GADS.wa}',transport_type:'beacon'})},true);function loadGtag(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GADS.tag}';document.head.appendChild(s)}if(document.readyState==='complete')loadGtag();else window.addEventListener('load',loadGtag);`;
+const gadsTag = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GADS.tag}',{allow_ad_personalization_signals:false});var seen={};function once(k){try{if(sessionStorage.getItem('hc_'+k))return false;sessionStorage.setItem('hc_'+k,'1')}catch(x){if(seen[k])return false;seen[k]=1}return true}function phone(){try{return matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="wa.me"],a[href^="tel:"]');if(!a)return;var tel=(a.getAttribute('href')||'').indexOf('tel:')===0;if(tel&&!phone())return;if(!once(tel?'call':'wa'))return;gtag('event','conversion',{send_to:tel?'${GADS.call}':'${GADS.wa}',transport_type:'beacon'})},true);var ev=['scroll','click','keydown','touchstart'],tm,loaded=false;function loadGtag(){if(loaded)return;loaded=true;clearTimeout(tm);ev.forEach(function(t){document.removeEventListener(t,loadGtag,true)});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GADS.tag}';document.head.appendChild(s)}ev.forEach(function(t){document.addEventListener(t,loadGtag,{capture:true,passive:true})});tm=setTimeout(loadGtag,5000);`;
 
 const current = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/\/$/, '') || '/';
 const ogImage = new URL('/img/brand/og.png', Astro.site).toString();
@@ -24,7 +24,7 @@ const allNav = [['/pg-in-kharadi', 'Kharadi'], ['/ac-pg-in-kharadi', 'AC PG'], [
 const nav = infinityOnly ? allNav.filter(([href]) => !/viman|symbiosis/.test(href)) : goodluckOnly ? allNav.filter(([href]) => !/ac-pg|eon/.test(href)) : allNav;
 
 // Site-wide structured data on every page: Organization and WebSite. Page-specific blocks come from the page.
-const BUILD_DATE = '2026-10-30'; // WebSite.dateModified: the date this bundle's copy was last changed (web bundle, 30 Oct 2026); bump it with the next content change
+const BUILD_DATE = '2026-11-15'; // WebSite.dateModified: the date this bundle's copy was last changed (AI-40 W1 and W2, 15 Nov 2026); SiteFooter.astro prints the same date, bump both with the next content change
 const organization = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -41,7 +41,7 @@ const organization = {
 };
 const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Housed', inLanguage: 'en-IN', ...(noOrganization ? {} : { author: { '@id': `${SITE}/#organization` } }), dateModified: BUILD_DATE, ...(noOrganization ? {} : { publisher: { '@id': `${SITE}/#organization` } }) };
 // noOrganization: a property page carries its own LodgingBusiness and not the Organization, which names both PGs (SEO W1, 26 Oct 2026); the home page and the rest keep it.
-const blocks = [...(noOrganization ? [] : [organization]), website, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
+const blocks = resolveRefs([...(noOrganization ? [] : [organization]), website, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])]); // AI-74: only references to ids this page defines
 // No BreadcrumbList: the pages show no breadcrumb trail, and structured data must describe what the visitor sees. (`breadcrumb` stays an accepted prop.)
 ---
 <!doctype html>

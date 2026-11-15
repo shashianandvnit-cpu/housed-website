@@ -13,11 +13,13 @@
 /robots.txt /robots.txt 200
 /sitemap.xml /sitemap.xml 200
 /privacy /privacy 200
+/sitemap /sitemap 200
 /contact /contact 200
 /pg-in-viman-nagar /pg-in-viman-nagar 200
 /pg-near-business-parks-viman-nagar /pg-near-business-parks-viman-nagar 200
 /working-professionals-pg-kharadi /working-professionals-pg-kharadi 200
 /pg-near-offices-kharadi /pg-near-offices-kharadi 200
+/single-room-pg-in-kharadi /single-room-pg-in-kharadi 200
 /pg-guide-kharadi-viman-nagar /pg-guide-kharadi-viman-nagar 200
 /terms /terms 200
 /rules /rules 200
@@ -34,6 +36,8 @@
 /privacy/ /privacy 301
 /privacy.html /privacy 301
 /privacy-policy /privacy 301
+/sitemap/ /sitemap 301
+/sitemap.html /sitemap 301
 # BEGIN generated: files under public/img (rewritten by scripts/gen-redirects.mjs on every build)
 /fonts/OFL-Manrope.txt /fonts/OFL-Manrope.txt 200
 /fonts/OFL-Newsreader.txt /fonts/OFL-Newsreader.txt 200
@@ -249,6 +253,8 @@
 /boys-pg-in-kharadi /working-professionals-pg-kharadi 301
 /pg-near-offices-kharadi/ /pg-near-offices-kharadi 301
 /pg-near-offices-kharadi.html /pg-near-offices-kharadi 301
+/single-room-pg-in-kharadi/ /single-room-pg-in-kharadi 301
+/single-room-pg-in-kharadi.html /single-room-pg-in-kharadi 301
 /pg-guide-kharadi-viman-nagar/ /pg-guide-kharadi-viman-nagar 301
 /pg-guide-kharadi-viman-nagar.html /pg-guide-kharadi-viman-nagar 301
 /pg-near-symbiosis-viman-nagar/ /pg-near-symbiosis-viman-nagar 301

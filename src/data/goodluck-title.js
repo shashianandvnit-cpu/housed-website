@@ -1,6 +1,7 @@
 // The Goodluck page's title, description and H1: as they were live (7 Oct), the pair requested ("PG in Viman Nagar for Women") and one alternative that keeps "girls PG" in the title.
 // `proposed` and `alternative` below are the earlier options (kept as a record); `goodluckHead` at the bottom is what the site uses.
 import { offers } from './offers.js';
+import { titleTests } from './title-tests.js';
 
 const triple = offers.goodluck.rows.find((r) => r.k === 'Triple sharing').v;
 
@@ -33,7 +34,7 @@ export const goodluckTitleH1 = {
  *  title, the H1 and the description; the H1 name (`h1`) is what the WhatsApp prefill quotes, `h1Tag` follows it on every screen, `h1Sub` is the line under it, `h1Wide` is the desktop-only tail. */
 export const goodluckHead = {
   // SEO W1 (26 Oct 2026): query first, then pure veg and Jain (WB4), the price and the cohort.
-  title: `Girls PG in Viman Nagar, Pure Veg & Jain, ${triple} | Housed`,
+  title: titleTests.pages['/girls-pg-in-viman-nagar'].proposed, // title test, 15 Nov 2026 (src/data/title-tests.js)
   description: `Girls PG in Viman Nagar for working women and Symbiosis students: pure veg, Jain options, breakfast and dinner included, from ${triple}. Call or WhatsApp.`,
   h1: 'PG in Viman Nagar for Women',
   h1Tag: ', pure veg',

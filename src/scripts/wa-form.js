@@ -25,6 +25,7 @@
   g.addEventListener('change', build);
   a.addEventListener('click', build);
   g.addEventListener('keydown', function (e) {
+    if (e.isComposing || e.keyCode === 229) return;
     if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT') { e.preventDefault(); a.click(); }
   });
 })();

@@ -6,3 +6,7 @@ dist/
 lighthouse-*.json
 .dev.vars
 .wrangler/
+
+# modern-web-guidance skill (installed 16 Nov 2026 for the Claude Code window; third-party, re-installable)
+.claude/skills/modern-web-guidance/
+skills-lock.json

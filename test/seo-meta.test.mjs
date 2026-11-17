@@ -571,7 +571,7 @@ test('Goodluck food is worded "pure veg, cooked in our own kitchen" on every Goo
 
 test('/pg-in-kharadi: the opening line takes the place of the one-line subtitle (gsc-v3), and the first WTC mention stays the long form', () => {
   assert.ok(!/<div class="sub m-only">/.test(html['pg-in-kharadi']), 'the old subtitle is gone from the page');
-  assert.match(html['pg-in-kharadi'], /<p class="lede">Housed Infinity PG is a PG in Kharadi, Pune for working professionals: /);
+  assert.match(html['pg-in-kharadi'], /<p class="lede">Housed Infinity PG is a PG in Kharadi, Pune for working professionals, /); // AI-93: wording B
   const t = text(html['pg-in-kharadi']), i = t.indexOf('WTC');
   assert.equal(t.slice(i - 'World Trade Center ('.length, i + 'WTC) Kharadi'.length), 'World Trade Center (WTC) Kharadi');
 });

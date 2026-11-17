@@ -48,10 +48,9 @@ test('every figure in the line is the site\'s own: prices from offers.js, minute
   const card = (k, l) => offers[k].priceCards.find((c) => c.l === l).v;
   const eon = placeOf('infinity', 'eon-it-park').min, law = placeOf('goodluck', 'symbiosis-law-school').min;
   for (const p of PATHS.slice(0, 2)) {
-    assert.ok(ledeOf(p).includes(card('infinity', 'Single AC')) && ledeOf(p).includes(card('infinity', 'Double Sharing AC')), `${p} prices`);
+    assert.ok((p === '/pg-in-kharadi' ? ledeOf(p).includes(`from ${card('infinity', 'Double Sharing AC')}`) : ledeOf(p).includes(card('infinity', 'Single AC')) && ledeOf(p).includes(card('infinity', 'Double Sharing AC'))), `${p} prices`); // AI-93: /pg-in-kharadi states the rent from, the Double Sharing AC price
     // 24 Oct 2026 (operator): /pg-in-kharadi carries no travel time; its line says "near EON IT Park".
-    if (p === '/pg-in-kharadi') assert.ok(ledeOf(p).endsWith('meals included, near EON IT Park.'), `${p} says near EON IT Park`);
-    else assert.ok(ledeOf(p).includes('near EON IT Park') && !/minutes|by drive/.test(ledeOf(p)), `${p} says near EON IT Park, with no travel time`); // 24 Oct 2026 (operator)
+    if (p === '/pg-in-kharadi') assert.ok(ledeOf(p).includes('EON IT Park Phase 1') && ledeOf(p).includes('Phase 2') && ledeOf(p).includes('3-month lock-in') && !/minutes|by drive/.test(ledeOf(p)), `${p} gives the EON IT Park phases and the lock-in, no travel time`); // AI-93, 17 Nov 2026 // 24 Oct 2026 (operator)
   }
   assert.ok(ledeOf('/girls-pg-in-viman-nagar').includes(card('goodluck', 'Triple sharing')));
   assert.ok(!/minutes|by drive|\bmin\b/.test(ledeOf('/girls-pg-in-viman-nagar')), 'no travel time on the Goodluck line (SEO W1)');

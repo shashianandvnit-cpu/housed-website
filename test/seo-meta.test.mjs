@@ -107,14 +107,14 @@ test('the two main property pages name the property, by their H1 name, in every 
 
 test('the "Ref G-" append still works on the new prefill, with gclid-ref.js untouched (WB10)', () => {
   const code = fs.readFileSync('src/scripts/gclid-ref.js', 'utf8');
-  assert.match(code, /'Ref G-' \+ ref/);
+  assert.match(code, /ref \? 'G-' \+ ref : 'O-W-' \+ page/); // U2: the G- code for an ad click, the organic code otherwise
   for (const href of waTexts('pg-in-kharadi').map((t) => `https://wa.me/918000580800?text=${encodeURIComponent(t)}`).slice(0, 1)) {
     const link = { href, getAttribute: () => null, setAttribute() {}, _h: href };
     Object.defineProperty(link, 'href', { get() { return this._h; }, set(v) { this._h = v; } });
     const store = new Map();
     const sandbox = {
       window: { localStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) } },
-      location: { search: '?gclid=FIX10OCT26' }, URLSearchParams, URL, Math, Date, encodeURIComponent,
+      location: { search: '?gclid=FIX10OCT26', pathname: '/pg-near-eon-it-park' }, URLSearchParams, URL, Math, Date, encodeURIComponent,
       document: { readyState: 'complete', addEventListener() {}, querySelectorAll: (sel) => (sel.includes('wa.me') ? [link] : []) },
     };
     vm.runInNewContext(code, sandbox);

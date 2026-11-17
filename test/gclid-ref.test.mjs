@@ -17,7 +17,7 @@ function makeStore() {
 }
 
 // One page load. `store` is the browser's localStorage and survives between calls; `storage: 'blocked'` makes it throw.
-function visit({ search = '', store = makeStore(), now = T0, storage = 'ok' } = {}) {
+function visit({ search = '', pathname = '/', store = makeStore(), now = T0, storage = 'ok' } = {}) {
   const anchors = [{ href: WA }, { href: 'https://www.housed.co.in/faq' }];
   const pingers = [PING_WA, PING_CALL, 'https://example.com/c?k=wa&p=home'].map((p) => ({ ping: p, getAttribute(n) { return this[n]; }, setAttribute(n, v) { this[n] = v; } }));
   const session = makeStore();
@@ -26,7 +26,7 @@ function visit({ search = '', store = makeStore(), now = T0, storage = 'ok' } = 
   else Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } });
   const clock = { now };
   const sandbox = {
-    window, location: { search }, URLSearchParams, URL, Math, Date: { now: () => clock.now },
+    window, location: { search, pathname }, URLSearchParams, URL, Math, Date: { now: () => clock.now },
     document: { readyState: 'complete', addEventListener() {}, querySelectorAll: (sel) => (sel === 'a[ping]' ? pingers : anchors.filter((a) => a.href.includes('wa.me/'))) },
   };
   vm.runInNewContext(code, sandbox);
@@ -60,11 +60,11 @@ test('a return visit inside 30 days, in a new tab with no parameters, still carr
   assert.equal(back.wa, WA + '%20Ref%20G-H3YDWK');
 });
 
-test('after 30 days the stored click is deleted and nothing is tagged', () => {
+test('after 30 days the stored click is deleted, no ad code is tagged, and the visit falls back to the organic page code (U2)', () => {
   const first = visit({ search: '?gclid=WEBTEST06&utm_campaign=123' });
   const late = visit({ store: first.store, now: T0 + 30 * DAY + 1 });
   assert.deepEqual(late.attr(), { gclid: '', gbraid: '', wbraid: '', utm_campaign: '', utm_term: '' });
-  assert.equal(late.wa, WA);
+  assert.equal(late.wa, `${WA}%20Ref%20O-W-home`);
   assert.deepEqual(late.store.keys(), []);
 });
 
@@ -145,4 +145,29 @@ test('a return visit inside 30 days still tags the pings; with no stored click t
   assert.equal(visit({ store: first.store, now: T0 + 29 * DAY }).pings()[0], PING_WA + '&cid=G1');
   assert.deepEqual(visit().pings(), [PING_WA, PING_CALL, 'https://example.com/c?k=wa&p=home']);
   assert.equal(visit({ store: first.store, now: T0 + 31 * DAY }).pings()[0], PING_WA);
+});
+
+// ---- U2 organic attribution (15 Nov 2026): no ad click -> "Ref O-W-<page>"; an ad click keeps "Ref G-<ref>" ----
+const refOf = (href) => decodeURIComponent(new URL(href).searchParams.get('text')).match(/Ref (\S+)$/)?.[1];
+
+test('U2: a visit with no ad click tags the WhatsApp link with the page code, home for /', () => {
+  assert.equal(refOf(visit({ pathname: '/' }).wa), 'O-W-home');
+  assert.equal(refOf(visit({ pathname: '/pg-in-kharadi' }).wa), 'O-W-pg-in-kharadi');
+  assert.equal(refOf(visit({ pathname: '/girls-pg-in-viman-nagar/' }).wa), 'O-W-girls-pg-in-viman-nagar');
+});
+
+test('U2: an ad click keeps the G- code and no organic code', () => {
+  const r = refOf(visit({ search: '?gclid=WEBTEST06', pathname: '/pg-in-kharadi' }).wa);
+  assert.equal(r, 'G-H3YDWK');
+});
+
+test('U2: the page code is lower case, word characters and hyphens only, at most 40 characters', () => {
+  const r = refOf(visit({ pathname: '/Weird_Page.Name/' + 'x'.repeat(60) }).wa);
+  assert.match(r, /^O-W-[a-z0-9-]{1,40}$/);
+});
+
+test('U2: an organic visit stores nothing and reports no click id', () => {
+  const v = visit({ pathname: '/' });
+  assert.equal(v.attr().gclid, '');
+  assert.equal(v.store.getItem('housed_ref'), null, 'an organic visit stores nothing');
 });

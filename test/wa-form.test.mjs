@@ -29,7 +29,7 @@ function visit({ search = '', store = makeStore(), fields = {}, scripts = [gclid
   };
   const window = { localStorage: store };
   const sandbox = {
-    window, location: { search }, URLSearchParams, URL, Math, Date: FakeDate, encodeURIComponent,
+    window, location: { search, pathname: '/' }, URLSearchParams, URL, Math, Date: FakeDate, encodeURIComponent,
     document: { readyState: 'complete', addEventListener() {}, getElementById: (id) => els[id] || null, querySelectorAll: () => [] },
   };
   for (const code of scripts) vm.runInNewContext(code, sandbox);

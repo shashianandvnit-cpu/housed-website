@@ -13,7 +13,7 @@
   function day(v) { var p = /^(\d{4})-(\d\d)-(\d\d)$/.exec(v || ''); return p && M[p[2] - 1] && v >= today ? Number(p[3]) + ' ' + M[p[2] - 1] + ' ' + p[1] : ''; }
   function build() {
     var n = (name.value || '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60), m = day(move.value), v = day(visit.value), r = '';
-    try { r = (window.housedRef && window.housedRef()) || ''; } catch (e) {}
+    try { r = (window.housedCode && window.housedCode()) || (window.housedRef && window.housedRef()) || ''; } catch (e) {} // G-<code> for an ad click, else the page's O-W-<page> (both from gclid-ref.js)
     var t = (n ? 'Hi, I am ' + n + '.' : 'Hi.') + ' Interested in ' + prop.value + '.' + (m ? ' Move-in: ' + m + '.' : '') + (v ? ' Visit: ' + v + '.' : '') + (r ? ' Ref ' + r : '');
     a.href = 'https://wa.me/918000580800?text=' + encodeURIComponent(t);
   }

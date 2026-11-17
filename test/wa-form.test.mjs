@@ -21,25 +21,27 @@ function el(value = '') {
   return { value, tagName: 'INPUT', attrs: {}, setAttribute(k, v) { this.attrs[k] = v; }, addEventListener(t, f) { (l[t] ||= []).push(f); }, fire(t, e = {}) { (l[t] || []).forEach((f) => f({ target: this, ...e })); } };
 }
 // One page load with the form on it. `search` is the landing query, `store` the browser's localStorage.
-function visit({ search = '', store = makeStore(), fields = {}, scripts = [gclid, form] } = {}) {
+function visit({ search = '', pathname = '/', store = makeStore(), fields = {}, scripts = [gclid, form] } = {}) {
   const a = { href: PAGE_LINK, ...el(), clicks: 0, click() { this.clicks++; this.fire('click'); } };
   const els = {
     'wa-form': el(), 'w-send': a, 'w-name': el(fields.name), 'w-prop': { ...el(fields.prop ?? 'Housed Infinity PG, Kharadi'), tagName: 'SELECT' },
     'w-move': el(fields.move), 'w-visit': el(fields.visit),
   };
   const window = { localStorage: store };
+  const clock = { t: NOW };
+  class PageDate extends FakeDate { static now() { return clock.t; } }
   const sandbox = {
-    window, location: { search, pathname: '/' }, URLSearchParams, URL, Math, Date: FakeDate, encodeURIComponent,
+    window, location: { search, pathname }, URLSearchParams, URL, Math, Date: PageDate, encodeURIComponent,
     document: { readyState: 'complete', addEventListener() {}, getElementById: (id) => els[id] || null, querySelectorAll: () => [] },
   };
   for (const code of scripts) vm.runInNewContext(code, sandbox);
   const text = () => decodeURIComponent(new URL(a.href).searchParams.get('text'));
-  return { a, els, text, press: () => { els['w-send'].fire('click'); return text(); } };
+  return { a, els, clock, text, press: () => { els['w-send'].fire('click'); return text(); } };
 }
 
-test('all fields filled, no stored click id: the exact message, no Ref', () => {
+test('all fields filled, no stored click id: the exact message, ending with the organic Ref O-W-<page> (U2 form tag)', () => {
   const v = visit({ fields: { name: 'Asha Rao', move: '2026-10-20', visit: '2026-10-12' } });
-  assert.equal(v.press(), 'Hi, I am Asha Rao. Interested in Housed Infinity PG, Kharadi. Move-in: 20 Oct 2026. Visit: 12 Oct 2026.');
+  assert.equal(v.press(), 'Hi, I am Asha Rao. Interested in Housed Infinity PG, Kharadi. Move-in: 20 Oct 2026. Visit: 12 Oct 2026. Ref O-W-home');
   assert.ok(v.a.href.startsWith('https://wa.me/918000580800?text='));
 });
 
@@ -49,33 +51,33 @@ test('with a stored click id the message ends with Ref G-<code>, the code the Wh
   assert.equal(visit({ search: '?gclid=WEBTEST05' }).press().endsWith(' Ref G-5Q3WLU'), true);
 });
 
-test('a return visit inside 30 days keeps the Ref; after 30 days it is gone', () => {
-  assert.ok(!visit().press().includes('Ref'), 'a fresh browser has no click id');
+test('a return visit inside 30 days keeps the G- Ref (a fresh browser gets the organic code)', () => {
+  assert.ok(visit().press().endsWith(' Ref O-W-home') && !visit().press().includes('Ref G-'), 'a fresh browser has no click id: the organic code, not a G- code');
   const store = makeStore();
   visit({ search: '?gclid=WEBTEST06', store });
   assert.ok(visit({ store }).press().endsWith(' Ref G-H3YDWK'), 'a later visit, no parameters, same browser');
 });
 
 test('empty fields are dropped and never block the send', () => {
-  assert.equal(visit().press(), 'Hi. Interested in Housed Infinity PG, Kharadi.');
-  assert.equal(visit({ fields: { name: 'Asha' } }).press(), 'Hi, I am Asha. Interested in Housed Infinity PG, Kharadi.');
-  assert.equal(visit({ fields: { visit: '2026-10-12' } }).press(), 'Hi. Interested in Housed Infinity PG, Kharadi. Visit: 12 Oct 2026.');
-  assert.equal(visit({ fields: { move: '2026-10-20' } }).press(), 'Hi. Interested in Housed Infinity PG, Kharadi. Move-in: 20 Oct 2026.');
+  assert.equal(visit().press(), 'Hi. Interested in Housed Infinity PG, Kharadi. Ref O-W-home');
+  assert.equal(visit({ fields: { name: 'Asha' } }).press(), 'Hi, I am Asha. Interested in Housed Infinity PG, Kharadi. Ref O-W-home');
+  assert.equal(visit({ fields: { visit: '2026-10-12' } }).press(), 'Hi. Interested in Housed Infinity PG, Kharadi. Visit: 12 Oct 2026. Ref O-W-home');
+  assert.equal(visit({ fields: { move: '2026-10-20' } }).press(), 'Hi. Interested in Housed Infinity PG, Kharadi. Move-in: 20 Oct 2026. Ref O-W-home');
 });
 
 test('the property field is used as selected, and a bad date or a long name cannot break the message', () => {
-  assert.equal(visit({ fields: { prop: 'Goodluck Girls PG, Viman Nagar' } }).press(), 'Hi. Interested in Goodluck Girls PG, Viman Nagar.');
-  assert.equal(visit({ fields: { move: 'tomorrow' } }).press(), 'Hi. Interested in Housed Infinity PG, Kharadi.');
+  assert.equal(visit({ fields: { prop: 'Goodluck Girls PG, Viman Nagar' } }).press(), 'Hi. Interested in Goodluck Girls PG, Viman Nagar. Ref O-W-home');
+  assert.equal(visit({ fields: { move: 'tomorrow' } }).press(), 'Hi. Interested in Housed Infinity PG, Kharadi. Ref O-W-home');
   const long = visit({ fields: { name: 'x'.repeat(200) } }).press();
   assert.ok(long.startsWith('Hi, I am ' + 'x'.repeat(60) + '.'));
-  assert.equal(visit({ fields: { name: 'A\nB  C&D=E?#' } }).press(), 'Hi, I am A B C&D=E?#. Interested in Housed Infinity PG, Kharadi.');
+  assert.equal(visit({ fields: { name: 'A\nB  C&D=E?#' } }).press(), 'Hi, I am A B C&D=E?#. Interested in Housed Infinity PG, Kharadi. Ref O-W-home');
 });
 
 test('the link is rebuilt as fields change, and Enter in a field presses the button', () => {
   const v = visit();
   v.els['w-name'].value = 'Ravi';
   v.els['wa-form'].fire('input');
-  assert.equal(v.text(), 'Hi, I am Ravi. Interested in Housed Infinity PG, Kharadi.');
+  assert.equal(v.text(), 'Hi, I am Ravi. Interested in Housed Infinity PG, Kharadi. Ref O-W-home');
   let prevented = false;
   v.els['wa-form'].fire('keydown', { key: 'Enter', target: v.els['w-name'], preventDefault() { prevented = true; } });
   assert.equal(prevented, true);
@@ -104,7 +106,40 @@ test('on load both date fields get min = today; the static page has none (the no
 });
 
 test('a date before today is left out of the message; today and later are kept', () => {
-  assert.equal(visit({ fields: { move: '2026-10-05', visit: '2026-10-05' } }).press(), 'Hi. Interested in Housed Infinity PG, Kharadi.');
-  assert.equal(visit({ fields: { move: '2026-10-06', visit: '2026-10-07' } }).press(), 'Hi. Interested in Housed Infinity PG, Kharadi. Move-in: 6 Oct 2026. Visit: 7 Oct 2026.');
-  assert.equal(visit({ fields: { move: '2025-12-31', visit: '2026-11-01' } }).press(), 'Hi. Interested in Housed Infinity PG, Kharadi. Visit: 1 Nov 2026.');
+  assert.equal(visit({ fields: { move: '2026-10-05', visit: '2026-10-05' } }).press(), 'Hi. Interested in Housed Infinity PG, Kharadi. Ref O-W-home');
+  assert.equal(visit({ fields: { move: '2026-10-06', visit: '2026-10-07' } }).press(), 'Hi. Interested in Housed Infinity PG, Kharadi. Move-in: 6 Oct 2026. Visit: 7 Oct 2026. Ref O-W-home');
+  assert.equal(visit({ fields: { move: '2025-12-31', visit: '2026-11-01' } }).press(), 'Hi. Interested in Housed Infinity PG, Kharadi. Visit: 1 Nov 2026. Ref O-W-home');
+});
+
+// ---- U2 form tag (18 Nov 2026): organic enquiry-form messages end "Ref O-W-<page>", ad clicks keep "Ref G-<code>", never both ----
+const refTail = (t) => (/ Ref (\S+)$/.exec(t) || [])[1];
+
+test('U2 form: the organic code is the page code, the same one gclid-ref.js puts on the WhatsApp links', () => {
+  assert.equal(refTail(visit({ pathname: '/' }).press()), 'O-W-home');
+  assert.equal(refTail(visit({ pathname: '/pg-in-kharadi' }).press()), 'O-W-pg-in-kharadi');
+  assert.equal(refTail(visit({ pathname: '/girls-pg-in-viman-nagar/' }).press()), 'O-W-girls-pg-in-viman-nagar');
+  assert.match(refTail(visit({ pathname: '/Weird_Page.Name/' + 'x'.repeat(60) }).press()), /^O-W-[a-z0-9-]{1,40}$/);
+});
+
+test('U2 form: an ad click keeps Ref G- and carries no organic code', () => {
+  const t = visit({ search: '?gclid=WEBTEST06', pathname: '/pg-in-kharadi' }).press();
+  assert.equal(refTail(t), 'G-H3YDWK');
+  assert.ok(!t.includes('O-W-'));
+});
+
+test('U2 form: no double tag however often the link is rebuilt', () => {
+  const v = visit({ pathname: '/pg-in-kharadi' });
+  v.press(); v.press(); v.els['wa-form'].fire('input'); v.els['wa-form'].fire('change');
+  const t = v.press();
+  assert.equal((t.match(/ Ref /g) || []).length, 1);
+  assert.equal(refTail(t), 'O-W-pg-in-kharadi');
+  const ad = visit({ search: '?gclid=WEBTEST06' }); ad.press(); ad.els['wa-form'].fire('input');
+  assert.equal((ad.press().match(/ Ref /g) || []).length, 1);
+});
+
+test('U2 form: a stored click expired while the page stayed open falls back to the organic code', () => {
+  const v = visit({ search: '?gclid=WEBTEST06', pathname: '/pg-in-kharadi' });
+  assert.equal(refTail(v.press()), 'G-H3YDWK');
+  v.clock.t = NOW + 31 * 24 * 60 * 60 * 1000;
+  assert.equal(refTail(v.press()), 'O-W-pg-in-kharadi');
 });

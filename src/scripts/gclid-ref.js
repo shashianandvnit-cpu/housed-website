@@ -50,6 +50,8 @@
   // "Ref O-W-<page>" (home for /), so the Air and Magnet can credit the lead to the page. Ads keep "Ref G-<ref>".
   var page = (location.pathname.replace(/^\/+|\/+$/g, '') || 'home').toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 40);
   var code = ref ? 'G-' + ref : 'O-W-' + page;
+  // The enquiry form asks for the same code at the moment of the tap (a stored click can expire while the page is open): the G- code while a click is stored, else this page's organic code.
+  window.housedCode = function () { return window.housedRef() || 'O-W-' + page; };
   // The click counter links carry the stored click id too: ping=".../c?k=wa&p=home" becomes ".../c?k=wa&p=home&cid=<id>".
   function pings() {
     var a = window.housedAttr(), cid = a.gclid || a.gbraid || a.wbraid, links = document.querySelectorAll('a[ping]'), n, u;

@@ -28,10 +28,12 @@ test('every Accommodation has an occupancy and leaseLength P3M, and no rating, r
   }
 });
 
-test('withRooms adds the rooms to a copy and leaves the node it was given unchanged', () => {
-  const node = { '@type': 'LodgingBusiness', name: 'x' };
+test('withRooms returns the LodgingBusiness unchanged, then one Accommodation per room that points back to it by @id', () => {
+  const node = { '@type': 'LodgingBusiness', '@id': 'https://x.test/#a', name: 'x' };
   const out = withRooms(node, 'infinity');
-  assert.equal(out.containsPlace.length, 2);
-  assert.equal(node.containsPlace, undefined);
+  assert.deepEqual(out[0], { '@type': 'LodgingBusiness', '@id': 'https://x.test/#a', name: 'x' });
+  assert.equal(out.length, 3);
+  for (const r of out.slice(1)) { assert.equal(r['@type'], 'Accommodation'); assert.deepEqual(r.containedInPlace, { '@id': 'https://x.test/#a' }); }
+  assert.equal(new Set(out.slice(1).map((r) => r['@id'])).size, 2, 'distinct @id per room');
   assert.throws(() => withRooms(node, 'nowhere'));
 });

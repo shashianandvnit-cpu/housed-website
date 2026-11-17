@@ -19,5 +19,9 @@ export const roomsFor = (key) => {
   return ROOMS[key].map((r) => ({ ...r, occupancy: { ...r.occupancy } }));
 };
 
-/** A copy of a LodgingBusiness node with its rooms in containsPlace. */
-export const withRooms = (node, key) => ({ ...node, containsPlace: roomsFor(key) });
+/** The LodgingBusiness node followed by one Accommodation node per room, each pointing back to it (containedInPlace by @id), ready to spread into inGraph(...).
+ *  The LodgingBusiness itself is returned unchanged: the site's contract is one entity with the same content on every page that defines it (test/seo-meta.test.mjs, WB3). */
+export const withRooms = (node, key) => [
+  node,
+  ...roomsFor(key).map((r, i) => ({ ...r, '@id': `${node['@id']}-room-${i + 1}`, containedInPlace: { '@id': node['@id'] } })),
+];

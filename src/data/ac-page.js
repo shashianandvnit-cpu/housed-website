@@ -7,6 +7,8 @@ import { places, SITE } from './site.js';
 const eon = placeOf('infinity', 'eon-it-park');
 const price = (name) => offers.infinity.priceCards.find((c) => c.l === name).v;
 const singleAc = price('Single AC'), doubleAc = price('Double Sharing AC');
+// AI-93 (17 Nov 2026): the first paragraph reads the EON IT Park phase distances from landmarks.js (one decimal, km by road) and the lowest rent (Double Sharing AC, per person) from offers.js.
+const [p1, p2] = eon.phases.map((x) => x.km.toFixed(1)), from = doubleAc;
 
 export const acPage = {
   key: 'infinity',
@@ -18,7 +20,7 @@ export const acPage = {
   title: `AC PG in Kharadi: Single AC ${singleAc}, Double ${doubleAc} | Housed`,
   description: `AC PG in Kharadi: Single AC ${singleAc}, Double ${doubleAc} per person, near ${officesNamed(['eon-it-park'], { firstPhaseOnly: true })}, ${officesNamed(['bny', 'wtc-kharadi'], { longIds: ['wtc-kharadi'] })}.`,
   h1: 'AC PG in Kharadi near EON IT Park',
-  intro: `Housed Infinity PG has two air-conditioned rooms: Single AC at ${singleAc} a month and Double Sharing AC at ${doubleAc} per person a month, with meals included. The PG is in Tulaja Bhawani Nagar, Kharadi, near EON IT Park.`,
+  intro: `Housed Infinity PG, a PG for working professionals in Kharadi, Pune, is ${p1} km by road from EON IT Park Phase 1 and ${p2} km from Phase 2. Its two air-conditioned rooms start from ${from} per person a month with meals included, on a 3-month lock-in.`,
   waText: 'Hi Housed Infinity PG, I am looking for an AC room in Kharadi',
   // The two room cards on this page describe the air conditioning; the other facts about the rooms are in the lists below and on the PG in Kharadi page.
   roomDesc: { 'Single AC room': 'Your own air-conditioned room, with no roommates.', 'Double sharing AC': 'Air-conditioned, for 2 people only.' },

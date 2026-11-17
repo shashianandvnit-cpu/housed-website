@@ -7,7 +7,8 @@ import StickyBar from '../components/StickyBar.astro';
 import Rating from '../components/Rating.astro';
 import HeroPhoto from '../components/HeroPhoto.astro';
 import WhatsAppForm from '../components/WhatsAppForm.astro';
-import { faqPage, dedupeFaqs, lodging, inGraph } from '../data/schema.js';
+import { faqPage, dedupeFaqs, lodging, inGraph as inGraphOf } from '../data/schema.js';
+import { withRooms } from '../data/accommodation.js';
 import { linkify } from '../data/quick-answers.js';
 import { acQuick } from '../data/ac-quick.js';
 import { acPage as a } from '../data/ac-page.js';
@@ -16,6 +17,8 @@ import { offers } from '../data/offers.js';
 import { places, ping } from '../data/site.js';
 import { heroPreload } from '../data/hero.js';
 const place = places.infinity;
+// AI-93 (17 Nov 2026): this page's graph adds one Accommodation per room (occupancy, leaseLength P3M) beside the LodgingBusiness; the shared lodging() in schema.js, used by other pages, is not changed.
+const inGraph = (lodgingNode, faq) => inGraphOf(...withRooms(lodgingNode, 'infinity'), faq);
 const wa = `https://wa.me/918000580800?text=${encodeURIComponent(a.waText)}`;
 const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
 const variants = (base) => [400, 800, 1200].map((w) => `${base}-${w}.webp ${w}w`).join(', ');

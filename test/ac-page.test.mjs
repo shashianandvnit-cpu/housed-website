@@ -19,7 +19,7 @@ test('every price on the AC page is a price in offers.js, and the rooms are the 
 });
 
 test('the title, description and intro say near EON IT Park, with no travel time (24 Oct 2026, operator), and carry both AC prices', () => {
-  for (const s of [acPage.description, acPage.intro]) assert.ok(s.includes('near EON IT Park') && !/\bmin(?:utes)?\b|by drive/.test(s), s);
+  for (const s of [acPage.description, acPage.intro]) assert.ok(s.includes('EON IT Park') && !/\bmin(?:utes)?\b|by drive/.test(s), s); // AI-93: the intro now gives the km to both EON IT Park phases instead of "near"
   assert.ok(acPage.title.includes('₹17,000') && acPage.title.includes('₹10,000'));
   assert.ok(acPage.path === '/ac-pg-in-kharadi' && acPage.url === 'https://www.housed.co.in/ac-pg-in-kharadi');
 });

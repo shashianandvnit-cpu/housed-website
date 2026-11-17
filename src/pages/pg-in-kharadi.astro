@@ -4,6 +4,7 @@ import { places, waNamed } from '../data/site.js';
 import { offers } from '../data/offers.js';
 import { placeOf } from '../data/landmarks.js';
 import { lodging, faqPage, dedupeFaqs, inGraph } from '../data/schema.js';
+import { withRooms } from '../data/accommodation.js';
 import { infinity as w1, infinityQuick, asLocalBusiness } from '../data/w1-pages.js';
 import { ledeKharadi } from '../data/lede-kharadi.js';
 const eon = placeOf('infinity', 'eon-it-park');
@@ -22,7 +23,7 @@ const meta = {
   noOrganization: true, // the Organization names both PGs; this page carries its own LodgingBusiness
   path: '/pg-in-kharadi',
   lede: ledeKharadi, // W-AI1: the opening paragraph, from lede-kharadi.js
-  schema: inGraph(asLocalBusiness(lodging('infinity', { without: 'non-AC' })), faqSchema), // one @graph: the LodgingBusiness and its FAQPage
+  schema: inGraph(...withRooms(asLocalBusiness(lodging('infinity', { without: 'non-AC' })), 'infinity'), faqSchema), // one @graph: the LodgingBusiness and its FAQPage
   breadcrumb: [['Home', '/'], ['PG in Kharadi', '/pg-in-kharadi']],
 };
 const H1 = 'PG in Kharadi near EON IT Park';

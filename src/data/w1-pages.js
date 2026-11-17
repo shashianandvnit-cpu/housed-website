@@ -57,7 +57,7 @@ export const infinity = {
 export const infinityQuick = () => quickFor('infinity', 'pg-in-kharadi');
 
 export const goodluck = {
-  lede: `Goodluck Girls PG is a PG in Viman Nagar, Pune, girls only: pure veg, breakfast and dinner included, near Symbiosis Law School, triple sharing ${gl('Triple sharing')} a month.`,
+  lede: `Goodluck Girls PG is a PG in Viman Nagar, Pune, girls only, ${km(scmc)} by road from the ${scmc.name}, with rooms from ${gl('Triple sharing')} a month, breakfast and dinner included, on a 3-month lock-in.`,
   sub: `Goodluck Girls PG · girls only · ${km(law)} to Symbiosis Law School`,
   commuteHeading: 'Places nearby',
   commuteNote: 'Approximate distances by road from the PG. Tap a row for directions in Google Maps.',

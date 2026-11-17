@@ -39,7 +39,7 @@ test('every page JSON-LD references only ids that page defines (subOrganization 
   assert.equal(org, undefined, 'a property page still carries no Organization');
   const home = nodes('index').find((n) => n['@type'] === 'Organization');
   assert.equal(home.subOrganization.length, 2);
-  assert.deepEqual(nodes('ac-pg-in-kharadi').find((n) => n['@type'] === 'Organization').subOrganization.map((r) => r['@id']), ['https://www.housed.co.in/#housed-infinity']);
+  assert.equal(nodes('ac-pg-in-kharadi').find((n) => n['@type'] === 'Organization'), undefined, 'the AC page carries no Organization: its description names Goodluck (A1 batch, 17 Nov 2026)');
   assert.equal(nodes('faq').find((n) => n['@type'] === 'Organization').subOrganization, undefined);
 });
 

@@ -32,7 +32,7 @@ const faqSchema = faqPage(dedupeFaqs(quickAnswers, a.faqs), ['infinity']);
 const priceCards = offers.infinity.priceCards.filter((c) => c.l !== 'Single non-AC');
 ---
 <Base title={a.title} description={a.description} path={a.path} wa={wa} schema={inGraph(lodging('infinity', { without: 'non-AC' }), faqSchema)} preload={heroPreload('infinity')}
-  infinityOnly
+  infinityOnly noOrganization
   breadcrumb={[['Home', '/'], [a.parentLabel, a.parent], [a.short, a.path]]}>
   <section class="page-h">
     <h1>{a.h1}</h1>

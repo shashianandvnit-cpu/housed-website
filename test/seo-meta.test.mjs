@@ -249,13 +249,21 @@ test('the first price sits in the page header block, before the intro, on the AC
   }
 });
 
-test('the AC page states the deposit, the lock-in and the pre-booking fee in the exact words /terms uses (WB1)', () => {
+test('the AC page states the deposit, the lock-in and the pre-booking fee in the words /terms uses, with Kharadi facts only (WB1, A1 17 Nov 2026)', () => {
   const terms = text(html.terms), ac = text(html['ac-pg-in-kharadi']);
   for (const s of ['The security deposit is one month.', 'The lock-in is 3 months at both Housed Infinity PG and Goodluck Girls PG.',
     'There is a one-time pre-booking fee of ₹1,000. It is non-refundable.', "On move-in, the ₹1,000 is adjusted against your first month's rent."]) {
     assert.ok(terms.includes(s), `/terms has: ${s}`);
+  }
+  // The AC page words the lock-in for Housed Infinity PG alone and names no Goodluck in its copy or its structured data.
+  for (const s of ['The security deposit is one month.', 'The lock-in is 3 months at Housed Infinity PG.',
+    'There is a one-time pre-booking fee of ₹1,000. It is non-refundable.', "On move-in, the ₹1,000 is adjusted against your first month's rent."]) {
     assert.ok(ac.includes(s), `AC page has: ${s}`);
   }
+  const raw = html['ac-pg-in-kharadi'];
+  const jsonld = [...raw.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
+  assert.ok(jsonld.length > 0, 'AC page has JSON-LD');
+  assert.ok(!/goodluck/i.test(ac) && !/goodluck/i.test(jsonld), 'AC page text and JSON-LD name no Goodluck');
 });
 
 test('one locality spelling, "Tulaja Bhawani Nagar", in every served file and every prefill (WB3, WB16)', () => {

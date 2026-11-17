@@ -13,7 +13,7 @@ import { acQuick } from '../src/data/ac-quick.js'; // W-AI1: the AC page's quick
 import { faqInfinityQuick } from '../src/data/faq-infinity.js';
 import { infinityQuick, goodluckQuick } from '../src/data/w1-pages.js';
 // SEO W1 (26 Oct 2026): the two property pages have their own quick-answer lists (src/data/w1-pages.js).
-const PROPERTY_PAGES = ['pg-in-kharadi', 'girls-pg-in-viman-nagar'];
+const PROPERTY_PAGES = ['pg-in-kharadi', 'girls-pg-in-viman-nagar', 'ac-pg-in-kharadi']; // the AC page carries no Organization either (A1 batch, 17 Nov 2026)
 const quickOf = (p, prop) => (p === 'ac-pg-in-kharadi' ? acQuick() : p === 'pg-in-kharadi' ? infinityQuick() : p === 'girls-pg-in-viman-nagar' ? goodluckQuick() : quickFor(prop, p));
 
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-pass-'));
@@ -256,7 +256,7 @@ test('A8 rules: no gender word in Infinity answers; no bed counts, "same day", o
 });
 
 test('Decision 4: the Organization says "a PG for women in Viman Nagar", not "girls only"', () => {
-  for (const p of PAGES.filter((x) => !PROPERTY_PAGES.includes(x))) { // the two property pages carry no Organization (SEO W1, 26 Oct 2026)
+  for (const p of PAGES.filter((x) => !PROPERTY_PAGES.includes(x))) { // the property pages carry no Organization (SEO W1, 26 Oct 2026; the AC page since A1, 17 Nov 2026)
     const org = flat(ldBlocks(p)).find((b) => b['@type'] === 'Organization');
     assert.match(org.description, /Goodluck Girls PG, a PG for women in Viman Nagar from ₹11,500/, p);
     assert.ok(!/girls only/i.test(org.description), p);

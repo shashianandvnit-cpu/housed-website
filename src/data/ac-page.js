@@ -41,12 +41,12 @@ export const acPage = {
     ],
     note: 'Any working professional can take either room, and meals are included in both.',
   },
-  // Deposit, lock-in and the pre-booking fee, in the exact sentences /terms uses (test/seo-meta.test.mjs compares them with the built /terms page).
+  // Deposit, lock-in and the pre-booking fee. Kharadi facts only on this page (A1 batch, 17 Nov 2026): the lock-in line names Housed Infinity PG alone; /terms keeps the two-property sentence (test/seo-meta.test.mjs).
   booking: {
     heading: 'Deposit, lock-in and the pre-booking fee',
     items: [
       'The security deposit is one month.',
-      'The lock-in is 3 months at both Housed Infinity PG and Goodluck Girls PG.',
+      'The lock-in is 3 months at Housed Infinity PG.',
       'There is a one-time pre-booking fee of ₹1,000. It is non-refundable.',
       "On move-in, the ₹1,000 is adjusted against your first month's rent.",
     ],

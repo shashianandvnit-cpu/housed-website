@@ -5,6 +5,7 @@ import { offers } from '../data/offers.js';
 import { trust } from '../data/landmark-pages.js';
 import { goodluckHead } from '../data/goodluck-title.js';
 import { lodging, faqPage, dedupeFaqs, inGraph } from '../data/schema.js';
+import { withRooms } from '../data/accommodation.js';
 import { goodluck as w1, goodluckQuick, asLocalBusiness, goodluckOffers } from '../data/w1-pages.js';
 
 const place = places.goodluck;
@@ -21,7 +22,7 @@ const meta = {
   noOrganization: true, // the Organization names both PGs; this page carries its own LodgingBusiness
   lede: w1.lede, // no travel time
   path: '/girls-pg-in-viman-nagar',
-  schema: inGraph(asLocalBusiness(lodging('goodluck'), goodluckOffers), faqSchema), // one @graph: the LodgingBusiness and its FAQPage
+  schema: inGraph(...withRooms(asLocalBusiness(lodging('goodluck'), goodluckOffers), 'goodluck'), faqSchema), // one @graph: the LodgingBusiness and its FAQPage
   breadcrumb: [['Home', '/'], ['Girls PG in Viman Nagar', '/girls-pg-in-viman-nagar']],
 };
 const c = {

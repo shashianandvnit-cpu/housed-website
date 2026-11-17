@@ -22,3 +22,7 @@ The only way to put this site on Cloudflare Pages is `npm run deploy` (`scripts/
 
 ## Hooks
 This repo has no Claude Code hooks of its own (`.claude/` holds skills only), so the rule above is documented, not enforced by a hook.
+
+## Routing
+
+Required skill, MCP server and repo per job: `~/.claude/TOOL_ROUTING.md`. Check it before starting a job; if you skip the listed tool, say why in the report.

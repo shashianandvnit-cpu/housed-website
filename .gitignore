@@ -10,3 +10,10 @@ lighthouse-*.json
 # modern-web-guidance skill (installed 16 Nov 2026 for the Claude Code window; third-party, re-installable)
 .claude/skills/modern-web-guidance/
 skills-lock.json
+# boring-marketing-skills 4.1.1 (installed 17 Nov 2026 for the Claude Code window; third-party MIT, trial AI-84, re-installable)
+.claude/skills/google-business-profile/
+.claude/skills/reviews/
+.claude/skills/first-screen-check/
+.claude/skills/local-seo-plan/
+.claude/skills/service-area-pages/
+.claude/skills/ai-search/

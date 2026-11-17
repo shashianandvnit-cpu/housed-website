@@ -16,7 +16,7 @@ The only way to put this site on Cloudflare Pages is `npm run deploy` (`scripts/
 
 ## Copy and data rules (standing)
 - Prices only from `src/data/offers.js`. Distances in km by road only, no travel times. No men's or boys wording; the Infinity PG is "PG for working professionals".
-- Goodluck Girls PG has no AC room type: "AC on request at extra charge; listed prices are without AC." Infinity: no non-AC price. No same-day move-in, no four-sharing, no Meta-only discount.
+- Goodluck Girls PG has no AC room type: "AC on request at extra charge; listed prices are without AC." Infinity: no non-AC price on any web page (Single non-AC is ₹15,000 in the portal listings only, offers.js listingsOnly, operator 17 Nov 2026). No same-day move-in, no four-sharing, no Meta-only discount.
 - Never mix Kharadi and Viman Nagar on a property page.
 - Stage commits by exact pathspec, never `git add -A`.
 

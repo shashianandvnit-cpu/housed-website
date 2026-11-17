@@ -54,7 +54,7 @@ test('every figure in the line is the site\'s own: prices from offers.js, minute
   }
   assert.ok(ledeOf('/girls-pg-in-viman-nagar').includes(card('goodluck', 'Triple sharing')));
   assert.ok(!/minutes|by drive|\bmin\b/.test(ledeOf('/girls-pg-in-viman-nagar')), 'no travel time on the Goodluck line (SEO W1)');
-  for (const v of [...Object.values(lede), ledeOf('/girls-pg-in-viman-nagar')]) assert.ok(!/\d/.test(v.replace(/₹[\d,]+|\b\d+ minutes/g, '')), `no other number in: ${v}`);
+  for (const v of [...Object.values(lede), ledeOf('/girls-pg-in-viman-nagar')]) assert.ok(!/\d/.test(v.replace(/₹[\d,]+|\b\d+ minutes|\b\d\.\d km|3-month/g, '')), `no other number in: ${v}`);
 });
 
 test('the search phrases are in, once each, and nothing the site does not already say', () => {

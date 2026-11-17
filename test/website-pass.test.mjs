@@ -178,7 +178,7 @@ test('A8: each of the seven pages has exactly one FAQPage, every block parses, a
 });
 
 test('A8 and AEO pass: on every page of a PG, and on the home page, the LodgingBusiness and the FAQPage are one @graph in one block; /faq has the FAQPage as one block', () => {
-  const graphs = { 'pg-in-kharadi': ['LodgingBusiness', 'Accommodation', 'Accommodation'], 'girls-pg-in-viman-nagar': ['LodgingBusiness'], 'ac-pg-in-kharadi': ['LodgingBusiness', 'Accommodation', 'Accommodation'], 'pg-near-eon-it-park': ['LodgingBusiness'],
+  const graphs = { 'pg-in-kharadi': ['LodgingBusiness', 'Accommodation', 'Accommodation'], 'girls-pg-in-viman-nagar': ['LodgingBusiness', 'Accommodation', 'Accommodation'], 'ac-pg-in-kharadi': ['LodgingBusiness', 'Accommodation', 'Accommodation'], 'pg-near-eon-it-park': ['LodgingBusiness'],
     'pg-near-symbiosis-viman-nagar': ['LodgingBusiness'], 'working-women-pg-viman-nagar': ['LodgingBusiness'], index: ['LodgingBusiness', 'LodgingBusiness'] };
   for (const [p, types] of Object.entries(graphs)) {
     const g = ldBlocks(p).filter((b) => b['@graph']);

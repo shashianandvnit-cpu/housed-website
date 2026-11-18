@@ -166,7 +166,7 @@ export default defineConfig({
           { property: 'Goodluck Girls PG, Viman Nagar', room: 'Single', price: 'from ₹22,000 per month' },
         ],
         features: [
-          'Breakfast and dinner included, vegetarian and home-cooked',
+          'Meals included, vegetarian and home-cooked',
           'Attached washroom in every room at both properties',
           'Deposit of one month',
           'Lock-in of 3 months at both properties',

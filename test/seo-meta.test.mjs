@@ -566,7 +566,7 @@ test('Goodluck food is worded "pure veg, cooked in our own kitchen" on every Goo
   for (const x of faq) assert.ok(!/home-cooked/i.test(x.answer), x.question);
   for (const n of nodes('girls-pg-in-viman-nagar').filter((x) => x['@id'] === ID.goodluck && x.description)) assert.ok(!/home-cooked/i.test(JSON.stringify(n)), 'schema');
   // the Goodluck FAQ answers on the home and FAQ pages
-  for (const p of ['index', 'faq']) assert.match(text(html[p]), /Yes\. Breakfast and dinner, pure veg and cooked in our own kitchen, are included\./);
+  for (const p of ['index', 'faq']) assert.match(text(html[p]), /Yes\. Meals, pure veg and cooked in our own kitchen, are included\./);
 });
 
 test('/pg-in-kharadi: the opening line takes the place of the one-line subtitle (gsc-v3), and the first WTC mention stays the long form', () => {

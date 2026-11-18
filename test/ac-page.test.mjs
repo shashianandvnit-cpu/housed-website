@@ -28,7 +28,7 @@ test('what AC means, who takes which room, meals and the FAQ are all present and
   assert.equal(acPage.meaning.items.length >= 4, true);
   assert.deepEqual(acPage.whom.rows.map((r) => r.k), ['Single AC room', 'Double Sharing AC room']); // 26 Oct 2026 (operator): no Single non-AC on this page
   assert.match(acPage.meals.text, /100% pure vegetarian/);
-  assert.match(acPage.meals.text, /7:30 to 9:00 am/);
+  assert.doesNotMatch(acPage.meals.text, /7:30|breakfast|dinner|all three meals/i); // 18 Nov 2026 (operator): meals are "meals included", no schedule
   assert.match(text(acPage.meaning), /generator backup/);
   assert.match(text(acPage.whom), /2 people only/);
   const qs = acPage.faqs.map((f) => f.q);

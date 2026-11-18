@@ -29,7 +29,7 @@ export const workingWomenPage = {
   parentLabel: 'Girls PG in Viman Nagar',
   short: 'Working women PG in Viman Nagar',
   title: 'Working Women PG in Viman Nagar: Pure Veg, Jain | Housed',
-  description: `Working women PG in Viman Nagar, girls only: pure veg kitchen with Jain options, breakfast and dinner included, ${km(sky)} from Sky One Corporate Park.`,
+  description: `Working women PG in Viman Nagar, girls only: pure veg kitchen with Jain options, meals included, ${km(sky)} from Sky One Corporate Park.`,
   h1: 'Working Women PG in Viman Nagar',
   h1Tag: ', pure veg',
   h1Sub: goodluckHead.h1Sub,
@@ -40,7 +40,7 @@ export const workingWomenPage = {
     heading: 'Who it is for',
     items: [
       { t: 'Goodluck Girls PG is 100% female only. No males, no co-ed. Working women and Symbiosis students stay here.' },
-      { t: `The rent covers breakfast and dinner, WiFi and daily housekeeping. ${GOODLUCK_AC}` },
+      { t: `The rent covers meals, WiFi and daily housekeeping. ${GOODLUCK_AC}` },
       { t: 'The kitchen is in-house and pure vegetarian, with Jain options.' },
       { t: 'Every room has an attached washroom.' },
     ],
@@ -53,7 +53,7 @@ export const workingWomenPage = {
   },
   meals: {
     heading: 'Pure veg meals, cooked in our own kitchen, included',
-    text: 'Meals are included in the rent: pure veg, cooked in our own kitchen, with Jain options. Breakfast is 7:30 to 9:00 am and dinner is 7:30 to 9:30 pm.',
+    text: 'Meals are included in the rent: pure veg, cooked in our own kitchen, with Jain options.',
   },
   commuteLead: `Nearby from the PG: ${faqDrive('goodluck', TECH)}. ${driveNote('goodluck')}`,
   rent: { heading: `What does a working women PG in Viman Nagar cost?`, rows: offers.goodluck.rows, note: offers.goodluck.note, terms: offers.goodluck.terms },

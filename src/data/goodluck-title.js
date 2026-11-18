@@ -15,7 +15,7 @@ export const goodluckTitleH1 = {
   },
   proposed: {
     title: `PG in Viman Nagar for Women, from ${triple} | Goodluck Girls PG`,
-    description: `PG in Viman Nagar for women: girls only, for working women and Symbiosis students. Triple sharing ${triple}, breakfast and dinner included, 24/7 CCTV and a guard on duty.`,
+    description: `PG in Viman Nagar for women: girls only, for working women and Symbiosis students. Triple sharing ${triple}, meals included, 24/7 CCTV and a guard on duty.`,
     h1: 'PG in Viman Nagar for Women',
     h1Wide: ', near Symbiosis and the Viman Nagar tech parks',
   },
@@ -35,7 +35,7 @@ export const goodluckTitleH1 = {
 export const goodluckHead = {
   // SEO W1 (26 Oct 2026): query first, then pure veg and Jain (WB4), the price and the cohort.
   title: titleTests.pages['/girls-pg-in-viman-nagar'].proposed, // title test, 15 Nov 2026 (src/data/title-tests.js)
-  description: `Girls PG in Viman Nagar for working women and Symbiosis students: pure veg, Jain options, breakfast and dinner included, from ${triple}. Call or WhatsApp.`,
+  description: `Girls PG in Viman Nagar for working women and Symbiosis students: pure veg, Jain options, meals included, from ${triple}. Call or WhatsApp.`,
   h1: 'PG in Viman Nagar for Women',
   h1Tag: ', pure veg',
   h1Sub: 'Jain options available.', // the line directly under the H1; keeps the H1 at 2 lines on a 390 px phone

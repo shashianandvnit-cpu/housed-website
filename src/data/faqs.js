@@ -15,12 +15,12 @@ export const topics = [
 
 export const kharadiFaqs = [
   { t: 'prices', q: 'What does a PG in Kharadi cost at Housed Infinity PG?', a: 'A Single AC room is ₹17,000 per month. A Double Sharing AC room is ₹10,000 per person per month. Meals are included in both. Electricity is charged on actuals.' },
-  { t: 'prices', q: 'What is included in the rent?', a: 'Breakfast and dinner (home-cooked vegetarian, with all three meals on Saturday and Sunday), WiFi, daily housekeeping, maintenance and security are included. Every room has an attached washroom. Electricity is charged on actuals.' },
-  { t: 'food', q: 'Is the food vegetarian?', a: 'Yes. Breakfast and dinner are 100% pure vegetarian and home-cooked, made in-house daily, and all three meals are served on Saturday and Sunday. No eggs and no meat.' },
-  { t: 'food', q: 'What are the meal timings?', a: 'Breakfast is 7:30 to 9:00 am and dinner is 7:30 to 9:30 pm. All three meals are served on Saturday and Sunday.' },
+  { t: 'prices', q: 'What is included in the rent?', a: 'Meals (home-cooked vegetarian), WiFi, daily housekeeping, maintenance and security are included. Every room has an attached washroom. Electricity is charged on actuals.' },
+  { t: 'food', q: 'Is the food vegetarian?', a: 'Yes. Meals are 100% pure vegetarian and home-cooked, made in-house daily. No eggs and no meat.' },
+  { t: 'food', q: 'What are the meal timings?', a: 'Meals are included in the rent.' },
   { t: 'policies', q: 'How fast is the WiFi? Can I work from the PG?', a: 'The PG has 300 Mbps Airtel Fiber, dedicated broadband with no throttling, so you can work from the PG.' },
   { t: 'policies', q: 'Is there power backup?', a: 'Yes. The PG has 100% power backup.' },
-  { t: 'policies', q: 'Is this a premium or luxury PG?', a: 'The rent includes breakfast and dinner (home-cooked vegetarian, with all three meals on Saturday and Sunday), daily housekeeping, maintenance, 300 Mbps Airtel Fiber WiFi, 100% power backup, AC in the AC rooms, and biometric entry with 24/7 CCTV and a security guard. Prices start at ₹10,000 per person per month for a Double Sharing AC room.' },
+  { t: 'policies', q: 'Is this a premium or luxury PG?', a: 'The rent includes meals (home-cooked vegetarian), daily housekeeping, maintenance, 300 Mbps Airtel Fiber WiFi, 100% power backup, AC in the AC rooms, and biometric entry with 24/7 CCTV and a security guard. Prices start at ₹10,000 per person per month for a Double Sharing AC room.' },
   { t: 'security', q: 'What security does the property have?', a: 'Biometric entry, 24/7 CCTV and a security guard.' },
   { t: 'prices', q: 'What is the security deposit?', a: 'The deposit is one month. It is refundable once you have cleared your dues, returned the items given to you at onboarding, caused no damage, completed the 30-day notice period and paid on time. Refunds are made online only, never in cash, by the 15th of the month after you leave, provided your bank details are correct and complete. Any excess payment is refunded with the deposit.' },
   { t: 'prices', q: 'Is there a lock-in period?', a: 'Yes. The lock-in is 3 months.' },
@@ -45,19 +45,19 @@ export const kharadiFaqs = [
 export const parentFaqs = [
   { t: 'security', q: 'Is the PG safe for my daughter?', a: 'Entry is by biometric, there is a boom barrier at the gate and a female security guard is on duty 24 hours.' },
   { t: 'policies', q: 'Which languages do the wardens speak?', a: 'The wardens are fluent in English, Hindi and Marathi.' },
-  { t: 'food', q: 'What food is served?', a: 'The kitchen is in-house and pure vegetarian, with Jain options. Meals are included: breakfast 7:30 to 9:00 am and dinner 7:30 to 9:30 pm.' },
+  { t: 'food', q: 'What food is served?', a: 'The kitchen is in-house and pure vegetarian, with Jain options. Meals are included in the rent.' },
 ];
 
 export const vimanFaqs = [
   { t: 'prices', q: 'What does a girls PG in Viman Nagar cost at Goodluck Girls PG?', a: 'Triple sharing is ₹11,500 per month, and electricity is on actuals. Double sharing prices start from ₹15,000 and Single prices start from ₹22,000.' },
-  { t: 'prices', q: 'What is included in the rent?', a: 'Breakfast and dinner (pure veg, cooked in our own kitchen), WiFi and daily housekeeping are included. Every room has an attached washroom. ' + GOODLUCK_AC },
-  { t: 'policies', q: 'Is this a premium or luxury PG?', a: 'The rent includes breakfast and dinner (pure veg, cooked in our own kitchen), daily housekeeping and WiFi. ' + GOODLUCK_AC + ' Security is a boom barrier, biometric entry, 24/7 CCTV and a guard on duty. Prices start at ₹11,500 per month.' },
+  { t: 'prices', q: 'What is included in the rent?', a: 'Meals (pure veg, cooked in our own kitchen), WiFi and daily housekeeping are included. Every room has an attached washroom. ' + GOODLUCK_AC },
+  { t: 'policies', q: 'Is this a premium or luxury PG?', a: 'The rent includes meals (pure veg, cooked in our own kitchen), daily housekeeping and WiFi. ' + GOODLUCK_AC + ' Security is a boom barrier, biometric entry, 24/7 CCTV and a guard on duty. Prices start at ₹11,500 per month.' },
   { t: 'prices', q: 'Is electricity charged separately?', a: 'Yes. Electricity is on actuals for every room type, including Triple sharing.' },
   { t: 'policies', q: 'Is this PG only for girls?', a: 'Yes. Goodluck Girls PG is 100% female only. No males, no co-ed.' },
   ...parentFaqs,
   { t: 'policies', q: 'Who stays at Goodluck Girls PG?', a: 'Working women and Symbiosis students.' },
-  { t: 'food', q: 'Is food included, and is it vegetarian?', a: 'Yes. Breakfast and dinner, pure veg and cooked in our own kitchen, are included.' },
-  { t: 'food', q: 'What are the meal timings?', a: 'Breakfast is 7:30 to 9:00 am and dinner is 7:30 to 9:30 pm.' },
+  { t: 'food', q: 'Is food included, and is it vegetarian?', a: 'Yes. Meals, pure veg and cooked in our own kitchen, are included.' },
+  { t: 'food', q: 'What are the meal timings?', a: 'Meals are included in the rent.' },
   { t: 'security', q: 'What security does the property have?', a: 'Boom barrier, biometric entry, 24/7 CCTV and a guard on duty.' },
   { t: 'prices', q: 'What is the security deposit?', a: 'The deposit is one month. It is refundable once you have cleared your dues, returned the items given to you at onboarding, caused no damage, completed the 30-day notice period and paid on time. Refunds are made online only, never in cash, by the 15th of the month after you leave, provided your bank details are correct and complete. Any excess payment is refunded with the deposit.' },
   { t: 'prices', q: 'Is there a lock-in period?', a: 'Yes. The lock-in is 3 months.' },

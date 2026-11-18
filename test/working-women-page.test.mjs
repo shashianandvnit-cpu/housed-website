@@ -46,7 +46,7 @@ test('sections exist, say what the other pages say, and invent no curfew time, r
   assert.match(text(w.whom), /100% female/);
   assert.match(text(w.safety), /boom barrier/);
   assert.match(text(w.safety), /female security guard/);
-  assert.match(w.meals.text, /7:30 to 9:00 am/);
+  assert.doesNotMatch(w.meals.text, /7:30|breakfast|dinner/i); // 18 Nov 2026 (operator): no meal timings
   assert.match(w.meals.text, /Jain/);
   assert.ok(!/curfew[^.]{0,80}\d{1,2}(:\d\d)?\s?(pm|am)|\d{1,2}(:\d\d)?\s?(pm|am)[^.]{0,80}curfew/i.test(text(w)), 'a curfew time is stated');
   assert.ok(!/\bage[sd]?\b|\byears old\b/i.test(w.intro + text(w.whom) + text(w.safety)));

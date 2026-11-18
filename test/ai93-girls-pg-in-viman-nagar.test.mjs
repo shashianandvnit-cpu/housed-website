@@ -19,9 +19,9 @@ before(() => {
   html = fs.readFileSync(path.join(OUT, 'girls-pg-in-viman-nagar.html'), 'utf8');
 });
 
-test('title, H1 and meta description are the locked ones (unchanged from live commit 7b630df)', () => {
+test('title and H1 are the locked ones (unchanged from live commit 7b630df); the meta description changed only in the meals wording (operator, 18 Nov 2026)', () => {
   assert.equal(decode(html.match(/<title>([\s\S]*?)<\/title>/)[1]), 'Girls PG in Viman Nagar: Goodluck, Pure Veg & Jain, ₹11,500');
-  assert.equal(decode(html.match(/<meta name="description" content="([^"]*)"/)[1]), 'Girls PG in Viman Nagar for working women and Symbiosis students: pure veg, Jain options, breakfast and dinner included, from ₹11,500. Call or WhatsApp.');
+  assert.equal(decode(html.match(/<meta name="description" content="([^"]*)"/)[1]), 'Girls PG in Viman Nagar for working women and Symbiosis students: pure veg, Jain options, meals included, from ₹11,500. Call or WhatsApp.');
   assert.equal(decode(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '')), 'PG in Viman Nagar for Women, pure veg, near Symbiosis');
 });
 

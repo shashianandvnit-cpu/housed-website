@@ -223,8 +223,8 @@ test('A8: the answer sheet facts are in the answers: prices from offers.js, term
   for (const v of ['₹17,000', '₹10,000']) assert.ok(inf.includes(v), v);
   assert.ok(!inf.includes('₹14,000'), 'no non-AC price in the Infinity answers (operator, 30 Oct 2026)');
   for (const v of ['₹11,500', '₹15,000', '₹22,000']) assert.ok(gld.includes(v), v);
-  assert.match(inf, /Meals are pure vegetarian\./);
-  assert.match(inf, /Monday to Friday you get breakfast and dinner\. On Saturday and Sunday you get all three meals/);
+  assert.match(inf, /Meals are pure vegetarian and included in the rent/);
+  assert.doesNotMatch(inf, /breakfast|dinner|all three meals/i); // 18 Nov 2026 (operator): no meal schedule
   assert.match(inf, /residents can cook/);
   assert.match(inf, /near EON IT Park Phase 1 1\.8 km, Phase 2 2\.2 km by road/); // distances only since 24 Oct 2026; phases from 30 Oct 2026 (operator)
   assert.match(inf, /Rent covers meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking\. Electricity is billed on actuals\. There is no other monthly charge\./); // P2-2 (30 Oct 2026) adds sentences after it
@@ -305,22 +305,17 @@ test('/faq: the two quick-answer regions have different names and the chip nav l
 const SERVED = ['index', 'pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-eon-it-park', 'girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'faq'];
 const serveFile = (f) => fs.readFileSync(path.join(OUT, f), 'utf8');
 
-test('item 1: Infinity says "all three meals" on Saturday and Sunday wherever it says breakfast and dinner; the tile reads "Veg meals daily"; Goodluck lines are unchanged', () => {
+test('item 1 (18 Nov 2026, operator): at both properties meals are "meals included", with no meal schedule; both tiles read "Veg meals included"', () => {
   const t = (p) => bodyText(p);
-  assert.match(html['pg-in-kharadi'], /Veg meals daily/);
+  assert.match(html['pg-in-kharadi'], /Veg meals included/);
   assert.ok(!/2 a day|twice daily/.test(html['pg-in-kharadi']), 'old tile text');
-  for (const p of INFINITY) assert.match(t(p), /all three meals/i, `${p}`);
+  for (const p of [...INFINITY, ...GOODLUCK]) assert.ok(!/all three meals|\bbreakfast\b|\blunch\b|\bdinner\b/i.test(t(p)), `${p}: a meal-schedule phrase`);
   const terms = decode(strip(serveFile('terms.html')).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
-  assert.match(terms, /At Housed Infinity PG all three meals are served on Saturday and Sunday/);
+  assert.match(terms, /Meals \(home-cooked vegetarian\) are included at both PGs/);
   const full = serveFile('llms-full.txt');
-  assert.match(full, /all three meals/i);
-  assert.match(serveFile('llms.txt') + full, /Breakfast and dinner are included, pure vegetarian and home-cooked, with all three meals on Saturday and Sunday/);
-  // every sentence about Infinity breakfast and dinner on an Infinity page carries the weekend line in the same sentence or the next
-  for (const p of INFINITY) for (const m of t(p).matchAll(/[^.]*\b[Bb]reakfast and dinner[^.]*\.(?:[^.]*\.)?/g)) {
-    if (/Goodluck|pure veg, cooked in our own kitchen/.test(m[0])) continue;
-    assert.match(m[0], /all three meals|breakfast, lunch and dinner/i, `${p}: ${m[0].trim()}`);
-  }
-  for (const p of GOODLUCK) assert.ok(!/all three meals/i.test(t(p)), `${p}: Goodluck meals unchanged`);
+  assert.ok(!/all three meals/i.test(full));
+  assert.match(serveFile('llms.txt') + full, /Meals are included, pure vegetarian and home-cooked\./);
+  assert.match(html['girls-pg-in-viman-nagar'], /Veg meals included/, 'Goodluck tile');
 });
 
 test('item 2: the Infinity "what is included" answer is the operator\'s, and the existing included-items copy is still there', () => {

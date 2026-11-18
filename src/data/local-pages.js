@@ -23,9 +23,9 @@ const termsShort = (O) => [
   'Refunds, rent dates and electricity are set out on the Terms page.',
 ];
 const INCLUDED_I = ['Meals', '300 Mbps WiFi', 'AC', 'Daily housekeeping', 'Attached washroom in every room', 'Maintenance', 'Security (biometric, CCTV, guard)', '100% power backup', '4 covered two-wheeler spots, no car parking'];
-const MEALS_I = 'Pure vegetarian. Breakfast and dinner Monday to Friday; all three meals Saturday and Sunday. Residents may cook in the pantry room.';
-const INCLUDED_G = ['Meals (2 a day)', '100 Mbps WiFi', 'Daily housekeeping', 'Attached washroom in every room', 'Power backup in common areas', 'Boom barrier, biometric, CCTV, 24-hour female guard', 'Self-service laundry', 'Two-wheeler parking'];
-const MEALS_G = 'Pure vegetarian with Jain options; breakfast and dinner. Mini cooking allowed per house rules.';
+const MEALS_I = 'Pure vegetarian. Meals included. Residents may cook in the pantry room.';
+const INCLUDED_G = ['Meals included', '100 Mbps WiFi', 'Daily housekeeping', 'Attached washroom in every room', 'Power backup in common areas', 'Boom barrier, biometric, CCTV, 24-hour female guard', 'Self-service laundry', 'Two-wheeler parking'];
+const MEALS_G = 'Pure vegetarian with Jain options; meals included. Mini cooking allowed per house rules.';
 const PRICES_I = `Single AC ${rateI('Single AC')} a month and Double Sharing AC ${rateI('Double Sharing AC')} per person a month, both with meals included.`;
 const PRICES_G = `Triple sharing ${rateG('Triple sharing')} a month, double sharing from ${rateG('Double from')} and single from ${rateG('Single from')}. ${GOODLUCK_AC} Electricity on actuals.`;
 const ADDR_I = places.infinity.address.replace(', Pune, Maharashtra 411014', ', Pune 411014');
@@ -51,7 +51,7 @@ export const localPages = {
     key: 'goodluck', path: '/pg-in-viman-nagar', parent: '/girls-pg-in-viman-nagar', parentLabel: 'Girls PG in Viman Nagar',
     short: 'PG in Viman Nagar, women only',
     title: 'PG in Viman Nagar for Women: Pure Veg, Jain | Housed',
-    description: `PG in Viman Nagar for women only: pure veg kitchen with Jain options, breakfast and dinner included, triple sharing ${rateG('Triple sharing')}.`,
+    description: `PG in Viman Nagar for women only: pure veg kitchen with Jain options, meals included, triple sharing ${rateG('Triple sharing')}.`,
     h1: 'PG in Viman Nagar for Women', h1Tag: ', pure veg', h1Sub: 'Jain options available. Women only: working women and Symbiosis students.',
     waText: 'Hi Goodluck Girls PG, I am enquiring about PG in Viman Nagar for women.',
     intro: `Goodluck Girls PG is a PG for women only (working women and Symbiosis students) in Viman Nagar, Pune at ${ADDR_G}. Triple sharing rent is ${rateG('Triple sharing')} per month. Rooms, photos and reviews are on the`,
@@ -66,7 +66,7 @@ export const localPages = {
     faqs: [
       { q: 'Is there a PG in Viman Nagar for women?', a: `Yes. Goodluck Girls PG is a PG for women only in Viman Nagar, Pune, at ${ADDR_G}.` },
       { q: 'How much does a PG in Viman Nagar cost at Goodluck Girls PG?', a: `Triple sharing: ${rateG('Triple sharing')} per month, with electricity on actuals. Double sharing: from ${rateG('Double from')} per month. Single: from ${rateG('Single from')} per month. ${GOODLUCK_AC}` },
-      { q: 'Are meals included?', a: 'Yes. Pure vegetarian meals with Jain options are provided each day, including breakfast and dinner, and mini cooking is allowed per house rules.' },
+      { q: 'Are meals included?', a: 'Yes. Pure vegetarian meals with Jain options are included, and mini cooking is allowed per house rules.' },
       { q: 'Is Jain food available?', a: `Yes. ${MEALS_G}` },
       { q: 'How far is Symbiosis Law School from the PG?', a: `Symbiosis Law School is ${gl('symbiosis-law-school')} from the PG.` },
       { q: 'What security does the PG have?', a: 'The PG has a boom barrier, biometric access, CCTV and a 24-hour female guard for security.' },
@@ -78,7 +78,7 @@ export const localPages = {
     key: 'goodluck', path: '/pg-near-business-parks-viman-nagar', parent: '/girls-pg-in-viman-nagar', parentLabel: 'Girls PG in Viman Nagar',
     short: 'PG near Viman Nagar offices',
     title: "Women's PG near Viman Nagar Offices: Pure Veg, Jain",
-    description: `PG for women near Viman Nagar business parks and Symbiosis: pure veg kitchen with Jain options, breakfast and dinner included, triple sharing ${rateG('Triple sharing')}.`,
+    description: `PG for women near Viman Nagar business parks and Symbiosis: pure veg kitchen with Jain options, meals included, triple sharing ${rateG('Triple sharing')}.`,
     h1: 'PG near Viman Nagar Offices for Women', h1Tag: ', pure veg', h1Sub: 'Jain options available. Goodluck Girls PG is for women only.',
     waText: 'Hi Goodluck Girls PG, I work in Viman Nagar and am enquiring about a room near my office.',
     intro: `Goodluck Girls PG is a PG for women only in Viman Nagar, Pune. Panchshil Business Park Tower B is ${gl('panchshil-business-park-tower-b')} from the PG and Solitaire Business Hub is ${gl('solitaire-business-hub')}. Rooms, photos and reviews are on the`,
@@ -119,7 +119,7 @@ export const localPages = {
     faqs: [
       { q: 'Is there a PG for working professionals in Kharadi?', a: `Yes. Housed Infinity PG is a PG for working professionals in Kharadi, Pune, and it has a Single AC room at ${rateI('Single AC')} per month with meals included.` },
       { q: 'What is the rent at Housed Infinity PG?', a: `Single AC: ${rateI('Single AC')} per month, meals included. Double Sharing AC: ${rateI('Double Sharing AC')} per person per month, meals included.` },
-      { q: 'Are meals included?', a: 'Yes. Pure vegetarian meals are included: breakfast and dinner Monday to Friday and all three meals Saturday and Sunday, and residents can cook in the pantry room.' },
+      { q: 'Are meals included?', a: 'Yes. Pure vegetarian meals are included, and residents can cook in the pantry room.' },
       { q: 'What is included in the rent?', a: 'The rent includes meals, 300 Mbps WiFi, AC, daily housekeeping, maintenance, 100% power backup, four covered two-wheeler spots (no car parking), and security with biometric entry, CCTV and a guard. Every room has an attached washroom. Electricity is on actuals.' },
       { q: 'How far is EON IT Park from the PG?', a: `${eonIs(' from the PG')}.` },
       { q: 'Which offices are near the PG?', a: `Near the PG, by road: ${eonKm()}, City Vista ${inf('city-vista')}, Panchshil Business Hub ${inf('panchshil-business-hub')}, BNY (Prestige Alphatech) ${inf('bny')}, WTC Kharadi ${inf('wtc-kharadi')}, ITPP ${inf('itpp')} and Gera Commerzone ${inf('gera-commerzone')}.` },
@@ -159,7 +159,7 @@ export const localPages = {
       { q: 'Is the single room shared with anyone?', a: 'No. The Single AC room is a private room with no roommates.' },
       { q: 'Does the single room have an attached washroom?', a: 'Yes. Every room at Housed Infinity PG has an attached washroom.' },
       { q: 'Is the single room air-conditioned?', a: 'Yes. The Single AC room is air-conditioned.' },
-      { q: 'Are meals included?', a: 'Yes. Pure vegetarian meals are included: breakfast and dinner Monday to Friday and all three meals Saturday and Sunday, and residents can cook in the pantry room.' },
+      { q: 'Are meals included?', a: 'Yes. Pure vegetarian meals are included, and residents can cook in the pantry room.' },
       { q: 'How far is EON IT Park from the PG?', a: `${eonIs(' from the PG')}.` },
       { q: 'Which offices are near the PG?', a: `Near the PG, by road: ${eonKm()}, BNY (Prestige Alphatech) ${inf('bny')}, WTC Kharadi ${inf('wtc-kharadi')}, ITPP ${inf('itpp')} and Gera Commerzone ${inf('gera-commerzone')}.` },
       { q: 'What are the deposit, lock-in and notice period?', a: "The deposit is one month's rent with a 3-month lock-in and 30-day notice; there is no brokerage and a one-time non-refundable pre-booking fee of ₹1,000 adjusted against the first month's rent." },
@@ -189,7 +189,7 @@ export const localPages = {
       { q: 'Is there a PG near Panchshil Business Hub?', a: `Yes. Housed Infinity PG is a PG for working professionals at ${ADDR_I}, and Panchshil Business Hub is ${inf('panchshil-business-hub')} from the PG.` },
       { q: 'Is there a PG near EON IT Park?', a: `Yes. Housed Infinity PG is a PG for working professionals in Kharadi, Pune. ${eonIs(' from it')}.` },
       { q: 'What does a room cost?', a: `A Single AC costs ${rateI('Single AC')} per month with meals included; a Double Sharing AC costs ${rateI('Double Sharing AC')} per person per month with meals included.` },
-      { q: 'Are meals included?', a: 'Yes. Pure vegetarian meals are included: breakfast and dinner Monday to Friday and all three meals Saturday and Sunday, and residents can cook in the pantry room.' },
+      { q: 'Are meals included?', a: 'Yes. Pure vegetarian meals are included, and residents can cook in the pantry room.' },
     ],
   },
 };
@@ -235,8 +235,8 @@ export const guide = {
     { q: 'What does a room cost in Viman Nagar at Goodluck Girls PG?', a: `A triple sharing room costs ${rateG('Triple sharing')} per month; double sharing is from ${rateG('Double from')} and single from ${rateG('Single from')}, with electricity on actuals. ${GOODLUCK_AC}` },
     { q: 'How far is EON IT Park from Housed Infinity PG?', a: `${eonIs(' from the PG')}.` },
     { q: 'How far is Symbiosis Law School from Goodluck Girls PG?', a: `Symbiosis Law School is ${gl('symbiosis-law-school')} from the PG at ${ADDR_G}.` },
-    { q: 'Are meals included at Housed Infinity PG?', a: 'Yes. Breakfast and dinner are served Monday to Friday; all three meals are served Saturday and Sunday, and residents may cook in the pantry room at Housed Infinity PG.' },
-    { q: 'Are meals included at Goodluck Girls PG?', a: 'Yes. Meals are pure vegetarian with Jain options; breakfast and dinner are provided, and mini cooking is allowed per house rules at Goodluck Girls PG.' },
+    { q: 'Are meals included at Housed Infinity PG?', a: 'Yes. Meals are included, and residents may cook in the pantry room at Housed Infinity PG.' },
+    { q: 'Are meals included at Goodluck Girls PG?', a: 'Yes. Meals are pure vegetarian with Jain options and are included, and mini cooking is allowed per house rules at Goodluck Girls PG.' },
   ],
   links: [['/pg-in-kharadi', 'PG in Kharadi'], ['/girls-pg-in-viman-nagar', 'Girls PG in Viman Nagar'], ['/faq', 'All questions'], ['/', 'Home']],
 };

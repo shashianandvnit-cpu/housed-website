@@ -30,7 +30,7 @@ export const infinity = {
   glance: [
     `Double Sharing AC ${ic('Double Sharing AC')} per person a month`,
     `Single AC ${ic('Single AC')} a month`,
-    'Breakfast and dinner included, all three meals on Saturday and Sunday',
+    'Meals included',
     `Near ${eonKm()} by road`,
     "Deposit one month's rent, lock-in 3 months",
     `Rated ${places.infinity.rating} on Google from ${places.infinity.reviewCount} reviews`,
@@ -38,7 +38,7 @@ export const infinity = {
   faqs: [
     { q: 'How much is a PG in Kharadi?', a: `A Single AC room is ${ic('Single AC')} a month and a Double Sharing AC room is ${ic('Double Sharing AC')} per person a month, with meals included.` },
     { q: 'Is there a PG near EON IT Park?', a: `Yes. ${eonIs(' from Housed Infinity PG')}.` },
-    { q: 'Does the PG in Kharadi include food?', a: 'Yes, breakfast and dinner are included in the rent, and all three meals are served on Saturday and Sunday.' },
+    { q: 'Does the PG in Kharadi include food?', a: 'Yes, meals are included in the rent.' },
     std(kharadiFaqs, 'What is the security deposit?'),
     std(kharadiFaqs, 'Is there a booking fee?'),
     { q: 'What is the earliest move-in date at Housed Infinity PG?', a: ASK },

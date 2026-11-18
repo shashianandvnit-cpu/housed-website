@@ -39,14 +39,14 @@ const infinity = [
     ['What do I get for the rent near EON IT Park?', 'For the rent you get meals, WiFi, housekeeping, maintenance, security, power backup and two-wheeler parking. You pay for electricity on actuals, and there is no other monthly charge. There is no brokerage. All rooms have an attached washroom.'],
   ],
   [
-    ['What meals does Housed Infinity PG serve?', 'Meals are pure vegetarian. From Monday to Friday you get breakfast and dinner. On Saturday and Sunday you get all three meals. The meals are included in the rent, and residents can also cook in the pantry room.'],
-    ['Is the food at the AC PG vegetarian, and how many meals are there?', 'The food is pure vegetarian. Breakfast and dinner are served Monday to Friday, and all three meals are served on Saturday and Sunday. Meals come with the rent, and residents may also cook in the pantry room.'],
-    ['What food do residents get near EON IT Park?', 'Pure vegetarian meals are served. Weekdays have breakfast and dinner, and weekends have breakfast, lunch and dinner. The rent includes these meals, and the pantry room is there for residents who want to cook.'],
+    ['What meals does Housed Infinity PG serve?', 'Meals are pure vegetarian and included in the rent, and residents can also cook in the pantry room.'],
+    ['Is the food at the AC PG vegetarian, and how many meals are there?', 'The food is pure vegetarian. Meals come with the rent, and residents may also cook in the pantry room.'],
+    ['What food do residents get near EON IT Park?', 'Pure vegetarian meals are served. The rent includes these meals, and the pantry room is there for residents who want to cook.'],
   ],
   [
-    ['Can I cook at Housed Infinity PG?', 'Yes, residents can cook. Cooking is in the pantry room, as set out in the House rules. Meals are also included in the rent: breakfast and dinner on weekdays and all three meals on Saturday and Sunday.'],
-    ['Is cooking allowed at the AC PG?', 'Residents are allowed to cook, in the pantry room. The House rules say how to use it. Meals are included in the rent as well, and all three meals are served on Saturday and Sunday.'],
-    ['Can residents cook near EON IT Park?', 'Yes. Residents can cook in the pantry room, following the House rules. Meals are included in the rent as well: breakfast and dinner, home-cooked vegetarian, with all three meals on Saturday and Sunday.'],
+    ['Can I cook at Housed Infinity PG?', 'Yes, residents can cook. Cooking is in the pantry room, as set out in the House rules. Meals are also included in the rent.'],
+    ['Is cooking allowed at the AC PG?', 'Residents are allowed to cook, in the pantry room. The House rules say how to use it. Meals are included in the rent as well.'],
+    ['Can residents cook near EON IT Park?', 'Yes. Residents can cook in the pantry room, following the House rules. Meals are included in the rent as well, home-cooked vegetarian.'],
   ],
   [
     ['How far is Housed Infinity PG from EON IT Park and other offices?', `Housed Infinity PG is near ${eonKm()} by road. ${NEAR.list} are each within 2 km. The offices list on this page gives the distance to each by road.`],
@@ -77,18 +77,18 @@ const goodluck = [
     ['Which rooms can a working woman choose, and at what price?', `Choose triple sharing at ${gl('Triple sharing')} a month, double sharing from ${gl('Double from')} or single from ${gl('Single from')}. ${GOODLUCK_AC} Meals, WiFi and housekeeping are covered by the rent.`],
   ],
   [
-    ['What is included in the rent at Goodluck Girls PG?', `Meals, WiFi and housekeeping are included in the rent. Electricity is charged on actuals. Meals are breakfast and dinner, pure vegetarian with Jain options. ${GOODLUCK_AC} Every room has an attached washroom.`],
-    ['What does the rent include near Symbiosis?', `The rent includes meals, WiFi and housekeeping, and electricity is charged on actuals. Meals are breakfast and dinner, pure vegetarian with Jain options. ${GOODLUCK_AC} Every room has an attached washroom.`],
-    ['What is covered by the rent for working women?', `Rent covers meals, WiFi and housekeeping. Electricity is billed on actuals. Breakfast and dinner are the meals, pure vegetarian with Jain options. ${GOODLUCK_AC} Every room has an attached washroom.`],
+    ['What is included in the rent at Goodluck Girls PG?', `Meals, WiFi and housekeeping are included in the rent. Electricity is charged on actuals. Meals are pure vegetarian with Jain options. ${GOODLUCK_AC} Every room has an attached washroom.`],
+    ['What does the rent include near Symbiosis?', `The rent includes meals, WiFi and housekeeping, and electricity is charged on actuals. Meals are pure vegetarian with Jain options. ${GOODLUCK_AC} Every room has an attached washroom.`],
+    ['What is covered by the rent for working women?', `Rent covers meals, WiFi and housekeeping. Electricity is billed on actuals. Meals are pure vegetarian with Jain options. ${GOODLUCK_AC} Every room has an attached washroom.`],
   ],
   [
     ['What meals does Goodluck Girls PG serve?', 'Meals are pure vegetarian, with Jain options. Meals are included in the rent, and mini cooking is also allowed for residents, as set out in the House rules.'],
-    ['Is the food pure veg, and are Jain meals served?', 'The food is pure vegetarian, and Jain options are available. Breakfast and dinner are part of the rent. Residents can also do mini cooking, in line with the House rules, and WiFi and housekeeping are included too.'],
-    ['What do meals look like at Goodluck Girls PG?', 'Pure vegetarian meals with Jain options are served. Breakfast and dinner come with the room. Mini cooking is also allowed for residents, following the House rules, and the rent includes WiFi and housekeeping.'],
+    ['Is the food pure veg, and are Jain meals served?', 'The food is pure vegetarian, and Jain options are available. Meals are part of the rent. Residents can also do mini cooking, in line with the House rules, and WiFi and housekeeping are included too.'],
+    ['What do meals look like at Goodluck Girls PG?', 'Pure vegetarian meals with Jain options are served. Meals come with the room. Mini cooking is also allowed for residents, following the House rules, and the rent includes WiFi and housekeeping.'],
   ],
   [
     ['Can I cook at Goodluck Girls PG?', 'Mini cooking is allowed, as set out in the House rules. Meals are included in the rent, pure vegetarian with Jain options, and the rent also covers WiFi and housekeeping.'],
-    ['Is cooking allowed near Symbiosis?', 'Yes, mini cooking is allowed, in line with the House rules. Breakfast and dinner are part of the rent, pure vegetarian with Jain options, and electricity is charged on actuals.'],
+    ['Is cooking allowed near Symbiosis?', 'Yes, mini cooking is allowed, in line with the House rules. Meals are part of the rent, pure vegetarian with Jain options, and electricity is charged on actuals.'],
     ['Can I do mini cooking at Goodluck Girls PG?', 'Mini cooking is allowed for residents, following the House rules. Meals are included, pure vegetarian with Jain options, and the rent also covers WiFi and housekeeping, with electricity billed on actuals.'],
   ],
   [

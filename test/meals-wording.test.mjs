@@ -35,6 +35,6 @@ test('/girls-pg-in-viman-nagar says "meals included" in its opening paragraph, i
   assert.match(bodyText(h), /Yes, meals are included, pure veg, cooked in our own kitchen, with Jain options\./);
 });
 
-test('Infinity keeps its own wording: breakfast and dinner, all three meals on Saturday and Sunday', () => {
-  assert.match(bodyText(pages['pg-in-kharadi.html']), /Breakfast and dinner included, all three meals on Saturday and Sunday/);
+test('Infinity says "Meals included" in its glance list (18 Nov 2026: no meal schedule at either property)', () => {
+  assert.match(bodyText(pages['pg-in-kharadi.html']), /Meals included/);
 });

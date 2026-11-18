@@ -4,7 +4,7 @@ export const about = {
   infinity: [
     'Housed Infinity PG is a PG in Kharadi, Pune for working professionals, close to EON IT Park.',
     'A Single AC room costs ₹17,000 and a Double Sharing AC room costs ₹10,000 per person, all billed monthly, with electricity on actuals.',
-    'As a premium PG, the rent includes breakfast and dinner, pure vegetarian and home-cooked, served from 7:30 to 9:00 am and from 7:30 to 9:30 pm, with all three meals on Saturday and Sunday.',
+    'As a premium PG, the rent includes meals, pure vegetarian and home-cooked.',
     'The deposit is one month and the lock-in is three months. Visitors are allowed in common areas only. Laundry is not included.',
     kharadiDistance(),
     'Zensar and the Kharadi bypass are in the same part of Kharadi as the PG; message us on WhatsApp for directions to either.',
@@ -13,7 +13,7 @@ export const about = {
   goodluck: [
     'Goodluck Girls PG is a girls-only PG in Viman Nagar, Pune, a ladies PG for working women and Symbiosis students.',
     'Triple sharing is ₹11,500 monthly with electricity on actuals, while Double sharing starts from ₹15,000 and Single from ₹22,000.',
-    'Meals are included: pure veg, cooked in our own kitchen, served from 7:30 to 9:00 am and from 7:30 to 9:30 pm.',
+    'Meals are included: pure veg, cooked in our own kitchen.',
     'The deposit is one month and the lock-in is three months.',
     aboutDrive('goodluck'),
     'To book or arrange a visit, message the PG on WhatsApp or use the WhatsApp form on the Goodluck page.',

@@ -57,16 +57,16 @@ export const infinity = {
 export const infinityQuick = () => quickFor('infinity', 'pg-in-kharadi');
 
 export const goodluck = {
-  lede: `Goodluck Girls PG is a PG in Viman Nagar, Pune, girls only, ${km(scmc)} by road from the ${scmc.name}, with rooms from ${gl('Triple sharing')} a month, breakfast and dinner included, on a 3-month lock-in.`,
+  lede: `Goodluck Girls PG is a PG in Viman Nagar, Pune, girls only, ${km(scmc)} by road from the ${scmc.name}, with rooms from ${gl('Triple sharing')} a month, meals included, on a 3-month lock-in.`,
   sub: `Goodluck Girls PG · girls only · ${km(law)} to Symbiosis Law School`,
   commuteHeading: 'Places nearby',
   commuteNote: 'Approximate distances by road from the PG. Tap a row for directions in Google Maps.',
-  suits: `Goodluck Girls PG is a ladies PG in Viman Nagar, a girls-only PG for working women and Symbiosis students, with breakfast and dinner included. Triple sharing is ${gl('Triple sharing')} with electricity on actuals; Double sharing starts from ${gl('Double from')} and Single from ${gl('Single from')}. It is ${km(law)} from Symbiosis Law School, ${km(scmc)} from the Symbiosis Centre for Media and Communication and ${km(sky)} from Sky One Corporate Park, by road. Residents are 100% female, with a boom barrier, biometric entry, 24/7 CCTV and a guard on duty.`,
+  suits: `Goodluck Girls PG is a ladies PG in Viman Nagar, a girls-only PG for working women and Symbiosis students, with meals included. Triple sharing is ${gl('Triple sharing')} with electricity on actuals; Double sharing starts from ${gl('Double from')} and Single from ${gl('Single from')}. It is ${km(law)} from Symbiosis Law School, ${km(scmc)} from the Symbiosis Centre for Media and Communication and ${km(sky)} from Sky One Corporate Park, by road. Residents are 100% female, with a boom barrier, biometric entry, 24/7 CCTV and a guard on duty.`,
   glance: [
     `Triple sharing ${gl('Triple sharing')} a month. ${GOODLUCK_AC}`,
     `Double sharing from ${gl('Double from')}, single from ${gl('Single from')}`,
     'Girls only, for working women and Symbiosis students',
-    'Breakfast and dinner included, pure veg with Jain options',
+    'Meals included, pure veg with Jain options',
     `Symbiosis Law School ${km(law)} from the PG by road`,
     "Deposit one month's rent, lock-in 3 months",
   ],
@@ -74,7 +74,7 @@ export const goodluck = {
     { q: 'How much is a girls PG in Viman Nagar?', a: `Triple sharing is ${gl('Triple sharing')} a month, double sharing starts from ${gl('Double from')} and single from ${gl('Single from')}. ${GOODLUCK_AC}` },
     { q: 'Is there a girls PG near Symbiosis in Viman Nagar?', a: `Yes, Goodluck Girls PG is ${km(scmc)} from the Symbiosis Centre for Media and Communication and ${km(law)} from Symbiosis Law School, by road.` },
     { q: 'Is Goodluck Girls PG only for girls?', a: 'Yes, it is 100% female only, with no males and no co-ed.' },
-    { q: 'Is food included at the girls PG?', a: 'Yes, breakfast and dinner are included, pure veg, cooked in our own kitchen, with Jain options.' },
+    { q: 'Is food included at the girls PG?', a: 'Yes, meals are included, pure veg, cooked in our own kitchen, with Jain options.' },
     { q: 'Does the PG have AC?', a: GOODLUCK_AC },
     { q: 'Is the PG safe for girls?', a: 'Entry is by biometric, there is a boom barrier at the gate, 24/7 CCTV and a guard on duty.' },
     std(vimanFaqs, 'What is the security deposit?'),

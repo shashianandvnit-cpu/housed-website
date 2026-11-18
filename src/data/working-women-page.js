@@ -34,7 +34,7 @@ export const workingWomenPage = {
   h1Tag: ', pure veg',
   h1Sub: goodluckHead.h1Sub,
   h1Wide: ', girls only',
-  intro: `Goodluck Girls PG is a girls-only PG in Viman Nagar for working women and Symbiosis students; residents are 100% female. Triple sharing is ${triple} a month, Double sharing starts from ${dbl} and Single from ${single}, with breakfast and dinner included and electricity on actuals. Sky One Corporate Park is ${km(sky)} away by road and Weikfield IT Citi Info Park ${km(wf)}.`,
+  intro: `Goodluck Girls PG is a girls-only PG in Viman Nagar for working women and Symbiosis students; residents are 100% female. Triple sharing is ${triple} a month, Double sharing starts from ${dbl} and Single from ${single}, with meals included and electricity on actuals. Sky One Corporate Park is ${km(sky)} away by road and Weikfield IT Citi Info Park ${km(wf)}.`,
   waText: 'Hi Goodluck Girls PG, I am looking for a PG in Viman Nagar for a working woman',
   whom: {
     heading: 'Who it is for',
@@ -53,7 +53,7 @@ export const workingWomenPage = {
   },
   meals: {
     heading: 'Pure veg meals, cooked in our own kitchen, included',
-    text: 'Breakfast and dinner are included in the rent: pure veg, cooked in our own kitchen, with Jain options. Breakfast is 7:30 to 9:00 am and dinner is 7:30 to 9:30 pm.',
+    text: 'Meals are included in the rent: pure veg, cooked in our own kitchen, with Jain options. Breakfast is 7:30 to 9:00 am and dinner is 7:30 to 9:30 pm.',
   },
   commuteLead: `Nearby from the PG: ${faqDrive('goodluck', TECH)}. ${driveNote('goodluck')}`,
   rent: { heading: `What does a working women PG in Viman Nagar cost?`, rows: offers.goodluck.rows, note: offers.goodluck.note, terms: offers.goodluck.terms },
@@ -70,5 +70,5 @@ export const workingWomenPage = {
     vfaq('Is there a lock-in period'),
     vfaq('How do I book or visit'),
   ],
-  summary: `Goodluck Girls PG is a girls-only PG for working women and Symbiosis students at Ganga Nebula, Mhada Colony, Viman Nagar, Pune ${places.goodluck.address.slice(-6)}. Triple sharing is ${triple}, Double sharing from ${dbl} and Single from ${single} per month, with breakfast and dinner included (pure veg, cooked in our own kitchen). Sky One Corporate Park is ${km(sky)} away by road and Symbiosis Law School ${km(law)}.`,
+  summary: `Goodluck Girls PG is a girls-only PG for working women and Symbiosis students at Ganga Nebula, Mhada Colony, Viman Nagar, Pune ${places.goodluck.address.slice(-6)}. Triple sharing is ${triple}, Double sharing from ${dbl} and Single from ${single} per month, with meals included (pure veg, cooked in our own kitchen). Sky One Corporate Park is ${km(sky)} away by road and Symbiosis Law School ${km(law)}.`,
 };

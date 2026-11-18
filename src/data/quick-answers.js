@@ -68,8 +68,8 @@ const infinity = [
 const goodluck = [
   [
     ['Who is Goodluck Girls PG in Viman Nagar for?', `Goodluck Girls PG is a PG for women in Viman Nagar, Pune. Students and working professionals stay here in about equal numbers. It is at Ganga Nebula, B4, Mhada Colony, and rated ${places.goodluck.rating} on Google from ${places.goodluck.reviewCount} reviews.`],
-    ['Who stays at the PG near Symbiosis?', 'Goodluck Girls PG is a PG for women near Symbiosis. Students and working professionals live here in about equal numbers. It is in Mhada Colony, Viman Nagar, and breakfast and dinner are included in the rent.'],
-    ['Is Goodluck Girls PG for working women or students?', 'Both. It is a PG for women, and working professionals and students live here in about equal numbers. Goodluck Girls PG is a PG for women in Viman Nagar, Pune, and breakfast and dinner are included in the rent.'],
+    ['Who stays at the PG near Symbiosis?', 'Goodluck Girls PG is a PG for women near Symbiosis. Students and working professionals live here in about equal numbers. It is in Mhada Colony, Viman Nagar, and meals are included in the rent.'],
+    ['Is Goodluck Girls PG for working women or students?', 'Both. It is a PG for women, and working professionals and students live here in about equal numbers. Goodluck Girls PG is a PG for women in Viman Nagar, Pune, and meals are included in the rent.'],
   ],
   [
     ['What are the room types and prices at Goodluck Girls PG?', `Triple sharing is ${gl('Triple sharing')} a month, double sharing is from ${gl('Double from')} and single is from ${gl('Single from')}. ${GOODLUCK_AC} Meals, WiFi and housekeeping are included in the rent.`],
@@ -82,14 +82,14 @@ const goodluck = [
     ['What is covered by the rent for working women?', `Rent covers meals, WiFi and housekeeping. Electricity is billed on actuals. Breakfast and dinner are the meals, pure vegetarian with Jain options. ${GOODLUCK_AC} Every room has an attached washroom.`],
   ],
   [
-    ['What meals does Goodluck Girls PG serve?', 'Meals are pure vegetarian, with Jain options. Breakfast and dinner are included in the rent, and mini cooking is also allowed for residents, as set out in the House rules.'],
+    ['What meals does Goodluck Girls PG serve?', 'Meals are pure vegetarian, with Jain options. Meals are included in the rent, and mini cooking is also allowed for residents, as set out in the House rules.'],
     ['Is the food pure veg, and are Jain meals served?', 'The food is pure vegetarian, and Jain options are available. Breakfast and dinner are part of the rent. Residents can also do mini cooking, in line with the House rules, and WiFi and housekeeping are included too.'],
     ['What do meals look like at Goodluck Girls PG?', 'Pure vegetarian meals with Jain options are served. Breakfast and dinner come with the room. Mini cooking is also allowed for residents, following the House rules, and the rent includes WiFi and housekeeping.'],
   ],
   [
-    ['Can I cook at Goodluck Girls PG?', 'Mini cooking is allowed, as set out in the House rules. Breakfast and dinner are included in the rent, pure vegetarian with Jain options, and the rent also covers WiFi and housekeeping.'],
+    ['Can I cook at Goodluck Girls PG?', 'Mini cooking is allowed, as set out in the House rules. Meals are included in the rent, pure vegetarian with Jain options, and the rent also covers WiFi and housekeeping.'],
     ['Is cooking allowed near Symbiosis?', 'Yes, mini cooking is allowed, in line with the House rules. Breakfast and dinner are part of the rent, pure vegetarian with Jain options, and electricity is charged on actuals.'],
-    ['Can I do mini cooking at Goodluck Girls PG?', 'Mini cooking is allowed for residents, following the House rules. Breakfast and dinner are included, pure vegetarian with Jain options, and the rent also covers WiFi and housekeeping, with electricity billed on actuals.'],
+    ['Can I do mini cooking at Goodluck Girls PG?', 'Mini cooking is allowed for residents, following the House rules. Meals are included, pure vegetarian with Jain options, and the rent also covers WiFi and housekeeping, with electricity billed on actuals.'],
   ],
   [
     ['How far is Goodluck Girls PG from Symbiosis and the offices nearby?', `Symbiosis Law School is about ${km(placeOf('goodluck', 'symbiosis-law-school'))} and the Symbiosis Centre for Media and Communication about ${km(placeOf('goodluck', 'symbiosis-scmc'))} from the PG, by road. Sky One Corporate Park is about ${skyKm}, and Weikfield IT Citi Info Park and the other Viman Nagar business parks are ${kmRange} away.`],

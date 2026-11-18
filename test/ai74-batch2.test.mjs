@@ -23,7 +23,7 @@ test('the Symbiosis page opens with a line that answers the hostel search: girls
   assert.ok(m, 'an opening line');
   const l = decode(m[1]);
   assert.match(l, /^Pure veg, cooked in our own kitchen, with Jain options\./);
-  for (const s of ['girls-only PG in Viman Nagar', '0.7 km by road', '1.3 km', 'Triple sharing ₹11,500 a month', 'Double from ₹15,000', 'Single from ₹22,000', 'breakfast and dinner included']) assert.ok(l.includes(s), s);
+  for (const s of ['girls-only PG in Viman Nagar', '0.7 km by road', '1.3 km', 'Triple sharing ₹11,500 a month', 'Double from ₹15,000', 'Single from ₹22,000', 'meals included']) assert.ok(l.includes(s), s);
   assert.equal((l.match(/[.!?](\s|$)/g) ?? []).length, 3, 'three sentences');
   const body = text(html['pg-near-symbiosis-viman-nagar']);
   assert.ok(body.split(' ').slice(0, 120).join(' ').includes('not a Symbiosis hostel'));

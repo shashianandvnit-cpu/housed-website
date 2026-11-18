@@ -13,7 +13,7 @@ export const about = {
   goodluck: [
     'Goodluck Girls PG is a girls-only PG in Viman Nagar, Pune, a ladies PG for working women and Symbiosis students.',
     'Triple sharing is ₹11,500 monthly with electricity on actuals, while Double sharing starts from ₹15,000 and Single from ₹22,000.',
-    'Breakfast and dinner are included: pure veg, cooked in our own kitchen, served from 7:30 to 9:00 am and from 7:30 to 9:30 pm.',
+    'Meals are included: pure veg, cooked in our own kitchen, served from 7:30 to 9:00 am and from 7:30 to 9:30 pm.',
     'The deposit is one month and the lock-in is three months.',
     aboutDrive('goodluck'),
     'To book or arrange a visit, message the PG on WhatsApp or use the WhatsApp form on the Goodluck page.',

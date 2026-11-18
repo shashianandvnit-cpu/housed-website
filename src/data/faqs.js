@@ -45,7 +45,7 @@ export const kharadiFaqs = [
 export const parentFaqs = [
   { t: 'security', q: 'Is the PG safe for my daughter?', a: 'Entry is by biometric, there is a boom barrier at the gate and a female security guard is on duty 24 hours.' },
   { t: 'policies', q: 'Which languages do the wardens speak?', a: 'The wardens are fluent in English, Hindi and Marathi.' },
-  { t: 'food', q: 'What food is served?', a: 'The kitchen is in-house and pure vegetarian, with Jain options. Breakfast and dinner are included: breakfast 7:30 to 9:00 am and dinner 7:30 to 9:30 pm.' },
+  { t: 'food', q: 'What food is served?', a: 'The kitchen is in-house and pure vegetarian, with Jain options. Meals are included: breakfast 7:30 to 9:00 am and dinner 7:30 to 9:30 pm.' },
 ];
 
 export const vimanFaqs = [

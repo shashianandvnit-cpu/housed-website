@@ -43,7 +43,7 @@ const catalog = {
       ['girls PG near Symbiosis Viman Nagar', 'how far is Goodluck Girls PG from Symbiosis Law School', 'ladies PG near Symbiosis Centre for Media and Communication']),
     entry('page', 'faq', 'FAQ for both PGs', 'text/html', '/faq',
       'Answers on prices, food, security, commute, booking and policies for Housed Infinity PG in Kharadi and Goodluck Girls PG in Viman Nagar.',
-      ['Housed PG deposit and lock-in', 'is the food vegetarian at Housed PG', 'Housed PG meal timings']),
+      ['Housed PG deposit and lock-in', 'is the food vegetarian at Housed PG', 'are meals included at Housed PG']),
     entry('page', 'privacy', 'Privacy Policy', 'text/html', '/privacy',
       'What the Housed website collects when you tap WhatsApp or Call, and why.',
       ['Housed website privacy policy', 'what data does the Housed WhatsApp form collect']),

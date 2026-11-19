@@ -71,11 +71,12 @@ test('W1 (4): eight to sixteen FAQ rows in the page and in the FAQPage, the same
   assert.match(visible(html['pg-in-kharadi']), /Can I cook at Housed Infinity PG\? Yes, residents can cook\. Cooking is in the pantry room/);
 });
 
-test('W1 (5): an "At a glance" block of six facts at the top of each page', () => {
+test('W1 (5): an "At a glance" block at the top of each page: six facts at Goodluck, five at Infinity (the "Rated ... reviews" line left on 19 Nov 2026)', () => {
   for (const p of PAGES) {
     const m = html[p].match(/<section class="glance"[\s\S]*?<\/section>/);
     assert.ok(m, p);
-    assert.equal([...m[0].matchAll(/<li>/g)].length, 6, `${p}: six facts`);
+    assert.equal([...m[0].matchAll(/<li>/g)].length, p === 'pg-in-kharadi' ? 5 : 6, `${p}: facts`);
+    assert.ok(!/Rated|reviews/i.test(m[0]), `${p}: no rating line in the glance list`);
     assert.ok(html[p].indexOf('class="glance"') < html[p].indexOf('id="quick-'), `${p}: before the quick answers`);
   }
 });

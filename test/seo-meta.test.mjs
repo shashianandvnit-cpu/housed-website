@@ -90,8 +90,8 @@ test('the pre-booking fee line is in the visible price strip of both property pa
 test('no typed review counts: "50+" and "160+" instead of 55 and 169, ratings as on the Business Profiles: 4.7 (Infinity) and 4.6 (Goodluck) (WB8, AI-74 batch 1, 15 Nov 2026)', () => {
   const files = [...PAGES.map((p) => html[p]), fs.readFileSync(path.join(OUT, 'llms.txt'), 'utf8'), fs.readFileSync(path.join(OUT, 'ai/faq.json'), 'utf8')];
   for (const f of files) assert.ok(!/\b(55|171)\s+(Google\s+)?reviews?\b|from (55|171) reviews/.test(f), 'a typed review count is left');
-  assert.match(text(html['pg-in-kharadi']), /4\.7 · 50\+ Google reviews/);
-  assert.match(text(html['girls-pg-in-viman-nagar']), /4\.6 · 160\+ Google reviews/);
+  // 19 Nov 2026: the star line under the H1 is gone (test/rating-text-removed.test.mjs); the counts live on in site.js and in the sentences below.
+  assert.ok(!/4\.7 · 50\+ Google reviews/.test(text(html['pg-in-kharadi'])) && !/4\.6 · 160\+ Google reviews/.test(text(html['girls-pg-in-viman-nagar'])));
   assert.match(text(html['index']), /Rated 4\.7 on Google from 50\+ reviews/);
   assert.match(text(html['faq']), /rated 4\.6 on Google, from 160\+ reviews/);
 });
@@ -198,10 +198,10 @@ const allText = () => {
   go(OUT); return out;
 };
 
-test('AC and EON pages carry the same rating block and booking form as /pg-in-kharadi (WB1)', () => {
-  const ratingOf = (p) => (html[p].match(/<div class="rating[^"]*"><span class="st"[\s\S]*?<\/div>/) || [''])[0].replace(/ m-only/, '');
+test('AC and EON pages carry the same reviews link block and booking form as /pg-in-kharadi (WB1; the star and count left 19 Nov 2026)', () => {
+  const ratingOf = (p) => (html[p].match(/<div class="rating[^"]*"><a [\s\S]*?<\/div>/) || [''])[0].replace(/ m-only/, '');
   const want = ratingOf('pg-in-kharadi');
-  assert.match(want, /★<\/span>4\.7 <span>· 50\+ Google reviews<\/span>/);
+  assert.match(want, /<a href="https:\/\/share\.google\/t31MghNS1W03l5l4L">Read reviews on Google<\/a>/);
   for (const p of ['ac-pg-in-kharadi', 'pg-near-eon-it-park']) {
     assert.equal(ratingOf(p), want, `${p} rating block`);
     assert.match(html[p], /<div id="wa-form" class="waf"/, `${p} booking form`);
@@ -220,9 +220,9 @@ test('the AC, EON and Symbiosis sticky bars are WhatsApp us, Call and Book a vis
   }
 });
 
-test('Symbiosis has the rating block, price cards and Goodluck Girls PG booking form, preselected (fixes 3)', () => {
+test('Symbiosis has the reviews link, price cards and Goodluck Girls PG booking form, preselected (fixes 3)', () => {
   const p = 'pg-near-symbiosis-viman-nagar';
-  assert.match(html[p], /<div class="rating"><span class="st"[^>]*>★<\/span>4\.6 <span>· 160\+ Google reviews<\/span><\/div>/);
+  assert.match(html[p], /<div class="rating"><a href="https:\/\/share\.google\/ZfeVnkqIWoJon3Zoj">Read reviews on Google<\/a><\/div>/);
   assert.match(html[p], /<option value="Goodluck Girls PG, Viman Nagar" selected>/);
   assert.doesNotMatch(html[p], /<option value="Housed Infinity PG, Kharadi">/); // web bundle W-1 (30 Oct 2026): a Goodluck page offers Goodluck alone
   const head = html[p].match(/<section class="page-h">([\s\S]*?)<\/section>/)[1];
@@ -443,11 +443,9 @@ test('GE1: /pg-in-kharadi title keeps "PG in Kharadi" first and names EON IT Par
   assert.ok(title('pg-in-kharadi').length <= 60, title('pg-in-kharadi'));
 });
 
-test('GE1: /pg-in-kharadi has a rating sentence in its body, with the rating in the rating block', () => {
-  const m = html['pg-in-kharadi'].match(/<div class="rating[^"]*"><span class="st"[^>]*>★<\/span>([\d.]+) <span>· ([\d+]+) Google reviews/);
-  assert.ok(m, 'rating block');
-  assert.equal([m[1], m[2]].join(' '), `${places.infinity.rating} ${places.infinity.reviewCount}`);
-  assert.ok(text(html['pg-in-kharadi']).includes(`Housed Infinity PG is rated ${m[1]} on Google from ${m[2]} reviews.`));
+test('GE1: /pg-in-kharadi has a rating sentence in its body (the rating block under the H1 left 19 Nov 2026), from the Config figures', () => {
+  const m = [places.infinity.rating, places.infinity.reviewCount];
+  assert.ok(text(html['pg-in-kharadi']).includes(`Housed Infinity PG is rated ${m[0]} on Google from ${m[1]} reviews.`));
 });
 
 test('GE1: "WTC" is introduced as "World Trade Center (WTC) Kharadi" at its first mention on every page that mentions it', () => {

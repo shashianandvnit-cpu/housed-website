@@ -3,7 +3,7 @@
   "note": "lastmod per page = the day its built HTML last changed. Seeded 19 Nov 2026 by rebuilding the nine production deployments of 15 to 19 Nov (4670ba3 first); a date of 2026-11-15 means \"unchanged since the first deployment on record, so on or before that day\". Updated with: node scripts/lastmod-ledger.mjs --update",
   "pages": {
     "/ac-pg-in-kharadi": {
-      "hash": "385f71a868808318",
+      "hash": "ac88e2a948581043",
       "lastmod": "2026-11-19"
     },
     "/contact": {
@@ -15,7 +15,7 @@
       "lastmod": "2026-11-19"
     },
     "/girls-pg-in-viman-nagar": {
-      "hash": "07c3cb7e2c915065",
+      "hash": "8457bed29114074f",
       "lastmod": "2026-11-19"
     },
     "/": {
@@ -27,27 +27,27 @@
       "lastmod": "2026-11-19"
     },
     "/pg-in-kharadi": {
-      "hash": "442b5d81dcff3857",
+      "hash": "6ed2b663a76f6bc1",
       "lastmod": "2026-11-19"
     },
     "/pg-in-viman-nagar": {
-      "hash": "dfe9fe7c09147d31",
+      "hash": "f3e4ae529bd633ad",
       "lastmod": "2026-11-19"
     },
     "/pg-near-business-parks-viman-nagar": {
-      "hash": "a9a0b8877af396ed",
+      "hash": "cb28aee4423e8422",
       "lastmod": "2026-11-19"
     },
     "/pg-near-eon-it-park": {
-      "hash": "9759a5280ca044b3",
+      "hash": "a42b8f053133b114",
       "lastmod": "2026-11-19"
     },
     "/pg-near-offices-kharadi": {
-      "hash": "fb0a7e0b515e2267",
+      "hash": "a9dbd3bc9901d43e",
       "lastmod": "2026-11-19"
     },
     "/pg-near-symbiosis-viman-nagar": {
-      "hash": "63aa2fd0eade3bfa",
+      "hash": "f432f17852490bdc",
       "lastmod": "2026-11-19"
     },
     "/privacy": {
@@ -59,7 +59,7 @@
       "lastmod": "2026-11-17"
     },
     "/single-room-pg-in-kharadi": {
-      "hash": "934c1444e8cea80f",
+      "hash": "ec2b1a59ab253d5b",
       "lastmod": "2026-11-19"
     },
     "/sitemap": {
@@ -71,7 +71,7 @@
       "lastmod": "2026-11-18"
     },
     "/working-professionals-pg-kharadi": {
-      "hash": "689564e55ab3d5b1",
+      "hash": "5ee41011a7246cd9",
       "lastmod": "2026-11-19"
     },
     "/working-women-pg-viman-nagar": {

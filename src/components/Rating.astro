@@ -1,5 +1,10 @@
 ---
-// The Google rating line under a PG's H1. One markup for the property pages and the AC and EON pages.
-const { rating, reviewCount, class: cls = '' } = Astro.props;
+// Under a PG's H1 (property pages, AC and landmark pages): a plain link to the Google profile. The star, the rating and the review count were taken out
+// on 19 Nov 2026 (Shashi, corrections log "Bodhi buckets 1 to 8 adopted": the figures are not the Config values). They stay in site.js and in the schema.
+import { profiles } from '../data/reviews.js';
+const { property, class: cls = '' } = Astro.props;
 ---
-<div class={`rating${cls ? ` ${cls}` : ''}`}><span class="st" aria-hidden="true">★</span>{rating} <span>· {reviewCount} Google reviews</span></div>
+<div class={`rating${cls ? ` ${cls}` : ''}`}><a href={profiles[property]}>Read reviews on Google</a></div>
+<style is:global>
+  .rating a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+</style>

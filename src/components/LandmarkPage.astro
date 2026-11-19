@@ -37,7 +37,7 @@ const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quic
     <h1>{l.h1}{l.h1Tag}</h1>
     {l.h1Sub && <p>{l.h1Sub}</p>}
     {ledeText && <p class="lede">{ledeText}</p>}
-    <Rating rating={place.rating} reviewCount={place.reviewCount} />
+    <Rating property={l.key} />
     <HeroPhoto property={l.key} altSuffix={dt?.altSuffix} />
     <div class="pc-row">{o.priceCards.map((c) => <div class="pc"><div class="l">{c.l}</div><div class="v">{c.v}</div><div class="n">{c.n}</div></div>)}</div>
     {dt ? <p><Fragment set:html={boldTerms(l.intro, dt.bold)} /> <a href={l.parent}>{l.parentLabel}</a> page.</p> : <p>{l.intro} <a href={l.parent}>{l.parentLabel}</a> page.</p>}

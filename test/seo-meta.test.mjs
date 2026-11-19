@@ -146,7 +146,7 @@ test('sitemap: every URL has a lastmod that is a real date, not in the future: t
   }
 });
 
-test('AEO pass: WebSite.dateModified is the build date on every page; the head links the sitemap; Organization sameAs carries the Housed Instagram and Facebook Page', () => {
+test('AEO pass: WebSite.dateModified is the build date on every page; the head links the sitemap; Organization sameAs carries the Housed Instagram and Facebook Page (once)', () => {
   // WebSite.dateModified is the typed date of the last content change (BUILD_DATE in src/layouts/Base.astro since 30 Oct 2026), not the clock: this test read the clock and only passed on the day the constant was bumped.
   const today = fs.readFileSync('src/layouts/Base.astro', 'utf8').match(/const BUILD_DATE = '(\d{4}-\d{2}-\d{2})'/)[1];
   for (const p of PAGES) {
@@ -156,7 +156,7 @@ test('AEO pass: WebSite.dateModified is the build date on every page; the head l
   }
   const org = ld('index').flatMap((b) => b['@graph'] ?? [b]).find((n) => n['@type'] === 'Organization');
   assert.ok(org.sameAs.includes('https://www.instagram.com/housed_coliving/'));
-  assert.ok(org.sameAs.includes('https://www.facebook.com/profile.php?id=108321148154278'));
+  assert.ok(org.sameAs.includes('https://www.facebook.com/housedpg') && !org.sameAs.some((u) => /profile\.php/.test(u))); // 20 Nov 2026: the id link is the same Page (redirects), kept once
   assert.ok(org.sameAs.every((u) => /^https:\/\//.test(u)) && new Set(org.sameAs).size === org.sameAs.length);
 });
 

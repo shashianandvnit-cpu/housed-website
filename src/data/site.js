@@ -6,8 +6,12 @@ export const sameAs = [
   'https://share.google/t31MghNS1W03l5l4L',
   'https://share.google/ZfeVnkqIWoJon3Zoj',
   'https://www.facebook.com/housedpg',
-  'https://www.facebook.com/profile.php?id=108321148154278', // the Housed PG Facebook Page by id (the Page id used by the Meta ad identity)
+  // facebook.com/profile.php?id=108321148154278 redirects to facebook.com/housedpg (same Page), so it is not listed twice (20 Nov 2026).
   'https://www.instagram.com/housed_coliving/', // the Instagram account linked to that Page
+  'https://www.linkedin.com/company/housed-pg-pune',
+  'https://www.youtube.com/channel/UCOWM6x9LhlQO088gePrrSNA',
+  'https://www.pinterest.com/housedpg',
+  'https://x.com/Housed_Coliv',
   'https://apps.apple.com/in/app/housed/id6702028353',
   'https://play.google.com/store/apps/details?id=com.crib.housed&hl=en_IN',
 ];

@@ -256,7 +256,7 @@ test('A8 rules: no gender word in Infinity answers; no bed counts, "same day", o
 });
 
 test('Decision 4: the Organization says "a PG for women in Viman Nagar", not "girls only"', () => {
-  for (const p of PAGES.filter((x) => !PROPERTY_PAGES.includes(x))) { // the property pages carry no Organization (SEO W1, 26 Oct 2026; the AC page since A1, 17 Nov 2026)
+  for (const p of PAGES.filter((x) => !PROPERTY_PAGES.includes(x) && !['pg-near-eon-it-park', 'pg-near-symbiosis-viman-nagar', 'working-women-pg-viman-nagar', 'pg-in-viman-nagar', 'pg-near-business-parks-viman-nagar', 'pg-near-offices-kharadi', 'working-professionals-pg-kharadi', 'single-room-pg-in-kharadi'].includes(x))) { // property pages carry no Organization (SEO W1, 26 Oct 2026; the AC page since A1, 17 Nov 2026; the eight landmark and working-women pages since audit ticket 01, 19 Nov 2026)
     const org = flat(ldBlocks(p)).find((b) => b['@type'] === 'Organization');
     assert.match(org.description, /Goodluck Girls PG, a PG for women in Viman Nagar from ₹11,500/, p);
     assert.ok(!/girls only/i.test(org.description), p);

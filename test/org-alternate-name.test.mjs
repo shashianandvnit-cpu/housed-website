@@ -17,7 +17,7 @@ before(() => {
 const blocks = (h) => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 
 test('every page carries one Organization named Housed with alternateName "Housed PG in Pune"', () => {
-  for (const p of PAGES.filter((x) => !['pg-in-kharadi', 'girls-pg-in-viman-nagar', 'ac-pg-in-kharadi'].includes(x))) { // the two property pages carry no Organization (SEO W1, 26 Oct 2026)
+  for (const p of PAGES.filter((x) => !['pg-in-kharadi', 'girls-pg-in-viman-nagar', 'ac-pg-in-kharadi', 'pg-near-eon-it-park', 'working-women-pg-viman-nagar', 'pg-near-symbiosis-viman-nagar'].includes(x))) { // property pages carry no Organization (SEO W1, 26 Oct 2026; the eight landmark and working-women pages since audit ticket 01, 19 Nov 2026)
     const orgs = blocks(html[p]).filter((b) => b['@type'] === 'Organization');
     assert.equal(orgs.length, 1, p);
     assert.equal(orgs[0].name, 'Housed', p);

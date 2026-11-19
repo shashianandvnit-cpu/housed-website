@@ -6,6 +6,7 @@ import Gallery from './Gallery.astro';
 import Tiles from './Tiles.astro';
 import CommuteCard from './CommuteCard.astro';
 import Reviews from './Reviews.astro';
+import GoogleReviews from './GoogleReviews.astro';
 import FaqRow from './FaqRow.astro';
 import WhatsAppForm from './WhatsAppForm.astro';
 import Rating from './Rating.astro';
@@ -124,6 +125,7 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
       </section>
 
       <Reviews property={c.key} />
+      <GoogleReviews property={c.key} />
 
       <section class="sec faq" aria-labelledby="faqs" id="faq">
         <h2 id="faqs">Questions people ask</h2>

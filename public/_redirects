@@ -309,6 +309,11 @@
 /property-details-chrome/ / 301
 /property-details-healing-homes / 301
 /property-details-healing-homes/ / 301
+# 19 Nov 2026 (HS-022): two old URLs Brave still lists, both 404 before: the closest live page.
+/best-places-to-do-winter-shopping-in-pune /pg-guide-kharadi-viman-nagar 301
+/best-places-to-do-winter-shopping-in-pune/ /pg-guide-kharadi-viman-nagar 301
+/do-you-get-privacy-in-hostel /single-room-pg-in-kharadi 301
+/do-you-get-privacy-in-hostel/ /single-room-pg-in-kharadi 301
 /single-room-pg-contact-pune /pg-in-kharadi 301
 /single-room-pg-contact-pune/ /pg-in-kharadi 301
 /premium-pg-pune / 301

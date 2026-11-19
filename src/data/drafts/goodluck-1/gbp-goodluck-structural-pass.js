@@ -31,7 +31,7 @@ export const gbpGoodluckPass = {
   //    The Phoenix and airport services carry no drive time because landmarks.js has no such place yet (see needs).
   services: [
     { name: 'PG in Viman Nagar', price: triple, priceNote: 'from, per month', desc: `Girls-only PG at Ganga Nebula, Mhada Colony, Viman Nagar. Triple sharing ${triple}, Double from ${dbl}, Single from ${single} a month. ${RENT_INCLUDES}` },
-    { name: 'Girls PG in Viman Nagar', price: triple, priceNote: 'from, per month', desc: `100% female, no males, no co-ed. Biometric entry, boom barrier, 24/7 CCTV and a guard on duty. ${RENT_INCLUDES}` },
+    { name: 'Girls PG in Viman Nagar', price: triple, priceNote: 'from, per month', desc: `100% female, no males, no co-ed. Biometric entry, boom barrier, 24x7 CCTV and a guard on duty. ${RENT_INCLUDES}` },
     { name: 'Ladies PG Viman Nagar', price: triple, priceNote: 'from, per month', desc: `Ladies PG for working women and Symbiosis students. ${RENT_INCLUDES}` },
     { name: 'Working Women PG Viman Nagar', price: triple, priceNote: 'from, per month', desc: `For working women: breakfast and dinner included, WiFi 100 Mbps, daily housekeeping. Triple sharing ${triple}, Double from ${dbl}, Single from ${single}. Electricity on actuals.` },
     { name: 'PG near Symbiosis Viman Nagar', price: triple, priceNote: 'from, per month', desc: `By drive: Symbiosis Centre for Media and Communication ${scmc.min} min, Symbiosis Law School ${law.min} min. ${DRIVE_NOTE} ${RENT_INCLUDES}` },

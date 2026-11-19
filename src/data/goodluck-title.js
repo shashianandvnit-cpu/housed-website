@@ -9,13 +9,13 @@ export const goodluckTitleH1 = {
   path: '/girls-pg-in-viman-nagar',
   live: {
     title: `Girls PG in Viman Nagar near Symbiosis, from ${triple} | Goodluck Girls PG`,
-    description: 'Ladies PG in Viman Nagar for working women, near Symbiosis and the Viman Nagar tech parks. Triple sharing ₹11,500, meals included, 24/7 CCTV.',
+    description: 'Ladies PG in Viman Nagar for working women, near Symbiosis and the Viman Nagar tech parks. Triple sharing ₹11,500, meals included, 24x7 CCTV.',
     h1: 'Girls PG in Viman Nagar near Symbiosis',
     h1Wide: ', for working women and Symbiosis students',
   },
   proposed: {
     title: `PG in Viman Nagar for Women, from ${triple} | Goodluck Girls PG`,
-    description: `PG in Viman Nagar for women: girls only, for working women and Symbiosis students. Triple sharing ${triple}, meals included, 24/7 CCTV and a guard on duty.`,
+    description: `PG in Viman Nagar for women: girls only, for working women and Symbiosis students. Triple sharing ${triple}, meals included, 24x7 CCTV and a guard on duty.`,
     h1: 'PG in Viman Nagar for Women',
     h1Wide: ', near Symbiosis and the Viman Nagar tech parks',
   },

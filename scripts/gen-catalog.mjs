@@ -30,7 +30,7 @@ const catalog = {
       acPage.description,
       ['AC PG in Kharadi', 'single AC room PG Kharadi price', 'double sharing AC PG near EON IT Park']),
     entry('page', 'girls-pg-in-viman-nagar', 'PG in Viman Nagar for Women: Goodluck Girls PG', 'text/html', '/girls-pg-in-viman-nagar',
-      'Goodluck Girls PG, a girls-only PG in Viman Nagar: Triple sharing ₹11,500 per month with electricity on actuals, Double from ₹15,000, Single from ₹22,000, meals included, boom barrier, biometric entry, 24/7 CCTV and a guard on duty.',
+      'Goodluck Girls PG, a girls-only PG in Viman Nagar: Triple sharing ₹11,500 per month with electricity on actuals, Double from ₹15,000, Single from ₹22,000, meals included, boom barrier, biometric entry, 24x7 CCTV and a guard on duty.',
       ['girls PG in Viman Nagar', 'ladies PG near Symbiosis Viman Nagar', 'women only PG Viman Nagar price']),
     entry('page', 'working-women-pg-viman-nagar', 'Working Women PG in Viman Nagar: Goodluck Girls PG', 'text/html', '/working-women-pg-viman-nagar',
       workingWomenPage.description,

@@ -25,7 +25,7 @@ test('title, H1 and meta description are the locked ones (unchanged from live co
 });
 
 test('the first paragraph: area, km by road to both EON IT Park phases, rent from, lock-in, working professionals, Kharadi facts only', () => {
-  const p = decode(html.slice(html.indexOf('class="pc-row"')).match(/<p>([\s\S]*?)<\/p>/)[1]); // the first paragraph after the room price cards
+  const p = decode(html.slice(html.indexOf('<section class="page-h">')).match(/<p>([\s\S]*?)<\/p>/)[1]); // the first paragraph in the page header (above the photo and the price cards since audit ticket 03, 19 Nov 2026)
   for (const must of ['Kharadi, Pune', '1.8 km by road', 'EON IT Park Phase 1', '2.2 km', 'Phase 2', 'from ₹10,000 per person', '3-month', 'lock-in', 'for working professionals', 'air-conditioned']) assert.ok(p.includes(must) || p.includes(must.replace('air-conditioned', 'AC')), `"${must}" in: ${p}`);
   assert.equal(p.split('EON IT Park').length - 1, 1, '"EON IT Park" once');
   assert.ok(!/\bminutes?\b|\bmin\b|drive|walk|same[- ]day|all[- ]inclusive|Symbiosis|Goodluck|Viman|girls?|women|ladies|\bmen\b|boys|offer|discount|deposit|2\.3|non-?\s?AC|rating|review/i.test(p), `a banned word in: ${p}`);

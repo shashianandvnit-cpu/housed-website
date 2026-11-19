@@ -1,7 +1,7 @@
 // The four local-search pages built from the operator's drafts of 30 Oct 2026 (BU/upload/local_seo_drafts_2026-10-30.html), in the landmark-page template
 // (LandmarkPage.astro), plus the guide's data. Every distance and price is read from landmarks.js and offers.js, never typed here.
 // Each page stands alone: drop one by deleting its key here and its file in src/pages; the footer links follow this list.
-import { placeOf, km, eonIs, eonKm, nearestFirst } from './landmarks.js';
+import { placeOf, km, eonIs, eonKm, nearestFirst, driveNote } from './landmarks.js';
 import { offers } from './offers.js';
 import { GOODLUCK_AC } from './goodluck-ac.js';
 import { places } from './site.js';
@@ -137,7 +137,7 @@ export const localPages = {
     h1: 'Single Room PG in Kharadi', h1Tag: ', private AC room', h1Sub: 'Housed Infinity PG: for working professionals, near EON IT Park.',
     waText: 'Hi Housed Infinity PG, I am enquiring about a single room in Kharadi.',
     intro: `Housed Infinity PG in Kharadi, Pune has a private Single AC room at ${rateI('Single AC')} a month, with no roommates, an attached washroom and meals included. The PG is at ${ADDR_I}. Rooms, photos and reviews are on the`,
-    roomsHeading: 'Rooms and rent', cardHeading: 'Offices and tech parks near the PG', quick: false,
+    roomsHeading: 'The single room and the double room', cardHeading: 'How far the single room is from the offices', cardNote: `${driveNote('infinity')} Each row opens directions in Google Maps.`, quick: false,
     summary: `Housed Infinity PG has a private Single AC room in Kharadi, Pune at ${rateI('Single AC')} a month with meals included, at ${ADDR_I}.`,
     sections: [
       section('room', 'What the single room has', { paragraphs: [`Single AC is ${rateI('Single AC')} a month for one person, with no roommate; Double Sharing AC is ${rateI('Double Sharing AC')} per person a month for 2 people. Meals and an attached washroom come with both.`], items: [
@@ -148,9 +148,9 @@ export const localPages = {
         'Fully furnished, with daily housekeeping.',
         '300 Mbps WiFi.',
       ] }),
-      section('who', 'Who the single room is for', { paragraphs: [`A working professional in Kharadi who wants a private room close to the office. ${eonIs(' from the PG')}. ${closestI()}`] }),
-      section('included', 'Meals and what is included', { paragraphs: [MEALS_I], items: INCLUDED_I }),
-      section('terms', 'Booking terms', { items: termsShort(I) }),
+      section('who', 'Who the single room is for', { paragraphs: [`A working professional in Kharadi who wants a private room close to the office. ${closestI()}`] }),
+      section('included', 'Meals with the single room', { paragraphs: [`Meals are included in the ${rateI('Single AC')} rent and are pure vegetarian. The rent also covers WiFi, AC, daily housekeeping and maintenance; the working professionals page has the full list.`] }),
+      section('terms', 'Booking the single room', { items: [`A ${feeOf(I)} pre-booking fee holds the room, is non-refundable and is adjusted against the first month's rent.`, "The deposit is one month's rent, the lock-in is 3 months, the notice period is 30 days and there is no brokerage.", 'The full terms, including refunds and rent dates, are on the Terms page.'] }),
     ],
     links: [['/pg-in-kharadi', 'PG in Kharadi: rooms, photos and reviews'], ['/ac-pg-in-kharadi', 'AC PG in Kharadi'], ['/pg-near-eon-it-park', 'PG near EON IT Park'], ['/pg-near-offices-kharadi', 'PG near Kharadi offices']],
     faqs: [
@@ -159,10 +159,10 @@ export const localPages = {
       { q: 'Is the single room shared with anyone?', a: 'No. The Single AC room is a private room with no roommates.' },
       { q: 'Does the single room have an attached washroom?', a: 'Yes. Every room at Housed Infinity PG has an attached washroom.' },
       { q: 'Is the single room air-conditioned?', a: 'Yes. The Single AC room is air-conditioned.' },
-      { q: 'Are meals included?', a: 'Yes. Pure vegetarian meals are included, and residents can cook in the pantry room.' },
-      { q: 'How far is EON IT Park from the PG?', a: `${eonIs(' from the PG')}.` },
-      { q: 'Which offices are near the PG?', a: `Near the PG, by road: ${eonKm()}, BNY (Prestige Alphatech) ${inf('bny')}, WTC Kharadi ${inf('wtc-kharadi')}, ITPP ${inf('itpp')} and Gera Commerzone ${inf('gera-commerzone')}.` },
-      { q: 'What are the deposit, lock-in and notice period?', a: "The deposit is one month's rent with a 3-month lock-in and 30-day notice; there is no brokerage and a one-time non-refundable pre-booking fee of ₹1,000 adjusted against the first month's rent." },
+      { q: 'Does the single room rent include meals?', a: `Yes. The ${rateI('Single AC')} rent for the single room includes pure vegetarian meals.` },
+      { q: 'How far is the single room from EON IT Park?', a: `The single room is in the same building as every room at the PG, which is ${placeOf('infinity', 'eon-it-park').phases[0].km.toFixed(1)} km by road from EON IT Park Phase 1 and ${placeOf('infinity', 'eon-it-park').phases[1].km.toFixed(1)} km from Phase 2.` },
+      { q: 'Which offices are close to the single room?', a: `By road, BNY (Prestige Alphatech) is ${inf('bny')} away, WTC Kharadi ${inf('wtc-kharadi')} and ITPP ${inf('itpp')}.` },
+      { q: 'How do I book the single room?', a: `A ${feeOf(I)} non-refundable pre-booking fee holds the room and is adjusted against your first month's rent. The lock-in is 3 months.` },
     ],
   },
   'pg-near-offices-kharadi': {

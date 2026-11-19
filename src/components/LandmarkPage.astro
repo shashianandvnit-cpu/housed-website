@@ -18,10 +18,13 @@ import { landmarks } from '../data/landmark-pages.js';
 import { localPages } from '../data/local-pages.js';
 import { heroPreload } from '../data/hero.js';
 import { lede } from '../data/lede.js';
+import { dTest, boldTerms } from '../data/d-test.js'; // D test: an entry here adds the test block to that page only
+import DTestBlock from './DTestBlock.astro';
 import deferImages from '../scripts/defer-images.js?raw'; // AI-74 batch 2: the commute map (a 100 KB+ PNG) waits for the page's load event, so the first photo has the connection to itself
 const { which } = Astro.props;
 const l = landmarks[which] ?? localPages[which], place = places[l.key], o = offers[l.key];
 const ledeText = l.lede ?? lede[l.path]; // a landmark entry may carry its own opening line (AI-74 batch 2: Symbiosis)
+const dt = dTest[l.path]; // undefined on every page but the two test pages
 const wa = `https://wa.me/918000580800?text=${encodeURIComponent(l.waText)}`;
 const faqs = [...l.faqs, ...(l.parentFaqs ?? [])];
 const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
@@ -35,9 +38,9 @@ const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quic
     {l.h1Sub && <p>{l.h1Sub}</p>}
     {ledeText && <p class="lede">{ledeText}</p>}
     <Rating rating={place.rating} reviewCount={place.reviewCount} />
-    <HeroPhoto property={l.key} />
+    <HeroPhoto property={l.key} altSuffix={dt?.altSuffix} />
     <div class="pc-row">{o.priceCards.map((c) => <div class="pc"><div class="l">{c.l}</div><div class="v">{c.v}</div><div class="n">{c.n}</div></div>)}</div>
-    <p>{l.intro} <a href={l.parent}>{l.parentLabel}</a> page.</p>
+    {dt ? <p><Fragment set:html={boldTerms(l.intro, dt.bold)} /> <a href={l.parent}>{l.parentLabel}</a> page.</p> : <p>{l.intro} <a href={l.parent}>{l.parentLabel}</a> page.</p>}
     <p class="cta-row">
       <a class="btn" href={wa} ping={waPing}>WhatsApp us</a>
       <a class="btn btn--ghost" href="tel:+918000580800" ping={callPing}>Call 080005 80800</a>
@@ -58,6 +61,7 @@ const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quic
         {s.items && <ul>{s.items.map((t) => (t.includes('Terms page') ? <li set:html={linkify(t)} /> : <li>{t}</li>))}</ul>}
       </section>
     ))}
+    {dt && <DTestBlock d={dt} />}
     {l.nearNote && (
       <section class="prose" aria-label="Also nearby">
         <p>{l.nearNote}</p>

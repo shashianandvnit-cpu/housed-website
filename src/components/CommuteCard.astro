@@ -27,8 +27,8 @@ const mapAlt = `Map of ${pg.short} and the ${stops.length} places in the list be
   </a>
   <ol class="commute">
     {stops.map((p, i) => (
-      <li><a href={directionsUrl(which, p)} aria-label={noTimes ? `${i + 1} ${p.long ?? p.name} ${km(p)}, by road. Directions in Google Maps.` : `${i + 1} ${p.long ?? p.name} ${p.min} min · ${km(p)}, by drive. Directions in Google Maps.`}><span class="n" aria-hidden="true">{i + 1}</span> <span class="nm">{p.long ?? p.name}</span> <span class="t">{noTimes ? km(p) : <><strong>{p.min} min</strong> · {km(p)}</>}</span></a></li>
+      <li><a href={directionsUrl(which, p)} aria-label={`${i + 1} ${p.long ?? p.name} ${km(p)}, by road. Directions in Google Maps.`}><span class="n" aria-hidden="true">{i + 1}</span> <span class="nm">{p.long ?? p.name}</span> <span class="t">{km(p)}</span></a></li>
     ))}
   </ol>
-  <p class="note">{note ?? (noTimes ? `${driveNote(which)} Tap a row for directions in Google Maps.` : `${driveNote(which)} Distances are by road from the PG. Tap a row for directions in Google Maps.`)}</p>
+  <p class="note">{note ?? `${driveNote(which)} Tap a row for directions in Google Maps.`}</p>
 </section>

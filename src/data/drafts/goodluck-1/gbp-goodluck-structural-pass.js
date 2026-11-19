@@ -1,9 +1,9 @@
 // DRAFT for the operator's decision (branch goodluck-1, 8 Oct 2026). DATA ONLY: nothing imports this file and nothing is changed on any Google account. It is the plan for a
 // structural pass on the Goodluck Girls PG - Viman Nagar Branch Business Profile, drawn from the 8 Oct logged-out read of the profile and the nine named competitors plus the
 // other top-3 listings (BU/reports/goodluck_competitor_profiles_2026-10-08.md) and the 7 Oct rank read (competitor_ranks_viman_2026-10-07.md).
-// Prices and drive times are READ from offers.js and landmarks.js. A service is named as the query it should answer, as typed in the rank read.
+// Prices and distances are READ from offers.js and landmarks.js. A service is named as the query it should answer, as typed in the rank read.
 import { offers } from '../../offers.js';
-import { placeOf, DRIVE_NOTE } from '../../landmarks.js';
+import { placeOf, km } from '../../landmarks.js';
 
 const row = (k) => offers.goodluck.rows.find((r) => r.k === k).v;
 const triple = row('Triple sharing'), dbl = row('Double from'), single = row('Single from');
@@ -28,19 +28,19 @@ export const gbpGoodluckPass = {
     doNotAdd: 'Boys\' hostel (the PG is 100% female).',
   },
   // 2. Services: one per query, named as the query, priced from offers.js. Each description is under 300 characters and states only published facts.
-  //    The Phoenix and airport services carry no drive time because landmarks.js has no such place yet (see needs).
+  //    The Phoenix and airport services carry no distance because landmarks.js has no such place yet (see needs).
   services: [
     { name: 'PG in Viman Nagar', price: triple, priceNote: 'from, per month', desc: `Girls-only PG at Ganga Nebula, Mhada Colony, Viman Nagar. Triple sharing ${triple}, Double from ${dbl}, Single from ${single} a month. ${RENT_INCLUDES}` },
     { name: 'Girls PG in Viman Nagar', price: triple, priceNote: 'from, per month', desc: `100% female, no males, no co-ed. Biometric entry, boom barrier, 24x7 CCTV and a guard on duty. ${RENT_INCLUDES}` },
     { name: 'Ladies PG Viman Nagar', price: triple, priceNote: 'from, per month', desc: `Ladies PG for working women and Symbiosis students. ${RENT_INCLUDES}` },
     { name: 'Working Women PG Viman Nagar', price: triple, priceNote: 'from, per month', desc: `For working women: breakfast and dinner included, WiFi 100 Mbps, daily housekeeping. Triple sharing ${triple}, Double from ${dbl}, Single from ${single}. Electricity on actuals.` },
-    { name: 'PG near Symbiosis Viman Nagar', price: triple, priceNote: 'from, per month', desc: `By drive: Symbiosis Centre for Media and Communication ${scmc.min} min, Symbiosis Law School ${law.min} min. ${DRIVE_NOTE} ${RENT_INCLUDES}` },
-    { name: 'PG near Symbiosis Law School', price: triple, priceNote: 'from, per month', desc: `Symbiosis Law School is ${law.min} min away by drive. ${DRIVE_NOTE} Girls only; breakfast and dinner included.` },
+    { name: 'PG near Symbiosis Viman Nagar', price: triple, priceNote: 'from, per month', desc: `By road: Symbiosis Centre for Media and Communication ${km(scmc)}, Symbiosis Law School ${km(law)}. ${RENT_INCLUDES}` },
+    { name: 'PG near Symbiosis Law School', price: triple, priceNote: 'from, per month', desc: `Symbiosis Law School is ${km(law)} away by road. Girls only; breakfast and dinner included.` },
     { name: 'Veg PG Viman Nagar', price: triple, priceNote: 'from, per month', desc: 'Pure veg, cooked in our own kitchen, with Jain options. Breakfast 7:30 to 9:00 am and dinner 7:30 to 9:30 pm are included in the rent.' },
     { name: 'AC PG Viman Nagar', price: triple, priceNote: 'from, per month, without AC', desc: `AC is available on request at an extra charge. The prices shown (Triple sharing ${triple}, Double from ${dbl}, Single from ${single}) are without AC. Meals, WiFi and daily housekeeping included.` },
     { name: 'Single Room PG Viman Nagar', price: single, priceNote: 'from, per month', desc: `Single room from ${single} a month. Breakfast and dinner, WiFi and daily housekeeping included; electricity on actuals.` },
-    { name: 'PG near Phoenix Mall Viman Nagar', price: triple, priceNote: 'from, per month', desc: `Girls-only PG in Viman Nagar. ${RENT_INCLUDES}`, needs: "No drive time to Phoenix Marketcity on the site yet: add the place to landmarks.js with scripts/compute-commute.mjs, then add 'N min by drive' here." },
-    { name: 'PG near Pune Airport', price: triple, priceNote: 'from, per month', desc: `Girls-only PG in Viman Nagar. ${RENT_INCLUDES}`, needs: "No drive time to Pune Airport on the site yet (the airport is where Goodluck is not in the top 20 on any point): add it to landmarks.js first; do not state a time before." },
+    { name: 'PG near Phoenix Mall Viman Nagar', price: triple, priceNote: 'from, per month', desc: `Girls-only PG in Viman Nagar. ${RENT_INCLUDES}`, needs: "No distance to Phoenix Marketcity on the site yet: add the place to landmarks.js with scripts/compute-commute.mjs, then add 'N km by road' here." },
+    { name: 'PG near Pune Airport', price: triple, priceNote: 'from, per month', desc: `Girls-only PG in Viman Nagar. ${RENT_INCLUDES}`, needs: "No distance to Pune Airport on the site yet (the airport is where Goodluck is not in the top 20 on any point): add it to landmarks.js first; do not state a distance before." },
     { name: 'Female PG Viman Nagar', price: triple, priceNote: 'from, per month', desc: `Women only: residents are 100% female. ${RENT_INCLUDES}` },
   ],
   // 3. Hours. 20 of the 34 top-3 slots show opening hours; Goodluck shows none. Which hours are true is the operator's call.

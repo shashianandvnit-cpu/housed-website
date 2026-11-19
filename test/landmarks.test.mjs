@@ -1,7 +1,7 @@
 // The commute data and the helpers that build the card's links and the Static Maps URL.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { commute, commuteMeta, placeOf, minutes, directionsUrl, staticMapUrl, mapVersion, km, faqDrive, aboutDrive, driveNote, kharadiDistance } from '../src/data/landmarks.js';
+import { commute, commuteMeta, placeOf, directionsUrl, staticMapUrl, mapVersion, km, faqDrive, aboutDrive, driveNote, kharadiDistance } from '../src/data/landmarks.js';
 
 test('each PG has seven places, unique ids, real coordinates near Pune, a Google place id, a distance and a whole drive time of at least 1 minute', () => {
   for (const [key, { origin, places }] of Object.entries(commute)) {
@@ -46,8 +46,7 @@ test('the Static Maps URL: 600x300 at scale 2, the PG pin in teal, the places as
   assert.ok(u.href.length < 8192, 'under the Static Maps URL limit');
 });
 
-test('copy helpers read the same data: minutes, km, the FAQ list and the About sentence', () => {
-  assert.equal(minutes('infinity', 'eon-it-park'), `${commute.infinity.places[0].min} min`);
+test('copy helpers read the same data: km, the FAQ list and the About sentence', () => {
   assert.equal(km({ km: 2 }), '2.0 km');
   assert.equal(faqDrive('infinity', ['gera-commerzone']), `Gera Commerzone ${km(placeOf('infinity', 'gera-commerzone'))}`); // kilometres by road since 26 Oct 2026
   assert.match(aboutDrive('goodluck'), /^Symbiosis Law School is 1\.3 km away by road, Symbiosis Centre for Media and Communication 0\.7 km, .* and Panchshil Business Park Tower B 1\.1 km\.$/);

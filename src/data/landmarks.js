@@ -53,8 +53,6 @@ export const commute = {
 };
 
 const at = (key, id) => commute[key].places.find((p) => p.id === id);
-/** "5 min" for a place on a PG's card. */
-export const minutes = (key, id) => `${at(key, id).min} min`;
 /** Google Maps directions from the PG's pin to the place; opens the Maps app on a phone. */
 export const directionsUrl = (key, p) => {
   const o = commute[key].origin;
@@ -123,7 +121,7 @@ export const aboutDrive = (key) => {
 };
 
 /** The Kharadi distance standard every Kharadi page, answer and FAQ uses (operator standard, 16 Oct 2026, reworded 17 Oct 2026): the EON figure, the offices within 2 km, then the
- *  offices that are given by minutes only. The figures are read from the commute data above, and the build stops if the data stops supporting "within 2 km".
+ *  farther offices, given in km. The figures are read from the commute data above, and the build stops if the data stops supporting "within 2 km".
  *  WTC is said in its long form so the abbreviation is introduced where it is first used (GE1); BNY goes by its long form, "BNY (Prestige Alphatech)". */
 const NEAR_KHARADI = ['wtc-kharadi', 'city-vista', 'panchshil-business-hub'];
 const FAR_KHARADI = ['itpp', 'bny', 'gera-commerzone'];
@@ -133,8 +131,8 @@ export const kharadiNear = () => {
   if (near.some((p) => p.km > 2)) throw new Error('kharadiNear: a named office is no longer within 2 km');
   return { list: joinAnd(near.map(said)) };
 };
-/** The offices given by minutes only, grouped by minutes, nearest group first: { sentence: "ITPP and BNY (Prestige Alphatech) are 5 minutes, and Gera Commerzone is 6 minutes.",
- *  byDrive: "By drive, ITPP and BNY (Prestige Alphatech) take 5 minutes and Gera Commerzone takes 6 minutes." } (the second wording is for a page's own paragraphs, so the three Kharadi pages do not share it, WB2). */
+/** The three farther offices, in kilometres by road: { sentence: "ITPP 1.8 km, BNY (Prestige Alphatech) 1.4 km and Gera Commerzone 2.1 km by road.", byRoad: "By road from the PG, ..." }
+ *  (the second wording is for a page's own paragraphs, so the three Kharadi pages do not share it, WB2). No travel time anywhere (operator, 20 Nov 2026). */
 export const kharadiFar = () => {
   const far = FAR_KHARADI.map((id) => at('infinity', id));
   const dist = (p) => `${said(p)} ${km(p)}`;

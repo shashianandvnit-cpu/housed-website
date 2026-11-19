@@ -184,3 +184,49 @@ test('a host name that could be read as an ssh option is refused', () => {
   const d = setup(); const r = go(d, [], { DEPLOY_RECORD_AIR: '', DEPLOY_RECORD_AIR_HOST: '-oProxyCommand=x' });
   assert.notEqual(r.status, 0); assert.match(r.stderr, /not a plain host name/);
 });
+
+// ---- HS-021 phase 2 (19 Nov 2026): the post-deploy speed check. Lighthouse is faked (DEPLOY_SPEED_LIGHTHOUSE); it warns, it never blocks, and the medians go into the record.
+function fakeLighthouse(d, { slowLcp = 2800, code = 0 } = {}) {
+  const p = path.join(d, 'bin', 'fake-lighthouse');
+  fs.writeFileSync(p, `#!/bin/sh\necho "lighthouse $@" >> "${path.join(d, 'lh.log')}"\n[ ${code} -ne 0 ] && { echo "chrome failed" >&2; exit ${code}; }\ncase "$1" in\n  */pg-in-kharadi) L=${slowLcp};;\n  *) L=2000;;\nesac\nprintf '{"lighthouseVersion":"13.6.0","categories":{"performance":{"score":0.97}},"audits":{"largest-contentful-paint":{"numericValue":%s},"cumulative-layout-shift":{"numericValue":0.01}}}' "$L"\n`, { mode: 0o755 });
+  return p;
+}
+const speedEnv = (d, extra = {}) => ({ DEPLOY_SPEED_LIGHTHOUSE: path.join(d, 'bin', 'fake-lighthouse'), DEPLOY_SPEED_BASE: 'https://live.test', ...extra });
+
+test('after the record is written, four live pages are read three times each with mobile Lighthouse, and the medians are added to the record', () => {
+  const d = setup(); fakeLighthouse(d);
+  const r = go(d, [], speedEnv(d));
+  assert.equal(r.status, 0, r.stderr);
+  const lh = fs.readFileSync(path.join(d, 'lh.log'), 'utf8').trim().split('\n');
+  assert.equal(lh.length, 12);
+  assert.ok(lh[0].startsWith('lighthouse https://live.test/ ') && lh.every((l) => /--form-factor=mobile/.test(l) && /--only-categories=performance/.test(l)), lh[0]);
+  const rec = record(d);
+  assert.equal(rec.deployment_id, 'bbbbbbbb-0000-0000-0000-000000000002', 'the record is still the deployment record');
+  assert.equal(rec.speed.lighthouse_version, '13.6.0'); assert.equal(rec.speed.form_factor, 'mobile'); assert.equal(rec.speed.runs, 3);
+  assert.equal(rec.speed.pages['/'].lcp_ms, 2000); assert.equal(rec.speed.pages['/pg-in-kharadi'].lcp_ms, 2800);
+  assert.deepEqual(Object.keys(rec.speed.pages), ['/', '/pg-in-kharadi', '/ac-pg-in-kharadi', '/girls-pg-in-viman-nagar']);
+  assert.ok(fs.readFileSync(path.join(d, 'rec_air', 'history', rec.deployment_id, 'deploy_record.json'), 'utf8').includes('"lcp_ms": 2800'), 'the history copy carries the medians too');
+});
+test('LCP over 2500 ms prints a warning and the deploy still exits 0', () => {
+  const d = setup(); fakeLighthouse(d, { slowLcp: 3100 });
+  const r = go(d, [], speedEnv(d));
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout + r.stderr, /WARNING: \/pg-in-kharadi: LCP 3100 ms is over 2500 ms/);
+  assert.deepEqual(record(d).speed.warnings, ['/pg-in-kharadi: LCP 3100 ms is over 2500 ms']);
+});
+test('under the limits there is no warning', () => {
+  const d = setup(); fakeLighthouse(d, { slowLcp: 2400 });
+  const r = go(d, [], speedEnv(d));
+  assert.equal(r.status, 0); assert.ok(!/WARNING/.test(r.stdout + r.stderr)); assert.deepEqual(record(d).speed.warnings, []);
+});
+test('Lighthouse missing or failing is a warning, not a block: exit 0, the deploy record is unchanged (no speed key)', () => {
+  const missing = setup(); const a = go(missing, [], { DEPLOY_SPEED_LIGHTHOUSE: path.join(missing, 'nope'), DEPLOY_SPEED_BASE: 'https://live.test' });
+  assert.equal(a.status, 0, a.stderr); assert.match(a.stdout + a.stderr, /speed check .*not (run|completed)/i); assert.equal(record(missing).speed, undefined);
+  const failing = setup(); fakeLighthouse(failing, { code: 1 });
+  const b = go(failing, [], speedEnv(failing));
+  assert.equal(b.status, 0, b.stderr); assert.match(b.stdout + b.stderr, /speed check .*not (run|completed)/i); assert.equal(record(failing).speed, undefined);
+});
+test('the speed check runs only after a production upload: --check and preview deploys never call Lighthouse', () => {
+  const c = setup(); fakeLighthouse(c); go(c, ['--check'], speedEnv(c)); assert.ok(!fs.existsSync(path.join(c, 'lh.log')));
+  const p = setup(); fakeLighthouse(p); go(p, ['--branch', 'preview-x'], speedEnv(p, { PREVIEW: '1' })); assert.ok(!fs.existsSync(path.join(p, 'lh.log')));
+});

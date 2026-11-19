@@ -245,7 +245,8 @@ test('the first price sits in the page header block, before the intro, on the AC
     const head = html[p].match(/<section class="page-h">([\s\S]*?)<\/section>/)[1];
     assert.match(head, /class="pc-row"/, `${p} price cards in the header`);
     assert.match(text(head), /₹17,000/, `${p} first price`);
-    assert.ok(head.indexOf('class="pc-row"') < head.indexOf('<p>'), `${p}: prices come before the intro text`);
+    if (p === 'ac-pg-in-kharadi') assert.ok(head.indexOf('<p>') < head.indexOf('class="pc-row"'), `${p}: the intro comes before the price cards (audit ticket 03, 19 Nov 2026: it was under the sticky bar on a phone)`);
+    else assert.ok(head.indexOf('class="pc-row"') < head.indexOf('<p>'), `${p}: prices come before the intro text`);
   }
 });
 

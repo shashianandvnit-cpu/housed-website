@@ -9,9 +9,21 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-dtest-'));
+const INF = { alt: 'Housed Infinity PG building with the vertical Housed sign', other: /Viman|Goodluck|Symbiosis|girls?\b|women|ladies|female/i };
+const GL = { alt: 'Building facade seen from the lane, with the Housed GoodLuck sign, a large tree and a paved path', other: /Kharadi|Infinity|EON|working professionals|\bsingle non-AC/i };
+// D site-wide (Shashi 19 Nov 2026 22:09): every property and local page. key = the phrase that must be in the H4, H5 and H6 headings of the block.
 const PAGES = {
-  eon: { file: 'pg-near-eon-it-park.html', key: 'EON IT Park', alt: 'Housed Infinity PG building with the vertical Housed sign', title: 'PG near EON IT Park, Kharadi, for professionals | Housed', other: /Viman|Goodluck|Symbiosis|girls?\b|women|ladies/i },
-  viman: { file: 'pg-in-viman-nagar.html', key: 'Viman Nagar', alt: 'Building facade seen from the lane, with the Housed GoodLuck sign, a large tree and a paved path', title: 'PG in Viman Nagar for Women: Pure Veg, Jain | Housed', other: /Kharadi|Infinity|EON|working professionals/i },
+  eon: { file: 'pg-near-eon-it-park.html', key: 'EON IT Park', ...INF },
+  viman: { file: 'pg-in-viman-nagar.html', key: 'Viman Nagar', ...GL },
+  kharadi: { file: 'pg-in-kharadi.html', key: 'Kharadi', ...INF },
+  ac: { file: 'ac-pg-in-kharadi.html', key: 'Kharadi', ...INF },
+  single: { file: 'single-room-pg-in-kharadi.html', key: 'Kharadi', ...INF },
+  prof: { file: 'working-professionals-pg-kharadi.html', key: 'Kharadi', ...INF },
+  offices: { file: 'pg-near-offices-kharadi.html', key: 'Kharadi', ...INF },
+  girls: { file: 'girls-pg-in-viman-nagar.html', key: 'Viman Nagar', ...GL },
+  ww: { file: 'working-women-pg-viman-nagar.html', key: 'Viman Nagar', ...GL, alt: null }, // no photo on this page: no alt to lengthen
+  symb: { file: 'pg-near-symbiosis-viman-nagar.html', key: 'Symbiosis', ...GL },
+  parks: { file: 'pg-near-business-parks-viman-nagar.html', key: 'Viman Nagar', ...GL },
 };
 const html = {};
 let all = [];
@@ -25,18 +37,18 @@ before(() => {
   all = fs.readdirSync(OUT).filter((f) => f.endsWith('.html'));
 });
 
-test('only the two test pages carry the test block', () => {
+test('exactly the eleven property and local pages carry one test block; no other page does', () => {
   for (const f of all) {
     const h = fs.readFileSync(path.join(OUT, f), 'utf8');
     const isTest = Object.values(PAGES).some((p) => p.file === f);
-    assert.equal(/data-dtest/.test(h), isTest, f);
+    assert.equal((h.match(/data-dtest/g) ?? []).length, isTest ? 1 : 0, f);
   }
 });
 
 for (const [k, p] of Object.entries(PAGES)) {
-  test(`${k}: title, H1 and meta description are unchanged`, () => {
-    assert.equal(decode(html[k].match(/<title>([\s\S]*?)<\/title>/)[1]), p.title);
+  test(`${k}: one H1 and a title`, () => {
     assert.equal((html[k].match(/<h1[\s>]/g) ?? []).length, 1);
+    assert.ok(/<title>[^<]+<\/title>/.test(html[k]));
   });
 
   test(`${k}: H4, H5 and H6 headings carry the keyword`, () => {
@@ -50,6 +62,7 @@ for (const [k, p] of Object.entries(PAGES)) {
   });
 
   test(`${k}: hero photo alt is longer, keeps the old words and names the keyword`, () => {
+    if (!p.alt) return; // this page has no photo
     const alts = [...html[k].matchAll(/<img[^>]*alt="([^"]*)"/g)].map((m) => decode(m[1]));
     const hero = alts.find((a) => a.startsWith(p.alt));
     assert.ok(hero, 'hero alt starts with the old one: ' + alts.join(' | '));

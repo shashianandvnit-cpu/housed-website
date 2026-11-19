@@ -10,7 +10,10 @@ import { faqPage, dedupeFaqs, lodging, inGraph } from '../data/schema.js';
 import QuickAnswers from '../components/QuickAnswers.astro';
 import { quick, VARIANT } from '../data/quick-answers.js';
 import { places, ping } from '../data/site.js';
+import { dTest } from '../data/d-test.js';
+import DTestBlock from '../components/DTestBlock.astro';
 const place = places.goodluck;
+const dt = dTest[w.path]; // D (site-wide, 19 Nov 2026)
 const wa = `https://wa.me/918000580800?text=${encodeURIComponent(w.waText)}`;
 const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
 const faqSchema = faqPage(dedupeFaqs(quick('goodluck', VARIANT['working-women-pg-viman-nagar']), w.faqs), ['goodluck']);
@@ -58,6 +61,7 @@ const faqSchema = faqPage(dedupeFaqs(quick('goodluck', VARIANT['working-women-pg
     </section>
 
     <CommuteCard which="goodluck" />
+    {dt && <DTestBlock d={dt} />}
 
     <QuickAnswers property="goodluck" page="working-women-pg-viman-nagar" level={2} />
 

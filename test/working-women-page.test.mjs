@@ -18,7 +18,8 @@ test('Goodluck title, description and H1 (WB4): "Girls PG in Viman Nagar" first,
   assert.match(goodluckHead.description, /pure veg/);
   assert.match(goodluckHead.description, /Jain/);
   assert.match(goodluckHead.description, new RegExp(triple));
-  assert.equal(goodluckHead.h1, 'PG in Viman Nagar for Women', 'the name in the H1 (the WhatsApp prefill uses it) is unchanged');
+  assert.equal(goodluckHead.h1, 'Girls PG in Viman Nagar', 'the H1 leads with the query (19 Nov 2026 22:33)');
+  assert.equal(goodluckHead.waName, 'PG in Viman Nagar for Women', 'the WhatsApp prefill name is unchanged');
   assert.match(goodluckHead.h1Tag, /pure veg/);
   assert.ok(!/Jain/.test(goodluckHead.h1Tag), 'Jain moved to the line under the H1 (h1Sub)');
   assert.match(goodluckHead.h1Sub, /Jain/);

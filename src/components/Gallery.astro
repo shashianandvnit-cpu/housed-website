@@ -3,7 +3,7 @@
 // Any photo opens a <dialog> viewer that loads the 1600px WebP on demand.
 import { gallery } from '../data/gallery.js';
 import { HERO_SIZES } from '../data/gallery-sizes.js';
-const { property } = Astro.props;
+const { property, altSuffix = '' } = Astro.props; // altSuffix: D only (src/data/d-test.js); empty elsewhere, so the first photo's alt is its own
 const dir = `/img/g/${property}`;
 const items = gallery[property];
 const n = items.length;
@@ -21,7 +21,7 @@ const n = items.length;
           {i === 0 ? (
             <picture>
               {im.avif && <source type="image/avif" srcset={avifset} sizes={sizes} />}
-              <img class={property === 'infinity' ? 'focus-sign' : undefined} src={`${base}-800.webp`} srcset={srcset} sizes={sizes} width={im.w} height={im.h} alt={im.alt} loading="eager" decoding="async" fetchpriority="high" />
+              <img class={property === 'infinity' ? 'focus-sign' : undefined} src={`${base}-800.webp`} srcset={srcset} sizes={sizes} width={im.w} height={im.h} alt={`${im.alt}${altSuffix}`} loading="eager" decoding="async" fetchpriority="high" />
             </picture>
           ) : (
             <>

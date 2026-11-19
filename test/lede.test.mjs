@@ -68,7 +68,7 @@ test('the search phrases are in, once each, and nothing the site does not alread
 test('the opening line is not a duplicate of any sentence on the other Kharadi pages (WB2) and keeps the title and H1', () => {
   assert.notEqual(ledeKharadi, lede['/pg-near-eon-it-park']);
   assert.equal((html['/pg-in-kharadi'].match(/<title>(.*?)<\/title>/) ?? [])[1], w1Infinity.title);
-  assert.match(html['/girls-pg-in-viman-nagar'], /<h1[^>]*>PG in Viman Nagar for Women/);
+  assert.match(html['/girls-pg-in-viman-nagar'], /<h1[^>]*>Girls PG in Viman Nagar/);
 });
 
 test('v3: on a phone the opening line replaces the one-line subtitle on both property pages (the subtitle is not rendered, the line is)', () => {

@@ -15,7 +15,7 @@ const law = placeOf('goodluck', 'symbiosis-law-school'), scmc = placeOf('goodluc
 export const trust = [
   'Biometric entry',
   'Boom barrier at the gate',
-  '24-hour female security guard',
+  'Three-tier security: society gate guards 24x7, a lady caretaker and a male guard for our building',
   'In-house pure vegetarian kitchen with Jain options',
   'Wardens fluent in English, Hindi and Marathi',
 ];

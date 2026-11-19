@@ -235,7 +235,7 @@ test('A8: the answer sheet facts are in the answers: prices from offers.js, term
   assert.match(gld, /Sky One Corporate Park is about 1\.8 km/); // kilometres by road, no walk or drive time (26 Oct 2026, operator)
   assert.doesNotMatch(gld, /walk|drive|minutes?/i);
   assert.match(gld, /Mini cooking is allowed/);
-  assert.match(gld, /beds are available now/);
+  assert.doesNotMatch(gld, /available now|move[- ]in now/i); // audit ticket 02, 19 Nov 2026: no availability promise
   assert.match(gld, /AC on request at extra charge; listed prices are without AC\./);
   for (const t of [inf, gld]) assert.match(t, /deposit is one month's rent, the lock-in is 3 months and the notice period is one month\. There is no brokerage\. The deposit is refunded as per the Terms page\./);
   // the distances the card shows are the ones the answers give, and "within 2 km" holds for every place named with it

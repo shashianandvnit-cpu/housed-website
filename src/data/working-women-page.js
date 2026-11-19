@@ -48,7 +48,7 @@ export const workingWomenPage = {
   safety: {
     heading: 'Safety',
     items: [
-      { t: 'Entry is by biometric, there is a boom barrier at the gate, CCTV runs 24/7, and a female security guard is on duty 24 hours.' },
+      { t: 'Entry is by biometric, there is a boom barrier at the gate, CCTV runs 24x7, and security is three-tier: society gate guards 24x7, a lady caretaker and a male guard for our building.' },
     ],
   },
   meals: {

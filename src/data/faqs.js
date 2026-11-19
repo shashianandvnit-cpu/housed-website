@@ -43,7 +43,7 @@ export const kharadiFaqs = [
 
 // Questions parents ask about Goodluck Girls PG, answered from the six facts the operator confirmed plus facts already on the page.
 export const parentFaqs = [
-  { t: 'security', q: 'Is the PG safe for my daughter?', a: 'Entry is by biometric, there is a boom barrier at the gate and a female security guard is on duty 24 hours.' },
+  { t: 'security', q: 'Is the PG safe for my daughter?', a: 'Entry is by biometric, there is a boom barrier at the gate, and security is three-tier: society gate guards 24x7, a lady caretaker and a male guard for our building.' },
   { t: 'policies', q: 'Which languages do the wardens speak?', a: 'The wardens are fluent in English, Hindi and Marathi.' },
   { t: 'food', q: 'What food is served?', a: 'The kitchen is in-house and pure vegetarian, with Jain options. Meals are included in the rent.' },
 ];

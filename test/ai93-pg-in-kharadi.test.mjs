@@ -18,9 +18,9 @@ before(() => {
   html = fs.readFileSync(path.join(OUT, 'pg-in-kharadi.html'), 'utf8');
 });
 
-test('title, H1 and meta description are the locked ones (unchanged from live commit 7b630df)', () => {
-  assert.equal(decode(html.match(/<title>([\s\S]*?)<\/title>/)[1]), 'PG in Kharadi, Pune: Housed Infinity PG, from ₹10,000');
-  assert.equal(decode(html.match(/<meta name="description" content="([^"]*)"/)[1]), 'PG in Kharadi near EON IT Park Phase 1 1.8 km, BNY 1.4 km, World Trade Center (WTC) Kharadi 1.8 km: Single AC ₹17,000, Double Sharing AC ₹10,000.');
+test('title, H1 and meta description are the locked ones (audit ticket 06, approved by Shashi 19 Nov 2026; before that, live commit 7b630df)', () => {
+  assert.equal(decode(html.match(/<title>([\s\S]*?)<\/title>/)[1]), 'PG in Kharadi near EON IT Park, from ₹10,000 | Housed');
+  assert.equal(decode(html.match(/<meta name="description" content="([^"]*)"/)[1]), 'Housed Infinity PG: 1.8 km by road to EON IT Park Phase 1, 2.2 km to Phase 2. Rooms from ₹10,000 per person, meals included, 3-month lock-in.');
   assert.equal(decode(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '')), 'PG in Kharadi, Pune near EON IT Park, for working professionals');
 });
 

@@ -22,7 +22,7 @@ before(() => {
 test('/pg-in-kharadi: title, H1 and opening paragraph carry the query; one H1; no banned string in the visible text', () => {
   const h = html['pg-in-kharadi'];
   const title = decode(h.match(/<title>([\s\S]*?)<\/title>/)[1]);
-  assert.ok(title.startsWith('PG in Kharadi, Pune') && title.length <= 60, title);
+  assert.ok(title.startsWith('PG in Kharadi near EON IT Park') && /\bEON IT Park\b/.test(title) && title.length <= 60, title);
   assert.equal((h.match(/<h1[\s>]/g) ?? []).length, 1);
   assert.match(visible(h), /PG in Kharadi, Pune near EON IT Park/);
   const lede = decode(h.match(/<p class="lede">([\s\S]*?)<\/p>/)[1]);

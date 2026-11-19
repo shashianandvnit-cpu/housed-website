@@ -4,12 +4,14 @@
 //   3. wrangler pages deploy dist         (only if 1 and 2 passed; production is --branch main, the default)
 // A failed build or a failed guard stops the command with a non-zero exit BEFORE anything is uploaded. --check runs steps 1 and 2 and stops before the upload (exit 0 when clean).
 // A preview deploy (--branch other than main, built with PREVIEW=1 so it is noindex on purpose) skips the guard and says so; a PREVIEW build can never go to main.
+// After the record it runs the speed check (scripts/speed-check.mjs): Lighthouse mobile, median of 3 on four live pages, warnings only, medians added to the record.
 // After a production upload it writes the ONE deploy record, the Air's (scripts/deploy-record.mjs): locally when DEPLOY_RECORD_AIR is set (the Air itself), otherwise over the cable (ssh to the Air). The mini copy is retired. If the Air record fails the exit code is 4 and the message says the site is live.
 // Do not run `wrangler pages deploy` by hand: it skips the guard (see CLAUDE.md).
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { audit } from './dist-guard.mjs';
 import { productionList, buildRecord, writeAirRecord } from './deploy-record.mjs';
+import { speedCheck } from './speed-check.mjs';
 
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
@@ -56,5 +58,12 @@ try {   // the Air's record only: locally when DEPLOY_RECORD_AIR is set (the Air
 } catch (e) {
   console.error(`\ndeploy: the site is LIVE (${rec.deployment_id}) but the Air record was not written: ${e.message}. The site watch on the Air will compare with an old record until it is written (node scripts/deploy-record.mjs --backfill <id> --source <sha> --previous <id>).`);
   process.exit(4);
+}
+// HS-021 phase 2 (19 Nov 2026): after the record is written, the site's Lighthouse reads four live pages (mobile, median of 3). Over the limits it only warns; the medians are added to the record.
+// Nothing here can change the exit code: if Lighthouse cannot run, or the record cannot be rewritten, it says so and the deploy stays a success.
+const speed = await speedCheck();
+if (speed) {
+  try { writeAirRecord({ ...rec, speed }, path.resolve(root, 'dist')); console.log('deploy: speed medians added to the deploy record'); }
+  catch (e) { console.error(`deploy: WARNING: the speed medians were not added to the deploy record (${e.message}); the deploy is unaffected`); }
 }
 process.exit(0);

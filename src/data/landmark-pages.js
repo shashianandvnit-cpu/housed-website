@@ -9,7 +9,7 @@ const eon = placeOf('infinity', 'eon-it-park');
 // AI-62 (15 Nov 2026): the one paragraph only each landmark page carries, worked out from the commute data.
 const gera = placeOf('infinity', 'gera-commerzone');
 const [phase1, phase2] = eon.phases;
-const eonPhases = `${eon.name} is built in two phases, and they are not the same distance from the PG: ${phase1.label} is ${phase1.km.toFixed(1)} km and ${phase2.label} is ${phase2.km.toFixed(1)} km by road from Housed Infinity PG, a difference of ${(phase2.km - phase1.km).toFixed(1)} km. ${gera.name} is ${km(gera)} by road, between the distances of the two phases.`;
+const eonPhases = `${eon.name} is built in two phases, and they are not the same distance from the PG: ${phase1.label} is ${phase1.km.toFixed(1)} km and ${phase2.label} is ${phase2.km.toFixed(1)} km by road from Housed Infinity PG, a difference of ${(phase2.km - phase1.km).toFixed(1)} km. ${gera.name} is ${km(gera)} by road, between the distances of the two phases. ${phase1.label} is the nearer of the two.`;
 const law = placeOf('goodluck', 'symbiosis-law-school'), scmc = placeOf('goodluck', 'symbiosis-scmc');
 // The facts the operator confirmed for parents (the curfew and visitor-rule line was taken out on 11 Oct 2026, DC2: not published); shown on the Goodluck landmark page and the Goodluck property page.
 export const trust = [

@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import geoReady from './integrations/astro-geoready/index.mjs';
@@ -14,6 +13,7 @@ import { workingWomenPage } from './src/data/working-women-page.js';
 import { goodluckHead } from './src/data/goodluck-title.js';
 import { properties, propertiesMarkdown } from './src/data/geo-facts.js';
 import { pageMarkdown, withoutDc2 } from './scripts/page-text.mjs';
+import { pageHashes, lastmodFor, readLedger } from './scripts/lastmod-ledger.mjs';
 
 // Questions for /ai/faq.json come from the same data as the visible FAQs, prefixed with the property; curfew and visiting rules are left out (DC2).
 // The property page's own ten questions first (the text its page shows), then the shared list's other questions, so the AI files keep every fact the page still shows; an answer with a travel time is left out (SEO W1).
@@ -47,37 +47,11 @@ const fullDetails = (out) => [
   contact,
 ].join('\n');
 
-// sitemap.xml is written into the build from the HTML pages that were built; 404 is not listed. A page's <lastmod> is the date of the last commit that touched its source:
-// the page file and every file it imports (components, data, styles), because most of a page's text lives in src/data and the shared components. A page whose source
-// has uncommitted changes, or any case where git cannot answer, gets the build date.
+// sitemap.xml is written into the build from the HTML pages that were built; 404 is not listed. A page's <lastmod> is the day its built HTML last changed, from the committed
+// ledger (lastmod-ledger.json, scripts/lastmod-ledger.mjs): a page whose HTML matches the ledger gets the ledger's date; a page that changed and whose ledger entry was not updated yet
+// gets the build date (and test/lastmod-ledger.test.mjs fails until `node scripts/lastmod-ledger.mjs --update` is run and the ledger is committed). Audit item 6, 19 Nov 2026: the
+// old rule (date of the last commit to any file a page imports) gave nearly every page the same date whenever a shared data file changed.
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const IMPORT = /(?:import|export)\s[^'"]*?from\s*['"]([^'"]+)['"]|import\s*['"]([^'"]+)['"]/g;
-const sourceFiles = (entry) => {
-  const seen = new Set(), stack = [entry];
-  while (stack.length) {
-    const f = stack.pop();
-    if (seen.has(f) || !fs.existsSync(f)) continue;
-    seen.add(f);
-    if (!/\.(astro|js|mjs)$/.test(f)) continue;
-    for (const m of fs.readFileSync(f, 'utf8').matchAll(IMPORT)) {
-      const spec = (m[1] || m[2]).split('?')[0];
-      if (spec.startsWith('.')) stack.push(path.resolve(path.dirname(f), spec));
-    }
-  }
-  // The shared frame (layouts, the footer, global styles) is on every page, so a commit to it would give every page the same date: left out (AI-40 W1.4, 15 Nov 2026).
-  // What counts is the page file and the data and components that carry that page's own content.
-  return [...seen].map((f) => path.relative(ROOT, f)).filter((f) => !/^src\/(layouts\/|components\/SiteFooter\.astro$|styles\/)/.test(f));
-};
-const lastmodOf = (slug, today) => {
-  try {
-    const files = sourceFiles(path.join(ROOT, 'src/pages', `${slug === '/' ? 'index' : slug.slice(1)}.astro`));
-    const git = (...args) => execFileSync('git', args, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
-    if (git('status', '--porcelain', '--', ...files)) return today;
-    // A commit whose message carries [lastmod-skip] (a change to a shared layout or component that changes no page's content) does not move a page's date.
-    const ts = git('log', '-1', '--format=%ct', '--invert-grep', '--grep=\\[lastmod-skip\\]', '--', ...files); // commit time, as a UTC date like the build date
-    return ts ? new Date(Number(ts) * 1000).toISOString().slice(0, 10) : today;
-  } catch { return today; }
-};
 const sitemap = {
   name: 'housed-sitemap',
   hooks: {
@@ -91,8 +65,9 @@ const sitemap = {
       const today = new Date().toISOString().slice(0, 10);
       const slugs = fs.readdirSync(out).filter((f) => f.endsWith('.html') && f !== '404.html').map((f) => f.replace(/\.html$/, '')).sort();
       const paths = ['/', ...slugs.filter((s) => s !== 'index').map((s) => `/${s}`)];
+      const hashes = pageHashes(out), ledger = readLedger(path.join(ROOT, 'lastmod-ledger.json'));
       const xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-        ...paths.map((p) => `  <url><loc>https://www.housed.co.in${p}</loc><lastmod>${lastmodOf(p, today)}</lastmod></url>`), '</urlset>', ''].join('\n');
+        ...paths.map((p) => `  <url><loc>https://www.housed.co.in${p}</loc><lastmod>${lastmodFor(ledger, p, hashes[p], today)}</lastmod></url>`), '</urlset>', ''].join('\n');
       fs.writeFileSync(path.join(out, 'sitemap.xml'), xml);
     },
   },

@@ -1,4 +1,4 @@
-# AI and search crawlers are welcome on this site. Every crawler the GEO audit tracks is listed explicitly.
+# AI and search crawlers are welcome on this site. Every crawler listed below is allowed explicitly.
 
 User-agent: GPTBot
 Allow: /

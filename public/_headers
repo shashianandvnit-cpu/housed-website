@@ -6,7 +6,10 @@ https://:hash.:project.pages.dev/*
   X-Robots-Tag: noindex
 
 # Every page and file served from the housed.co.in host (and from the preview hosts above, harmlessly).
+# Strict-Transport-Security: one year, no includeSubDomains, no preload (audit finding 1, 19 Nov 2026). A CSP is deliberately not set: a report-only run has to show nothing breaks first.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()

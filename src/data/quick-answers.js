@@ -97,9 +97,9 @@ const goodluck = [
     ['How far are Sky One and the offices from the PG?', `Sky One Corporate Park is about ${skyKm} from the PG by road. Weikfield IT Citi Info Park and the other Viman Nagar business parks are ${kmRange} away, and the Symbiosis campuses are ${km(placeOf('goodluck', 'symbiosis-scmc'))} and ${km(placeOf('goodluck', 'symbiosis-law-school'))} away.`],
   ],
   [
-    ['Are beds available now at Goodluck Girls PG?', `Yes, beds are available now. Message us on WhatsApp or call ${PHONE} to arrange a visit. ${PRICES_G()}`],
-    ['Is a bed available near Symbiosis now?', `Yes, beds are available now. WhatsApp us or call ${PHONE} to arrange a visit. ${PRICES_G()}`],
-    ['Can a working woman move in now?', `Beds are available now. Contact us on WhatsApp or at ${PHONE} to visit. ${PRICES_G()}`],
+    ['How do I check bed availability at Goodluck Girls PG?', `Ask us on WhatsApp or call ${PHONE} which beds are open, and arrange a visit. ${PRICES_G()}`],
+    ['How do I check for a bed near Symbiosis?', `Ask us on WhatsApp or call ${PHONE} which beds are open, and arrange a visit. ${PRICES_G()}`],
+    ['How does a working woman join the PG?', `Ask us on WhatsApp or call ${PHONE} which beds are open, and arrange a visit. ${PRICES_G()}`],
   ],
   [
     ['What are the deposit, lock-in and notice terms at Goodluck Girls PG?', 'The deposit is one month\'s rent, the lock-in is 3 months and the notice period is one month. There is no brokerage. The deposit is refunded as per the Terms page. ' + FEE[0]],

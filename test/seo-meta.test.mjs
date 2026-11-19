@@ -437,9 +437,9 @@ test('the EON page states the Kharadi distance standard (17 Oct 2026) in its FAQ
 });
 
 // ---- geo-2026-10-10: GE1, GE2, GE10, GE12 ----
-test('GE1: /pg-in-kharadi title names Pune, keeps "PG in Kharadi" first, at most 60 characters', () => {
+test('GE1: /pg-in-kharadi title keeps "PG in Kharadi" first and names EON IT Park (audit ticket 06, 19 Nov 2026: "Pune" left the title; it stays in the H1), at most 60 characters', () => {
   assert.match(title('pg-in-kharadi'), /^PG in Kharadi\b/);
-  assert.match(title('pg-in-kharadi'), /\bPune\b/);
+  assert.match(title('pg-in-kharadi'), /\bEON IT Park\b/);
   assert.ok(title('pg-in-kharadi').length <= 60, title('pg-in-kharadi'));
 });
 
@@ -668,7 +668,7 @@ test('AI-40 W1.1 title tests: the three pages carry the proposed title, the reco
     assert.doesNotMatch(t.proposed + t.current, /\b(men|men's|boys?)\b/i);
     assert.ok(titleTests.baseline.pages[url].impressions > 0 && titleTests.baseline.pages[url].ctr > 0);
   }
-  assert.match(titleTests.pages['/pg-in-kharadi'].proposed, /Housed Infinity PG, from ₹10,000$/);
+  assert.match(titleTests.pages['/pg-in-kharadi'].proposed, /^PG in Kharadi near EON IT Park, from ₹10,000 \| Housed$/);
   assert.match(titleTests.pages['/girls-pg-in-viman-nagar'].proposed, /Goodluck, Pure Veg & Jain, ₹11,500$/);
   assert.equal(titleTests.verdictDate, new Date(Date.parse(titleTests.startDate) + 28 * 864e5).toISOString().slice(0, 10), 'verdict is 28 days after the start');
 });

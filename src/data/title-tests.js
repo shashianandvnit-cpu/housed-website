@@ -24,7 +24,7 @@ export const titleTests = {
     },
     '/pg-in-kharadi': {
       current: `PG in Kharadi, Pune for Professionals from ${infinityFrom} | Housed`,
-      proposed: `PG in Kharadi, Pune: Housed Infinity PG, from ${infinityFrom}`, // the cohort wording ("PG for working professionals") stays in the H1, description and body
+      proposed: `PG in Kharadi near EON IT Park, from ${infinityFrom} | Housed`, // audit ticket 06, T1, approved by Shashi 19 Nov 2026 (replaces "PG in Kharadi, Pune: Housed Infinity PG, from ₹10,000"); the cohort wording ("PG for working professionals") stays in the H1, description and body
     },
     '/girls-pg-in-viman-nagar': {
       current: `Girls PG in Viman Nagar, Pure Veg & Jain, ${goodluckFrom} | Housed`,

@@ -23,10 +23,10 @@ before(() => {
   for (const p of [...PAGES, 'index']) html[p] = fs.readFileSync(path.join(OUT, `${p}.html`), 'utf8');
 });
 
-test('W1 (1): title under 60 and description under 155 characters, the query first, the price in the title', () => {
+test('W1 (1): title under 60 and description under 155 characters, the query first in the title, the price in the title', () => {
   const t = (p) => decode(html[p].match(/<title>(.*?)<\/title>/)[1]), d = (p) => decode(html[p].match(/<meta name="description" content="([^"]*)"/)[1]);
   for (const p of PAGES) { assert.ok(t(p).length < 60, `${p} title ${t(p).length}`); assert.ok(d(p).length < 155, `${p} description ${d(p).length}`); assert.ok(/₹[\d,]+/.test(t(p)), `${p}: price in the title`); }
-  assert.ok(t('pg-in-kharadi').startsWith('PG in Kharadi') && d('pg-in-kharadi').startsWith('PG in Kharadi'));
+  assert.ok(t('pg-in-kharadi').startsWith('PG in Kharadi') && d('pg-in-kharadi').startsWith('Housed Infinity PG')); // audit ticket 06 (19 Nov 2026): the description leads with the property and the EON distances, the title leads with the query
   assert.ok(t('girls-pg-in-viman-nagar').startsWith('Girls PG in Viman Nagar') && d('girls-pg-in-viman-nagar').startsWith('Girls PG in Viman Nagar'));
   assert.equal(t('pg-in-kharadi'), infinity.title);
 });

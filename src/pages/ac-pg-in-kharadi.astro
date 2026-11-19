@@ -42,7 +42,7 @@ const priceCards = offers.infinity.priceCards.filter((c) => c.l !== 'Single non-
   breadcrumb={[['Home', '/'], [a.parentLabel, a.parent], [a.short, a.path]]}>
   <section class="page-h">
     <h1>{a.h1}</h1>
-    <Rating rating={place.rating} reviewCount={place.reviewCount} />
+    <Rating property="infinity" />
     <p>{a.intro}</p>
     <HeroPhoto property="infinity" altSuffix={dt?.altSuffix} />
     <div class="pc-row">{priceCards.map((c) => <div class="pc"><div class="l">{c.l}</div><div class="v">{c.v}</div><div class="n">{c.n}</div></div>)}</div>

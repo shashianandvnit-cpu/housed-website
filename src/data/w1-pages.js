@@ -33,7 +33,6 @@ export const infinity = {
     'Meals included',
     `Near ${eonKm()} by road`,
     "Deposit one month's rent, lock-in 3 months",
-    `Rated ${places.infinity.rating} on Google from ${places.infinity.reviewCount} reviews`,
   ],
   faqs: [
     { q: 'How much is a PG in Kharadi?', a: `A Single AC room is ${ic('Single AC')} a month and a Double Sharing AC room is ${ic('Double Sharing AC')} per person a month, with meals included.` },

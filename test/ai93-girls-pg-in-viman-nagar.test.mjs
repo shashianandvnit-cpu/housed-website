@@ -22,7 +22,7 @@ before(() => {
 test('title and H1 are the locked ones (unchanged from live commit 7b630df); the meta description changed only in the meals wording (operator, 18 Nov 2026)', () => {
   assert.equal(decode(html.match(/<title>([\s\S]*?)<\/title>/)[1]), 'Girls PG in Viman Nagar: Goodluck, Pure Veg & Jain, ₹11,500');
   assert.equal(decode(html.match(/<meta name="description" content="([^"]*)"/)[1]), 'Girls PG in Viman Nagar for working women and Symbiosis students: pure veg, Jain options, meals included, from ₹11,500. Call or WhatsApp.');
-  assert.equal(decode(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '')), 'PG in Viman Nagar for Women, pure veg, near Symbiosis');
+  assert.equal(decode(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '')), 'Girls PG in Viman Nagar, pure veg, near Symbiosis');
 });
 
 test('the first paragraph: area, 0.7 km by road from the Symbiosis Centre for Media and Communication, rent from, lock-in; no affiliation, no other room', () => {

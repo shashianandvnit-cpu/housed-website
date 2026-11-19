@@ -18,3 +18,10 @@ export const profiles = {
   infinity: 'https://share.google/t31MghNS1W03l5l4L',
   goodluck: 'https://share.google/ZfeVnkqIWoJon3Zoj',
 };
+
+// HS-022 E (19 Nov 2026): the Google reviews block (src/data/reviews-block.js) reads this list, not `reviews` above. Up to six per property: { name: 'Anjali', quote: '…' }, the reviewer's
+// first name and the excerpt as Google shows it (an ellipsis marks a shortened one); no date, no rating, no count. Empty means the block is not printed. Filled by the Housed Marketing chat.
+export const googleReviews = {
+  infinity: [],
+  goodluck: [],
+};

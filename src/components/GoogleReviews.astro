@@ -1,0 +1,10 @@
+---
+import { reviewsBlockHtml } from '../data/reviews-block.js';
+import { googleReviews, reviews, profiles } from '../data/reviews.js';
+const { property } = Astro.props;
+// PREVIEW=1 with HS_PREVIEW_SAMPLE=1 (a noindex preview build only): shows the block with the 2 October quotes already in `reviews`, so the versions can be looked at before the chat fills googleReviews.
+const sample = process.env.PREVIEW === '1' && process.env.HS_PREVIEW_SAMPLE === '1';
+const excerpts = sample ? reviews[property] : googleReviews[property];
+const html = reviewsBlockHtml({ excerpts, profileUrl: profiles[property], property });
+---
+{html && <Fragment set:html={html} />}

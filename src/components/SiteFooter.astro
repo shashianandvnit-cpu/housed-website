@@ -1,8 +1,13 @@
 ---
 import { places, phone, ping } from '../data/site.js';
 import { localPages, guide } from '../data/local-pages.js';
+import { footerMaps, footerSocials } from '../data/footer-extras.js';
+import { mapEmbeds } from '../data/map-embeds.js';
+import { socialProfiles } from '../data/social-profiles.js';
 const { infinityOnly = false, goodluckOnly = false } = Astro.props; // a page of one PG alone shows nothing of the other (address, links)
 const call = ping('call', Astro.url.pathname);
+const maps = footerMaps(mapEmbeds, { infinityOnly, goodluckOnly });   // HS-022 B: empty data prints nothing
+const socials = footerSocials(socialProfiles, { infinityOnly, goodluckOnly });
 const i = places.infinity, g = places.goodluck;
 // The local-search pages (src/data/local-pages.js) are linked only while their page file exists, so dropping a page is deleting its file.
 const built = Object.keys(import.meta.glob('../pages/*.astro')).map((f) => '/' + f.split('/').pop().replace('.astro', ''));
@@ -24,6 +29,8 @@ const guideOn = built.includes(guide.path);
     <div class="n">Housed app</div>
     <div>Manage your stay on the Housed app: <a href="https://apps.apple.com/in/app/housed/id6702028353">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.crib.housed&hl=en_IN">Play Store</a></div>
   </div>
+  {maps.length > 0 && (<div class="col3 foot-maps">{maps.map((m) => <iframe src={m.src} title={m.title} loading="lazy" referrerpolicy="no-referrer-when-downgrade" width="100%" height="220" style="border:0;border-radius:12px"></iframe>)}</div>)}
+  {socials.length > 0 && (<div class="foot-social">Follow us: {socials.map((x, i) => <>{i > 0 && ' · '}<a href={x.url} rel="me noopener">{x.label}</a></>)}</div>)}
   <div class="more-links"><!--email_off--><a href="mailto:housed.india@gmail.com">housed.india@gmail.com</a><!--/email_off--><a href="/">Home</a>{!goodluckOnly && <a href="/ac-pg-in-kharadi">AC PG in Kharadi</a>}{!infinityOnly && <a href="/working-women-pg-viman-nagar">Working Women PG</a>}{!goodluckOnly && <a href="/pg-near-eon-it-park">PG near EON IT Park</a>}{!infinityOnly && <a href="/pg-near-symbiosis-viman-nagar">PG near Symbiosis</a>}<a href="/faq">FAQ</a>{guideOn && <a href={guide.path}>PG guide</a>}<a href="/contact">Contact</a><a href="/sitemap">Sitemap</a><a href="/terms">Terms</a><a href="/rules">House rules</a><a href="/privacy">Privacy Policy</a></div>
   <p class="updated">Updated 15 Nov 2026</p>
 </footer>

@@ -1,13 +1,10 @@
 ---
 import { reviews, profiles } from '../data/reviews.js';
-import { places } from '../data/site.js';
 const { property } = Astro.props;
 const list = reviews[property] ?? [];
-const p = places[property];
 ---
 <section class="sec sec--reviews alt" aria-labelledby="rating">
   <h2 id="rating">Residents say</h2>
-  <p class="rating"><span class="st" aria-hidden="true">★</span>{p.rating} <span>· {p.reviewCount} Google reviews</span></p>
   <div class="marquee" role="region" aria-label="Google reviews" tabindex="0"><div class="reviews">
     {list.map((r) => (
       <figure class="review">
@@ -16,6 +13,6 @@ const p = places[property];
       </figure>
     ))}
   </div></div>
-  <p class="note">Rated {p.rating} on Google from {p.reviewCount} reviews. Quotes are from Google reviews; an ellipsis marks a shortened quote.</p>
-  <a class="linkblock" href={profiles[property]}>All {p.reviewCount} reviews on Google</a>
+  <p class="note">Quotes are from Google reviews; an ellipsis marks a shortened quote.</p>
+  <a class="linkblock" href={profiles[property]}>Read all reviews on Google</a>
 </section>

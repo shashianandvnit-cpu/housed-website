@@ -102,7 +102,7 @@ test('the two main property pages name the property, by their H1 name, in every 
   for (const t of k) assert.match(t, /^Hi Housed Infinity PG, I am enquiring about PG in Kharadi near EON IT Park$/);
   for (const t of g) assert.match(t, /^Hi Goodluck Girls PG, I am enquiring about PG in Viman Nagar for Women$/);
   assert.match(h1('pg-in-kharadi'), /^PG in Kharadi, Pune near EON IT Park/); // W-AI1 (26 Oct 2026): ', Pune' added; the WhatsApp prefill name above is unchanged
-  assert.match(h1('girls-pg-in-viman-nagar'), /^PG in Viman Nagar for Women/);
+  assert.match(h1('girls-pg-in-viman-nagar'), /^Girls PG in Viman Nagar/); // H1 leads with the query (19 Nov 2026 22:33); the prefill above keeps its old name
 });
 
 test('the "Ref G-" append still works on the new prefill, with gclid-ref.js untouched (WB10)', () => {
@@ -410,8 +410,8 @@ test('no new facts on the AC and EON pages: every rupee amount is a known price 
   }
 });
 
-test('the "All 50+ reviews on Google" link uses the t31Mgh share link, and the other link is nowhere on the site (fixes 4)', () => {
-  assert.match(html['pg-in-kharadi'], /<a [^>]*href="https:\/\/share\.google\/t31MghNS1W03l5l4L"[^>]*>All 50\+ reviews on Google<\/a>/);
+test('the "Read all reviews on Google" link uses the t31Mgh share link, and the other link is nowhere on the site (fixes 4)', () => {
+  assert.match(html['pg-in-kharadi'], /<a [^>]*href="https:\/\/share\.google\/t31MghNS1W03l5l4L"[^>]*>Read all reviews on Google<\/a>/); // the count left the link text (19 Nov 2026 22:33)
   for (const [f, t] of allText()) assert.ok(!t.includes('nxQCnBb3TogOykPN2'), `${f} still has the dropped link`);
 });
 

@@ -24,7 +24,7 @@ const termsShort = (O) => [
 ];
 const INCLUDED_I = ['Meals', '300 Mbps WiFi', 'AC', 'Daily housekeeping', 'Attached washroom in every room', 'Maintenance', 'Security (biometric, CCTV, guard)', '100% power backup', '4 covered two-wheeler spots, no car parking'];
 const MEALS_I = 'Pure vegetarian. Meals included. Residents may cook in the pantry room.';
-const INCLUDED_G = ['Meals included', '100 Mbps WiFi', 'Daily housekeeping', 'Attached washroom in every room', 'Power backup in common areas', 'Boom barrier, biometric, CCTV, 24-hour female guard', 'Self-service laundry', 'Two-wheeler parking'];
+const INCLUDED_G = ['Meals included', '100 Mbps WiFi', 'Daily housekeeping', 'Attached washroom in every room', 'Power backup in common areas', 'Boom barrier, biometric, CCTV, three-tier security', 'Self-service laundry', 'Two-wheeler parking'];
 const MEALS_G = 'Pure vegetarian with Jain options; meals included. Mini cooking allowed per house rules.';
 const PRICES_I = `Single AC ${rateI('Single AC')} a month and Double Sharing AC ${rateI('Double Sharing AC')} per person a month, both with meals included.`;
 const PRICES_G = `Triple sharing ${rateG('Triple sharing')} a month, double sharing from ${rateG('Double from')} and single from ${rateG('Single from')}. ${GOODLUCK_AC} Electricity on actuals.`;
@@ -69,7 +69,7 @@ export const localPages = {
       { q: 'Are meals included?', a: 'Yes. Pure vegetarian meals with Jain options are included, and mini cooking is allowed per house rules.' },
       { q: 'Is Jain food available?', a: `Yes. ${MEALS_G}` },
       { q: 'How far is Symbiosis Law School from the PG?', a: `Symbiosis Law School is ${gl('symbiosis-law-school')} from the PG.` },
-      { q: 'What security does the PG have?', a: 'The PG has a boom barrier, biometric access, CCTV and a 24-hour female guard for security.' },
+      { q: 'What security does the PG have?', a: 'The PG has a boom barrier, biometric access, CCTV and three-tier security: society gate guards 24x7, a lady caretaker and a male guard for our building.' },
       { q: 'What are the deposit, lock-in and notice period?', a: "The deposit is one month's rent with a 3-month lock-in and 30-day notice; there is no brokerage and a one-time non-refundable pre-booking fee of ₹1,000 adjusted against the first month's rent." },
       { q: 'Is brokerage charged?', a: 'No, there is no brokerage.' },
     ],
@@ -218,7 +218,7 @@ export const guide = {
     { q: 'When is rent due and how is it paid?', a: 'At Housed: monthly in advance through the Housed app, by the 5th.' },
     { q: 'What are the meals?', a: `Housed Infinity PG: ${MEALS_I} Goodluck Girls PG: ${MEALS_G}` },
     { q: 'How do I manage my stay after moving in?', a: 'At Housed: residents manage their stay on the Housed app, where rent is paid and notice is raised. Or call 080005 80800 or message us on WhatsApp.' },
-    { q: 'What security is there?', a: 'Housed Infinity PG: security with biometric entry, CCTV and a guard. Goodluck Girls PG: boom barrier, biometric entry, CCTV and a 24-hour female guard.' },
+    { q: 'What security is there?', a: 'Housed Infinity PG: security with biometric entry, CCTV and a guard. Goodluck Girls PG: boom barrier, biometric entry, CCTV and three-tier security (society gate guards 24x7, a lady caretaker and a male guard for our building).' },
   ],
   glance: [
     ['Housed Infinity PG, Kharadi', 'For working professionals'],

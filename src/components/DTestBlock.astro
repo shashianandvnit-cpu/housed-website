@@ -1,0 +1,23 @@
+---
+// D test block (src/data/d-test.js): a short headed section (H3 to H6 with the page's phrase) and one closed native accordion of extra text.
+// Only LandmarkPage renders it, and only for the two pages that have an entry. Existing classes only.
+import { boldTerms } from '../data/d-test.js';
+const { d } = Astro.props;
+const rows = [['h4', d.h4], ['h5', d.h5], ['h6', d.h6]];
+---
+<section class="prose" aria-labelledby="dt-h" data-dtest>
+  <h2 id="dt-h">{d.heading}</h2>
+  <h3>{d.h3}</h3>
+  {rows.map(([H, r]) => (
+    <>
+      <H>{r.h}</H>
+      <p set:html={boldTerms(r.p, r.bold)} />
+    </>
+  ))}
+  <div class="faq-list">
+    <details class="dtest-more">
+      <summary>{d.more.summary}</summary>
+      {d.more.paragraphs.map((t, i) => <p set:html={boldTerms(t, i === 0 ? d.more.bold : [])} />)}
+    </details>
+  </div>
+</section>

@@ -33,7 +33,7 @@ test('sameAs carries all six, once each, https only; the profile.php duplicate i
   for (const [, u] of SIX) assert.equal(sameAs.filter((x) => x === u).length, 1, u);
   assert.ok(!sameAs.some((u) => /profile\.php/.test(u)));
   assert.ok(sameAs.every((u) => /^https:\/\//.test(u)) && new Set(sameAs).size === sameAs.length);
-  for (const u of ['https://share.google/t31MghNS1W03l5l4L', 'https://share.google/ZfeVnkqIWoJon3Zoj', 'https://apps.apple.com/in/app/housed/id6702028353']) assert.ok(sameAs.includes(u), u);
+  for (const u of ['https://www.google.com/maps/place/Housed+Infinity+PG+-+Kharadi+Branch/@18.5655977,73.945164,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2c345f8a20873:0xfb8985a584ac7c59!8m2!3d18.5655977!4d73.945164', 'https://www.google.com/maps/place/Goodluck+Girls+PG+-+Viman+Nagar+Branch/@18.568389,73.9097348,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2c15074484a9f:0x4cc0bcc0303bee4f!8m2!3d18.568389!4d73.9097348', 'https://apps.apple.com/in/app/housed/id6702028353']) assert.ok(sameAs.includes(u), u);
 });
 test('every built page prints the six footer links, and the Organization JSON-LD lists them in sameAs', () => {
   assert.ok(pages.length >= 15);

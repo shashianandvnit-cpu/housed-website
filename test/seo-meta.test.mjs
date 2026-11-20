@@ -201,7 +201,7 @@ const allText = () => {
 test('AC and EON pages carry the same reviews link block and booking form as /pg-in-kharadi (WB1; the star and count left 19 Nov 2026)', () => {
   const ratingOf = (p) => (html[p].match(/<div class="rating[^"]*"><a [\s\S]*?<\/div>/) || [''])[0].replace(/ m-only/, '');
   const want = ratingOf('pg-in-kharadi');
-  assert.match(want, /<a href="https:\/\/share\.google\/t31MghNS1W03l5l4L">Read reviews on Google<\/a>/);
+  assert.match(want, /<a href="https:\/\/www\.google\.com\/maps\/place\/Housed\+Infinity\+PG\+-\+Kharadi\+Branch\/@18\.5655977,73\.945164,17z\/data=!3m1!4b1!4m6!3m5!1s0x3bc2c345f8a20873:0xfb8985a584ac7c59!8m2!3d18\.5655977!4d73\.945164">Read reviews on Google<\/a>/);
   for (const p of ['ac-pg-in-kharadi', 'pg-near-eon-it-park']) {
     assert.equal(ratingOf(p), want, `${p} rating block`);
     assert.match(html[p], /<div id="wa-form" class="waf"/, `${p} booking form`);
@@ -222,7 +222,7 @@ test('the AC, EON and Symbiosis sticky bars are WhatsApp us, Call and Book a vis
 
 test('Symbiosis has the reviews link, price cards and Goodluck Girls PG booking form, preselected (fixes 3)', () => {
   const p = 'pg-near-symbiosis-viman-nagar';
-  assert.match(html[p], /<div class="rating"><a href="https:\/\/share\.google\/ZfeVnkqIWoJon3Zoj">Read reviews on Google<\/a><\/div>/);
+  assert.match(html[p], /<div class="rating"><a href="https:\/\/www\.google\.com\/maps\/place\/Goodluck\+Girls\+PG\+-\+Viman\+Nagar\+Branch\/@18\.568389,73\.9097348,17z\/data=!3m1!4b1!4m6!3m5!1s0x3bc2c15074484a9f:0x4cc0bcc0303bee4f!8m2!3d18\.568389!4d73\.9097348">Read reviews on Google<\/a><\/div>/);
   assert.match(html[p], /<option value="Goodluck Girls PG, Viman Nagar" selected>/);
   assert.doesNotMatch(html[p], /<option value="Housed Infinity PG, Kharadi">/); // web bundle W-1 (30 Oct 2026): a Goodluck page offers Goodluck alone
   const head = html[p].match(/<section class="page-h">([\s\S]*?)<\/section>/)[1];
@@ -303,10 +303,10 @@ test('each LodgingBusiness has name = the Google listing name exactly, alternate
   }
 });
 
-test('hasMap and sameAs of Housed Infinity PG are the t31Mgh listing link; the nxQCnB link is gone (fixes 3)', () => {
+test('hasMap and sameAs of Housed Infinity PG are the full Maps place URL of Infinity (HS-024, 20 Nov 2026; was the t31Mgh share link); the nxQCnB link is gone (fixes 3)', () => {
   const inf = nodes('pg-in-kharadi').find((n) => n['@id'] === ID.infinity && Object.keys(n).length > 2);
-  assert.equal(inf.hasMap, 'https://share.google/t31MghNS1W03l5l4L');
-  assert.deepEqual(inf.sameAs, ['https://share.google/t31MghNS1W03l5l4L']);
+  assert.equal(inf.hasMap, 'https://www.google.com/maps/place/Housed+Infinity+PG+-+Kharadi+Branch/@18.5655977,73.945164,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2c345f8a20873:0xfb8985a584ac7c59!8m2!3d18.5655977!4d73.945164');
+  assert.deepEqual(inf.sameAs, ['https://www.google.com/maps/place/Housed+Infinity+PG+-+Kharadi+Branch/@18.5655977,73.945164,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2c345f8a20873:0xfb8985a584ac7c59!8m2!3d18.5655977!4d73.945164']);
   // The visible "All 50+ reviews on Google" link (src/data/reviews.js) still uses the other link; both resolve to the same listing. Only the schema is held to one.
   for (const p of PAGES) assert.ok(!JSON.stringify(ld(p)).includes('nxQCnBb3TogOykPN2'), `${p} JSON-LD still has the dropped link`);
 });
@@ -410,9 +410,9 @@ test('no new facts on the AC and EON pages: every rupee amount is a known price 
   }
 });
 
-test('the "Read all reviews on Google" link uses the t31Mgh share link, and the other link is nowhere on the site (fixes 4)', () => {
+test('the "Read all reviews on Google" link uses the full Maps place URL of Infinity, and the other link is nowhere on the site (fixes 4)', () => {
   // the count left the link text (19 Nov 2026 22:33); from 20 Nov 2026 the old "Residents say" marquee is replaced by the googleReviews block, whose link is "Read on Google"
-  assert.match(html['pg-in-kharadi'], /<a [^>]*href="https:\/\/share\.google\/t31MghNS1W03l5l4L"[^>]*>Read (?:all reviews |more )?on Google<\/a>/);
+  assert.match(html['pg-in-kharadi'], /<a [^>]*href="https:\/\/www\.google\.com\/maps\/place\/Housed\+Infinity\+PG\+-\+Kharadi\+Branch\/@18\.5655977,73\.945164,17z\/data=!3m1!4b1!4m6!3m5!1s0x3bc2c345f8a20873:0xfb8985a584ac7c59!8m2!3d18\.5655977!4d73\.945164"[^>]*>Read (?:all reviews |more )?on Google<\/a>/);
   for (const [f, t] of allText()) assert.ok(!t.includes('nxQCnBb3TogOykPN2'), `${f} still has the dropped link`);
 });
 

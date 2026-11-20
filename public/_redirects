@@ -319,6 +319,8 @@
 # HS-024 (20 Nov 2026): old URLs that had Search Console clicks or impressions before 30 Sep 2026 and returned 404, each to its closest current page.
 /reach-us /contact 301
 /reach-us/ /contact 301
+/our-residences / 301
+/our-residences/ / 301
 /blogs /pg-guide-kharadi-viman-nagar 301
 /blogs/ /pg-guide-kharadi-viman-nagar 301
 /which-pg-is-best-in-pune- /pg-guide-kharadi-viman-nagar 301

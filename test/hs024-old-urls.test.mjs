@@ -11,6 +11,7 @@ const GUIDE = '/pg-guide-kharadi-viman-nagar';
 const MAP = [
   ['/reach-us', '/contact'],
   ['/blogs', GUIDE], ['/which-pg-is-best-in-pune-', GUIDE], ['/is-it-easy-to-get-pgs-in-pune-', GUIDE], ['/is-hostel-life-difficult', GUIDE], ['/do-we-get-food-in-pune-', GUIDE],
+  ['/our-residences', '/'], // old Hostinger menu URL, 404 until 20 Nov 2026 (Shashi)
   ['/best-co-working-cafes-in-pune', '/'], ['/best-drives-in-pune-to-enjoy-with-your-friends-', '/'], ['/property-details-youth-heaven', '/'],
 ];
 test('each old URL that was a 404 now 301s to its closest current page, with and without the trailing slash', () => {

@@ -3,80 +3,80 @@
   "note": "lastmod per page = the day its built HTML last changed. Seeded 19 Nov 2026 by rebuilding the nine production deployments of 15 to 19 Nov (4670ba3 first); a date of 2026-11-15 means \"unchanged since the first deployment on record, so on or before that day\". Updated with: node scripts/lastmod-ledger.mjs --update",
   "pages": {
     "/ac-pg-in-kharadi": {
-      "hash": "c2b981c9b74c4dab",
-      "lastmod": "2026-11-19"
+      "hash": "af85afb2f25acbe6",
+      "lastmod": "2026-11-20"
     },
     "/contact": {
-      "hash": "6eedabc328fd1b7f",
-      "lastmod": "2026-11-19"
+      "hash": "55a5d7cad74e46a3",
+      "lastmod": "2026-11-20"
     },
     "/faq": {
-      "hash": "cf4ba203aa4cfeec",
-      "lastmod": "2026-11-19"
+      "hash": "69c62f79e54062e6",
+      "lastmod": "2026-11-20"
     },
     "/girls-pg-in-viman-nagar": {
-      "hash": "95811f4671994d97",
-      "lastmod": "2026-11-19"
+      "hash": "f654e2988b32ff0c",
+      "lastmod": "2026-11-20"
     },
     "/": {
-      "hash": "6f2afc228ab836c4",
-      "lastmod": "2026-11-19"
+      "hash": "b193f96894110477",
+      "lastmod": "2026-11-20"
     },
     "/pg-guide-kharadi-viman-nagar": {
-      "hash": "bb26dc810dca1acd",
-      "lastmod": "2026-11-19"
+      "hash": "a5fbb13a9f7d526a",
+      "lastmod": "2026-11-20"
     },
     "/pg-in-kharadi": {
-      "hash": "ff1d5804da883c7f",
-      "lastmod": "2026-11-19"
+      "hash": "3438bc9099d1964f",
+      "lastmod": "2026-11-20"
     },
     "/pg-in-viman-nagar": {
-      "hash": "3e7160e35af14bab",
-      "lastmod": "2026-11-19"
+      "hash": "c6fc9a4b959fef8a",
+      "lastmod": "2026-11-20"
     },
     "/pg-near-business-parks-viman-nagar": {
-      "hash": "d5e6ae84a628b61b",
-      "lastmod": "2026-11-19"
+      "hash": "4e31ad1461455f7a",
+      "lastmod": "2026-11-20"
     },
     "/pg-near-eon-it-park": {
-      "hash": "5718d0ec09abfe2a",
-      "lastmod": "2026-11-19"
+      "hash": "93d9be26456a9486",
+      "lastmod": "2026-11-20"
     },
     "/pg-near-offices-kharadi": {
-      "hash": "8842fa1a381f1900",
-      "lastmod": "2026-11-19"
+      "hash": "5cfa85420d3c18df",
+      "lastmod": "2026-11-20"
     },
     "/pg-near-symbiosis-viman-nagar": {
-      "hash": "c94ef0de00f2c0d8",
-      "lastmod": "2026-11-19"
+      "hash": "e7c29b661c342fba",
+      "lastmod": "2026-11-20"
     },
     "/privacy": {
-      "hash": "4156b557abf8f79a",
-      "lastmod": "2026-11-19"
+      "hash": "87f830aec969f10a",
+      "lastmod": "2026-11-20"
     },
     "/rules": {
-      "hash": "caba9225d497833d",
-      "lastmod": "2026-11-19"
+      "hash": "7a416e8d6b910b55",
+      "lastmod": "2026-11-20"
     },
     "/single-room-pg-in-kharadi": {
-      "hash": "793bb0d16302330c",
-      "lastmod": "2026-11-19"
+      "hash": "8e3f10ecafeb1c44",
+      "lastmod": "2026-11-20"
     },
     "/sitemap": {
-      "hash": "61bde0590ac8cef6",
-      "lastmod": "2026-11-19"
+      "hash": "8a799b120c79d9b9",
+      "lastmod": "2026-11-20"
     },
     "/terms": {
-      "hash": "1c5d738e2916e1ee",
-      "lastmod": "2026-11-19"
+      "hash": "663533f42e514db5",
+      "lastmod": "2026-11-20"
     },
     "/working-professionals-pg-kharadi": {
-      "hash": "63117ed8db720223",
-      "lastmod": "2026-11-19"
+      "hash": "7d50ed7022e8cf63",
+      "lastmod": "2026-11-20"
     },
     "/working-women-pg-viman-nagar": {
-      "hash": "13deff5e49d83476",
-      "lastmod": "2026-11-19"
+      "hash": "964c91f17d9a9549",
+      "lastmod": "2026-11-20"
     }
   }
 }

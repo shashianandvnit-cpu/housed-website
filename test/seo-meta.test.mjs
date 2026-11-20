@@ -411,7 +411,8 @@ test('no new facts on the AC and EON pages: every rupee amount is a known price 
 });
 
 test('the "Read all reviews on Google" link uses the t31Mgh share link, and the other link is nowhere on the site (fixes 4)', () => {
-  assert.match(html['pg-in-kharadi'], /<a [^>]*href="https:\/\/share\.google\/t31MghNS1W03l5l4L"[^>]*>Read all reviews on Google<\/a>/); // the count left the link text (19 Nov 2026 22:33)
+  // the count left the link text (19 Nov 2026 22:33); from 20 Nov 2026 the old "Residents say" marquee is replaced by the googleReviews block, whose link is "Read on Google"
+  assert.match(html['pg-in-kharadi'], /<a [^>]*href="https:\/\/share\.google\/t31MghNS1W03l5l4L"[^>]*>Read (?:all reviews |more )?on Google<\/a>/);
   for (const [f, t] of allText()) assert.ok(!t.includes('nxQCnBb3TogOykPN2'), `${f} still has the dropped link`);
 });
 

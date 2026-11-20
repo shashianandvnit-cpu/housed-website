@@ -15,8 +15,8 @@ export const reviews = {
   ],
 };
 export const profiles = {
-  infinity: 'https://share.google/t31MghNS1W03l5l4L',
-  goodluck: 'https://share.google/ZfeVnkqIWoJon3Zoj',
+  infinity: 'https://www.google.com/maps/place/Housed+Infinity+PG+-+Kharadi+Branch/@18.5655977,73.945164,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2c345f8a20873:0xfb8985a584ac7c59!8m2!3d18.5655977!4d73.945164',
+  goodluck: 'https://www.google.com/maps/place/Goodluck+Girls+PG+-+Viman+Nagar+Branch/@18.568389,73.9097348,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2c15074484a9f:0x4cc0bcc0303bee4f!8m2!3d18.568389!4d73.9097348',
 };
 
 // HS-022 E (19 Nov 2026): the Google reviews block (src/data/reviews-block.js) reads this list, not `reviews` above. Up to six per property: { name: 'Anjali', quote: '…' }, the reviewer's

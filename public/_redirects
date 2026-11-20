@@ -316,6 +316,25 @@
 /do-you-get-privacy-in-hostel/ /single-room-pg-in-kharadi 301
 /single-room-pg-contact-pune /pg-in-kharadi 301
 /single-room-pg-contact-pune/ /pg-in-kharadi 301
+# HS-024 (20 Nov 2026): old URLs that had Search Console clicks or impressions before 30 Sep 2026 and returned 404, each to its closest current page.
+/reach-us /contact 301
+/reach-us/ /contact 301
+/blogs /pg-guide-kharadi-viman-nagar 301
+/blogs/ /pg-guide-kharadi-viman-nagar 301
+/which-pg-is-best-in-pune- /pg-guide-kharadi-viman-nagar 301
+/which-pg-is-best-in-pune-/ /pg-guide-kharadi-viman-nagar 301
+/is-it-easy-to-get-pgs-in-pune- /pg-guide-kharadi-viman-nagar 301
+/is-it-easy-to-get-pgs-in-pune-/ /pg-guide-kharadi-viman-nagar 301
+/is-hostel-life-difficult /pg-guide-kharadi-viman-nagar 301
+/is-hostel-life-difficult/ /pg-guide-kharadi-viman-nagar 301
+/do-we-get-food-in-pune- /pg-guide-kharadi-viman-nagar 301
+/do-we-get-food-in-pune-/ /pg-guide-kharadi-viman-nagar 301
+/best-co-working-cafes-in-pune / 301
+/best-co-working-cafes-in-pune/ / 301
+/best-drives-in-pune-to-enjoy-with-your-friends- / 301
+/best-drives-in-pune-to-enjoy-with-your-friends-/ / 301
+/property-details-youth-heaven / 301
+/property-details-youth-heaven/ / 301
 /premium-pg-pune / 301
 /premium-pg-pune/ / 301
 /single/sharing_ac / 301

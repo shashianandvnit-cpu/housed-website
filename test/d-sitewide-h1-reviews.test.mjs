@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { places } from '../src/data/site.js';
-import { reviews } from '../src/data/reviews.js';
+import { googleReviews, reviews } from '../src/data/reviews.js';
 
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-dsw-'));
 const html = {};
@@ -33,6 +33,7 @@ test('girls page: the WhatsApp prefill still names the PG', () => {
 for (const [page, key] of [['pg-in-kharadi', 'infinity'], ['girls-pg-in-viman-nagar', 'goodluck']]) {
   test(`${page}: "Residents say" keeps its quotes and loses the star, the rating and the review count`, () => {
     const sec = html[page].match(/<section class="sec sec--reviews[\s\S]*?<\/section>/)?.[0];
+    if (googleReviews[key].length) { assert.ok(!sec, '20 Nov 2026: googleReviews is filled, so the new block replaces this section (see hs022-data-fill.test.mjs)'); return; }
     assert.ok(sec, 'section present');
     for (const r of reviews[key]) assert.ok(decode(sec).includes(r.quote), `quote stays: ${r.name}`);
     assert.equal((sec.match(/<blockquote>/g) ?? []).length, reviews[key].length);

@@ -1,9 +1,11 @@
 ---
-import { reviews, profiles } from '../data/reviews.js';
+import { reviews, profiles, googleReviews } from '../data/reviews.js';
 const { property } = Astro.props;
 const list = reviews[property] ?? [];
+// 20 Nov 2026: once googleReviews is filled, the block in GoogleReviews.astro replaces this marquee (same Google quotes, no duplicates, no rating text).
+const replaced = (googleReviews[property] ?? []).length > 0;
 ---
-<section class="sec sec--reviews alt" aria-labelledby="rating">
+{!replaced && <section class="sec sec--reviews alt" aria-labelledby="rating">
   <h2 id="rating">Residents say</h2>
   <div class="marquee" role="region" aria-label="Google reviews" tabindex="0"><div class="reviews">
     {list.map((r) => (
@@ -15,4 +17,4 @@ const list = reviews[property] ?? [];
   </div></div>
   <p class="note">Quotes are from Google reviews; an ellipsis marks a shortened quote.</p>
   <a class="linkblock" href={profiles[property]}>Read all reviews on Google</a>
-</section>
+</section>}

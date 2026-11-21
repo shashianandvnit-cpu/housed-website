@@ -137,7 +137,7 @@ test('no BreadcrumbList is emitted: the pages have no visible trail (WB12)', () 
 test('sitemap: every URL has a lastmod that is a real date, not in the future: the last commit date of the page source, or the build date when that source has uncommitted changes (WB12, AEO pass 17 Oct)', () => {
   const sm = fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8');
   const urls = [...sm.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
-  assert.equal(urls.length, 19);
+  assert.equal(urls.length, 20);
   const today = new Date().toISOString().slice(0, 10);
   for (const u of urls) {
     const d = u.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/);

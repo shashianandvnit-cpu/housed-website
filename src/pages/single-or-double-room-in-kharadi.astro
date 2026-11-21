@@ -1,0 +1,70 @@
+---
+// "Single or double room in Kharadi": a new answer-first page for Housed Infinity PG (Shashi 21 Nov 2026). Existing classes only; a real table, a visible breadcrumb and
+// "Last updated" date, FAQPage and BreadcrumbList JSON-LD built from what is shown, a WhatsApp and call CTA, no form.
+import Base from '../layouts/Base.astro';
+import FaqRow from '../components/FaqRow.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import StickyBar from '../components/StickyBar.astro';
+import { places, phone, ping, SITE } from '../data/site.js';
+import { faqPage, inGraph } from '../data/schema.js';
+import { PATH, LAST_UPDATED, LAST_UPDATED_LABEL, title, description, answer, table, same, distances, choose, faqs } from '../data/single-or-double.js';
+const place = places.infinity;
+const wa = 'https://wa.me/918000580800?text=' + encodeURIComponent('Hi Housed Infinity PG, I want to see a single or a double room in Kharadi');
+const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
+const crumbs = [['Home', '/'], ['PG in Kharadi', '/pg-in-kharadi'], ['Single or double room in Kharadi', PATH]];
+const breadcrumbSchema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE}${href === '/' ? '/' : href}` })) };
+---
+<Base title={title} description={description} path={PATH} wa={wa} infinityOnly noOrganization schema={inGraph(faqPage(faqs), breadcrumbSchema)} breadcrumb={crumbs}>
+  <section class="page-h">
+    <nav aria-label="Breadcrumb"><p>{crumbs.map(([name, href], i) => <>{i > 0 && ' › '}{i < crumbs.length - 1 ? <a href={href}>{name}</a> : <span aria-current="page">{name}</span>}</>)}</p></nav>
+    <h1>Single or double room in Kharadi</h1>
+    <p data-answer>{answer}</p>
+    <p class="cta-row">
+      <a class="btn" href={wa} ping={waPing}>WhatsApp us</a>
+      <a class="btn btn--ghost" href="tel:+918000580800" ping={callPing}>Call {phone}</a>
+    </p>
+    <p>Last updated: <time datetime={LAST_UPDATED}>{LAST_UPDATED_LABEL}</time></p>
+  </section>
+  <main id="main" tabindex="-1">
+    <section class="prose" aria-labelledby="prices">
+      <h2 id="prices">Rent for each room</h2>
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <caption>{table.caption}</caption>
+          <thead><tr>{table.cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+          <tbody>{table.rows.map((r) => <tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
+        </table>
+      </div>
+      {choose.map((t) => <p>{t}</p>)}
+    </section>
+
+    <section class="prose" aria-labelledby="same" data-same>
+      <h2 id="same">The same in every room</h2>
+      <ul>{same.map((t) => <li>{t}</li>)}</ul>
+    </section>
+
+    <section class="prose" aria-labelledby="dist" data-distances>
+      <h2 id="dist">{distances.heading}</h2>
+      <ul>{distances.rows.map((r) => <li>{r[0]}: {r[1]}</li>)}</ul>
+      <p>{distances.note}</p>
+    </section>
+
+    <section class="sec faq" aria-labelledby="faqs">
+      <h2 id="faqs">Questions about single and double rooms</h2>
+      <div class="faq-list">{faqs.map((f, i) => <FaqRow q={f.q} a={f.a} open={i === 0} />)}</div>
+    </section>
+
+    <section class="prose alt" id="visit" aria-label="Book a visit: WhatsApp or call">
+      <p>Housed Infinity PG is a PG for working professionals in Kharadi, Pune. See the rooms, photos and the full list of what is included on the <a href="/pg-in-kharadi">PG in Kharadi</a> page.</p>
+      <p class="cta-row">
+        <a class="btn" href={wa} ping={waPing}>WhatsApp us</a>
+        <a class="btn btn--ghost" href="tel:+918000580800" ping={callPing}>Call {phone}</a>
+      </p>
+      <address>
+        <a href="tel:+918000580800" ping={callPing}>+91 80005 80800</a> · {place.address} · <a href={place.maps}>Google Maps</a>
+      </address>
+    </section>
+  </main>
+  <SiteFooter infinityOnly />
+  <StickyBar wa={wa} tel="tel:+918000580800" />
+</Base>

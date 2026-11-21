@@ -20,6 +20,7 @@
 /working-professionals-pg-kharadi /working-professionals-pg-kharadi 200
 /pg-near-offices-kharadi /pg-near-offices-kharadi 200
 /single-room-pg-in-kharadi /single-room-pg-in-kharadi 200
+/single-or-double-room-in-kharadi /single-or-double-room-in-kharadi 200
 /pg-guide-kharadi-viman-nagar /pg-guide-kharadi-viman-nagar 200
 /terms /terms 200
 /rules /rules 200
@@ -255,6 +256,8 @@
 /pg-near-offices-kharadi.html /pg-near-offices-kharadi 301
 /single-room-pg-in-kharadi/ /single-room-pg-in-kharadi 301
 /single-room-pg-in-kharadi.html /single-room-pg-in-kharadi 301
+/single-or-double-room-in-kharadi/ /single-or-double-room-in-kharadi 301
+/single-or-double-room-in-kharadi.html /single-or-double-room-in-kharadi 301
 /pg-guide-kharadi-viman-nagar/ /pg-guide-kharadi-viman-nagar 301
 /pg-guide-kharadi-viman-nagar.html /pg-guide-kharadi-viman-nagar 301
 /pg-near-symbiosis-viman-nagar/ /pg-near-symbiosis-viman-nagar 301
@@ -339,6 +342,8 @@
 /property-details-youth-heaven/ / 301
 /premium-pg-pune / 301
 /premium-pg-pune/ / 301
+# Justdial lists this malformed link (an "&opi=" where a "?" belongs); the page it meant is /premium-pg-pune, which is a 301 to /, so go there in one hop (21 Nov 2026)
+/premium-pg-pune&opi=79508299 / 301
 /single/sharing_ac / 301
 /single/sharing_ac/ / 301
 /single_at/15000 / 301

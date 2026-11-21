@@ -137,7 +137,7 @@ test('no BreadcrumbList is emitted: the pages have no visible trail (WB12)', () 
 test('sitemap: every URL has a lastmod that is a real date, not in the future: the last commit date of the page source, or the build date when that source has uncommitted changes (WB12, AEO pass 17 Oct)', () => {
   const sm = fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8');
   const urls = [...sm.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
-  assert.equal(urls.length, 19);
+  assert.equal(urls.length, 20);
   const today = new Date().toISOString().slice(0, 10);
   for (const u of urls) {
     const d = u.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/);
@@ -493,11 +493,11 @@ test('GE2: llms.txt, llms-full.txt and ai/summary.json carry each street address
   }
 });
 
-test('GE2: summary.json pages_count is the real count of pages (19), the same as the sitemap', () => {
+test('GE2: summary.json pages_count is the real count of pages (20), the same as the sitemap', () => {
   const real = fs.readdirSync(OUT).filter((f) => f.endsWith('.html') && f !== '404.html').length;
   const sm = (fileText('sitemap.xml').match(/<loc>/g) || []).length;
   assert.equal(JSON.parse(fileText('ai/summary.json')).pages_count, real);
-  assert.equal(real, 19);
+  assert.equal(real, 20);
   assert.equal(sm, real);
 });
 
@@ -688,12 +688,12 @@ test('AI-40 W1.4: the /privacy description says what is collected and is under 1
 
 test('AI-62 HTML sitemap: /sitemap lists every other page once, grouped by PG; every page links it from the footer; the XML sitemap lists it too', () => {
   const pages = fs.readdirSync('src/pages').filter((f) => f.endsWith('.astro') && !['404.astro', 'sitemap.astro'].includes(f)).map((f) => (f === 'index.astro' ? '/' : `/${f.replace('.astro', '')}`)).sort();
-  assert.equal(pages.length, 18);
+  assert.equal(pages.length, 19); // 21 Nov 2026: + /single-or-double-room-in-kharadi
   const h = html.sitemap;
   const hrefs = [...h.slice(h.indexOf('<main'), h.indexOf('</main>')).matchAll(/<li><a href="([^"]+)">/g)].map((m) => m[1]);
-  assert.deepEqual([...hrefs].sort(), pages, 'the list is exactly the 18 other pages, each once');
+  assert.deepEqual([...hrefs].sort(), pages, 'the list is exactly the 19 other pages, each once');
   const group = (id) => { const s = h.indexOf(`id="sm-${id}"`); const e = h.indexOf('</section>', s); return [...h.slice(s, e).matchAll(/<li><a href="([^"]+)">/g)].map((m) => m[1]); };
-  assert.ok(group('infinity').every((x) => /kharadi|eon/.test(x)) && group('infinity').length === 6, 'Infinity group: the 6 Kharadi pages');
+  assert.ok(group('infinity').every((x) => /kharadi|eon/.test(x)) && group('infinity').length === 7, 'Infinity group: the 7 Kharadi pages');
   assert.ok(group('goodluck').every((x) => /viman|symbiosis/.test(x)) && group('goodluck').length === 5, 'Goodluck group: the 5 Viman Nagar pages');
   assert.equal(group('both').length, 7);
   assert.match(h, /<link rel="canonical" href="https:\/\/www\.housed\.co\.in\/sitemap">/);

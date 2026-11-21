@@ -1,0 +1,80 @@
+// Released 21 Nov 2026 (Shashi 21 Nov 23:55; first drafted for 25 Nov): an answer-first block (40 to 80 words), a pricing table and a visible "Last updated" date on /pg-in-kharadi and /girls-pg-in-viman-nagar,
+// plus the one link from /pg-in-kharadi to /single-or-double-room-in-kharadi. Goodluck: girls only; Triple 11,500, Double from 15,000; no single, no four-sharing, no AC upgrade price.
+import { test, before } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+
+const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-af-'));
+const P = { infinity: 'pg-in-kharadi.html', goodluck: 'girls-pg-in-viman-nagar.html' };
+const html = {}, all = {};
+const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+const text = (s) => decode(s.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')).trim();
+before(() => {
+  const r = spawnSync('npx', ['astro', 'build', '--outDir', OUT], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  for (const f of fs.readdirSync(OUT).filter((f) => f.endsWith('.html'))) all[f] = fs.readFileSync(path.join(OUT, f), 'utf8');
+  for (const [k, f] of Object.entries(P)) html[k] = all[f];
+});
+const answer = (k) => text(html[k].match(/<p[^>]*data-answer[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '');
+const table = (k) => html[k].match(/<table[^>]*data-pricing[\s\S]*?<\/table>/)?.[0];
+const rowsOf = (t) => [...t.matchAll(/<tr>\s*<th scope="row">([\s\S]*?)<\/th>([\s\S]*?)<\/tr>/g)].map((m) => [text(m[1]), text(m[2])]);
+
+for (const k of ['infinity', 'goodluck']) {
+  test(`${k}: answer-first block is 40 to 80 words, sits under the H1 before the gallery, and has the rents`, () => {
+    const t = answer(k), n = t.split(/\s+/).filter(Boolean).length;
+    assert.ok(n >= 40 && n <= 80, `${n} words: ${t}`);
+    assert.ok(html[k].indexOf('data-answer') > html[k].indexOf('<h1') && html[k].indexOf('data-answer') < html[k].indexOf('class="gal'), 'between H1 and gallery');
+    for (const re of [/lock-in[^.]*3 months/i, /deposit[^.]*one month[^.]*refundable/i, /electricity[^.]*actuals/i, /meals/i]) assert.match(t, re);
+  });
+  test(`${k}: visible "Last updated" date`, () => {
+    assert.match(html[k], /Last updated:?\s*<time datetime="2026-11-21">21 November 2026<\/time>/);
+  });
+  test(`${k}: title and H1 are the locked ones (no title, H1 or URL change while the core update rolls out)`, () => {
+    const want = { infinity: [/<title>PG in Kharadi near EON IT Park, from ₹10,000 \| Housed<\/title>/, /^PG in Kharadi, Pune near EON IT Park/], goodluck: [/<title>Girls PG in Viman Nagar: Goodluck, Pure Veg &amp; Jain, ₹11,500<\/title>/, /^Girls PG in Viman Nagar, pure veg/] }[k];
+    assert.equal((html[k].match(/<h1[\s>]/g) ?? []).length, 1);
+    assert.match(html[k], want[0]);
+    assert.match(text(html[k].match(/<h1[\s\S]*?<\/h1>/)[0]), want[1]);
+  });
+}
+
+test('infinity: table of Single AC 17,000 and Double Sharing AC 10,000 per person per month, no non-AC; link to the new page; WhatsApp and call', () => {
+  const t = table('infinity');
+  assert.ok(t);
+  assert.match(text(t), /per person per month/i);
+  assert.deepEqual(rowsOf(t).map((r) => [r[0], r[1].match(/₹[\d,]+/)[0]]), [['Single AC', '₹17,000'], ['Double Sharing AC', '₹10,000']]);
+  assert.ok(!/non-?\s?AC/i.test(text(html.infinity.match(/<body[\s\S]*<\/body>/)[0])), 'no non-AC on /pg-in-kharadi');
+  assert.match(html.infinity, /href="\/single-or-double-room-in-kharadi"/);
+});
+
+test('goodluck: table of Triple 11,500 and Double from 15,000 only; girls only; no single, four-sharing or AC upgrade price in the new block', () => {
+  const t = table('goodluck');
+  assert.ok(t);
+  assert.deepEqual(rowsOf(t).map((r) => [r[0], r[1].match(/₹[\d,]+/)[0]]), [['Triple sharing', '₹11,500'], ['Double sharing', '₹15,000']]);
+  assert.match(rowsOf(t)[1][1], /from/i);
+  const mine = `${answer('goodluck')} ${text(t)}`;
+  assert.match(mine, /girls[- ]only/i);
+  assert.ok(!/single|four|4-sharing|quad|AC\b|air.?condition|upgrade|22,000/i.test(mine), mine);
+  assert.ok(!/single-or-double-room-in-kharadi/.test(html.goodluck), 'no link to the Infinity page from the Goodluck page');
+});
+
+test('copy guard on the new blocks: no travel time, offer, 24/7, rating, other PG, men, year', () => {
+  const bad = /\bminutes?\b|\bmins?\b|\bdrive|\bwalk|same[- ]day|24\s?\/\s?7|all[- ]inclusive|\boffers?\b|discount|rating|\bstars?\b|reviews?\b|established|since \d{4}|\bmen\b|men's|gents/i;
+  const infinityOther = /Viman|Goodluck|girls|women|ladies/i, goodluckOther = /Kharadi|Infinity|EON|working professionals/i;
+  for (const k of ['infinity', 'goodluck']) {
+    const mine = `${answer(k)} ${text(table(k))}`;
+    assert.ok(!bad.test(mine), `${k}: ${mine.match(bad)?.[0]}`);
+    assert.ok(!(k === 'infinity' ? infinityOther : goodluckOther).test(mine), `${k}: other PG in ${mine}`);
+  }
+});
+
+test('BreadcrumbList: confirmed absent from both pages (the site emits none because no breadcrumb trail is visible); this draft does not add one', () => {
+  for (const k of ['infinity', 'goodluck']) assert.ok(!/BreadcrumbList/.test(html[k]), k);
+});
+
+test('the only other page that links the new page is the HTML sitemap; /pg-in-kharadi is the only property page that does', () => {
+  const linking = Object.entries(all).filter(([f, x]) => x.includes('/single-or-double-room-in-kharadi') && f !== 'single-or-double-room-in-kharadi.html').map(([f]) => f).sort();
+  assert.deepEqual(linking, ['pg-in-kharadi.html', 'sitemap.html']);
+});

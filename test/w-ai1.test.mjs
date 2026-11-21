@@ -27,7 +27,8 @@ test('/pg-in-kharadi: title, H1 and opening paragraph carry the query; one H1; n
   assert.match(visible(h), /PG in Kharadi, Pune near EON IT Park/);
   const lede = decode(h.match(/<p class="lede">([\s\S]*?)<\/p>/)[1]);
   assert.ok(lede.split(/\s+/).length <= 50 && lede.includes('from ₹10,000') && lede.includes('3-month lock-in'), lede);
-  assert.ok(!BANNED.test(visible(h)), 'banned string in visible text: ' + (visible(h).match(BANNED) ?? [])[0]);
+  const shown = visible(h.replace(/<time\b[\s\S]*?<\/time>/g, ' ')); // 21 Nov 2026: the visible "Last updated" date (a <time> element) is required by the AI-visibility brief
+  assert.ok(!BANNED.test(shown), 'banned string in visible text: ' + (shown.match(BANNED) ?? [])[0]);
   assert.ok(!/\b(girls?|women|ladies|female)\b/i.test(lede));
 });
 

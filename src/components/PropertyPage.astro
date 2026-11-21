@@ -22,6 +22,8 @@ import { linkify } from '../data/quick-answers.js';
 import { profiles } from '../data/reviews.js';
 import { dTest } from '../data/d-test.js'; // D (site-wide, 19 Nov 2026): an entry adds the block and a longer hero alt
 import DTestBlock from './DTestBlock.astro';
+import AnswerFirst from './AnswerFirst.astro'; // answer-first block, pricing table, Last updated
+import { answerFirst } from '../data/answer-first.js';
 const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
 const { meta, c } = Astro.props;
 const dt = dTest[meta.path];
@@ -42,6 +44,7 @@ const rooms = c.rooms.map((r) => {
   if (!img) throw new Error(`Room "${r.name}": photo "${r.photo}" is not in gallery.js for ${c.key}`);
   return { ...r, img, base: `/img/g/${c.key}/${r.photo}` };
 });
+const af = ['/pg-in-kharadi', '/girls-pg-in-viman-nagar'].includes(meta.path) ? answerFirst[c.key] : undefined;
 const FIRST = 5;
 const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
 ---
@@ -54,6 +57,7 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
       <Rating property={c.key} class="m-only" />
       <div class="addr d-only"><span>{c.addrShort}</span><span class="rating"><a href={profiles[c.key]}>Read reviews on Google</a></span></div>
       {ledeText && <p class="lede">{ledeText}</p>}
+      {af && <p class="lede" data-answer>{af.answer}</p>}
       {c.glance && (
         <section class="glance" aria-labelledby="glance">
           <h2 id="glance">At a glance</h2>
@@ -95,6 +99,8 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
           ))}
         </section>
       ) : <QuickAnswers property={c.key} page={meta.path.slice(1)} level={2} />}
+
+      {af && <AnswerFirst property={c.key} />}
 
       <section class="sec" aria-labelledby="inc">
         <h2 id="inc">{c.tilesHeading ?? 'What is included'}</h2>

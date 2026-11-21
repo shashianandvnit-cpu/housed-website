@@ -100,3 +100,8 @@ test('copy guard: PG for working professionals; no men, travel time, offer, ₹1
   const bad = /\bmen\b|men's|\bmale\b|gents|\bboys?\b|\bminutes?\b|\bmins?\b|\bdrive|\bwalk|same[- ]day|24\s?\/\s?7|all[- ]inclusive|\boffers?\b|discount|₹14,000|14,000|established|since 20\d\d|since \d{4}|meal timing|breakfast at|lunch at|dinner at|\d\s?(am|pm)\b|stanza|zolo|nestaway|colive|oyo|cofynd|justdial|magicbricks|housing\.com|rating|\bstars?\b|reviews?\b|Goodluck|Viman|girls|women|ladies/i;
   assert.ok(!bad.test(t), `banned wording: ${t.match(bad)?.[0]}`);
 });
+
+test('every in-page anchor lands on an element of the page (the sticky bar "Book a visit" has no form to open)', () => {
+  const ids = new Set([...h.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  for (const m of h.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(m[1]), `#${m[1]} has no target`);
+});

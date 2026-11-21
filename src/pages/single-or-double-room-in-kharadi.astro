@@ -54,7 +54,7 @@ const breadcrumbSchema = { '@context': 'https://schema.org', '@type': 'Breadcrum
       <div class="faq-list">{faqs.map((f, i) => <FaqRow q={f.q} a={f.a} open={i === 0} />)}</div>
     </section>
 
-    <section class="prose alt" aria-label="About this PG">
+    <section class="prose alt" id="visit" aria-label="Book a visit: WhatsApp or call">
       <p>Housed Infinity PG is a PG for working professionals in Kharadi, Pune. See the rooms, photos and the full list of what is included on the <a href="/pg-in-kharadi">PG in Kharadi</a> page.</p>
       <p class="cta-row">
         <a class="btn" href={wa} ping={waPing}>WhatsApp us</a>

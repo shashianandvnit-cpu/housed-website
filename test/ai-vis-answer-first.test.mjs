@@ -1,4 +1,4 @@
-// DRAFT for release 25 Nov 2026 (Shashi 21 Nov): an answer-first block (40 to 80 words), a pricing table and a visible "Last updated" date on /pg-in-kharadi and /girls-pg-in-viman-nagar,
+// Released 21 Nov 2026 (Shashi 21 Nov 23:55; first drafted for 25 Nov): an answer-first block (40 to 80 words), a pricing table and a visible "Last updated" date on /pg-in-kharadi and /girls-pg-in-viman-nagar,
 // plus the one link from /pg-in-kharadi to /single-or-double-room-in-kharadi. Goodluck: girls only; Triple 11,500, Double from 15,000; no single, no four-sharing, no AC upgrade price.
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
@@ -30,7 +30,7 @@ for (const k of ['infinity', 'goodluck']) {
     for (const re of [/lock-in[^.]*3 months/i, /deposit[^.]*one month[^.]*refundable/i, /electricity[^.]*actuals/i, /meals/i]) assert.match(t, re);
   });
   test(`${k}: visible "Last updated" date`, () => {
-    assert.match(html[k], /Last updated:?\s*<time datetime="2026-11-25">25 November 2026<\/time>/);
+    assert.match(html[k], /Last updated:?\s*<time datetime="2026-11-21">21 November 2026<\/time>/);
   });
   test(`${k}: title and H1 are the locked ones (no title, H1 or URL change while the core update rolls out)`, () => {
     const want = { infinity: [/<title>PG in Kharadi near EON IT Park, from ₹10,000 \| Housed<\/title>/, /^PG in Kharadi, Pune near EON IT Park/], goodluck: [/<title>Girls PG in Viman Nagar: Goodluck, Pure Veg &amp; Jain, ₹11,500<\/title>/, /^Girls PG in Viman Nagar, pure veg/] }[k];

@@ -1,11 +1,11 @@
-// DRAFT for release 25 Nov 2026 (Shashi 21 Nov): the answer-first block, the pricing table and the "Last updated" date on /pg-in-kharadi and /girls-pg-in-viman-nagar.
+// Released 21 Nov 2026 (Shashi 21 Nov 23:55, brought forward from 25 Nov): the answer-first block, the pricing table and the "Last updated" date on /pg-in-kharadi and /girls-pg-in-viman-nagar.
 // Facts only from offers.js, landmarks.js and the corrections log: deposit one month refundable (19 Nov), lock-in 3 months, electricity on actuals. Goodluck: girls only,
-// Triple and Double from only (no single, no four-sharing, no AC price). Set LAST_UPDATED to the release day when this ships.
+// Triple and Double from only (no single, no four-sharing, no AC price). LAST_UPDATED is the day the block's content last changed; bump it with each edit.
 import { offers } from './offers.js';
 import { placeOf, km } from './landmarks.js';
 
-export const LAST_UPDATED = '2026-11-25';
-export const LAST_UPDATED_LABEL = '25 November 2026';
+export const LAST_UPDATED = '2026-11-21';
+export const LAST_UPDATED_LABEL = '21 November 2026';
 const inf = (l) => offers.infinity.priceCards.find((c) => c.l === l).v;
 const gl = (k) => offers.goodluck.rows.find((r) => r.k === k).v;
 const eon = placeOf('infinity', 'eon-it-park'), scmc = placeOf('goodluck', 'symbiosis-scmc');

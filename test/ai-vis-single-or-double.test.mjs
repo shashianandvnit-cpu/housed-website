@@ -81,7 +81,7 @@ test('JSON-LD: FAQPage equals the visible questions; BreadcrumbList equals a vis
   assert.ok(!g.some((n) => ['Organization', 'LodgingBusiness'].includes(n['@type'])), 'no Organization naming both PGs');
 });
 
-test('sitemap lists the page; the page links to /pg-in-kharadi; only /pg-in-kharadi (the draft link, 25 Nov) and the HTML sitemap link to it', () => {
+test('sitemap lists the page; the page links to /pg-in-kharadi; only /pg-in-kharadi (the link added 21 Nov) and the HTML sitemap link to it', () => {
   assert.match(fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8'), /<loc>https:\/\/www\.housed\.co\.in\/single-or-double-room-in-kharadi<\/loc>/);
   assert.ok((h.match(/href="\/pg-in-kharadi"/g) ?? []).length >= 2);
   for (const [f, x] of Object.entries(all)) if (f !== 'single-or-double-room-in-kharadi.html' && f !== 'sitemap.html' && f !== 'pg-in-kharadi.html') assert.ok(!x.includes(URL_PATH), `${f} must not link to the new page`);

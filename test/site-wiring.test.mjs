@@ -6,8 +6,8 @@ const read = (f) => fs.readFileSync(f, 'utf8');
 // Every page under src/pages except the 404 is a route that must be in the sitemap and have its own 200 and its two 301 lines.
 const routes = fs.readdirSync('src/pages').filter((f) => f.endsWith('.astro') && f !== '404.astro').map((f) => (f === 'index.astro' ? '/' : `/${f.replace('.astro', '')}`));
 
-test('there are nineteen routes (the HTML sitemap since AI-62), including the AC page, the working-women page, /contact, the five local-search pages and the guide', () => {
-  assert.equal(routes.length, 19);
+test('there are twenty routes (the HTML sitemap since AI-62), including the AC page, the working-women page, /contact, the five local-search pages and the guide', () => {
+  assert.equal(routes.length, 20); // 21 Nov 2026: + /single-or-double-room-in-kharadi
   assert.ok(routes.includes('/single-room-pg-in-kharadi'));
   assert.ok(routes.includes('/ac-pg-in-kharadi'));
   assert.ok(routes.includes('/working-women-pg-viman-nagar'));
@@ -20,7 +20,7 @@ test('every route has a 200 line; the property, landmark, AC and FAQ pages also 
   for (const r of routes) {
     assert.ok(lines.has(`${r} ${r} 200`), `${r} has no 200 line`);
     if (r === '/') { assert.ok(lines.has('/index.html / 301')); continue; }
-    if (!['/pg-in-kharadi', '/ac-pg-in-kharadi', '/girls-pg-in-viman-nagar', '/working-women-pg-viman-nagar', '/faq', '/pg-near-eon-it-park', '/pg-near-symbiosis-viman-nagar', '/contact', '/pg-in-viman-nagar', '/pg-near-business-parks-viman-nagar', '/working-professionals-pg-kharadi', '/pg-near-offices-kharadi', '/single-room-pg-in-kharadi', '/pg-guide-kharadi-viman-nagar', '/sitemap'].includes(r)) continue; // the others have no variants today
+    if (!['/pg-in-kharadi', '/ac-pg-in-kharadi', '/girls-pg-in-viman-nagar', '/working-women-pg-viman-nagar', '/faq', '/pg-near-eon-it-park', '/pg-near-symbiosis-viman-nagar', '/contact', '/pg-in-viman-nagar', '/pg-near-business-parks-viman-nagar', '/working-professionals-pg-kharadi', '/pg-near-offices-kharadi', '/single-room-pg-in-kharadi', '/single-or-double-room-in-kharadi', '/pg-guide-kharadi-viman-nagar', '/sitemap'].includes(r)) continue; // the others have no variants today
     assert.ok(lines.has(`${r}/ ${r} 301`), `${r}/ has no 301`);
     assert.ok(lines.has(`${r}.html ${r} 301`), `${r}.html has no 301`);
   }

@@ -1,6 +1,7 @@
 ---
 import PropertyPage from '../components/PropertyPage.astro';
 import { places, waNamed } from '../data/site.js';
+import { namedFaqs } from '../data/names.js';
 import { offers } from '../data/offers.js';
 import { placeOf } from '../data/landmarks.js';
 import { lodging, faqPage, dedupeFaqs, inGraph } from '../data/schema.js';
@@ -12,8 +13,8 @@ const eon = placeOf('infinity', 'eon-it-park');
 const place = places.infinity;
 
 // SEO W1 (26 Oct 2026): the page's FAQ is its own ten questions (src/data/w1-pages.js); the quick answers above it are the shared eight, with the cooking answer held back as an "ask" placeholder.
-const faqs = w1.faqs;
-const quick = infinityQuick();
+const faqs = namedFaqs('infinity', w1.faqs); // every question carries the property name (22 Nov 2026)
+const quick = namedFaqs('infinity', infinityQuick());
 // FAQPage structured data is built from the lists that are rendered, so the two always match: the quick answers first, then the questions below them, each question once.
 const faqSchema = faqPage(dedupeFaqs(quick, faqs), ['infinity']);
 const meta = {
@@ -22,6 +23,7 @@ const meta = {
   infinityOnly: true, // no Viman Nagar link, no Goodluck form option on this page
   noOrganization: true, // the Organization names both PGs; this page carries its own LodgingBusiness
   path: '/pg-in-kharadi',
+  skipTo: '#h1', // the skip link lands on the H1, ahead of the answer-first block and the prices (22 Nov 2026; geo_audit_trial option b)
   lede: ledeKharadi, // W-AI1: the opening paragraph, from lede-kharadi.js
   schema: inGraph(...withRooms(asLocalBusiness(lodging('infinity', { without: 'non-AC' })), 'infinity'), faqSchema), // one @graph: the LodgingBusiness and its FAQPage
   breadcrumb: [['Home', '/'], ['PG in Kharadi', '/pg-in-kharadi']],
@@ -29,9 +31,9 @@ const meta = {
 const H1 = 'PG in Kharadi near EON IT Park';
 const c = {
   key: 'infinity', wa: waNamed('infinity', H1), faqs, quick, glance: w1.glance,
-  h1: 'PG in Kharadi, Pune near EON IT Park', h1Wide: ', for working professionals', // H1 above stays the WhatsApp prefill name (waNamed), so the enquiry text is unchanged
+  h1: places.infinity.gbp, h1Wide: ', a PG for working professionals near EON IT Park', // H1 above stays the WhatsApp prefill name (waNamed), so the enquiry text is unchanged
   roomsHeading: 'What does a PG in Kharadi cost?',
-  sub: 'Housed Infinity PG · working professionals · near EON IT Park',
+  sub: 'PG for working professionals · near EON IT Park',
   addrShort: 'Pune - Nagar Rd, near Chandan Marbles, Kharadi',
   rating: place.rating, reviewCount: place.reviewCount, origin: place.address,
   priceCards: offers.infinity.priceCards.filter((p) => p.l !== 'Single non-AC'),

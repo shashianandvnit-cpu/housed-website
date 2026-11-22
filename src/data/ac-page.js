@@ -17,7 +17,7 @@ export const acPage = {
   parent: '/pg-in-kharadi',
   parentLabel: 'PG in Kharadi',
   short: 'AC PG in Kharadi',
-  title: `AC PG in Kharadi: Single AC ${singleAc}, Double ${doubleAc} | Housed`,
+  title: `AC PG in Kharadi: Single AC ${singleAc}, Double ${doubleAc}`,
   description: `AC PG in Kharadi: Single AC ${singleAc}, Double ${doubleAc} per person, near ${officesNamed(['eon-it-park'], { firstPhaseOnly: true })}, ${officesNamed(['bny', 'wtc-kharadi'], { longIds: ['wtc-kharadi'] })}.`,
   h1: 'AC PG in Kharadi near EON IT Park',
   intro: `Housed Infinity PG, a PG for working professionals in Kharadi, Pune, is ${p1} km by road from EON IT Park Phase 1 and ${p2} km from Phase 2. Its two air-conditioned rooms start from ${from} per person a month with meals included, on a 3-month lock-in.`,

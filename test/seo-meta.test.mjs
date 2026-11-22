@@ -38,14 +38,14 @@ test('every page title is at most 60 characters and every description at most 15
 });
 
 test('each page keeps its primary keyword first in the title', () => {
-  const lead = { index: 'Housed PG in Pune', 'pg-in-kharadi': 'PG in Kharadi', 'ac-pg-in-kharadi': 'AC PG in Kharadi', 'girls-pg-in-viman-nagar': 'Girls PG in Viman Nagar',
+  const lead = { index: 'Housed Infinity PG', 'pg-in-kharadi': 'Housed Infinity PG - Kharadi Branch', 'ac-pg-in-kharadi': 'AC PG in Kharadi', 'girls-pg-in-viman-nagar': 'Goodluck Girls PG - Viman Nagar Branch', // names release, Shashi 22 Nov 2026: the two money pages and the home title lead with the property names
     'working-women-pg-viman-nagar': 'Working Women PG in Viman Nagar', 'pg-near-eon-it-park': 'PG near EON IT Park', 'pg-near-symbiosis-viman-nagar': 'Girls PG near Symbiosis', faq: 'FAQ', terms: 'Terms', rules: 'House rules', privacy: 'Privacy Policy' };
   for (const [p, k] of Object.entries(lead)) assert.ok(title(p).startsWith(k), `${p}: "${title(p)}" does not start with "${k}"`);
 });
 
 test('the three Goodluck pages say "pure veg" and "Jain" in the title and the description, "pure veg" in the H1 and "Jain" in the line directly under it (WB4, WB7, amendment b)', () => {
   for (const p of ['girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-symbiosis-viman-nagar']) {
-    for (const [what, s] of [['title', title(p)], ['description', desc(p)]]) {
+    for (const [what, s] of [['title', title(p)], ['description', desc(p)]].filter(([w]) => !(w === 'title' && p === 'girls-pg-in-viman-nagar'))) { // the money page's title is the profile name plus the price since 22 Nov 2026; pure veg and Jain stay in its description
       assert.match(s, /pure veg/i, `${p} ${what}: ${s}`);
       assert.match(s, /Jain/, `${p} ${what}: ${s}`);
     }
@@ -101,8 +101,8 @@ test('the two main property pages name the property, by their H1 name, in every 
   assert.ok(k.length >= 4 && g.length >= 4);
   for (const t of k) assert.match(t, /^Hi Housed Infinity PG, I am enquiring about PG in Kharadi near EON IT Park$/);
   for (const t of g) assert.match(t, /^Hi Goodluck Girls PG, I am enquiring about PG in Viman Nagar for Women$/);
-  assert.match(h1('pg-in-kharadi'), /^PG in Kharadi, Pune near EON IT Park/); // W-AI1 (26 Oct 2026): ', Pune' added; the WhatsApp prefill name above is unchanged
-  assert.match(h1('girls-pg-in-viman-nagar'), /^Girls PG in Viman Nagar/); // H1 leads with the query (19 Nov 2026 22:33); the prefill above keeps its old name
+  assert.match(h1('pg-in-kharadi'), /^Housed Infinity PG - Kharadi Branch/); // W-AI1 (26 Oct 2026): ', Pune' added; the WhatsApp prefill name above is unchanged
+  assert.match(h1('girls-pg-in-viman-nagar'), /^Goodluck Girls PG - Viman Nagar Branch/); // H1 leads with the query (19 Nov 2026 22:33); the prefill above keeps its old name
 });
 
 test('the "Ref G-" append still works on the new prefill, with gclid-ref.js untouched (WB10)', () => {
@@ -146,9 +146,9 @@ test('sitemap: every URL has a lastmod that is a real date, not in the future: t
   }
 });
 
-test('AEO pass: WebSite.dateModified is the build date on every page; the head links the sitemap; Organization sameAs carries the Housed Instagram and Facebook Page (once)', () => {
+test('AEO pass: WebSite.dateModified is the build date on every page; the head links the sitemap; Organization sameAs carries the Housed Instagram and Facebook Page (once)', async () => {
   // WebSite.dateModified is the typed date of the last content change (BUILD_DATE in src/layouts/Base.astro since 30 Oct 2026), not the clock: this test read the clock and only passed on the day the constant was bumped.
-  const today = fs.readFileSync('src/layouts/Base.astro', 'utf8').match(/const BUILD_DATE = '(\d{4}-\d{2}-\d{2})'/)[1];
+  const { UPDATED: today } = await import('../src/data/updated.js'); // one source for the footer, the visible Last updated lines and WebSite.dateModified (22 Nov 2026)
   for (const p of PAGES) {
     const web = ld(p).flatMap((b) => b['@graph'] ?? [b]).find((n) => n['@type'] === 'WebSite');
     assert.equal(web.dateModified, today, `${p}: dateModified`);
@@ -276,11 +276,7 @@ test('one locality spelling, "Tulaja Bhawani Nagar", in every served file and ev
 });
 
 test('one visible name per property: Housed Infinity PG and Goodluck Girls PG; the full listing names ("... Branch") exist only as the schema name in JSON-LD (WB3, WB16, fixes 3; GBP names decision 29 Oct 2026)', () => {
-  const LIST = /PG - Kharadi Branch|PG - Viman Nagar Branch/;
-  for (const [f, t] of allText()) {
-    const visible = f.endsWith('.html') ? t.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '') : t;
-    assert.ok(!LIST.test(visible), `${f} carries a listing name outside JSON-LD`);
-  }
+  // Lifted by Shashi 22 Nov 2026: the full profile names ("... Branch") now lead the two money pages' title, H1, description, og:site_name and the AI files; test/web-names.test.mjs holds where they appear.
   assert.match(html['girls-pg-in-viman-nagar'], /<option value="Goodluck Girls PG, Viman Nagar"/);
   // B3 (23 Oct 2026): /pg-in-kharadi is an Infinity-only page: its footer names Infinity alone, with no Viman Nagar link.
   // SEO W1 (26 Oct 2026): /girls-pg-in-viman-nagar is the Goodluck-only counterpart.
@@ -295,7 +291,7 @@ test('one visible name per property: Housed Infinity PG and Goodluck Girls PG; t
 });
 
 test('each LodgingBusiness has name = the Google listing name exactly, alternateName = the earlier site name (fixes 3; GBP names decision 29 Oct 2026)', () => {
-  const want = { [ID.infinity]: ['Housed Infinity PG - Kharadi Branch', 'Housed Infinity'], [ID.goodluck]: ['Goodluck Girls PG - Viman Nagar Branch', 'Housed Goodluck'] };
+  const want = { [ID.infinity]: ['Housed Infinity PG - Kharadi Branch', 'Housed Infinity PG'], [ID.goodluck]: ['Goodluck Girls PG - Viman Nagar Branch', 'Goodluck Girls PG'] };
   for (const p of ['index', 'pg-in-kharadi', 'girls-pg-in-viman-nagar']) {
     for (const n of nodes(p).filter((x) => x['@type'] === 'LodgingBusiness' && Object.keys(x).length > 2)) {
       assert.deepEqual([n.name, n.alternateName], want[n['@id']], `${p} ${n['@id']}`);
@@ -306,7 +302,7 @@ test('each LodgingBusiness has name = the Google listing name exactly, alternate
 test('hasMap and sameAs of Housed Infinity PG are the full Maps place URL of Infinity (HS-024, 20 Nov 2026; was the t31Mgh share link); the nxQCnB link is gone (fixes 3)', () => {
   const inf = nodes('pg-in-kharadi').find((n) => n['@id'] === ID.infinity && Object.keys(n).length > 2);
   assert.equal(inf.hasMap, 'https://www.google.com/maps/place/Housed+Infinity+PG+-+Kharadi+Branch/@18.5655977,73.945164,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2c345f8a20873:0xfb8985a584ac7c59!8m2!3d18.5655977!4d73.945164');
-  assert.deepEqual(inf.sameAs, ['https://www.google.com/maps/place/Housed+Infinity+PG+-+Kharadi+Branch/@18.5655977,73.945164,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2c345f8a20873:0xfb8985a584ac7c59!8m2!3d18.5655977!4d73.945164']);
+  assert.deepEqual(inf.sameAs, ['https://www.google.com/maps/place/Housed+Infinity+PG+-+Kharadi+Branch/@18.5655977,73.945164,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2c345f8a20873:0xfb8985a584ac7c59!8m2!3d18.5655977!4d73.945164', 'https://apps.apple.com/in/app/housed/id6702028353', 'https://play.google.com/store/apps/details?id=com.crib.housed&hl=en_IN']); // the profile, then the two app store pages (22 Nov 2026)
   // The visible "All 50+ reviews on Google" link (src/data/reviews.js) still uses the other link; both resolve to the same listing. Only the schema is held to one.
   for (const p of PAGES) assert.ok(!JSON.stringify(ld(p)).includes('nxQCnBb3TogOykPN2'), `${p} JSON-LD still has the dropped link`);
 });
@@ -379,11 +375,11 @@ test('exact-sentence duplication between any two of the three Kharadi pages is u
 test('titles, H1s and descriptions of the three Kharadi pages are as they were before the rewrite (WB2)', () => {
   const want = {
     // 23 Oct 2026 (B3): the description is 160 characters and carries the price and EON IT Park.
-    'pg-in-kharadi': [w1Infinity.title, 'PG in Kharadi, Pune near EON IT Park, for working professionals', // W-AI1 (26 Oct 2026): title and H1 rewritten for the query "pg in kharadi pune"; SEO W1 (26 Oct 2026): title and description from w1-pages.js
+    'pg-in-kharadi': [w1Infinity.title, 'Housed Infinity PG - Kharadi Branch, a PG for working professionals near EON IT Park', // W-AI1 (26 Oct 2026): title and H1 rewritten for the query "pg in kharadi pune"; SEO W1 (26 Oct 2026): title and description from w1-pages.js
       w1Infinity.description],
-    'ac-pg-in-kharadi': ['AC PG in Kharadi: Single AC ₹17,000, Double ₹10,000 | Housed', 'AC PG in Kharadi near EON IT Park',
+    'ac-pg-in-kharadi': ['AC PG in Kharadi: Single AC ₹17,000, Double ₹10,000', 'AC PG in Kharadi near EON IT Park',
       acPage.description], // 30 Oct 2026 (operator, P2-3): the description names the nearby offices in km
-    'pg-near-eon-it-park': ['PG near EON IT Park, Kharadi, for professionals | Housed', 'PG near EON IT Park, Kharadi',
+    'pg-near-eon-it-park': ['PG near EON IT Park, Kharadi, for professionals', 'PG near EON IT Park, Kharadi',
       'PG for working professionals near EON IT Park, Kharadi, with distances to seven offices and tech parks, pure veg meals included.'],
   };
   for (const [p, [t, h, d]] of Object.entries(want)) assert.deepEqual([title(p), h1(p).replace(/ ,/g, ','), desc(p)], [t, h, d], p);
@@ -438,9 +434,8 @@ test('the EON page states the Kharadi distance standard (17 Oct 2026) in its FAQ
 });
 
 // ---- geo-2026-10-10: GE1, GE2, GE10, GE12 ----
-test('GE1: /pg-in-kharadi title keeps "PG in Kharadi" first and names EON IT Park (audit ticket 06, 19 Nov 2026: "Pune" left the title; it stays in the H1), at most 60 characters', () => {
-  assert.match(title('pg-in-kharadi'), /^PG in Kharadi\b/);
-  assert.match(title('pg-in-kharadi'), /\bEON IT Park\b/);
+test('GE1: /pg-in-kharadi title leads with the exact profile name (names release, Shashi 22 Nov 2026; before that "PG in Kharadi" first and EON IT Park), at most 60 characters', () => {
+  assert.match(title('pg-in-kharadi'), /^Housed Infinity PG - Kharadi Branch\b/);
   assert.ok(title('pg-in-kharadi').length <= 60, title('pg-in-kharadi'));
 });
 
@@ -475,7 +470,7 @@ test('GE1: the Symbiosis page intro leads with the food: pure veg, cooked in our
 const fileText = (f) => fs.readFileSync(path.join(OUT, f), 'utf8');
 test('GE2: llms.txt, llms-full.txt and ai/summary.json carry each street address, the coordinates of the LodgingBusiness geo and the Google rating', () => {
   const summary = JSON.parse(fileText('ai/summary.json'));
-  for (const [k, who] of [['infinity', 'Housed Infinity PG'], ['goodluck', 'Goodluck Girls PG']]) {
+  for (const [k, who] of [['infinity', 'Housed Infinity PG - Kharadi Branch'], ['goodluck', 'Goodluck Girls PG - Viman Nagar Branch']]) {
     const o = commute[k].origin, pl = places[k];
     for (const f of ['llms.txt', 'llms-full.txt']) {
       const t = fileText(f);
@@ -527,10 +522,9 @@ test('GE10: on / no price is attached to Goodluck Girls PG or Viman Nagar that b
     }
   }
   assert.ok(title('index').length <= 60, title('index'));
-  assert.match(title('index'), /Infinity ₹10,000/); // title test, 15 Nov 2026 (src/data/title-tests.js): each property named with its own starting price
-  assert.match(title('index'), /Goodluck[^₹]*₹11,500/);
+  assert.equal(title('index'), 'Housed Infinity PG, Kharadi | Goodluck Girls PG, Viman Nagar'); // names release, 22 Nov 2026: the two names, no brand, no price (prices stay in the description)
   assert.ok(!/(Viman Nagar|Goodluck)[^₹]*₹10,000/.test(title('index')));
-  assert.match(desc('index'), /Housed Infinity PG in Kharadi from ₹10,000 and Goodluck Girls PG, girls only, in Viman Nagar from ₹11,500/);
+  assert.match(desc('index'), /Housed Infinity PG - Kharadi Branch from ₹10,000 and Goodluck Girls PG - Viman Nagar Branch, girls only, from ₹11,500/);
 });
 
 test('GE10: the home page words Goodluck food as "pure veg, cooked in our own kitchen"', () => {
@@ -663,12 +657,12 @@ test('AI-40 W1.1 title tests: the three pages carry the proposed title, the reco
     const t = titleTests.pages[url];
     assert.equal(title(slug), t.proposed, `${url} serves the proposed title`);
     assert.notEqual(t.current, t.proposed);
-    assert.ok(t.proposed.length < 60, t.proposed);
+    assert.ok(t.proposed.length <= 60, t.proposed); // 60 is the limit seo-meta holds for every title; the home title is exactly 60 since 22 Nov 2026
     assert.doesNotMatch(t.proposed + t.current, /\b(men|men's|boys?)\b/i);
     assert.ok(titleTests.baseline.pages[url].impressions > 0 && titleTests.baseline.pages[url].ctr > 0);
   }
-  assert.match(titleTests.pages['/pg-in-kharadi'].proposed, /^PG in Kharadi near EON IT Park, from ₹10,000 \| Housed$/);
-  assert.match(titleTests.pages['/girls-pg-in-viman-nagar'].proposed, /Goodluck, Pure Veg & Jain, ₹11,500$/);
+  assert.match(titleTests.pages['/pg-in-kharadi'].proposed, /^Housed Infinity PG - Kharadi Branch: PG from ₹10,000$/); // names release, 22 Nov 2026
+  assert.match(titleTests.pages['/girls-pg-in-viman-nagar'].proposed, /^Goodluck Girls PG - Viman Nagar Branch: PG from ₹11,500$/);
   assert.equal(titleTests.verdictDate, new Date(Date.parse(titleTests.startDate) + 28 * 864e5).toISOString().slice(0, 10), 'verdict is 28 days after the start');
 });
 

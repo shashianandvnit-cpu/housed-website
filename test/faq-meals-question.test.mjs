@@ -27,7 +27,7 @@ for (const page of ['faq.html', 'index.html']) {
   test(`${page}: both entries read "Are meals included?" (Goodluck prefixed), answers unchanged, in the visible list and in the FAQPage, names unique`, () => {
     const h = read(page);
     const names = faqNames(h);
-    for (const q of ['Are meals included?', 'Goodluck Girls PG: Are meals included?']) {
+    for (const q of ['Housed Infinity PG: Are meals included?', 'Goodluck Girls PG: Are meals included?']) { // every question carries its property's name (names release, Shashi 22 Nov 2026)
       assert.ok(decode(h).includes(q), `${q} visible`);
       const hit = names.find(([n]) => n === q);
       assert.ok(hit, `${q} in the FAQPage`);
@@ -40,8 +40,8 @@ for (const page of ['faq.html', 'index.html']) {
 test('ai/faq.json: both property entries are "Are meals included?" with the unchanged answer, and every question is unique', () => {
   const j = JSON.parse(read('ai/faq.json'));
   const byQ = Object.fromEntries(j.questions.map((x) => [x.question, x.answer]));
-  assert.equal(byQ['Housed Infinity PG, Kharadi: Are meals included?'], ANSWER);
-  assert.equal(byQ['Goodluck Girls PG, Viman Nagar: Are meals included?'], ANSWER);
+  assert.equal(byQ['Housed Infinity PG - Kharadi Branch: Are meals included?'], ANSWER);
+  assert.equal(byQ['Goodluck Girls PG - Viman Nagar Branch: Are meals included?'], ANSWER);
   assert.equal(new Set(j.questions.map((x) => x.question)).size, j.questions.length);
 });
 

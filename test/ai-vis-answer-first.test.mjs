@@ -30,10 +30,10 @@ for (const k of ['infinity', 'goodluck']) {
     for (const re of [/lock-in[^.]*3 months/i, /deposit[^.]*one month[^.]*refundable/i, /electricity[^.]*actuals/i, /meals/i]) assert.match(t, re);
   });
   test(`${k}: visible "Last updated" date`, () => {
-    assert.match(html[k], /Last updated:?\s*<time datetime="2026-11-21">21 November 2026<\/time>/);
+    assert.match(html[k], /Last updated:?\s*<time datetime="2026-11-22">22 November 2026<\/time>/);
   });
-  test(`${k}: title and H1 are the locked ones (no title, H1 or URL change while the core update rolls out)`, () => {
-    const want = { infinity: [/<title>PG in Kharadi near EON IT Park, from ₹10,000 \| Housed<\/title>/, /^PG in Kharadi, Pune near EON IT Park/], goodluck: [/<title>Girls PG in Viman Nagar: Goodluck, Pure Veg &amp; Jain, ₹11,500<\/title>/, /^Girls PG in Viman Nagar, pure veg/] }[k];
+  test(`${k}: title and H1 are the exact Business Profile names (the 19 Nov lock was lifted by Shashi, 22 Nov 2026)`, () => {
+    const want = { infinity: [/<title>Housed Infinity PG - Kharadi Branch: PG from ₹10,000<\/title>/, /^Housed Infinity PG - Kharadi Branch/], goodluck: [/<title>Goodluck Girls PG - Viman Nagar Branch: PG from ₹11,500<\/title>/, /^Goodluck Girls PG - Viman Nagar Branch ?, pure veg/] }[k];
     assert.equal((html[k].match(/<h1[\s>]/g) ?? []).length, 1);
     assert.match(html[k], want[0]);
     assert.match(text(html[k].match(/<h1[\s\S]*?<\/h1>/)[0]), want[1]);

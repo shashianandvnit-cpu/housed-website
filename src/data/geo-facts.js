@@ -5,6 +5,7 @@ import { SITE, PHONE_E164, phone, places } from './site.js';
 import { commute, kharadiDistance, km } from './landmarks.js';
 import { GOODLUCK_AC } from './goodluck-ac.js';
 import { offers } from './offers.js';
+import { NAME } from './names.js';
 
 const goodluckDistance = () => `${commute.goodluck.places.map((p) => `${p.name} ${km(p)}`).join(', ')}, by road from the PG.`;
 
@@ -18,18 +19,19 @@ const FOR = { infinity: 'PG for working professionals, near EON IT Park', goodlu
 export const properties = ['infinity', 'goodluck'].map((key) => {
   const p = places[key], o = commute[key].origin;
   return {
-    name: p.short, url: `${SITE}${p.page}`, address: p.address,
+    name: NAME[key], url: `${SITE}${p.page}`, address: p.address,
     geo: { latitude: o.lat, longitude: o.lng },
     rating: { value: p.rating, reviews: p.reviewCount, source: 'Google' },
     telephone: PHONE_E164,
   };
 });
 
-/** The "Properties" section of llms.txt and llms-full.txt. */
-export const propertiesMarkdown = () => ['## Properties', '', ...['infinity', 'goodluck'].flatMap((key) => {
+/** The two property entity blocks of llms.txt and llms-full.txt: one `##` section per property, headed by its exact Google Business Profile name, each with its own facts only. */
+export const propertiesMarkdown = () => [...['infinity', 'goodluck'].flatMap((key) => {
   const p = places[key], o = commute[key].origin, prices = offers[key].priceCards.map((c) => `${c.l} ${c.v} (${c.n})`).join('; ');
   return [
-    `### ${p.short}, ${key === 'infinity' ? 'Kharadi' : 'Viman Nagar'}`,
+    `## ${NAME[key]}`,
+    '',
     `- Page: ${SITE}${p.page}`,
     `- Address: ${p.address}`,
     `- Coordinates: ${o.lat}, ${o.lng}`,

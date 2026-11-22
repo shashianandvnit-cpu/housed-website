@@ -3,15 +3,16 @@
 import Base from '../layouts/Base.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { localPages, guide } from '../data/local-pages.js';
+import { NAME } from '../data/names.js';
 const local = (key) => Object.values(localPages).filter((p) => p.key === key).map((p) => [p.path, p.short]);
 const groups = [
-  { id: 'infinity', h: 'Housed Infinity PG, Kharadi', pages: [['/pg-in-kharadi', 'PG in Kharadi'], ['/ac-pg-in-kharadi', 'AC PG in Kharadi'], ['/pg-near-eon-it-park', 'PG near EON IT Park'], ['/single-or-double-room-in-kharadi', 'Single or double room in Kharadi'], ...local('infinity')] },
-  { id: 'goodluck', h: 'Goodluck Girls PG, Viman Nagar', pages: [['/girls-pg-in-viman-nagar', 'Girls PG in Viman Nagar'], ['/working-women-pg-viman-nagar', 'Working Women PG in Viman Nagar'], ['/pg-near-symbiosis-viman-nagar', 'PG near Symbiosis, Viman Nagar'], ...local('goodluck')] },
+  { id: 'infinity', h: 'Housed Infinity PG, Kharadi', pages: [['/pg-in-kharadi', NAME.infinity], ['/ac-pg-in-kharadi', 'AC PG in Kharadi'], ['/pg-near-eon-it-park', 'PG near EON IT Park'], ['/single-or-double-room-in-kharadi', 'Single or double room in Kharadi'], ...local('infinity')] },
+  { id: 'goodluck', h: 'Goodluck Girls PG, Viman Nagar', pages: [['/girls-pg-in-viman-nagar', NAME.goodluck], ['/working-women-pg-viman-nagar', 'Working Women PG in Viman Nagar'], ['/pg-near-symbiosis-viman-nagar', 'PG near Symbiosis, Viman Nagar'], ...local('goodluck')] },
   { id: 'both', h: 'Both PGs', pages: [['/', 'Home'], ['/faq', 'FAQ'], [guide.path, 'PG guide for Kharadi and Viman Nagar'], ['/contact', 'Contact'], ['/terms', 'Terms'], ['/rules', 'House rules'], ['/privacy', 'Privacy Policy']] },
 ];
 ---
 <Base
-  title="Sitemap: every page, by PG | Housed"
+  title="Sitemap: every page, by PG"
   description="Every page on housed.co.in in one list, grouped by Housed Infinity PG in Kharadi, Goodluck Girls PG in Viman Nagar, and the pages that cover both."
   path="/sitemap"
   breadcrumb={[['Home', '/'], ['Sitemap', '/sitemap']]}

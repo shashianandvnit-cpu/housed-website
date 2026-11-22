@@ -51,7 +51,7 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
 <Base {...meta} wa={c.wa} preload={preload}>
   <div class="top">
     <section class="title" aria-labelledby="h1">
-      <h1 id="h1">{c.h1}{c.h1Tag}<span class="d-only">{c.h1Wide}</span></h1>
+      <h1 id="h1" tabindex="-1">{c.h1}{c.h1Tag}<span class="d-only">{c.h1Wide}</span></h1>
       {c.h1Sub && <div class="sub">{c.h1Sub}</div>}
       {!ledeText && <div class="sub m-only">{c.sub}</div>}
       <Rating property={c.key} class="m-only" />

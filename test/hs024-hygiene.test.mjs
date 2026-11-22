@@ -39,7 +39,7 @@ test('the source has no shortened link either (data, components, pages, scripts)
 for (const [page, key, url] of [['pg-in-kharadi', 'infinity', INF], ['girls-pg-in-viman-nagar', 'goodluck', GL]]) {
   test(`${page}: LodgingBusiness hasMap and sameAs are the full place URL; address, geo, telephone, openingHours are valid`, () => {
     const n = lodging(page); assert.ok(n);
-    assert.equal(n.hasMap, url); assert.deepEqual(n.sameAs, [url]);
+    assert.equal(n.hasMap, url); assert.deepEqual(n.sameAs, [url, 'https://apps.apple.com/in/app/housed/id6702028353', 'https://play.google.com/store/apps/details?id=com.crib.housed&hl=en_IN']); // the profile first, then the two app store pages (names release, 22 Nov 2026)
     assert.equal(n.address['@type'], 'PostalAddress');
     for (const k of ['streetAddress', 'addressLocality', 'addressRegion', 'postalCode', 'addressCountry']) assert.ok(String(n.address[k] ?? '').length >= 2, k);
     assert.match(n.address.postalCode, /^\d{6}$/); assert.equal(n.address.addressCountry, 'IN');

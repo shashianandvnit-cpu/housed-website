@@ -7,6 +7,7 @@ import { placeOf, km, eonKm } from '../src/data/landmarks.js';
 import { acPage } from '../src/data/ac-page.js';
 import { workingWomenPage } from '../src/data/working-women-page.js';
 import { goodluckHead } from '../src/data/goodluck-title.js';
+import { NAME } from '../src/data/names.js';
 const eon = placeOf('infinity', 'eon-it-park'), law = placeOf('goodluck', 'symbiosis-law-school'), scmc = placeOf('goodluck', 'symbiosis-scmc');
 import path from 'node:path';
 
@@ -20,18 +21,18 @@ const catalog = {
   specVersion: '1.0',
   host: { displayName: 'Housed', documentationUrl: `${SITE}/faq`, logoUrl: `${SITE}/img/brand/logo.png` },
   entries: [
-    entry('site', 'housed', 'Housed PG in Pune', 'text/html', '/',
-      'Housed runs two PGs in Pune: Housed Infinity PG in Kharadi for working professionals, and Goodluck Girls PG in Viman Nagar for women only. Meals are included.',
-      ['PG in Pune with meals included', 'paying guest accommodation in Kharadi and Viman Nagar', 'Housed PG Pune']),
-    entry('page', 'pg-in-kharadi', 'PG in Kharadi near EON IT Park: Housed Infinity PG', 'text/html', '/pg-in-kharadi',
-      'Housed Infinity PG, a PG in Kharadi for working professionals: Single AC ₹17,000 and Double Sharing AC ₹10,000 per person per month, both with meals included, electricity on actuals, 300 Mbps WiFi, 100% power backup.',
+    entry('page', 'pg-in-kharadi', NAME.infinity, 'text/html', '/pg-in-kharadi',
+      `${NAME.infinity}, a PG in Kharadi for working professionals: Single AC ₹17,000 and Double Sharing AC ₹10,000 per person per month, both with meals included, electricity on actuals, 300 Mbps WiFi, 100% power backup.`,
       ['PG in Kharadi near EON IT Park', 'PG for working professionals in Kharadi', 'Single AC PG in Kharadi price', 'PG near WTC Kharadi']),
+    entry('page', 'girls-pg-in-viman-nagar', NAME.goodluck, 'text/html', '/girls-pg-in-viman-nagar',
+      `${NAME.goodluck}, a girls-only PG in Viman Nagar: Triple sharing ₹11,500 per month with electricity on actuals, Double from ₹15,000, Single from ₹22,000, meals included, boom barrier, biometric entry, 24x7 CCTV and a guard on duty.`,
+      ['girls PG in Viman Nagar', 'ladies PG near Symbiosis Viman Nagar', 'women only PG Viman Nagar price']),
+    entry('site', 'housed', 'Housed Infinity PG and Goodluck Girls PG', 'text/html', '/',
+      `Two PGs in Pune: ${NAME.infinity} for working professionals, and ${NAME.goodluck} for women only. Meals are included.`,
+      ['PG in Pune with meals included', 'paying guest accommodation in Kharadi and Viman Nagar', 'Housed PG Pune']),
     entry('page', 'ac-pg-in-kharadi', 'AC PG in Kharadi near EON IT Park: Housed Infinity PG', 'text/html', '/ac-pg-in-kharadi',
       acPage.description,
       ['AC PG in Kharadi', 'single AC room PG Kharadi price', 'double sharing AC PG near EON IT Park']),
-    entry('page', 'girls-pg-in-viman-nagar', 'PG in Viman Nagar for Women: Goodluck Girls PG', 'text/html', '/girls-pg-in-viman-nagar',
-      'Goodluck Girls PG, a girls-only PG in Viman Nagar: Triple sharing ₹11,500 per month with electricity on actuals, Double from ₹15,000, Single from ₹22,000, meals included, boom barrier, biometric entry, 24x7 CCTV and a guard on duty.',
-      ['girls PG in Viman Nagar', 'ladies PG near Symbiosis Viman Nagar', 'women only PG Viman Nagar price']),
     entry('page', 'working-women-pg-viman-nagar', 'Working Women PG in Viman Nagar: Goodluck Girls PG', 'text/html', '/working-women-pg-viman-nagar',
       workingWomenPage.description,
       ['working women PG in Viman Nagar', 'PG for working women near Sky One Corporate Park', 'girls only PG near Weikfield IT Citi Info Park']),

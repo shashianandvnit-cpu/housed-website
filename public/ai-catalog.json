@@ -7,28 +7,40 @@
   },
   "entries": [
     {
-      "identifier": "urn:air:housed.co.in:site:housed",
-      "displayName": "Housed PG in Pune",
-      "type": "text/html",
-      "url": "https://www.housed.co.in/",
-      "description": "Housed runs two PGs in Pune: Housed Infinity PG in Kharadi for working professionals, and Goodluck Girls PG in Viman Nagar for women only. Meals are included.",
-      "representativeQueries": [
-        "PG in Pune with meals included",
-        "paying guest accommodation in Kharadi and Viman Nagar",
-        "Housed PG Pune"
-      ]
-    },
-    {
       "identifier": "urn:air:housed.co.in:page:pg-in-kharadi",
-      "displayName": "PG in Kharadi near EON IT Park: Housed Infinity PG",
+      "displayName": "Housed Infinity PG - Kharadi Branch",
       "type": "text/html",
       "url": "https://www.housed.co.in/pg-in-kharadi",
-      "description": "Housed Infinity PG, a PG in Kharadi for working professionals: Single AC ₹17,000 and Double Sharing AC ₹10,000 per person per month, both with meals included, electricity on actuals, 300 Mbps WiFi, 100% power backup.",
+      "description": "Housed Infinity PG - Kharadi Branch, a PG in Kharadi for working professionals: Single AC ₹17,000 and Double Sharing AC ₹10,000 per person per month, both with meals included, electricity on actuals, 300 Mbps WiFi, 100% power backup.",
       "representativeQueries": [
         "PG in Kharadi near EON IT Park",
         "PG for working professionals in Kharadi",
         "Single AC PG in Kharadi price",
         "PG near WTC Kharadi"
+      ]
+    },
+    {
+      "identifier": "urn:air:housed.co.in:page:girls-pg-in-viman-nagar",
+      "displayName": "Goodluck Girls PG - Viman Nagar Branch",
+      "type": "text/html",
+      "url": "https://www.housed.co.in/girls-pg-in-viman-nagar",
+      "description": "Goodluck Girls PG - Viman Nagar Branch, a girls-only PG in Viman Nagar: Triple sharing ₹11,500 per month with electricity on actuals, Double from ₹15,000, Single from ₹22,000, meals included, boom barrier, biometric entry, 24x7 CCTV and a guard on duty.",
+      "representativeQueries": [
+        "girls PG in Viman Nagar",
+        "ladies PG near Symbiosis Viman Nagar",
+        "women only PG Viman Nagar price"
+      ]
+    },
+    {
+      "identifier": "urn:air:housed.co.in:site:housed",
+      "displayName": "Housed Infinity PG and Goodluck Girls PG",
+      "type": "text/html",
+      "url": "https://www.housed.co.in/",
+      "description": "Two PGs in Pune: Housed Infinity PG - Kharadi Branch for working professionals, and Goodluck Girls PG - Viman Nagar Branch for women only. Meals are included.",
+      "representativeQueries": [
+        "PG in Pune with meals included",
+        "paying guest accommodation in Kharadi and Viman Nagar",
+        "Housed PG Pune"
       ]
     },
     {
@@ -41,18 +53,6 @@
         "AC PG in Kharadi",
         "single AC room PG Kharadi price",
         "double sharing AC PG near EON IT Park"
-      ]
-    },
-    {
-      "identifier": "urn:air:housed.co.in:page:girls-pg-in-viman-nagar",
-      "displayName": "PG in Viman Nagar for Women: Goodluck Girls PG",
-      "type": "text/html",
-      "url": "https://www.housed.co.in/girls-pg-in-viman-nagar",
-      "description": "Goodluck Girls PG, a girls-only PG in Viman Nagar: Triple sharing ₹11,500 per month with electricity on actuals, Double from ₹15,000, Single from ₹22,000, meals included, boom barrier, biometric entry, 24x7 CCTV and a guard on duty.",
-      "representativeQueries": [
-        "girls PG in Viman Nagar",
-        "ladies PG near Symbiosis Viman Nagar",
-        "women only PG Viman Nagar price"
       ]
     },
     {

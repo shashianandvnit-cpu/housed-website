@@ -36,7 +36,7 @@ export const landmarks = {
     parent: '/pg-in-kharadi',
     parentLabel: 'PG in Kharadi',
     short: 'PG near EON IT Park',
-    title: 'PG near EON IT Park, Kharadi, for professionals | Housed',
+    title: 'PG near EON IT Park, Kharadi, for professionals',
     description: 'PG for working professionals near EON IT Park, Kharadi, with distances to seven offices and tech parks, pure veg meals included.',
     h1: 'PG near EON IT Park, Kharadi',
     waText: 'Hi, I am enquiring about Housed Infinity PG near EON IT Park. Please share availability.',

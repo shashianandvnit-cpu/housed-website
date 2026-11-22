@@ -18,8 +18,8 @@ before(() => {
   html = fs.readFileSync(path.join(OUT, 'ac-pg-in-kharadi.html'), 'utf8');
 });
 
-test('title, H1 and meta description are the locked ones (unchanged from live commit 7b630df)', () => {
-  assert.equal(decode(html.match(/<title>([\s\S]*?)<\/title>/)[1]), 'AC PG in Kharadi: Single AC ₹17,000, Double ₹10,000 | Housed');
+test('title, H1 and meta description: the title lost its " | Housed" suffix (names release, Shashi 22 Nov 2026); H1 and meta are the locked ones', () => {
+  assert.equal(decode(html.match(/<title>([\s\S]*?)<\/title>/)[1]), 'AC PG in Kharadi: Single AC ₹17,000, Double ₹10,000');
   assert.equal(decode(html.match(/<meta name="description" content="([^"]*)"/)[1]), 'AC PG in Kharadi: Single AC ₹17,000, Double ₹10,000 per person, near EON IT Park Phase 1 1.8 km, BNY 1.4 km, World Trade Center (WTC) Kharadi 1.8 km.');
   assert.equal(decode(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '')), 'AC PG in Kharadi near EON IT Park');
 });

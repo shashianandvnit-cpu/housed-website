@@ -279,7 +279,7 @@ test('/faq: every visible question, in both PGs, is in the one FAQPage with its 
   for (const e of faq.mainEntity) assert.ok(t.includes(norm(e.acceptedAnswer.text)), `answer not visible: ${e.name}`);
   // the Goodluck answer to a question the Kharadi list also asks is still there
   assert.ok(faq.mainEntity.some((e) => e.name === 'Goodluck Girls PG: What is included in the rent?' && /AC on request/.test(e.acceptedAnswer.text)));
-  assert.ok(faq.mainEntity.some((e) => e.name === 'What is included in the rent?' && !/AC on request/.test(e.acceptedAnswer.text)), 'the Infinity copy keeps its name');
+  assert.ok(faq.mainEntity.some((e) => e.name === 'Housed Infinity PG: What is included in the rent?' && !/AC on request/.test(e.acceptedAnswer.text)), 'the Infinity copy carries its property name (22 Nov 2026)');
 });
 
 test('AEO pass: no question name repeats within the FAQPage of the home page or /faq; the Goodluck copies of the twelve shared questions are prefixed and shown prefixed', () => {
@@ -288,7 +288,7 @@ test('AEO pass: no question name repeats within the FAQPage of the home page or 
     const names = faq.mainEntity.map((e) => e.name.trim().toLowerCase());
     assert.equal(new Set(names).size, names.length, `${p}: repeated question names`);
     const prefixed = faq.mainEntity.filter((e) => e.name.startsWith('Goodluck Girls PG: '));
-    assert.equal(prefixed.length, 12, `${p}: twelve Goodluck copies are prefixed`);
+    assert.ok(prefixed.length >= 12, `${p}: the twelve shared Goodluck questions are prefixed (every Goodluck question carries the name since 22 Nov 2026)`);
     const t = bodyText(p);
     for (const e of prefixed) assert.ok(t.includes(norm(e.name)), `${p}: prefixed question is visible: ${e.name}`);
   }

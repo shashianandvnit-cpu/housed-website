@@ -21,6 +21,8 @@
  *   7. `fullDetails` option (string, or async function of the output directory): when set, llms-full.txt carries it instead of `details`, so the two files differ.
  *   8. `properties` option: array carried in ai/summary.json; pages_count leaves out the 404 page.
  *
+ * 9. `lead` option (string): markdown placed right after the description and before the page list, in llms.txt and llms-full.txt (the two property entity blocks, 22 Nov 2026).
+ *
  * Existing files are never overwritten (your hand-curated llms.txt wins);
  * pass `overwrite: true` to regenerate on every build.
  *
@@ -69,9 +71,10 @@ function groupPages(pages, maxPerSection, titles = {}) {
   );
 }
 
-function buildLlmsTxt({ siteName, description, siteUrl, pages, maxPerSection, titles, trailingSlash, details }) {
+function buildLlmsTxt({ siteName, description, siteUrl, pages, maxPerSection, titles, trailingSlash, details, lead }) {
   const lines = [`# ${siteName}`, ''];
   if (description) lines.push(`> ${description}`, '');
+  if (lead) lines.push(lead.trim(), ''); // local change 9: entity blocks (one per property) come before the page list
   for (const [section, entries] of groupPages(pages, maxPerSection, titles)) {
     lines.push(`## ${section}`, '');
     for (const { title, pathname } of entries) {
@@ -174,6 +177,7 @@ export default function geoReady(options = {}) {
     faqs = [],
     service = null,
     details = '',
+    lead = '',
     fullDetails = null,
     properties = [],
     email = '',
@@ -208,7 +212,7 @@ export default function geoReady(options = {}) {
         }
         const dirPath = fileURLToPath(dir);
         const name = siteName || new URL(siteUrl).hostname;
-        const ctx = { siteName: name, description, siteUrl, pages, maxPerSection, faqs, service, titles, trailingSlash, details, email, properties };
+        const ctx = { siteName: name, description, siteUrl, pages, maxPerSection, faqs, service, titles, trailingSlash, details, lead, email, properties };
 
         if (llmsTxt) {
           const body = buildLlmsTxt(ctx);

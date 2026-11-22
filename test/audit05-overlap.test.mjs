@@ -30,7 +30,7 @@ test('no pair of the six Kharadi pages shares 30% of its sentences, and the sing
 
 test('title, H1 and meta description of both pages are the locked live strings', () => {
   const get = (p) => [decode(html[p].match(/<title>([\s\S]*?)<\/title>/)[1]), decode(html[p].match(/<meta name="description" content="([^"]*)"/)[1]), decode(html[p].match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, ''))];
-  assert.deepEqual(get('single-room-pg-in-kharadi'), ['Single Room PG in Kharadi: Private AC Room ₹17,000 | Housed', 'Single room PG in Kharadi: a private AC room with an attached washroom at ₹17,000 a month, meals included, near EON IT Park, WTC and BNY.', 'Single Room PG in Kharadi, private AC room']);
+  assert.deepEqual(get('single-room-pg-in-kharadi'), ['Single Room PG in Kharadi: Private AC Room ₹17,000', 'Single room PG in Kharadi: a private AC room with an attached washroom at ₹17,000 a month, meals included, near EON IT Park, WTC and BNY.', 'Single Room PG in Kharadi, private AC room']);
   assert.deepEqual(get('working-professionals-pg-kharadi'), ['Working Professionals PG in Kharadi: Meals, WiFi, AC', 'PG in Kharadi for working professionals: Single AC ₹17,000 and Double Sharing AC ₹10,000 per person, meals included, 300 Mbps WiFi.', 'PG for Working Professionals in Kharadi, Pune']);
 });
 

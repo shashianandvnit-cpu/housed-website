@@ -2,6 +2,7 @@
 // `proposed` and `alternative` below are the earlier options (kept as a record); `goodluckHead` at the bottom is what the site uses.
 import { offers } from './offers.js';
 import { titleTests } from './title-tests.js';
+import { NAME } from './names.js';
 
 const triple = offers.goodluck.rows.find((r) => r.k === 'Triple sharing').v;
 
@@ -35,10 +36,10 @@ export const goodluckTitleH1 = {
 export const goodluckHead = {
   // SEO W1 (26 Oct 2026): query first, then pure veg and Jain (WB4), the price and the cohort.
   title: titleTests.pages['/girls-pg-in-viman-nagar'].proposed, // title test, 15 Nov 2026 (src/data/title-tests.js)
-  description: `Girls PG in Viman Nagar for working women and Symbiosis students: pure veg, Jain options, meals included, from ${triple}. Call or WhatsApp.`,
-  h1: 'Girls PG in Viman Nagar', // 19 Nov 2026 22:33: the H1 leads with the query that ranks (the title keeps "PG in Viman Nagar for Women")
+  description: `${NAME.goodluck}: girls PG for working women and Symbiosis students, pure veg, Jain options, meals included, from ${triple}.`, // names release, 22 Nov 2026
+  h1: NAME.goodluck, // 22 Nov 2026: the exact Business Profile name (was 'Girls PG in Viman Nagar', 19 Nov 2026 22:33: the H1 leads with the query that ranks (the title keeps "PG in Viman Nagar for Women")
   waName: 'PG in Viman Nagar for Women', // the WhatsApp prefill keeps the name it had before the H1 change (as pg-in-kharadi does)
-  h1Tag: ', pure veg',
-  h1Sub: 'Jain options available.', // the line directly under the H1; keeps the H1 at 2 lines on a 390 px phone
-  h1Wide: ', near Symbiosis',
+  h1Tag: '', // 22 Nov 2026: the full profile name takes two lines on a 390 px phone, so ", pure veg" moves to the desktop tail
+  h1Sub: 'Jain options available.', // the line directly under the H1 (the other Goodluck pages share it)
+  h1Wide: ', pure veg, near Symbiosis',
 };

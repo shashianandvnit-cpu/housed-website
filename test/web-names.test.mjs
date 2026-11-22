@@ -165,7 +165,7 @@ test('skip link: on the two money pages it goes to the H1 and the H1 is its targ
     const h = html[p];
     assert.match(h, /<a class="skip" href="#h1">/, `${p}: skip link target`);
     const hi = h.indexOf('<h1 id="h1"');
-    assert.ok(hi > 0 && h.indexOf('id="h1"') === h.indexOf('id="h1"', hi) && h.split('id="h1"').length === 2, `${p}: exactly one #h1 and it is the H1`);
+    assert.ok(hi > 0 && h.split('id="h1"').length === 2, `${p}: exactly one #h1 and it is the H1`);
     assert.match(h.slice(hi, hi + 40), /tabindex="-1"/, `${p}: the H1 can take focus`);
     assert.ok(h.indexOf('class="skip"') < hi, `${p}: the skip link precedes its target`);
     assert.ok(hi < h.indexOf('data-answer') && hi < h.indexOf('<main'), `${p}: the H1 precedes the answer-first paragraph and <main>`);

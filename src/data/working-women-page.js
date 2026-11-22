@@ -28,7 +28,7 @@ export const workingWomenPage = {
   parent: '/girls-pg-in-viman-nagar',
   parentLabel: 'Girls PG in Viman Nagar',
   short: 'Working women PG in Viman Nagar',
-  title: 'Working Women PG in Viman Nagar: Pure Veg, Jain | Housed',
+  title: 'Working Women PG in Viman Nagar: Pure Veg, Jain',
   description: `Working women PG in Viman Nagar, girls only: pure veg kitchen with Jain options, meals included, ${km(sky)} from Sky One Corporate Park.`,
   h1: 'Working Women PG in Viman Nagar',
   h1Tag: ', pure veg',

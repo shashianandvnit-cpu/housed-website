@@ -12,6 +12,7 @@ import { localPages, guide } from './src/data/local-pages.js';
 import { workingWomenPage } from './src/data/working-women-page.js';
 import { goodluckHead } from './src/data/goodluck-title.js';
 import { properties, propertiesMarkdown } from './src/data/geo-facts.js';
+import { NAME, BOTH } from './src/data/names.js';
 import { pageMarkdown, withoutDc2 } from './scripts/page-text.mjs';
 import { pageHashes, lastmodFor, readLedger } from './scripts/lastmod-ledger.mjs';
 
@@ -21,8 +22,8 @@ const TRAVEL = /\bminutes?\b|\bmins?\b(?!-)|by drive|\bdrive\b|-minute/i;
 const mirrored = (label, own, shared) => [...own, ...shared.filter((f) => !own.some((o) => o.q === f.q) && !TRAVEL.test(f.q + f.a))].map((f) => ({ q: `${label}: ${f.q}`, a: f.a }));
 const faqs = withoutDc2([
   // SEO W1 (26 Oct 2026): the two property pages' own ten questions, the same text the pages show (src/data/w1-pages.js); the shared lists no longer feed these two entries.
-  ...mirrored('Housed Infinity PG, Kharadi', w1Infinity.faqs, kharadiFaqs.filter((f) => !f.x)),
-  ...mirrored('Goodluck Girls PG, Viman Nagar', w1Goodluck.faqs, vimanFaqs.filter((f) => !f.x)),
+  ...mirrored(NAME.infinity, w1Infinity.faqs, kharadiFaqs.filter((f) => !f.x)),
+  ...mirrored(NAME.goodluck, w1Goodluck.faqs, vimanFaqs.filter((f) => !f.x)),
   ...acPage.faqs.map((f) => ({ q: `AC PG in Kharadi: ${f.q}`, a: f.a })),
   ...workingWomenPage.faqs.map((f) => ({ q: `Working women PG in Viman Nagar: ${f.q}`, a: f.a })),
   ...landmarks.infinity.faqs.map((f) => ({ q: `PG near EON IT Park: ${f.q}`, a: f.a })),
@@ -33,10 +34,9 @@ const faqs = withoutDc2([
 // llms-full.txt is the long file: the same properties block, then the full text of the money pages, taken from the pages as built (scripts/page-text.mjs).
 // Neither carries curfew or visiting rules (DC2).
 const contact = ['## Contact', '', 'Phone 080005 80800. Email housed.india@gmail.com. WhatsApp: https://wa.me/918000580800', ''].join('\n');
-const details = [propertiesMarkdown(), 'Full text of the main pages: https://www.housed.co.in/llms-full.txt', '', contact].join('\n');
+const details = ['Full text of the main pages: https://www.housed.co.in/llms-full.txt', '', contact].join('\n');
 const MONEY_PAGES = ['index', 'pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-eon-it-park', 'girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-symbiosis-viman-nagar'];
 const fullDetails = (out) => [
-  propertiesMarkdown(),
   '## Full text of the main pages', '',
   ...MONEY_PAGES.flatMap((slug) => {
     const file = path.join(out, `${slug}.html`);
@@ -108,11 +108,11 @@ export default defineConfig({
     headingIds,
     sitemap,
     geoReady({
-      siteName: 'Housed',
-      description:
-        'Housed runs two PGs in Pune: Housed Infinity PG in Kharadi for working professionals, and Goodluck Girls PG in Viman Nagar for women only. Meals are included.',
+      siteName: BOTH, // names release, 22 Nov 2026: the site is named by its two properties, not by the brand
+      description: `Two PGs in Pune: ${NAME.infinity} for working professionals, and ${NAME.goodluck} for women only. Meals are included.`,
+      lead: propertiesMarkdown(), // the two property entity blocks come first in llms.txt and llms-full.txt
       titles: {
-        'pg-in-kharadi': 'PG in Kharadi, Pune near EON IT Park: Housed Infinity PG, from ₹10,000',
+        'pg-in-kharadi': w1Infinity.title,
         'ac-pg-in-kharadi': acPage.title,
         'working-women-pg-viman-nagar': workingWomenPage.title,
         'pg-near-eon-it-park': 'PG near EON IT Park, Kharadi: Housed Infinity PG', // no travel time on the Infinity pages (operator, 24 Oct 2026)
@@ -134,11 +134,11 @@ export default defineConfig({
         type: 'Paying guest (PG) accommodation with meals',
         provider: 'Housed',
         offers: [
-          { property: 'Housed Infinity PG, Kharadi', room: 'Single AC', price: '₹17,000 per month' },
-          { property: 'Housed Infinity PG, Kharadi', room: 'Double Sharing AC (2 people only)', price: '₹10,000 per person per month' },
-          { property: 'Goodluck Girls PG, Viman Nagar', room: 'Triple sharing', price: '₹11,500 per month, electricity on actuals' },
-          { property: 'Goodluck Girls PG, Viman Nagar', room: 'Double sharing', price: 'from ₹15,000 per month' },
-          { property: 'Goodluck Girls PG, Viman Nagar', room: 'Single', price: 'from ₹22,000 per month' },
+          { property: NAME.infinity, room: 'Single AC', price: '₹17,000 per month' },
+          { property: NAME.infinity, room: 'Double Sharing AC (2 people only)', price: '₹10,000 per person per month' },
+          { property: NAME.goodluck, room: 'Triple sharing', price: '₹11,500 per month, electricity on actuals' },
+          { property: NAME.goodluck, room: 'Double sharing', price: 'from ₹15,000 per month' },
+          { property: NAME.goodluck, room: 'Single', price: 'from ₹22,000 per month' },
         ],
         features: [
           'Meals included, vegetarian and home-cooked',

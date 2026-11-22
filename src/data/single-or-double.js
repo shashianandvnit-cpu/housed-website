@@ -5,15 +5,16 @@ import { offers } from './offers.js';
 import { placeOf, km } from './landmarks.js';
 
 export const PATH = '/single-or-double-room-in-kharadi';
-export const LAST_UPDATED = '2026-11-21';
-export const LAST_UPDATED_LABEL = '21 November 2026';
+import { UPDATED, UPDATED_LABEL } from './updated.js'; // one source for every date the pages state (22 Nov 2026)
+export const LAST_UPDATED = UPDATED;
+export const LAST_UPDATED_LABEL = UPDATED_LABEL;
 
 const rent = (l) => offers.infinity.priceCards.find((c) => c.l === l).v;
 export const R = { singleAc: rent('Single AC'), singleNonAc: offers.infinity.listingsOnly['Single non-AC'], doubleAc: rent('Double Sharing AC') };
 const gap = (n) => `₹${(n).toLocaleString('en-IN')}`;
 const num = (s) => Number(s.replace(/[^\d]/g, ''));
 
-export const title = `Single or double room in Kharadi, ${R.doubleAc} to ${R.singleAc} | Housed`;
+export const title = `Single or double room in Kharadi, ${R.doubleAc} to ${R.singleAc}`;
 export const description = `Single or double room at Housed Infinity PG in Kharadi: Single AC ${R.singleAc}, Single Non-AC ${R.singleNonAc}, Double Sharing AC ${R.doubleAc} per person a month, meals included.`;
 
 export const answer = `Take a Single room if you want a room to yourself: ${R.singleAc} a month with AC or ${R.singleNonAc} without. Take a Double Sharing AC room if you are happy to share with one person and want the lowest rent: ${R.doubleAc} per person a month. Meals are included in every room at Housed Infinity PG, a PG for working professionals in Kharadi.`;

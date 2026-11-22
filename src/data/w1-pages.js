@@ -8,6 +8,7 @@ import { places, phone } from './site.js';
 import { quick, quickFor } from './quick-answers.js';
 import { kharadiFaqs, vimanFaqs } from './faqs.js';
 import { titleTests } from './title-tests.js';
+import { NAME } from './names.js';
 
 const ic = (label) => offers.infinity.priceCards.find((c) => c.l === label).v;
 const gl = (label) => offers.goodluck.rows.find((r) => r.k === label).v;
@@ -25,7 +26,7 @@ const ASK = `Please ask us on WhatsApp or call ${phone}.`;
 
 export const infinity = {
   title: titleTests.pages['/pg-in-kharadi'].proposed, // title test, 15 Nov 2026 (src/data/title-tests.js)
-  description: `Housed Infinity PG: ${eon.phases[0].km.toFixed(1)} km by road to EON IT Park Phase 1, ${eon.phases[1].km.toFixed(1)} km to Phase 2. Rooms from ${ic('Double Sharing AC')} per person, meals included, 3-month lock-in.`, // audit ticket 06, M2, approved by Shashi 19 Nov 2026; the EON km are read from landmarks.js, the price from offers.js
+  description: `${NAME.infinity}: ${eon.phases[0].km.toFixed(1)} km by road to EON IT Park Phase 1, ${eon.phases[1].km.toFixed(1)} km to Phase 2. Rooms from ${ic('Double Sharing AC')} per person, meals included, 3-month lock-in.`, // audit ticket 06, M2, approved by Shashi 19 Nov 2026; the EON km are read from landmarks.js, the price from offers.js
   commuteHeading: `Offices near the PG: ${officesNamed(undefined, { longIds: ['wtc-kharadi', 'bny'] })}`, // used by /pg-in-kharadi
   glance: [
     `Double Sharing AC ${ic('Double Sharing AC')} per person a month`,

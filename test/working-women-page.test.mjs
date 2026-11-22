@@ -12,16 +12,16 @@ const text = (o) => JSON.stringify(o);
 
 test('Goodluck title, description and H1 (WB4): "Girls PG in Viman Nagar" first, pure veg and Jain stated, within 60 and 155, H1 name unchanged', () => {
   const triple = offers.goodluck.rows.find((r) => r.k === 'Triple sharing').v;
-  assert.equal(goodluckHead.title, `Girls PG in Viman Nagar: Goodluck, Pure Veg & Jain, ${triple}`); // SEO W1 (26 Oct 2026): the price joins the title
+  assert.equal(goodluckHead.title, `Goodluck Girls PG - Viman Nagar Branch: PG from ${triple}`); // names release, Shashi 22 Nov 2026: the exact profile name leads; pure veg and Jain are in the description // SEO W1 (26 Oct 2026): the price joins the title
   assert.ok(goodluckHead.title.length <= 60, `title is ${goodluckHead.title.length} characters`);
   assert.ok(goodluckHead.description.length <= 155, `description is ${goodluckHead.description.length} characters`);
   assert.match(goodluckHead.description, /pure veg/);
   assert.match(goodluckHead.description, /Jain/);
   assert.match(goodluckHead.description, new RegExp(triple));
-  assert.equal(goodluckHead.h1, 'Girls PG in Viman Nagar', 'the H1 leads with the query (19 Nov 2026 22:33)');
+  assert.equal(goodluckHead.h1, 'Goodluck Girls PG - Viman Nagar Branch', 'the H1 is the exact profile name (22 Nov 2026; was the query, 19 Nov)');
   assert.equal(goodluckHead.waName, 'PG in Viman Nagar for Women', 'the WhatsApp prefill name is unchanged');
-  assert.match(goodluckHead.h1Tag, /pure veg/);
-  assert.ok(!/Jain/.test(goodluckHead.h1Tag), 'Jain moved to the line under the H1 (h1Sub)');
+  assert.match(goodluckHead.h1Wide, /pure veg/); // 22 Nov 2026: "pure veg" is in the desktop tail of the H1; the name alone is the phone H1 (two lines at 390 px)
+  assert.ok(!/Jain/.test(goodluckHead.h1Wide), 'Jain stays on the line under the H1 (h1Sub)');
   assert.match(goodluckHead.h1Sub, /Jain/);
 });
 

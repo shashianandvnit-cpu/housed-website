@@ -8,23 +8,24 @@ import { places, ping } from '../data/site.js';
 import { about } from '../data/about.js';
 import { titleTests } from '../data/title-tests.js';
 import { kharadiFaqs, vimanFaqs } from '../data/faqs.js';
-import { faqPage, lodging, inGraph, prefixRepeats } from '../data/schema.js';
-const kFaqs = kharadiFaqs.filter((f) => !f.x);
-const vFaqs = prefixRepeats(kFaqs, vimanFaqs.filter((f) => !f.x), 'Goodluck Girls PG: ');
+import { faqPage, lodging, inGraph } from '../data/schema.js';
+import { NAME, namedFaqs } from '../data/names.js';
+const kFaqs = namedFaqs('infinity', kharadiFaqs.filter((f) => !f.x));
+const vFaqs = namedFaqs('goodluck', vimanFaqs.filter((f) => !f.x));
 const faqs = [...kFaqs, ...vFaqs];
 const faqSchema = faqPage(faqs, ['infinity', 'goodluck']);
 const i = places.infinity, g = places.goodluck;
 ---
 <Base
   title={titleTests.pages['/'].proposed}
-  description="Housed runs two PGs in Pune: Housed Infinity PG in Kharadi from ₹10,000 and Goodluck Girls PG, girls only, in Viman Nagar from ₹11,500."
+  description={`Two PGs in Pune: ${NAME.infinity} from ₹10,000 and ${NAME.goodluck}, girls only, from ₹11,500.`}
   path="/"
   schema={inGraph(lodging('infinity'), lodging('goodluck'), faqSchema)}
   preload={{ href: '/img/g/infinity/02_room-800.webp', srcset: '/img/g/infinity/02_room-400.webp 400w, /img/g/infinity/02_room-800.webp 800w, /img/g/infinity/02_room-1200.webp 864w', sizes: '(min-width: 768px) 46vw, 100vw' }}
 >
   <section class="page-h">
-    <h1 class="h1-balance">Housed PG in Pune: Kharadi and Viman Nagar</h1>
-    <p>Housed runs two PGs in Pune: Housed Infinity PG, a <a href={i.page}>PG in Kharadi</a> for working professionals, and Goodluck Girls PG, a <a href={g.page}>Girls PG in Viman Nagar</a>, meals included.</p>
+    <h1 class="h1-balance">Housed Infinity PG in Kharadi and Goodluck Girls PG in Viman Nagar</h1>
+    <p><a href={i.page}>{NAME.infinity}</a> is a PG for working professionals in Kharadi, Pune. <a href={g.page}>{NAME.goodluck}</a> is a girls-only PG in Viman Nagar, Pune. Meals included at both.</p>
   </section>
 
   <main id="main" tabindex="-1">
@@ -32,7 +33,8 @@ const i = places.infinity, g = places.goodluck;
       <article class="pcard">
         <img src="/img/g/infinity/02_room-800.webp" srcset="/img/g/infinity/02_room-400.webp 400w, /img/g/infinity/02_room-800.webp 800w, /img/g/infinity/02_room-1200.webp 864w" sizes="(min-width: 768px) 46vw, 100vw" width="800" height="1096" alt="Room with one large bed in white linen with a padded headboard, a bedside table, a wall-mounted AC and beige curtains at the window" fetchpriority="high" />
         <div class="b">
-          <h2><a href={i.page}>Housed Infinity PG, Kharadi</a></h2>
+          <h2><a href={i.page}>{NAME.infinity}</a></h2>
+          <p class="d">{i.address}</p>
           <p class="d">PG for working professionals near EON IT Park, meals included. Rated {i.rating} on Google from {i.reviewCount} reviews.</p>
           <div class="pr"><div><b>₹17,000</b><span>Single AC, per month</span></div><div><b>₹10,000</b><span>Double Sharing AC, per person</span></div></div>
           <p class="d"><a href="/single-room-pg-in-kharadi">Single AC room in Kharadi</a></p>
@@ -44,7 +46,8 @@ const i = places.infinity, g = places.goodluck;
         <img data-src="/img/g/goodluck/11_room-800.webp" data-srcset="/img/g/goodluck/11_room-400.webp 400w, /img/g/goodluck/11_room-800.webp 800w, /img/g/goodluck/11_room-1200.webp 1200w" sizes="(min-width: 768px) 46vw, 100vw" loading="lazy" decoding="async" width="800" height="457" alt="Room with two beds with padded headboards and grey bedding, curtains behind" />
         <noscript><img src="/img/g/goodluck/11_room-800.webp" srcset="/img/g/goodluck/11_room-400.webp 400w, /img/g/goodluck/11_room-800.webp 800w, /img/g/goodluck/11_room-1200.webp 1200w" sizes="(min-width: 768px) 46vw, 100vw" loading="lazy" width="800" height="457" alt="Room with two beds with padded headboards and grey bedding, curtains behind" /></noscript>
         <div class="b">
-          <h2><a href={g.page}>PG in Viman Nagar: Goodluck Girls PG</a></h2>
+          <h2><a href={g.page}>{NAME.goodluck}</a></h2>
+          <p class="d">{g.address}</p>
           <p class="d">Girls-only PG near Symbiosis, pure veg, cooked in our own kitchen, meals included. Rated {g.rating} on Google from {g.reviewCount} reviews.</p>
           <div class="pr"><div><b>₹11,500</b><span>Triple sharing, per month</span></div><div><b>₹15,000</b><span>Double from, per month</span></div></div>
           <p class="d"><a href="/pg-near-symbiosis-viman-nagar">Girls PG near Symbiosis, Viman Nagar</a></p>

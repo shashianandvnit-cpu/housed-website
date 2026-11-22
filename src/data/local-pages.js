@@ -50,7 +50,7 @@ export const localPages = {
   'pg-in-viman-nagar': {
     key: 'goodluck', path: '/pg-in-viman-nagar', parent: '/girls-pg-in-viman-nagar', parentLabel: 'Girls PG in Viman Nagar',
     short: 'PG in Viman Nagar, women only',
-    title: 'PG in Viman Nagar for Women: Pure Veg, Jain | Housed',
+    title: 'PG in Viman Nagar for Women: Pure Veg, Jain',
     description: `PG in Viman Nagar for women only: pure veg kitchen with Jain options, meals included, triple sharing ${rateG('Triple sharing')}.`,
     h1: 'PG in Viman Nagar for Women', h1Tag: ', pure veg', h1Sub: 'Jain options available. Women only: working women and Symbiosis students.',
     waText: 'Hi Goodluck Girls PG, I am enquiring about PG in Viman Nagar for women.',
@@ -132,7 +132,7 @@ export const localPages = {
   'single-room-pg-in-kharadi': {
     key: 'infinity', path: '/single-room-pg-in-kharadi', parent: '/pg-in-kharadi', parentLabel: 'PG in Kharadi',
     short: 'Single room PG in Kharadi',
-    title: `Single Room PG in Kharadi: Private AC Room ${rateI('Single AC')} | Housed`,
+    title: `Single Room PG in Kharadi: Private AC Room ${rateI('Single AC')}`,
     description: `Single room PG in Kharadi: a private AC room with an attached washroom at ${rateI('Single AC')} a month, meals included, near EON IT Park, WTC and BNY.`,
     h1: 'Single Room PG in Kharadi', h1Tag: ', private AC room', h1Sub: 'Housed Infinity PG: for working professionals, near EON IT Park.',
     waText: 'Hi Housed Infinity PG, I am enquiring about a single room in Kharadi.',
@@ -168,7 +168,7 @@ export const localPages = {
   'pg-near-offices-kharadi': {
     key: 'infinity', path: '/pg-near-offices-kharadi', parent: '/pg-in-kharadi', parentLabel: 'PG in Kharadi',
     short: 'PG near Kharadi offices',
-    title: 'PG near WTC Kharadi, Gera Commerzone, ITPP | Housed',
+    title: 'PG near WTC Kharadi, Gera Commerzone, ITPP',
     description: `PG for working professionals near Kharadi offices: ${officesNamedShort()}.`,
     h1: 'PG near Kharadi Offices and IT Parks', h1Sub: 'Housed Infinity PG: for working professionals.',
     waText: 'Hi Housed Infinity PG, I work in Kharadi and am enquiring about a room near my office.',
@@ -201,7 +201,7 @@ function officesNamedShort() {
 // The guide: nine questions to ask any PG before you pay, with the answers at both PGs. Plain text only (the page renders them as headings and paragraphs).
 export const guide = {
   path: '/pg-guide-kharadi-viman-nagar',
-  title: 'PG Guide for Kharadi and Viman Nagar, Pune | Housed',
+  title: 'PG Guide for Kharadi and Viman Nagar, Pune',
   description: 'PG guide for Kharadi and Viman Nagar: nine questions to ask before you pay, with the answers at Housed Infinity PG and Goodluck Girls PG.',
   h1: 'PG Guide: Kharadi and Viman Nagar',
   sub: 'Nine questions to ask any PG before you pay, with our answers.',

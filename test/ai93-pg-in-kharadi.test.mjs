@@ -19,9 +19,9 @@ before(() => {
 });
 
 test('title, H1 and meta description are the locked ones (audit ticket 06, approved by Shashi 19 Nov 2026; before that, live commit 7b630df)', () => {
-  assert.equal(decode(html.match(/<title>([\s\S]*?)<\/title>/)[1]), 'PG in Kharadi near EON IT Park, from ₹10,000 | Housed');
-  assert.equal(decode(html.match(/<meta name="description" content="([^"]*)"/)[1]), 'Housed Infinity PG: 1.8 km by road to EON IT Park Phase 1, 2.2 km to Phase 2. Rooms from ₹10,000 per person, meals included, 3-month lock-in.');
-  assert.equal(decode(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '')), 'PG in Kharadi, Pune near EON IT Park, for working professionals');
+  assert.equal(decode(html.match(/<title>([\s\S]*?)<\/title>/)[1]), 'Housed Infinity PG - Kharadi Branch: PG from ₹10,000'); // names release, Shashi 22 Nov 2026 (the 19 Nov lock was lifted)
+  assert.equal(decode(html.match(/<meta name="description" content="([^"]*)"/)[1]), 'Housed Infinity PG - Kharadi Branch: 1.8 km by road to EON IT Park Phase 1, 2.2 km to Phase 2. Rooms from ₹10,000 per person, meals included, 3-month lock-in.');
+  assert.equal(decode(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '')), 'Housed Infinity PG - Kharadi Branch, a PG for working professionals near EON IT Park');
 });
 
 test('the first paragraph: area, km by road to both EON IT Park phases, rent from, lock-in, working professionals', () => {

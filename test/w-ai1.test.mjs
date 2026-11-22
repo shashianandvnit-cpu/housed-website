@@ -22,9 +22,9 @@ before(() => {
 test('/pg-in-kharadi: title, H1 and opening paragraph carry the query; one H1; no banned string in the visible text', () => {
   const h = html['pg-in-kharadi'];
   const title = decode(h.match(/<title>([\s\S]*?)<\/title>/)[1]);
-  assert.ok(title.startsWith('PG in Kharadi near EON IT Park') && /\bEON IT Park\b/.test(title) && title.length <= 60, title);
+  assert.ok(title.startsWith('Housed Infinity PG - Kharadi Branch') && title.length <= 60, title); // names release, 22 Nov 2026: the profile name leads
   assert.equal((h.match(/<h1[\s>]/g) ?? []).length, 1);
-  assert.match(visible(h), /PG in Kharadi, Pune near EON IT Park/);
+  assert.match(visible(h), /Housed Infinity PG - Kharadi Branch ?, a PG for working professionals near EON IT Park/);
   const lede = decode(h.match(/<p class="lede">([\s\S]*?)<\/p>/)[1]);
   assert.ok(lede.split(/\s+/).length <= 50 && lede.includes('from ₹10,000') && lede.includes('3-month lock-in'), lede);
   const shown = visible(h.replace(/<time\b[\s\S]*?<\/time>/g, ' ')); // 21 Nov 2026: the visible "Last updated" date (a <time> element) is required by the AI-visibility brief

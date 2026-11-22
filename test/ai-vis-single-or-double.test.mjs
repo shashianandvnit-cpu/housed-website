@@ -63,7 +63,7 @@ test('distances by road, km only: EON IT Park Phase 1 1.8, Phase 2 2.2, BNY 1.4,
 });
 
 test('a visible "Last updated" date, in a <time> element', () => {
-  assert.match(h, /Last updated:?\s*<time datetime="2026-11-21">21 November 2026<\/time>/);
+  assert.match(h, /Last updated:?\s*<time datetime="2026-11-22">22 November 2026<\/time>/);
 });
 
 test('JSON-LD: FAQPage equals the visible questions; BreadcrumbList equals a visible breadcrumb', () => {

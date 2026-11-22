@@ -1,17 +1,21 @@
 // Structured data that more than one page shares. Each PG is ONE LodgingBusiness with a stable @id, defined in full (lodging(key), same content everywhere) in one
 // @graph with the page's FAQPage on the home page and on every page of that PG (property, AC, EON, working-women, Symbiosis; AEO pass 17 Oct 2026, so the FAQPage
 // `about` resolves inside its own document), and referred to by @id only (lodgingRef(key)) from the Organization's subOrganization and from /faq. No page carries a Place of its own.
-import { SITE, PHONE_E164, places } from './site.js';
+import { SITE, PHONE_E164, places, sameAs as siteSameAs } from './site.js';
 import { commute } from './landmarks.js';
 import { gallery } from './gallery.js';
 
+// sameAs for a PG: its Google Business Profile and the two app store pages (the Housed app), nothing else. No directory page is listed: none has been verified against the profile (22 Nov 2026).
+const APP_STORES = siteSameAs.filter((u) => /^https:\/\/(apps\.apple\.com|play\.google\.com\/store)\//.test(u));
+// "Housed" is the brand behind both PGs, and it appears in a PG's data only here, as its parent organisation (22 Nov 2026).
+const PARENT = { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Housed', url: `${SITE}/` };
 const IDS = { infinity: `${SITE}/#housed-infinity`, goodluck: `${SITE}/#housed-goodluck` };
 export const lodgingRef = (key) => ({ '@id': IDS[key] });
 
 // What is specific to each PG; everything else (name, url, phone, pin, image, map) is read from the shared data files.
 // name is the Google listing name exactly (places[key].gbp); alternateName is the earlier site name, so both resolve to the one entity. Visitors read the short display name in copy.
 const AREA = { infinity: 'Kharadi, Pune', goodluck: 'Viman Nagar, Pune' }; // the locality each PG's own page already states
-const ALTERNATE = { infinity: 'Housed Infinity', goodluck: 'Housed Goodluck' };
+const ALTERNATE = { infinity: 'Housed Infinity PG', goodluck: 'Goodluck Girls PG' }; // the short names the copy uses; "Housed Goodluck" is retired (22 Nov 2026)
 
 const FACTS = {
   infinity: {
@@ -69,7 +73,8 @@ export const lodging = (key, { without } = {}) => {
     openingHours: 'Mo-Su 00:00-24:00', // operator, 26 Oct 2026: both Business Profiles read open 24 hours (also set in asLocalBusiness, w1-pages.js)
     amenityFeature: f.amenityFeature,
     ...(f.makesOffer ? { makesOffer: f.makesOffer } : {}),
-    sameAs: [p.maps],
+    parentOrganization: PARENT,
+    sameAs: [p.maps, ...APP_STORES],
   };
 };
 

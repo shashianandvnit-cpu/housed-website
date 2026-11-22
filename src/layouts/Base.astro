@@ -4,8 +4,12 @@ import gclidRef from '../scripts/gclid-ref.js?raw';
 import '../styles/global.css';
 import { SITE, sameAs, ping, PHONE_E164, PREVIEW } from '../data/site.js';
 import { lodgingRef, resolveRefs } from '../data/schema.js';
-interface Props { title: string; description: string; path: string; noindex?: boolean; schema?: object | object[]; breadcrumb?: [string, string][]; wide?: boolean; wa?: string; infinityOnly?: boolean; goodluckOnly?: boolean; noOrganization?: boolean; preload?: { href: string; srcset: string; sizes: string; type?: string } }
-const { title, description, path, noindex = false, schema, breadcrumb, wide = false, wa = 'https://wa.me/918000580800?text=Hi%20Housed', infinityOnly = false, goodluckOnly = false, noOrganization = false, preload } = Astro.props;
+import { NAME, BOTH } from '../data/names.js';
+import { UPDATED } from '../data/updated.js';
+interface Props { title: string; description: string; path: string; noindex?: boolean; schema?: object | object[]; breadcrumb?: [string, string][]; wide?: boolean; wa?: string; infinityOnly?: boolean; goodluckOnly?: boolean; skipTo?: string; noOrganization?: boolean; preload?: { href: string; srcset: string; sizes: string; type?: string } }
+const { title, description, path, noindex = false, schema, breadcrumb, wide = false, wa = 'https://wa.me/918000580800?text=Hi%20Housed', infinityOnly = false, goodluckOnly = false, noOrganization = false, preload, skipTo = '#main' } = Astro.props;
+// og:site_name and og:image:alt are the property's exact Google Business Profile name on a page of one PG, and both short names on a page that covers both (22 Nov 2026).
+const siteName = infinityOnly ? NAME.infinity : goodluckOnly ? NAME.goodluck : BOTH;
 const canonical = new URL(path, Astro.site).toString();
 // Google Ads tag for customer 4923367529: the tag ID and the two conversion labels (send_to) live here and nowhere else. If any of them is not a real value,
 // or on a PREVIEW build, no tag is written and nothing is sent to Google.
@@ -24,7 +28,7 @@ const allNav = [['/pg-in-kharadi', 'Kharadi'], ['/ac-pg-in-kharadi', 'AC PG'], [
 const nav = infinityOnly ? allNav.filter(([href]) => !/viman|symbiosis/.test(href)) : goodluckOnly ? allNav.filter(([href]) => !/ac-pg|eon/.test(href)) : allNav;
 
 // Site-wide structured data on every page: Organization and WebSite. Page-specific blocks come from the page.
-const BUILD_DATE = '2026-11-15'; // WebSite.dateModified: the date this bundle's copy was last changed (AI-40 W1 and W2, 15 Nov 2026); SiteFooter.astro prints the same date, bump both with the next content change
+const BUILD_DATE = UPDATED; // WebSite.dateModified, the footer date and the visible "Last updated" lines all read src/data/updated.js
 const organization = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -67,7 +71,7 @@ const blocks = resolveRefs([...(noOrganization ? [] : [organization]), website, 
     <link rel="icon" type="image/png" sizes="512x512" href="/img/brand/icon-512.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/img/brand/icon-180.png" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Housed" />
+    <meta property="og:site_name" content={siteName} />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -75,7 +79,7 @@ const blocks = resolveRefs([...(noOrganization ? [] : [organization]), website, 
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Housed PG" />
+    <meta property="og:image:alt" content={siteName} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -86,7 +90,7 @@ const blocks = resolveRefs([...(noOrganization ? [] : [organization]), website, 
     {gadsOn && <script is:inline set:html={gadsTag} />}
   </head>
   <body>
-    <a class="skip" href="#main">Skip to main content</a>
+    <a class="skip" href={skipTo}>Skip to main content</a>
     <div class="wrap">
       <div class="hd">
         <a class="brand" href="/" aria-label="Housed, home"><img src="/img/brand/logo.svg" width="134" height="24" alt="Housed" /></a>

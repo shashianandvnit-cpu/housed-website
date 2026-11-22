@@ -73,7 +73,7 @@ export const dTest = {
     variants: ['girls PG in Viman Nagar', "women's PG in Viman Nagar", 'paying guest for women in Viman Nagar', 'PG for girls near me in Viman Nagar'],
   }),
   '/pg-in-kharadi': entry({
-    prop: 'infinity', topic: 'PG in Kharadi', alt: ', a PG for working professionals in Kharadi, Pune', bold: ['PG in Kharadi'],
+    prop: 'infinity', topic: 'PG in Kharadi', alt: `, ${places.infinity.gbp}`, bold: ['PG in Kharadi'],
     h4: { h: 'PG in Kharadi for working professionals', p: `Housed Infinity PG is a PG for working professionals in Kharadi, Pune. ${I.dist2}`, bold: ['PG in Kharadi'] },
     ...kharadiRows('Single AC and Double Sharing AC rooms in Kharadi', 'Meals included at the PG in Kharadi', `At the PG in Kharadi, Single AC is ${rateI('Single AC')} a month and Double Sharing AC is ${rateI('Double Sharing AC')} per person a month, meals included.`, 'Meals at the PG in Kharadi are pure vegetarian and included in the rent.'),
     rent: `At the PG in Kharadi, Single AC is ${rateI('Single AC')} a month and Double Sharing AC is ${rateI('Double Sharing AC')} per person a month, meals included.`,
@@ -116,7 +116,7 @@ export const dTest = {
     variants: ['PG near WTC Kharadi', 'PG near Gera Commerzone', 'PG near ITPP Kharadi', 'paying guest near Kharadi offices'],
   }),
   '/girls-pg-in-viman-nagar': entry({
-    prop: 'goodluck', topic: 'Girls PG in Viman Nagar', alt: ', Goodluck Girls PG, a girls PG in Viman Nagar, Pune', bold: ['Girls PG in Viman Nagar'],
+    prop: 'goodluck', topic: 'Girls PG in Viman Nagar', alt: `, ${places.goodluck.gbp}`, bold: ['Girls PG in Viman Nagar'],
     h4: { h: 'Girls PG in Viman Nagar for working women and students', p: G.who, bold: ['Women only', 'Jain options'] },
     ...vimanRows('Girls PG in Viman Nagar near Symbiosis', 'Triple, double and single rooms in Viman Nagar'),
     nearMe: 'girls PG near me in Viman Nagar',

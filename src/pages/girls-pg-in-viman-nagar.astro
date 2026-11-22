@@ -1,6 +1,7 @@
 ---
 import PropertyPage from '../components/PropertyPage.astro';
 import { places, waNamed } from '../data/site.js';
+import { namedFaqs } from '../data/names.js';
 import { offers } from '../data/offers.js';
 import { trust } from '../data/landmark-pages.js';
 import { goodluckHead } from '../data/goodluck-title.js';
@@ -11,8 +12,8 @@ import { goodluck as w1, goodluckQuick, asLocalBusiness, goodluckOffers } from '
 const place = places.goodluck;
 
 // SEO W1 (26 Oct 2026): the page's FAQ is its own ten questions (src/data/w1-pages.js); the quick answers above it are the shared eight, with the distance answer in kilometres by road.
-const faqs = w1.faqs;
-const quick = goodluckQuick();
+const faqs = namedFaqs('goodluck', w1.faqs); // every question carries the property name (22 Nov 2026)
+const quick = namedFaqs('goodluck', goodluckQuick());
 // FAQPage structured data is built from the lists that are rendered, so the two always match: the quick answers first, then the questions below them, each question once.
 const faqSchema = faqPage(dedupeFaqs(quick, faqs), ['goodluck']);
 const meta = {
@@ -22,6 +23,7 @@ const meta = {
   noOrganization: true, // the Organization names both PGs; this page carries its own LodgingBusiness
   lede: w1.lede, // no travel time
   path: '/girls-pg-in-viman-nagar',
+  skipTo: '#h1', // the skip link lands on the H1, ahead of the answer-first block and the prices (22 Nov 2026; geo_audit_trial option b)
   schema: inGraph(...withRooms(asLocalBusiness(lodging('goodluck'), goodluckOffers), 'goodluck'), faqSchema), // one @graph: the LodgingBusiness and its FAQPage
   breadcrumb: [['Home', '/'], ['Girls PG in Viman Nagar', '/girls-pg-in-viman-nagar']],
 };

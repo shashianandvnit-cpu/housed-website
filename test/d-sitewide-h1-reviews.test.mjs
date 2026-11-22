@@ -18,12 +18,12 @@ before(() => {
   for (const f of ['girls-pg-in-viman-nagar', 'pg-in-kharadi', 'pg-in-viman-nagar']) html[f] = fs.readFileSync(path.join(OUT, `${f}.html`), 'utf8');
 });
 
-test('girls page: the H1 leads with "Girls PG in Viman Nagar", keeps "pure veg", one H1; title and meta unchanged', () => {
+test('girls page: the H1 leads with the exact profile name (names release, 22 Nov 2026), keeps "pure veg", one H1; title is the profile-name title', () => {
   const h1 = decode(html['girls-pg-in-viman-nagar'].match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, ''));
-  assert.ok(h1.startsWith('Girls PG in Viman Nagar'), h1);
+  assert.ok(h1.startsWith('Goodluck Girls PG - Viman Nagar Branch'), h1);
   assert.ok(h1.includes('pure veg'), h1);
   assert.equal((html['girls-pg-in-viman-nagar'].match(/<h1[\s>]/g) ?? []).length, 1);
-  assert.equal(decode(html['girls-pg-in-viman-nagar'].match(/<title>([\s\S]*?)<\/title>/)[1]), 'Girls PG in Viman Nagar: Goodluck, Pure Veg & Jain, ₹11,500', 'title not changed');
+  assert.equal(decode(html['girls-pg-in-viman-nagar'].match(/<title>([\s\S]*?)<\/title>/)[1]), 'Goodluck Girls PG - Viman Nagar Branch: PG from ₹11,500', 'title is the profile-name title');
 });
 
 test('girls page: the WhatsApp prefill still names the PG', () => {

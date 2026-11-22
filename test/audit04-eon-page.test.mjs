@@ -16,7 +16,7 @@ before(() => {
 });
 
 test('title, H1 and meta description are the locked ones', () => {
-  assert.equal(decode(html.match(/<title>([\s\S]*?)<\/title>/)[1]), 'PG near EON IT Park, Kharadi, for professionals | Housed');
+  assert.equal(decode(html.match(/<title>([\s\S]*?)<\/title>/)[1]), 'PG near EON IT Park, Kharadi, for professionals');
   assert.equal(decode(html.match(/<meta name="description" content="([^"]*)"/)[1]), 'PG for working professionals near EON IT Park, Kharadi, with distances to seven offices and tech parks, pure veg meals included.');
   assert.equal(decode(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '')), 'PG near EON IT Park, Kharadi');
 });

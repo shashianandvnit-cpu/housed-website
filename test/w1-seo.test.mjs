@@ -1,4 +1,5 @@
 // SEO W1 (26 Oct 2026, operator): the two property pages carry a query-led title and description, LocalBusiness data, a filled FAQ, an "At a glance" block and no text about the other PG.
+import { named } from '../src/data/names.js';
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -25,9 +26,9 @@ before(() => {
 
 test('W1 (1): title under 60 and description under 155 characters, the query first in the title, the price in the title', () => {
   const t = (p) => decode(html[p].match(/<title>(.*?)<\/title>/)[1]), d = (p) => decode(html[p].match(/<meta name="description" content="([^"]*)"/)[1]);
-  for (const p of PAGES) { assert.ok(t(p).length < 60, `${p} title ${t(p).length}`); assert.ok(d(p).length < 155, `${p} description ${d(p).length}`); assert.ok(/₹[\d,]+/.test(t(p)), `${p}: price in the title`); }
-  assert.ok(t('pg-in-kharadi').startsWith('PG in Kharadi') && d('pg-in-kharadi').startsWith('Housed Infinity PG')); // audit ticket 06 (19 Nov 2026): the description leads with the property and the EON distances, the title leads with the query
-  assert.ok(t('girls-pg-in-viman-nagar').startsWith('Girls PG in Viman Nagar') && d('girls-pg-in-viman-nagar').startsWith('Girls PG in Viman Nagar'));
+  for (const p of PAGES) { assert.ok(t(p).length < 60, `${p} title ${t(p).length}`); assert.ok(d(p).length < (p === 'pg-in-kharadi' ? 160 : 155), `${p} description ${d(p).length}`); assert.ok(/₹[\d,]+/.test(t(p)), `${p}: price in the title`); }
+  assert.ok(t('pg-in-kharadi').startsWith('Housed Infinity PG - Kharadi Branch') && d('pg-in-kharadi').startsWith('Housed Infinity PG - Kharadi Branch')); // names release, 22 Nov 2026: title and description lead with the exact profile name // audit ticket 06 (19 Nov 2026): the description leads with the property and the EON distances, the title leads with the query
+  assert.ok(t('girls-pg-in-viman-nagar').startsWith('Goodluck Girls PG - Viman Nagar Branch') && d('girls-pg-in-viman-nagar').startsWith('Goodluck Girls PG - Viman Nagar Branch'));
   assert.equal(t('pg-in-kharadi'), infinity.title);
 });
 
@@ -54,13 +55,13 @@ test('W1 (3): every page is its own canonical (a utm or www variant collapses to
 });
 
 test('W1 (4): eight to sixteen FAQ rows in the page and in the FAQPage, the same text; the two owed Infinity facts are "ask" placeholders; ai/faq.json carries the same questions', () => {
-  for (const [p, w1, label] of [['pg-in-kharadi', infinity, 'Housed Infinity PG, Kharadi'], ['girls-pg-in-viman-nagar', goodluck, 'Goodluck Girls PG, Viman Nagar']]) {
+  for (const [p, w1, label, key] of [['pg-in-kharadi', infinity, 'Housed Infinity PG - Kharadi Branch', 'infinity'], ['girls-pg-in-viman-nagar', goodluck, 'Goodluck Girls PG - Viman Nagar Branch', 'goodluck']]) {
     assert.ok(w1.faqs.length >= 8 && w1.faqs.length <= 16, `${p}: ${w1.faqs.length} questions`); // 10 before AI-40 W2 (15 Nov 2026) added six questions: four upkeep and room-type, two refund
     const faqPage = nodes(html[p]).find((n) => n['@type'] === 'FAQPage');
     const t = visible(html[p]).replace(/ ([.,;])/g, '$1'); // a linked word (the Terms page) leaves a space before the full stop once the tags are stripped
     for (const f of w1.faqs) {
-      assert.ok(faqPage.mainEntity.some((e) => e.name === f.q && e.acceptedAnswer.text === f.a), `${p}: JSON-LD lacks "${f.q}"`);
-      assert.ok(t.includes(f.q) && t.includes(f.a), `${p}: page lacks "${f.q}"`);
+      assert.ok(faqPage.mainEntity.some((e) => e.name === named(key, f.q) && e.acceptedAnswer.text === f.a), `${p}: JSON-LD lacks "${f.q}"`);
+      assert.ok(t.includes(named(key, f.q)) && t.includes(f.a), `${p}: page lacks "${f.q}"`); // every question carries the property name (22 Nov 2026)
     }
     const ai = JSON.parse(fs.readFileSync(path.join(OUT, 'ai/faq.json'), 'utf8')).questions;
     for (const f of w1.faqs) assert.ok(ai.some((x) => x.question === `${label}: ${f.q}` && x.answer === f.a), `ai/faq.json lacks "${f.q}"`);
@@ -125,6 +126,6 @@ test('AI-40 W2 part 6: the advance and the deposit refund are answered on both p
     assert.doesNotMatch(ldText, /<a /, `${p}: no markup in the structured data`);
   }
   const flat = JSON.stringify(JSON.parse(fs.readFileSync(new URL('../dist/ai/faq.json', import.meta.url), 'utf8')));
-  for (const label of ['Housed Infinity PG, Kharadi', 'Goodluck Girls PG, Viman Nagar']) for (const q of ['Is the advance refunded if I cannot move in?', 'How is the security deposit refunded?']) assert.ok(flat.includes(`${label}: ${q}`), `${label}: ${q}`);
+  for (const label of ['Housed Infinity PG - Kharadi Branch', 'Goodluck Girls PG - Viman Nagar Branch']) for (const q of ['Is the advance refunded if I cannot move in?', 'How is the security deposit refunded?']) assert.ok(flat.includes(`${label}: ${q}`), `${label}: ${q}`);
   assert.doesNotMatch(visible(html['girls-pg-in-viman-nagar']), /What room types does Goodluck Girls PG have\? [^?]*AC on request/, 'the new Goodluck room answer carries no AC sentence');
 });

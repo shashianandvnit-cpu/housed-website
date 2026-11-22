@@ -2,6 +2,7 @@
 // Each title keeps the property name, the area and the starting price (from offers.js), and the house title rules the tests hold: lead keyword first, under 60 characters. Infinity: "PG for working professionals", never men's or boys.
 // Verdict: 28 days after the start date, compare Search Console CTR and average position of the exact page URL (no query-string variants) with the baseline below.
 import { offers } from './offers.js';
+import { NAME } from './names.js';
 
 const infinityFrom = offers.infinity.priceCards.find((c) => c.l === 'Double Sharing AC').v; // the starting price of Infinity
 const goodluckFrom = offers.goodluck.rows.find((r) => r.k === 'Triple sharing').v;          // the starting price of Goodluck
@@ -20,15 +21,15 @@ export const titleTests = {
   pages: {
     '/': {
       current: `Housed PG in Pune: Kharadi from ${infinityFrom}, Viman Nagar ${goodluckFrom}`,
-      proposed: `Housed PG in Pune: Infinity ${infinityFrom}, Goodluck Girls ${goodluckFrom}`,
+      proposed: 'Housed Infinity PG, Kharadi | Goodluck Girls PG, Viman Nagar', // names release, 22 Nov 2026 (Shashi): the two property names lead; the brand "Housed" is not a title word
     },
     '/pg-in-kharadi': {
       current: `PG in Kharadi, Pune for Professionals from ${infinityFrom} | Housed`,
-      proposed: `PG in Kharadi near EON IT Park, from ${infinityFrom} | Housed`, // audit ticket 06, T1, approved by Shashi 19 Nov 2026 (replaces "PG in Kharadi, Pune: Housed Infinity PG, from ₹10,000"); the cohort wording ("PG for working professionals") stays in the H1, description and body
+      proposed: `${NAME.infinity}: PG from ${infinityFrom}`, // names release, 22 Nov 2026: the exact Business Profile name leads (was "PG in Kharadi near EON IT Park, from ₹10,000 | Housed", audit ticket 06 T1) // audit ticket 06, T1, approved by Shashi 19 Nov 2026 (replaces "PG in Kharadi, Pune: Housed Infinity PG, from ₹10,000"); the cohort wording ("PG for working professionals") stays in the H1, description and body
     },
     '/girls-pg-in-viman-nagar': {
       current: `Girls PG in Viman Nagar, Pure Veg & Jain, ${goodluckFrom} | Housed`,
-      proposed: `Girls PG in Viman Nagar: Goodluck, Pure Veg & Jain, ${goodluckFrom}`,
+      proposed: `${NAME.goodluck}: PG from ${goodluckFrom}`, // names release, 22 Nov 2026 (was "Girls PG in Viman Nagar: Goodluck, Pure Veg & Jain, ₹11,500")
     },
   },
 };

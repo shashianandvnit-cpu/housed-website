@@ -26,6 +26,6 @@ test('every page carries one Organization named Housed with alternateName "House
 });
 
 test('the home title and H1 are unchanged, and the alternate name is not written on any page outside the structured data and the home H1/title', () => {
-  assert.match(html.index, /<title>Housed PG in Pune: Infinity ₹10,000, Goodluck Girls ₹11,500<\/title>/); // title test, 15 Nov 2026
-  assert.match(html.index, /<h1[^>]*>Housed PG in Pune: Kharadi and Viman Nagar<\/h1>/);
+  assert.match(html.index, /<title>Housed Infinity PG, Kharadi \| Goodluck Girls PG, Viman Nagar<\/title>/); // names release, 22 Nov 2026 (the brand left the title)
+  assert.match(html.index, /<h1[^>]*>Housed Infinity PG in Kharadi and Goodluck Girls PG in Viman Nagar<\/h1>/);
 });

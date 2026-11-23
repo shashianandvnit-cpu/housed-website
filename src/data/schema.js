@@ -2,6 +2,7 @@
 // @graph with the page's FAQPage on the home page and on every page of that PG (property, AC, EON, working-women, Symbiosis; AEO pass 17 Oct 2026, so the FAQPage
 // `about` resolves inside its own document), and referred to by @id only (lodgingRef(key)) from the Organization's subOrganization and from /faq. No page carries a Place of its own.
 import { SITE, PHONE_E164, places, sameAs as siteSameAs } from './site.js';
+import { SHORT } from './names.js';
 import { commute } from './landmarks.js';
 import { gallery } from './gallery.js';
 
@@ -28,7 +29,7 @@ const AREA = {
     { '@type': 'Place', name: 'Mhada Colony, Viman Nagar', containedInPlace: PUNE },
   ],
 };
-const ALTERNATE = { infinity: 'Housed Infinity PG', goodluck: 'Goodluck Girls PG' }; // the short names the copy uses; "Housed Goodluck" is retired (22 Nov 2026)
+const ALTERNATE = SHORT; // the short names the copy uses (names.js); "Housed Goodluck" is retired (22 Nov 2026)
 
 const FACTS = {
   infinity: {

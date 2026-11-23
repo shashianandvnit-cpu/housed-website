@@ -8,7 +8,12 @@ import { acPage } from '../src/data/ac-page.js';
 import { workingWomenPage } from '../src/data/working-women-page.js';
 import { goodluckHead } from '../src/data/goodluck-title.js';
 import { NAME } from '../src/data/names.js';
-const eon = placeOf('infinity', 'eon-it-park'), law = placeOf('goodluck', 'symbiosis-law-school'), scmc = placeOf('goodluck', 'symbiosis-scmc');
+import { offers } from '../src/data/offers.js';
+// Every price in this file is read from offers.js (CLAUDE.md: prices only from offers.js); nothing is typed here.
+const price = (key, k) => offers[key].rows.find((r) => r.k === k).v;
+const INF = { single: price('infinity', 'Single AC'), double: price('infinity', 'Double Sharing AC, per person') };
+const GL = { triple: price('goodluck', 'Triple sharing'), double: price('goodluck', 'Double from'), single: price('goodluck', 'Single from') };
+const eon =placeOf('infinity', 'eon-it-park'), law = placeOf('goodluck', 'symbiosis-law-school'), scmc = placeOf('goodluck', 'symbiosis-scmc');
 import path from 'node:path';
 
 const SITE = 'https://www.housed.co.in';
@@ -22,10 +27,10 @@ const catalog = {
   host: { displayName: 'Housed', documentationUrl: `${SITE}/faq`, logoUrl: `${SITE}/img/brand/logo.png` },
   entries: [
     entry('page', 'pg-in-kharadi', NAME.infinity, 'text/html', '/pg-in-kharadi',
-      `${NAME.infinity}, a PG in Kharadi for working professionals: Single AC ₹17,000 and Double Sharing AC ₹10,000 per person per month, both with meals included, electricity on actuals, 300 Mbps WiFi, 100% power backup.`,
+      `${NAME.infinity}, a PG in Kharadi for working professionals: Single AC ${INF.single} and Double Sharing AC ${INF.double} per person per month, both with meals included, electricity on actuals, 300 Mbps WiFi, 100% power backup.`,
       ['PG in Kharadi near EON IT Park', 'PG for working professionals in Kharadi', 'Single AC PG in Kharadi price', 'PG near WTC Kharadi']),
     entry('page', 'girls-pg-in-viman-nagar', NAME.goodluck, 'text/html', '/girls-pg-in-viman-nagar',
-      `${NAME.goodluck}, a girls-only PG in Viman Nagar: Triple sharing ₹11,500 per month with electricity on actuals, Double from ₹15,000, Single from ₹22,000, meals included, boom barrier, biometric entry, 24x7 CCTV and a guard on duty.`,
+      `${NAME.goodluck}, a girls-only PG in Viman Nagar: Triple sharing ${GL.triple} per month with electricity on actuals, Double from ${GL.double}, Single from ${GL.single}, meals included, boom barrier, biometric entry, 24x7 CCTV and a guard on duty.`,
       ['girls PG in Viman Nagar', 'ladies PG near Symbiosis Viman Nagar', 'women only PG Viman Nagar price']),
     entry('site', 'housed', 'Housed Infinity PG and Goodluck Girls PG', 'text/html', '/',
       `Two PGs in Pune: ${NAME.infinity} for working professionals, and ${NAME.goodluck} for women only. Meals are included.`,
@@ -37,10 +42,10 @@ const catalog = {
       workingWomenPage.description,
       ['working women PG in Viman Nagar', 'PG for working women near Sky One Corporate Park', 'girls only PG near Weikfield IT Citi Info Park']),
     entry('page', 'pg-near-eon-it-park', 'PG near EON IT Park, Kharadi: Housed Infinity PG', 'text/html', '/pg-near-eon-it-park',
-      `Housed Infinity PG in Kharadi is near ${eonKm()} by road, with distances to seven offices and tech parks: Single AC ₹17,000 and Double Sharing AC ₹10,000 per person per month, meals included.`,
+      `Housed Infinity PG in Kharadi is near ${eonKm()} by road, with distances to seven offices and tech parks: Single AC ${INF.single} and Double Sharing AC ${INF.double} per person per month, meals included.`,
       ['PG near EON IT Park', 'how far is Housed Infinity PG from EON IT Park', 'PG near WTC Kharadi and City Vista']),
     entry('page', 'pg-near-symbiosis-viman-nagar', 'Girls PG near Symbiosis, Viman Nagar: Goodluck Girls PG', 'text/html', '/pg-near-symbiosis-viman-nagar',
-      `Goodluck Girls PG, a girls-only PG, is ${km(scmc)} to ${km(law)} by road from the Symbiosis Centre for Media and Communication and Symbiosis Law School in Viman Nagar, with distances to seven places: Triple sharing ₹11,500, Double from ₹15,000, Single from ₹22,000, meals included.`,
+      `Goodluck Girls PG, a girls-only PG, is ${km(scmc)} to ${km(law)} by road from the Symbiosis Centre for Media and Communication and Symbiosis Law School in Viman Nagar, with distances to seven places: Triple sharing ${GL.triple}, Double from ${GL.double}, Single from ${GL.single}, meals included.`,
       ['girls PG near Symbiosis Viman Nagar', 'how far is Goodluck Girls PG from Symbiosis Law School', 'ladies PG near Symbiosis Centre for Media and Communication']),
     entry('page', 'faq', 'FAQ for both PGs', 'text/html', '/faq',
       'Answers on prices, food, security, commute, booking and policies for Housed Infinity PG in Kharadi and Goodluck Girls PG in Viman Nagar.',

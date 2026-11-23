@@ -311,7 +311,10 @@ test('each property is one LodgingBusiness with a stable @id, geo and image, def
   const def = { index: ['infinity', 'goodluck'], 'pg-in-kharadi': ['infinity'], 'ac-pg-in-kharadi': ['infinity'], 'pg-near-eon-it-park': ['infinity'],
     'girls-pg-in-viman-nagar': ['goodluck'], 'pg-near-symbiosis-viman-nagar': ['goodluck'], 'working-women-pg-viman-nagar': ['goodluck'] };
   for (const p of PAGES) {
-    for (const n of nodes(p)) assert.ok(n['@type'] !== 'Place', `${p} has a Place node`);
+    // No page carries a Place of its own (17 Oct 2026). A Place is allowed only as an areaServed value of a LodgingBusiness (23 Nov 2026: Kharadi and Viman Nagar with their Wikidata and Wikipedia sameAs).
+    const every = nodes(p); // one parse, so the objects below are the same objects
+    const areaServed = new Set(every.filter((n) => [n['@type']].flat().includes('LodgingBusiness')).flatMap((n) => [n.areaServed].flat().filter(Boolean)));
+    for (const n of every) assert.ok(n['@type'] !== 'Place' || areaServed.has(n), `${p} has a Place node that is not an areaServed value`);
     const full = nodes(p).filter((n) => [n['@type']].flat().includes('LodgingBusiness') && Object.keys(n).length > 2);
     const mine = (def[p] ?? []).map((k) => ID[k]);
     assert.deepEqual(full.map((n) => n['@id']).sort(), mine.sort(), `${p}: full LodgingBusiness definitions`);

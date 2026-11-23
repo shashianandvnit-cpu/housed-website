@@ -14,7 +14,20 @@ export const lodgingRef = (key) => ({ '@id': IDS[key] });
 
 // What is specific to each PG; everything else (name, url, phone, pin, image, map) is read from the shared data files.
 // name is the Google listing name exactly (places[key].gbp); alternateName is the earlier site name, so both resolve to the one entity. Visitors read the short display name in copy.
-const AREA = { infinity: 'Kharadi, Pune', goodluck: 'Viman Nagar, Pune' }; // the locality each PG's own page already states
+// areaServed (23 Nov 2026): the locality each PG's own page states, as a Place with its Wikidata and Wikipedia entries, plus the street or colony its Config address names
+// (Tulaja Bhawani Nagar, Mhada Colony). Wikidata Q6400523 "Kharadi" (neighbourhood, Pune) and Q36123 "Viman Nagar" (neighbourhood), both looked up and the label and coordinates
+// checked against the PG's pin on 23 Nov 2026. No further neighbourhood is named: Config and the pages state none.
+const PUNE = { '@type': 'City', name: 'Pune' };
+const AREA = {
+  infinity: [
+    { '@type': 'Place', name: 'Kharadi', containedInPlace: PUNE, sameAs: ['https://www.wikidata.org/wiki/Q6400523', 'https://en.wikipedia.org/wiki/Kharadi'] },
+    { '@type': 'Place', name: 'Tulaja Bhawani Nagar, Kharadi', containedInPlace: PUNE },
+  ],
+  goodluck: [
+    { '@type': 'Place', name: 'Viman Nagar', containedInPlace: PUNE, sameAs: ['https://www.wikidata.org/wiki/Q36123', 'https://en.wikipedia.org/wiki/Vimannagar'] },
+    { '@type': 'Place', name: 'Mhada Colony, Viman Nagar', containedInPlace: PUNE },
+  ],
+};
 const ALTERNATE = { infinity: 'Housed Infinity PG', goodluck: 'Goodluck Girls PG' }; // the short names the copy uses; "Housed Goodluck" is retired (22 Nov 2026)
 
 const FACTS = {

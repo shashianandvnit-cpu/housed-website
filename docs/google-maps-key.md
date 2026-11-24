@@ -47,9 +47,11 @@ npx wrangler pages deploy dist --project-name housed-site --branch <branch or ma
 ## Checking it works
 `curl -sI https://www.housed.co.in/map/infinity.png` gives 200, `content-type: image/png`, the `cache-control` above; a second call shows
 `cf-cache-status: HIT` (or the Function's own cache serving it). In DevTools, Network, a property page makes no request to `maps.googleapis.com`; the
-image is one same-origin request that loads only when you scroll to the card.
+map is one same-origin request that loads only when you scroll to the card: normally `/img/map/<property>-<version>.avif` (or `.webp`), and `/map/<property>.png` only for a browser that supports neither.
+So the `/map/*.png` URL is also what to `curl` to see the Function working, but it is no longer what a visitor's browser asks for first.
 403 from Google in the Functions log (Pages, Functions, Real-time logs shows `map infinity: Google answered 403 ...`) means the key restriction does not match the Referer.
 
 ## Rotating
 Create a second key with the same restrictions, put it in the secret, redeploy, `curl` a property, delete the old key. The cached image keeps serving meanwhile.
-To force a fresh map after a landmark change, purge `/map/*` in Cloudflare (Caching, Configuration, Purge by URL) or wait out the 30 days.
+To force a fresh map after a landmark change, purge `/map/*` in Cloudflare (Caching, Configuration, Purge by URL) or wait out the 30 days, then run `node scripts/gen-map-images.mjs` against the
+deployment that serves the new map so the AVIF and WebP copies follow (section above). Rotating the key does not change the stored copies.

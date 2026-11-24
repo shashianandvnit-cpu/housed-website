@@ -24,6 +24,8 @@ const termsShort = (O) => [
 ];
 const INCLUDED_I = ['Meals', '300 Mbps WiFi', 'AC', 'Daily housekeeping', 'Attached washroom in every room', 'Maintenance', 'Security (biometric, CCTV, guard)', '100% power backup', '4 covered two-wheeler spots, no car parking'];
 const MEALS_I = 'Pure vegetarian. Meals included. Residents may cook in the pantry room.';
+// Audit fix 2 (24 Nov 2026): the Rooms section of a Kharadi page links to the page that compares the two room types (href, anchor text). Kharadi pages only; no Viman Nagar page has it.
+const ROOM_LINK = ['/single-or-double-room-in-kharadi', 'Single or double room in Kharadi'];
 const INCLUDED_G = ['Meals included', '100 Mbps WiFi', 'Daily housekeeping', 'Attached washroom in every room', 'Power backup in common areas', 'Boom barrier, biometric, CCTV, three-tier security', 'Self-service laundry', 'Two-wheeler parking'];
 const MEALS_G = 'Pure vegetarian with Jain options; meals included. Mini cooking allowed per house rules.';
 const PRICES_I = `Single AC ${rateI('Single AC')} a month and Double Sharing AC ${rateI('Double Sharing AC')} per person a month, both with meals included.`;
@@ -101,7 +103,7 @@ export const localPages = {
     ],
   },
   'working-professionals-pg-kharadi': {
-    key: 'infinity', path: '/working-professionals-pg-kharadi', parent: '/pg-in-kharadi', parentLabel: 'PG in Kharadi',
+    key: 'infinity', path: '/working-professionals-pg-kharadi', parent: '/pg-in-kharadi', parentLabel: 'PG in Kharadi', roomLink: ROOM_LINK,
     short: 'PG for working professionals in Kharadi',
     title: 'Working Professionals PG in Kharadi: Meals, WiFi, AC',
     description: `PG in Kharadi for working professionals: Single AC ${rateI('Single AC')} and Double Sharing AC ${rateI('Double Sharing AC')} per person, meals included, 300 Mbps WiFi.`,
@@ -130,7 +132,7 @@ export const localPages = {
   },
   // AI-39 (11 Nov 2026): the landing page for the Infinity single-room ad groups and the "single room pg kharadi" searches. Same facts as the AC page, led by the single room.
   'single-room-pg-in-kharadi': {
-    key: 'infinity', path: '/single-room-pg-in-kharadi', parent: '/pg-in-kharadi', parentLabel: 'PG in Kharadi',
+    key: 'infinity', path: '/single-room-pg-in-kharadi', parent: '/pg-in-kharadi', parentLabel: 'PG in Kharadi', roomLink: ROOM_LINK,
     short: 'Single room PG in Kharadi',
     title: `Single Room PG in Kharadi: Private AC Room ${rateI('Single AC')}`,
     description: `Single room PG in Kharadi: a private AC room with an attached washroom at ${rateI('Single AC')} a month, meals included, near EON IT Park, WTC and BNY.`,

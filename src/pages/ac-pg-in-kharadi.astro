@@ -95,6 +95,7 @@ const priceCards = offers.infinity.priceCards.filter((c) => c.l !== 'Single non-
         </div>
       ))}
       <p class="terms">{a.whom.note}</p>
+      {a.whom.link && <p>Not sure which room to take? The <a href={a.whom.link[0]}>{a.whom.link[1]}</a> page compares them.</p>}
     </section>
 
     <section class="prose" aria-labelledby="booking">

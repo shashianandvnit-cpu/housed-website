@@ -86,6 +86,7 @@ const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quic
       <h2 id="stay">{l.roomsHeading ?? 'Rooms and prices'}</h2>
       {o.rows.map((r) => <div class="srow"><span class="k">{r.k}</span><span class="v">{r.v}</span></div>)}
       <p class="terms">{o.note}</p>
+      {l.roomLink && <p>Not sure which room to take? The <a href={l.roomLink[0]}>{l.roomLink[1]}</a> page compares them.</p>}
       <p class="cta-row">
         <a class="btn" href={wa} ping={waPing}>WhatsApp us</a>
         <a class="btn btn--ghost" href="tel:+918000580800" ping={callPing}>Call 080005 80800</a>

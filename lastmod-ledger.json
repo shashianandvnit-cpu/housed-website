@@ -3,8 +3,8 @@
   "note": "lastmod per page = the day its built HTML last changed. Seeded 19 Nov 2026 by rebuilding the nine production deployments of 15 to 19 Nov (4670ba3 first); a date of 2026-11-15 means \"unchanged since the first deployment on record, so on or before that day\". Updated with: node scripts/lastmod-ledger.mjs --update",
   "pages": {
     "/ac-pg-in-kharadi": {
-      "hash": "274f73c9bc22fa35",
-      "lastmod": "2026-11-23"
+      "hash": "810d226867408075",
+      "lastmod": "2026-11-24"
     },
     "/contact": {
       "hash": "c3fbc1526543aac8",
@@ -63,8 +63,8 @@
       "lastmod": "2026-11-22"
     },
     "/single-room-pg-in-kharadi": {
-      "hash": "20441bf1c1f93949",
-      "lastmod": "2026-11-23"
+      "hash": "19faa220b26f93b1",
+      "lastmod": "2026-11-24"
     },
     "/sitemap": {
       "hash": "7cab8e475921a656",
@@ -75,8 +75,8 @@
       "lastmod": "2026-11-22"
     },
     "/working-professionals-pg-kharadi": {
-      "hash": "a15f5385eb8c1024",
-      "lastmod": "2026-11-23"
+      "hash": "26cb7c0cdb463025",
+      "lastmod": "2026-11-24"
     },
     "/working-women-pg-viman-nagar": {
       "hash": "4d15d13a660f7bcd",

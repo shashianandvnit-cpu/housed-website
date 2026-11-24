@@ -81,10 +81,11 @@ test('JSON-LD: FAQPage equals the visible questions; BreadcrumbList equals a vis
   assert.ok(!g.some((n) => ['Organization', 'LodgingBusiness'].includes(n['@type'])), 'no Organization naming both PGs');
 });
 
-test('sitemap lists the page; the page links to /pg-in-kharadi; only /pg-in-kharadi (the link added 21 Nov) and the HTML sitemap link to it', () => {
+test('sitemap lists the page; the page links to /pg-in-kharadi; only /pg-in-kharadi (21 Nov), the three Kharadi room-choice pages (24 Nov) and the HTML sitemap link to it', () => {
   assert.match(fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8'), /<loc>https:\/\/www\.housed\.co\.in\/single-or-double-room-in-kharadi<\/loc>/);
   assert.ok((h.match(/href="\/pg-in-kharadi"/g) ?? []).length >= 2);
-  for (const [f, x] of Object.entries(all)) if (f !== 'single-or-double-room-in-kharadi.html' && f !== 'sitemap.html' && f !== 'pg-in-kharadi.html') assert.ok(!x.includes(URL_PATH), `${f} must not link to the new page`);
+  const MAY_LINK = ['single-or-double-room-in-kharadi.html', 'sitemap.html', 'pg-in-kharadi.html', 'ac-pg-in-kharadi.html', 'single-room-pg-in-kharadi.html', 'working-professionals-pg-kharadi.html'];
+  for (const [f, x] of Object.entries(all)) if (!MAY_LINK.includes(f)) assert.ok(!x.includes(URL_PATH), `${f} must not link to the new page`);
 });
 
 test('CTA is WhatsApp or a call to 8000580800; no form, input, select or textarea', () => {

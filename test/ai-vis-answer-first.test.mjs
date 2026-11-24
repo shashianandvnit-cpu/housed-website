@@ -74,7 +74,7 @@ test('BreadcrumbList: confirmed absent from both pages (the site emits none beca
   for (const k of ['infinity', 'goodluck']) assert.ok(!/BreadcrumbList/.test(html[k]), k);
 });
 
-test('the only other page that links the new page is the HTML sitemap; /pg-in-kharadi is the only property page that does', () => {
+test('the only other pages that link the new page are the HTML sitemap, /pg-in-kharadi and the three Kharadi pages where a reader chooses a room (24 Nov 2026); no Viman Nagar page', () => {
   const linking = Object.entries(all).filter(([f, x]) => x.includes('/single-or-double-room-in-kharadi') && f !== 'single-or-double-room-in-kharadi.html').map(([f]) => f).sort();
-  assert.deepEqual(linking, ['pg-in-kharadi.html', 'sitemap.html']);
+  assert.deepEqual(linking, ['ac-pg-in-kharadi.html', 'pg-in-kharadi.html', 'single-room-pg-in-kharadi.html', 'sitemap.html', 'working-professionals-pg-kharadi.html']);
 });

@@ -42,6 +42,7 @@ export const acPage = {
       { k: 'Double Sharing AC room', v: `${doubleAc} per person`, t: 'A room with AC for 2 people only, priced per person.' },
     ],
     note: 'Any working professional can take either room, and meals are included in both.',
+    link: ['/single-or-double-room-in-kharadi', 'Single or double room in Kharadi'], // audit fix 2 (24 Nov 2026): href, anchor text
   },
   // Deposit, lock-in and the pre-booking fee. Kharadi facts only on this page (A1 batch, 17 Nov 2026): the lock-in line names Housed Infinity PG alone; /terms keeps the two-property sentence (test/seo-meta.test.mjs).
   booking: {

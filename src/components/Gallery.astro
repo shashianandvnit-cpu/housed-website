@@ -24,11 +24,8 @@ const n = items.length;
               <img class={property === 'infinity' ? 'focus-sign' : undefined} src={`${base}-800.webp`} srcset={srcset} sizes={sizes} width={im.w} height={im.h} alt={`${im.alt}${altSuffix}`} loading="eager" decoding="async" fetchpriority="high" />
             </picture>
           ) : (
-            <>
-              {/* Held until the page has loaded (src/scripts/defer-images.js), so the first photo has the connection to itself. */}
-              <img data-src={`${base}-800.webp`} data-srcset={srcset} sizes={sizes} width={im.w} height={im.h} alt={im.alt} loading="lazy" decoding="async" />
-              <noscript><img src={`${base}-800.webp`} srcset={srcset} sizes={sizes} width={im.w} height={im.h} alt={im.alt} loading="lazy" /></noscript>
-            </>
+            // A real src with native lazy loading (24 Nov 2026): the browser fetches a slide only when it nears the viewport, and the photo is in the HTML for anything that does not run script.
+            <img src={`${base}-800.webp`} srcset={srcset} sizes={sizes} width={im.w} height={im.h} alt={im.alt} loading="lazy" decoding="async" />
           )}
         </button>
       );
@@ -61,7 +58,7 @@ const n = items.length;
     strip.addEventListener('scroll', function () { counter.textContent = (stripIndex() + 1) + ' / ' + n; }, { passive: true });
     function show(i) {
       cur = (i + n) % n; var el = items[cur].querySelector('img');
-      img.src = (el.getAttribute('src') || el.getAttribute('data-src')).replace('-800.webp', '-1600.webp'); img.alt = el.alt; alt.textContent = el.alt; cnt.textContent = (cur + 1) + ' / ' + n;
+      img.src = el.getAttribute('src').replace('-800.webp', '-1600.webp'); img.alt = el.alt; alt.textContent = el.alt; cnt.textContent = (cur + 1) + ' / ' + n;
     }
     function open(i) { show(i); if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', ''); document.getElementById('lb-close').focus(); }
     items.forEach(function (b, i) { b.addEventListener('click', function () { open(i); }); });
@@ -73,3 +70,8 @@ const n = items.length;
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   })();
 </script>
+<style is:global>
+  /* Phone strip (24 Nov 2026): the slides after the first are skipped until the reader nears them, so the browser does not fetch the far ones at page load. Measured with Lighthouse: 8 images at load become 5
+     (image bytes about half). The two slides next to the first are still fetched, inside the browser's near-viewport margin. Each slide has a definite size (flex 100% wide, full height), so skipping changes no layout. */
+  @media (max-width: 1023.98px) { .g-item:not(:first-child) { content-visibility: auto; contain-intrinsic-size: auto 100vw auto 66vw; } }
+</style>

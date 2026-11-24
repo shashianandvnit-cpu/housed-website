@@ -112,9 +112,8 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
         <ul class={`rooms${rooms.length === 3 ? ' rooms--3' : ''}`}>
           {rooms.map((r) => (
             <li class="room">
-              {/* Held until the page has loaded (src/scripts/defer-images.js); a noscript copy keeps the photo for visitors without JavaScript. */}
-              {r.img && <img data-src={`${r.base}-800.webp`} data-srcset={variants(r.base)} sizes={c.roomSizes} width={r.img.w} height={r.img.h} alt={r.img.alt} loading="lazy" decoding="async" />}
-              {r.img && <noscript><img src={`${r.base}-800.webp`} srcset={variants(r.base)} sizes={c.roomSizes} width={r.img.w} height={r.img.h} alt={r.img.alt} loading="lazy" /></noscript>}
+              {/* A real src with native lazy loading (24 Nov 2026). */}
+              {r.img && <img src={`${r.base}-800.webp`} srcset={variants(r.base)} sizes={c.roomSizes} width={r.img.w} height={r.img.h} alt={r.img.alt} loading="lazy" decoding="async" />}
               <div class="b">
                 <h3>{r.name}</h3>
                 <div class="d">{r.desc}</div>

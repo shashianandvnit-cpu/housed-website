@@ -23,15 +23,15 @@ test('every gallery photo flagged avif has all three AVIF files, each smaller th
   assert.ok(!gallery.infinity.slice(1).some((i) => i.avif) && !gallery.goodluck.slice(1).some((i) => i.avif), 'only the first photo of each PG is AVIF');
 });
 
-test('only the first photo is eager and carries the AVIF source; every other gallery photo is held', () => {
+test('only the first photo is eager and carries the AVIF source; every other gallery photo has a real src and native lazy loading (24 Nov 2026: no longer held until the load event)', () => {
   const g = read('src/components/Gallery.astro');
   assert.match(g, /<source type="image\/avif"/);
   assert.match(g, /fetchpriority="high"/);
   assert.equal((g.match(/fetchpriority="high"/g) || []).length, 1);
-  assert.match(g, /<img data-src=/);
-  assert.match(g, /<noscript><img src=/);
-  // the lightbox still finds the photo's address if it is opened before the held images are released
-  assert.match(g, /getAttribute\('src'\) \|\| el\.getAttribute\('data-src'\)/);
+  assert.match(g, /<img src=\{`\$\{base\}-800\.webp`\} srcset=\{srcset\}[^>]*loading="lazy" decoding="async" \/>/);
+  assert.ok(!/data-src|<noscript>/.test(g.replace(/<script is:inline>[\s\S]*$/, '')), 'no held image and no noscript copy in the markup');
+  // the lightbox reads the photo's real address
+  assert.match(g, /el\.getAttribute\('src'\)\.replace\('-800\.webp', '-1600\.webp'\)/);
 });
 
 test('the hero decodes off the main thread (decoding=async): a sync AVIF decode is a long task on a slow phone', () => {
@@ -40,10 +40,10 @@ test('the hero decodes off the main thread (decoding=async): a sync AVIF decode 
   assert.ok(!/decoding="sync"/.test(g));
 });
 
-test('the property page holds its room photos and the map, runs the release script once, and preloads the hero with its type', () => {
+test('the property page gives its room photos a real src with native lazy loading, holds the map, runs the release script once, and preloads the hero with its type', () => {
   const p = read('src/components/PropertyPage.astro');
-  assert.match(p, /<img data-src=\{`\$\{r\.base\}-800\.webp`\}/);
-  assert.match(p, /<noscript><img src=\{`\$\{r\.base\}-800\.webp`\}/);
+  assert.match(p, /<img src=\{`\$\{r\.base\}-800\.webp`\} srcset=\{variants\(r\.base\)\}[^>]*loading="lazy" decoding="async" \/>/);
+  assert.ok(!/<noscript><img src=\{`\$\{r\.base\}/.test(p), 'no noscript copy of a room photo');
   assert.match(p, /<CommuteCard which=\{c\.key\} defer noTimes=\{c\.noTimes\} note=\{c\.commuteNote\} heading=\{c\.commuteHeading\} \/>/);
   assert.equal((p.match(/defer-images\.js\?raw/g) || []).length, 1);
   assert.match(p, /type: 'image\/avif'/);
@@ -64,6 +64,6 @@ test('held images are invisible boxes of their real size until released (no alt-
   const css = read('src/styles/global.css');
   assert.match(css, /img\[data-src\]\{visibility:hidden\}/);
   const g = read('src/components/Gallery.astro'), c = read('src/components/CommuteCard.astro');
-  assert.match(g, /<img data-src=[^>]*width=\{im\.w\} height=\{im\.h\}/);
+  assert.match(g, /<img src=[^>]*width=\{im\.w\} height=\{im\.h\}/); // gallery photos carry their real size too (24 Nov 2026)
   assert.match(c, /<img data-src=\{mapSrc\} width="600" height="300"/);
 });

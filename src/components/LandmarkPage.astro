@@ -20,7 +20,6 @@ import { heroPreload } from '../data/hero.js';
 import { lede } from '../data/lede.js';
 import { dTest, boldTerms } from '../data/d-test.js'; // D test: an entry here adds the test block to that page only
 import DTestBlock from './DTestBlock.astro';
-import deferImages from '../scripts/defer-images.js?raw'; // AI-74 batch 2: the commute map (a 100 KB+ PNG) waits for the page's load event, so the first photo has the connection to itself
 const { which } = Astro.props;
 const l = landmarks[which] ?? localPages[which], place = places[l.key], o = offers[l.key];
 const ledeText = l.lede ?? lede[l.path]; // a landmark entry may carry its own opening line (AI-74 batch 2: Symbiosis)
@@ -118,6 +117,5 @@ const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quic
     </section>
   </main>
   <SiteFooter infinityOnly={l.key === 'infinity'} goodluckOnly={l.key === 'goodluck'} />
-  <script is:inline set:html={deferImages} />
   <StickyBar wa={wa} tel="tel:+918000580800" />
 </Base>

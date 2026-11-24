@@ -13,7 +13,6 @@ import Rating from './Rating.astro';
 import QuickAnswers from './QuickAnswers.astro';
 import SiteFooter from './SiteFooter.astro';
 import StickyBar from './StickyBar.astro';
-import deferImages from '../scripts/defer-images.js?raw';
 import { gallery, roomPhotos } from '../data/gallery.js';
 import { ping, places } from '../data/site.js';
 import { HERO_SIZES } from '../data/gallery-sizes.js';
@@ -166,7 +165,6 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
   </div>
 
   <SiteFooter infinityOnly={meta.infinityOnly} goodluckOnly={meta.goodluckOnly} />
-  <script is:inline set:html={deferImages} />
   <StickyBar wa={c.wa} tel="tel:+918000580800" />
 </Base>
 <style is:global>

@@ -10,6 +10,15 @@ key from the `MAPS_STATIC_KEY` secret and `Referer: https://www.housed.co.in/`, 
 - Google is called about once per property per month (per edge location), not once per visitor; a query string on the URL does not make a new entry;
 - an unknown name is a 404; a missing secret or any Google error is a 502 with the body `Map unavailable` (and `no-store`), and the page shows the image's alt text.
 
+## AVIF and WebP copies (24 Nov 2026) — a stored copy, a decision for the owner
+The page shows the map in a `<picture>`: `/img/map/<property>-<version>.avif`, then `.webp`, then the Function's PNG as the fallback. The two smaller files are **committed to the repo**
+(`public/img/map/`), made by `node scripts/gen-map-images.mjs` from the PNG the live Function serves (AVIF about 56 to 58% and WebP about 41 to 43% smaller than the 135 KB and 118 KB PNGs).
+This departs from the rule above that nothing is kept longer than the 30-day edge cache: these files are a stored copy of Google's map image for as long as the map version stays the same.
+Shashi released it on 24 Nov; if it must go, revert the commit "Map images: AVIF and WebP in a picture" and the PNG alone is served again, as before.
+- The file names carry the map's fingerprint (`mapVersion` in `src/data/landmarks.js`). Change a landmark or a pin colour and `test/web-map-images.test.mjs` fails until you deploy the new
+  Function code and run `node scripts/gen-map-images.mjs --from <that deployment>`: the source must already serve the new map, because the script reads the PNG from it. It needs no key and refuses a PNG that is not 1200 x 600.
+- The Function, the key and the 30-day edge cache are unchanged and still serve the fallback PNG.
+
 ## One-time setup in the Google Cloud Console
 1. https://console.cloud.google.com, pick (or create) the Housed project, billing on (Maps Platform needs a billing account).
 2. APIs & Services, Library: "Maps Static API", Enable.

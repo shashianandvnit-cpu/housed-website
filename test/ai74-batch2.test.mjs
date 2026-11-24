@@ -39,12 +39,11 @@ test('the home page Goodluck card links once to the Symbiosis page', () => {
   assert.equal((html['index'].match(/<a href="\/pg-near-symbiosis-viman-nagar">Girls PG near Symbiosis, Viman Nagar<\/a>/g) ?? []).length, 1);
 });
 
-test('below-the-fold images wait for the load event: the home second card photo and the commute map on landmark pages; the first photo is untouched', () => {
+test('below-the-fold images: the home second card photo still waits for the load event (until the next change); the commute map on landmark pages is a lazy picture with a real src (24 Nov 2026); the first photo is untouched', () => {
   assert.match(html['index'], /<img data-src="\/img\/g\/goodluck\/11_room-800\.webp"/);
   assert.match(html['index'], /<noscript><img src="\/img\/g\/goodluck\/11_room-800\.webp"/);
   for (const p of ['pg-near-eon-it-park', 'pg-in-viman-nagar', 'pg-near-symbiosis-viman-nagar']) {
-    assert.match(html[p], /<img data-src="\/map\/[a-z]+\.png\?v=[^"]*"/, p);
-    assert.doesNotMatch(html[p].replace(/<noscript>[\s\S]*?<\/noscript>/g, ''), /<img src="\/map\//, `${p}: no eager map request outside noscript`);
-    assert.match(html[p], /querySelectorAll\('img\[data-src\]'\)/, `${p}: release script`);
+    assert.match(html[p], /<picture>\s*<source type="image\/avif" srcset="\/img\/map\/[a-z]+-[a-z0-9]+\.avif"\s*\/?>\s*<source type="image\/webp" srcset="\/img\/map\/[a-z]+-[a-z0-9]+\.webp"\s*\/?>\s*<img src="\/map\/[a-z]+\.png\?v=[^"]*" width="600" height="300" loading="lazy"/, p);
+    assert.doesNotMatch(html[p], /<img data-src="\/map\//, `${p}: the map no longer waits on a data-src`);
   }
 });

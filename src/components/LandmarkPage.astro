@@ -47,7 +47,7 @@ const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quic
     </p>
   </section>
   <main id="main" tabindex="-1">
-    <CommuteCard which={l.key} defer note={l.cardNote} heading={l.cardHeading} />
+    <CommuteCard which={l.key} note={l.cardNote} heading={l.cardHeading} />
     {l.bands && (
       <section class="prose" aria-labelledby="bands">
         <h2 id="bands">{l.bands.heading}</h2>

@@ -5,25 +5,24 @@
 // no request to Google for the image.
 import { commute, directionsUrl, km, mapVersion, driveNote } from '../data/landmarks.js';
 import { places } from '../data/site.js';
-// defer: on the property pages the map is held until the page has loaded (src/scripts/defer-images.js); elsewhere it loads lazily as before.
-const { which, band = 'alt', defer = false, note, heading, noTimes: noTimesProp = false } = Astro.props; // heading: a page's own title for the card
+// The map is a <picture> (24 Nov 2026): AVIF, then WebP, both made by scripts/gen-map-images.mjs and named with the map's fingerprint, then the PNG the Function serves as the fallback.
+const { which, band = 'alt', note, heading, noTimes: noTimesProp = false } = Astro.props; // heading: a page's own title for the card
 const noTimes = noTimesProp || which === 'infinity' || which === 'goodluck'; // both PGs give distances only (Infinity 24 Oct 2026, Goodluck 26 Oct 2026, operator) // note: replaces the closing line when a page words it itself; noTimes: distances only, no minutes
 const stops = commute[which].places, pg = places[which];
-const mapSrc = `/map/${which}.png?v=${mapVersion(which)}`;
+const mapV = mapVersion(which);
+const mapSrc = `/map/${which}.png?v=${mapV}`;
+const mapAvif = `/img/map/${which}-${mapV}.avif`, mapWebp = `/img/map/${which}-${mapV}.webp`;
 const mapAlt = `Map of ${pg.short} and the ${stops.length} places in the list below, numbered 1 to ${stops.length}. Opens the PG in Google Maps.`;
 ---
 <section class={`sec sec--commute${band ? ` ${band}` : ''}`} aria-labelledby="commute">
   <h2 id="commute">{heading ?? (which === 'goodluck' ? 'Places nearby' : noTimes ? 'Offices nearby' : 'Commute from the PG')}</h2>
   <a class="map" href={pg.maps}>
     {/* Below the fold: lazy, async decode, low priority; width and height fix the 2:1 box so it cannot shift the layout or compete for LCP. */}
-    {defer ? (
-      <>
-        <img data-src={mapSrc} width="600" height="300" loading="lazy" decoding="async" fetchpriority="low" alt={mapAlt} />
-        <noscript><img src={mapSrc} width="600" height="300" loading="lazy" alt={mapAlt} /></noscript>
-      </>
-    ) : (
+    <picture>
+      <source type="image/avif" srcset={mapAvif} />
+      <source type="image/webp" srcset={mapWebp} />
       <img src={mapSrc} width="600" height="300" loading="lazy" decoding="async" fetchpriority="low" alt={mapAlt} />
-    )}
+    </picture>
   </a>
   <ol class="commute">
     {stops.map((p, i) => (

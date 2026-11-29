@@ -1,6 +1,6 @@
 # Option A restyle preview (same layout), Hallmark theme
 
-Status: Shashi picked Garden and approved this note, 30 Nov 01:18 IST. Phase 2 is applied on the branch and waits for his review. Nothing is released.
+Status: Shashi picked Garden and approved this note, 30 Nov 01:18 IST. Phase 2 was approved and Phase 3 (gates, review, fixes) is done on the branch. Nothing is released.
 
 ## Intent
 Shashi, 30 Nov 00:47 IST: see the site restyled with a free Hallmark theme and choose the theme before the full build. The earlier "no colour or font change" limit is lifted for this preview only.
@@ -46,3 +46,4 @@ Full suite, Lighthouse mobile median of 3 on six pages, layout probe, `sloplint`
 - Phase 0: about 3 minutes. Cost more than expected: a guard hook blocked the first install command.
 - Phase 1: about 10 minutes. Cost more than expected: Google Fonts served one file per weight; heading sizes needed two tuning rounds; the 7:1 muted rule was found late and needed a re-shoot; a hook blocked a scratch clean-up; one Chrome launch timed out.
 - Phase 2: about 22 minutes (01:19 to 01:41 IST). Cost more than expected: the suite caught an old colour; a long title pushed the photo down at 360; the screenshot server first served the logo with the wrong type.
+- Phase 3: about 2 hours by the clock (about 01:50 to 03:50 IST), including one stop when a skill gate blocked a wake-up prompt. Cost more than expected: two unreadable text colours; photo offsets at widths Phase 2 had not measured; my sweep first measured the map in place of the photo; review fixes; the largest paint on `/pg-in-kharadi` flipped from text to photo; two commands refused by safety checks; slow Chrome starts.

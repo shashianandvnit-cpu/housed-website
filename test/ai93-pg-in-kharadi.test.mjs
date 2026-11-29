@@ -35,17 +35,17 @@ test('the first paragraph: area, km by road to both EON IT Park phases, rent fro
   assert.deepEqual(lede.match(/₹[\d,]+/g), ['₹10,000'], 'the only price is the "from" price');
 });
 
-test('JSON-LD: the graph lists Single AC, Double Sharing AC and Single Non-AC as Accommodation, each with occupancy and leaseLength P3M', () => {
+test('JSON-LD: the graph lists Single AC and Double Sharing AC as Accommodation, each with occupancy and leaseLength P3M', () => {
   const lb = nodes().find((n) => [].concat(n['@type']).includes('LodgingBusiness'));
   const rooms = nodes().filter((n) => n['@type'] === 'Accommodation');
   assert.ok(lb, 'LodgingBusiness present');
   assert.ok(lb.geo?.latitude && lb.geo?.longitude, 'geo kept');
-  assert.deepEqual(rooms.map((a) => a.name), ['Single AC room', 'Double Sharing AC room', 'Single Non-AC room']); // 29 Nov 2026: /pg-in-kharadi shows Single Non-AC at ₹15,000 (test/seo29-a-non-ac.test.mjs)
-  assert.deepEqual(rooms.map((a) => a.occupancy.value), [1, 2, 1]);
+  assert.deepEqual(rooms.map((a) => a.name), ['Single AC room', 'Double Sharing AC room']);
+  assert.deepEqual(rooms.map((a) => a.occupancy.value), [1, 2]);
   for (const a of rooms) { assert.deepEqual(a.containedInPlace, { '@id': lb['@id'] }); assert.equal(a['@type'], 'Accommodation'); assert.equal(a.leaseLength, 'P3M'); }
 });
 
-test('JSON-LD: no rating, no review count, no MobileApplication, no ₹14,000', () => { // 29 Nov 2026: /pg-in-kharadi shows Single Non-AC at ₹15,000 (test/seo29-a-non-ac.test.mjs)
+test('JSON-LD: no rating, no review count, no MobileApplication, no non-AC room or price', () => {
   const ld = JSON.stringify(blocks());
-  assert.ok(!/aggregateRating|ratingValue|reviewCount|"Review"|MobileApplication|14,?000/i.test(ld), 'a banned markup string');
+  assert.ok(!/aggregateRating|ratingValue|reviewCount|"Review"|MobileApplication|non-?\s?AC|14,?000/i.test(ld), 'a banned markup string');
 });

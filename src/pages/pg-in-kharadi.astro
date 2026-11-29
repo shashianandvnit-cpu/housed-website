@@ -5,7 +5,7 @@ import { namedFaqs } from '../data/names.js';
 import { offers } from '../data/offers.js';
 import { placeOf } from '../data/landmarks.js';
 import { lodging, faqPage, dedupeFaqs, inGraph } from '../data/schema.js';
-import { withRooms, SINGLE_NON_AC } from '../data/accommodation.js';
+import { withRooms } from '../data/accommodation.js';
 import { infinity as w1, infinityQuick, asLocalBusiness } from '../data/w1-pages.js';
 import { ledeKharadi } from '../data/lede-kharadi.js';
 const eon = placeOf('infinity', 'eon-it-park');
@@ -15,12 +15,6 @@ const place = places.infinity;
 // SEO W1 (26 Oct 2026): the page's FAQ is its own ten questions (src/data/w1-pages.js); the quick answers above it are the shared eight, with the cooking answer held back as an "ask" placeholder.
 const faqs = namedFaqs('infinity', w1.faqs); // every question carries the property name (22 Nov 2026)
 const quick = namedFaqs('infinity', infinityQuick());
-// Single Non-AC (29 Nov 2026): this page shows the Single room, so its rent table, room cards, FAQ and markup give it too, as /single-or-double-room-in-kharadi does. The shared offers and entity are unchanged.
-const nonAc = offers.infinity.listingsOnly['Single non-AC'];
-const business = asLocalBusiness(lodging('infinity', { without: 'non-AC' }));
-const [singleAcOffer, ...otherOffers] = business.makesOffer;
-const nonAcOffer = { '@type': 'Offer', name: 'Single Non-AC room', description: `Single Non-AC room: ${nonAc} per month, meals included`, priceSpecification: { '@type': 'UnitPriceSpecification', price: nonAc.replace(/[^\d]/g, ''), priceCurrency: 'INR', unitText: 'MONTH' } };
-const [singleAcCard, doubleCard] = offers.infinity.rooms;
 // FAQPage structured data is built from the lists that are rendered, so the two always match: the quick answers first, then the questions below them, each question once.
 const faqSchema = faqPage(dedupeFaqs(quick, faqs), ['infinity']);
 const meta = {
@@ -31,7 +25,7 @@ const meta = {
   path: '/pg-in-kharadi',
   skipTo: '#h1', // the skip link lands on the H1, ahead of the answer-first block and the prices (22 Nov 2026; geo_audit_trial option b)
   lede: ledeKharadi, // W-AI1: the opening paragraph, from lede-kharadi.js
-  schema: inGraph(...withRooms({ ...business, makesOffer: [singleAcOffer, nonAcOffer, ...otherOffers] }, 'infinity', [SINGLE_NON_AC]), faqSchema), // one @graph: the LodgingBusiness and its FAQPage
+  schema: inGraph(...withRooms(asLocalBusiness(lodging('infinity', { without: 'non-AC' })), 'infinity'), faqSchema), // one @graph: the LodgingBusiness and its FAQPage
   breadcrumb: [['Home', '/'], ['PG in Kharadi', '/pg-in-kharadi']],
 };
 const H1 = 'PG in Kharadi near EON IT Park';
@@ -62,7 +56,7 @@ const c = {
   more: { href: '/ac-pg-in-kharadi', label: 'Single AC and Double Sharing AC rooms: AC PG in Kharadi' },
   suits: `Housed Infinity PG is a PG in Kharadi with food: meals are included in the rent. Housed Infinity PG is rated ${place.rating} on Google from ${place.reviewCount} reviews. It suits working professionals who want a private single room, with a Single AC room at ₹17,000 or a Double Sharing AC room for two people. The PG is near EON IT Park and EON Free Zone. It sits in Tulaja Bhawani Nagar on Pune Nagar Road, in the same part of Kharadi as Zensar and the Kharadi bypass.`,
   roomSizes: '(min-width: 1024px) 400px, 110px',
-  rooms: [singleAcCard, { ...singleAcCard, name: 'Single Non-AC room', photo: null, price: nonAc }, doubleCard], // no photo of a Non-AC room, so none is shown
+  rooms: offers.infinity.rooms,
   sideRows: offers.infinity.rows.filter((r) => !/non-AC/.test(r.k)),
   sideNote: offers.infinity.note,
 };

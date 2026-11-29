@@ -13,7 +13,7 @@ export const answerFirst = {
   infinity: {
     answer: `${NAME.infinity} is a PG for working professionals in Kharadi, Pune. Rent is per person per month with meals included: Single AC ${inf('Single AC')} and Double Sharing AC ${inf('Double Sharing AC')}. By road, EON IT Park is ${km(eon)}. The lock-in is 3 months, the deposit is one month and refundable, and electricity is on actuals.`,
     table: { heading: 'Rent for each room', caption: 'Rent per person per month at Housed Infinity PG', cols: ['Room', 'Rent per person per month', 'Who is in the room'],
-      rows: [['Single AC', inf('Single AC'), 'One person, no roommates'], ['Single Non-AC', offers.infinity.listingsOnly['Single non-AC'], 'One person, no roommates'], ['Double Sharing AC', inf('Double Sharing AC'), 'Two people only']] },
+      rows: [['Single AC', inf('Single AC'), 'One person, no roommates'], ['Double Sharing AC', inf('Double Sharing AC'), 'Two people only']] },
     link: { href: '/single-or-double-room-in-kharadi', label: 'Single or double room in Kharadi' },
   },
   goodluck: {

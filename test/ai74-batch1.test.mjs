@@ -24,8 +24,8 @@ before(() => {
   for (const p of PAGES) html[p] = fs.readFileSync(path.join(OUT, `${p}.html`), 'utf8');
 });
 
-test('no Infinity page, in text or JSON-LD, mentions a room without AC (except /pg-in-kharadi since 29 Nov 2026); Goodluck keeps its own wording', () => {
-  for (const p of INFINITY.filter((x) => x !== 'pg-in-kharadi')) assert.doesNotMatch(html[p], /non-?\s?AC|without AC/i, p);
+test('no Infinity page, in text or JSON-LD, mentions a room without AC; Goodluck keeps its own wording', () => {
+  for (const p of INFINITY) assert.doesNotMatch(html[p], /non-?\s?AC|without AC/i, p);
   assert.match(visible(html['girls-pg-in-viman-nagar']), /AC on request at extra charge; listed prices are without AC\./);
 });
 

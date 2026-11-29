@@ -41,7 +41,7 @@ for (const [k, site] of Object.entries(sites)) for (const p of pages) for (const
   rows.push({ site: k, page: p, width: w, ...m, fontFiles: fonts.size, fontBytes: [...fonts].reduce((n, f) => n + fs.statSync(path.join(site.root, f)).size, 0), outside: [...outside].sort() });
   if (SHOT.includes(p) && (w === 390 || w === 1440)) {
     await page.screenshot({ path: path.join(OUT, 'png', `${k}-${p}-${w}.png`) });
-    const height = Math.min(await page.evaluate(() => document.documentElement.scrollHeight), w === 390 ? 7000 : 5500);
+    const height = Math.min(await page.evaluate(() => document.documentElement.scrollHeight), 16000);
     await page.setViewport({ ...VIEW(w), height, deviceScaleFactor: 1 });
     await new Promise((ok) => setTimeout(ok, 700));
     await page.screenshot({ path: path.join(OUT, 'png', `${k}-${p}-${w}-long.png`) });

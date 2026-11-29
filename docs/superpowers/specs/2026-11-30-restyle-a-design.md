@@ -1,6 +1,6 @@
 # Option A restyle preview (same layout), Hallmark theme
 
-Status: Phase 0 and 1 done as a throwaway preview. Waiting for Shashi's theme pick and approval of this note. Nothing is released.
+Status: Shashi picked Garden and approved this note, 30 Nov 01:18 IST. Phase 2 is applied on the branch and waits for his review. Nothing is released.
 
 ## Intent
 Shashi, 30 Nov 00:47 IST: see the site restyled with a free Hallmark theme and choose the theme before the full build. The earlier "no colour or font change" limit is lifted for this preview only.
@@ -45,3 +45,4 @@ Full suite, Lighthouse mobile median of 3 on six pages, layout probe, `sloplint`
 ## Effort so far (30 Nov, one session, from the 00:55 start)
 - Phase 0: about 3 minutes. Cost more than expected: a guard hook blocked the first install command.
 - Phase 1: about 10 minutes. Cost more than expected: Google Fonts served one file per weight; heading sizes needed two tuning rounds; the 7:1 muted rule was found late and needed a re-shoot; a hook blocked a scratch clean-up; one Chrome launch timed out.
+- Phase 2: about 25 minutes (from 01:18 IST). Cost more than expected: the suite caught an old colour; a long title pushed the photo down at 360; the screenshot server first served the logo with the wrong type.

@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const slugOf = (f) => (f === 'index.html' ? '/' : '/' + f.replace(/\.html$/, ''));
 export const hashHtml = (buf) => crypto.createHash('sha256').update(buf).digest('hex').slice(0, 16);
 
-/** What moves a page's date: its title, meta description and main text. Not the header, footer, sticky bar, booking form, scripts, structured data, attributes or the dates themselves. */
+/** What moves a page's date: its title, meta description and main text. Not the header, footer, sticky bar, the first-screen button row, booking form, scripts, structured data, attributes or the dates themselves. */
 export function pageContent(html) {
   const at = html.indexOf('<body');
   if (at < 0) return html;
@@ -22,6 +22,7 @@ export function pageContent(html) {
     .replace(/<a class="skip"[\s\S]*?<\/a>|<(div|header) class="hd">[\s\S]*?<\/details>\s*<\/\1>/g, ' ')
     .replace(/<footer\b[\s\S]*?<\/footer>|<div class="cta-bar">[\s\S]*?<\/div>|<div id="wa-form"[\s\S]*?<\/div>/g, ' ')
     .replace(/<p>Last updated: <time\b[\s\S]*?<\/p>/g, ' ')
+    .replace(/<p class="cta-row hero-row"[^>]*>[\s\S]*?<\/p>/g, ' ')
     .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   return [title, description, text].join('\n');
 }

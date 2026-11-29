@@ -181,7 +181,7 @@ img[data-src]{visibility:hidden}
 /* book a visit: near-white band on mobile, sticky white card on desktop */
 .side{padding:28px var(--gx);background:var(--surface);display:flex;flex-direction:column;gap:12px}
 .side h2{font-size:var(--f-h2)}
-.waf{display:flex;flex-direction:column;gap:12px}
+.waf{display:flex;flex-direction:column;gap:12px}.waf-v{margin:0}.side .waf-k{margin-bottom:-6px;font-size:var(--f-s);font-weight:700}.waf [role=status]:empty{position:absolute}
 .side label{margin-bottom:-6px;font-size:var(--f-s);font-weight:700}
 .side input,.side select{height:48px;width:100%;border-radius:var(--r-input);border:1px solid var(--field);padding:0 12px;font:inherit;font-size:max(16px,var(--f-m));background:#fff;color:var(--text)}
 .waf .btn{width:100%}

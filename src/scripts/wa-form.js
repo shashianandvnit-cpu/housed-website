@@ -2,7 +2,7 @@
   // The WhatsApp form: builds the wa.me link from the fields as they change, so a tap, a long-press or a middle-click all open WhatsApp
   // with the message ready, and the link's ping fires as for any other WhatsApp link. Nothing is sent to the site. Empty fields are
   // left out of the message and never stop the send. On load both date fields get min = today's date (the visitor's own clock), and a
-  // date before it is left out of the message. Without this script the button is the page's plain wa.me link and the fields have no min.
+  // date before it is left out of the message and the status line under the button says so. Without this script the button is the page's plain wa.me link and the fields have no min.
   var g = document.getElementById('wa-form'), a = document.getElementById('w-send');
   if (!g || !a) return;
   var name = document.getElementById('w-name'), prop = document.getElementById('w-prop'), move = document.getElementById('w-move'), visit = document.getElementById('w-visit');
@@ -21,6 +21,14 @@
     a.addEventListener('click', function (e) { e.preventDefault(); var s = document.getElementById('w-status'); if (s) s.textContent = 'preview, not sent'; });
     return;
   }
+  // A date before today is left out of the message; the status line says so (a screen reader hears it, aria-live).
+  function warn() {
+    var s = document.getElementById('w-status');
+    if (!s) return;
+    var past = [['move-in date', move.value], ['visit date', visit.value]].filter(function (d) { return /^\d{4}-\d\d-\d\d$/.test(d[1] || '') && d[1] < today; }).map(function (d) { return d[0]; });
+    s.textContent = !past.length ? '' : 'The ' + past.join(' and the ') + (past.length > 1 ? ' are before today, so they are' : ' is before today, so it is') + ' left out of the message.';
+  }
+  g.addEventListener('change', warn);
   g.addEventListener('input', build);
   g.addEventListener('change', build);
   a.addEventListener('click', build);

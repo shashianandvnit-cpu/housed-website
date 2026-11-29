@@ -205,7 +205,7 @@ test('AC and EON pages carry the same reviews link block and booking form as /pg
   for (const p of ['ac-pg-in-kharadi', 'pg-near-eon-it-park']) {
     assert.equal(ratingOf(p), want, `${p} rating block`);
     assert.match(html[p], /<div id="wa-form" class="waf"/, `${p} booking form`);
-    assert.match(html[p], /<option value="Housed Infinity PG, Kharadi" selected>/, `${p} form preselects Housed Infinity PG`);
+    assert.match(html[p], /<input id="w-prop" type="hidden" value="Housed Infinity PG, Kharadi">/, `${p} form sends Housed Infinity PG`); // one PG: no select (29 Nov 2026)
   }
 });
 
@@ -223,8 +223,8 @@ test('the AC, EON and Symbiosis sticky bars are WhatsApp us, Call and Book a vis
 test('Symbiosis has the reviews link, price cards and Goodluck Girls PG booking form, preselected (fixes 3)', () => {
   const p = 'pg-near-symbiosis-viman-nagar';
   assert.match(html[p], /<div class="rating"><a href="https:\/\/www\.google\.com\/maps\/place\/Goodluck\+Girls\+PG\+-\+Viman\+Nagar\+Branch\/@18\.568389,73\.9097348,17z\/data=!3m1!4b1!4m6!3m5!1s0x3bc2c15074484a9f:0x4cc0bcc0303bee4f!8m2!3d18\.568389!4d73\.9097348">Read reviews on Google<\/a><\/div>/);
-  assert.match(html[p], /<option value="Goodluck Girls PG, Viman Nagar" selected>/);
-  assert.doesNotMatch(html[p], /<option value="Housed Infinity PG, Kharadi">/); // web bundle W-1 (30 Oct 2026): a Goodluck page offers Goodluck alone
+  assert.match(html[p], /<input id="w-prop" type="hidden" value="Goodluck Girls PG, Viman Nagar">/);
+  assert.doesNotMatch(html[p], /value="Housed Infinity PG, Kharadi"/); // web bundle W-1 (30 Oct 2026): a Goodluck page offers Goodluck alone
   const head = html[p].match(/<section class="page-h">([\s\S]*?)<\/section>/)[1];
   assert.match(head, /class="pc-row"/);
   assert.match(text(head), /₹11,500/);
@@ -277,7 +277,7 @@ test('one locality spelling, "Tulaja Bhawani Nagar", in every served file and ev
 
 test('one visible name per property: Housed Infinity PG and Goodluck Girls PG; the full listing names ("... Branch") exist only as the schema name in JSON-LD (WB3, WB16, fixes 3; GBP names decision 29 Oct 2026)', () => {
   // Lifted by Shashi 22 Nov 2026: the full profile names ("... Branch") now lead the two money pages' title, H1, description, og:site_name and the AI files; test/web-names.test.mjs holds where they appear.
-  assert.match(html['girls-pg-in-viman-nagar'], /<option value="Goodluck Girls PG, Viman Nagar"/);
+  assert.match(html['girls-pg-in-viman-nagar'], /<input id="w-prop" type="hidden" value="Goodluck Girls PG, Viman Nagar"/);
   // B3 (23 Oct 2026): /pg-in-kharadi is an Infinity-only page: its footer names Infinity alone, with no Viman Nagar link.
   // SEO W1 (26 Oct 2026): /girls-pg-in-viman-nagar is the Goodluck-only counterpart.
   const ONE_PG = ['pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-eon-it-park', 'girls-pg-in-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'working-women-pg-viman-nagar']; // web bundle W-1 (30 Oct 2026): every property page names one PG alone
@@ -505,7 +505,7 @@ test('GE2: llms-full.txt carries the full text of the money pages and is not a c
   assert.notEqual(fileText('llms-full.txt'), short);
   assert.ok(fileText('llms-full.txt').length > 2 * short.length, 'llms-full is much longer');
   for (const p of ['index', 'pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-eon-it-park', 'girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-symbiosis-viman-nagar']) {
-    const sents = pageSentences(html[p]).filter((x) => !/curfew|visitor/i.test(x) && !/^(\+91|whatsapp us)/.test(x));
+    const sents = pageSentences(html[p].replace(/<div id="wa-form"[\s\S]*?<\/div>/, '')).filter((x) => !/curfew|visitor/i.test(x) && !/^(\+91|whatsapp us)/.test(x));
     const missing = sents.filter((x) => !full.includes(x.replace(/ ,/g, ',')));
     assert.ok(missing.length / sents.length < 0.05, `${p}: ${missing.length} of ${sents.length} sentences missing, e.g. "${missing[0]}"`);
   }

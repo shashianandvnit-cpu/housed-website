@@ -28,13 +28,14 @@ const { meta, c } = Astro.props;
 const dt = dTest[meta.path];
 const ledeText = meta.lede ?? lede[meta.path]; // a page may pass its own opening line (meta.lede); the rest read lede.js
 const variants = (base) => [400, 800, 1200].map((w) => `${base}-${w}.webp ${w}w`).join(', ');
+const heroWebp = (base) => [400, 660, 800, 1200].map((w) => `${base}-${w}.webp ${w}w`).join(', '); // gallery photos only; room cards keep variants()
 const first = gallery[c.key][0];
 const firstBase = `/img/g/${c.key}/${first.id}`;
 // The first photo is the LCP element: AVIF where the gallery has it (smaller), WebP otherwise; the preload names its type so a browser without AVIF fetches nothing twice.
-const avifVariants = (base) => [400, 800, 1200].map((w) => `${base}-${w}.avif ${w}w`).join(', ');
+const avifVariants = (base) => [400, 660, 800, 1200].map((w) => `${base}-${w}.avif ${w}w`).join(', ');
 const preload = first.avif
   ? { href: `${firstBase}-800.avif`, srcset: avifVariants(firstBase), sizes: HERO_SIZES, type: 'image/avif' }
-  : { href: `${firstBase}-800.webp`, srcset: variants(firstBase), sizes: HERO_SIZES };
+  : { href: `${firstBase}-800.webp`, srcset: heroWebp(firstBase), sizes: HERO_SIZES };
 const n = gallery[c.key].length;
 // Room cards use gallery photos by id, so their size and alt text always come from gallery.js.
 const rooms = c.rooms.map((r) => {

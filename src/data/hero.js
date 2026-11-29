@@ -3,7 +3,7 @@
 import { gallery } from './gallery.js';
 import { HERO_SIZES } from './gallery-sizes.js';
 
-const WIDTHS = [400, 800, 1200];
+const WIDTHS = [400, 660, 800, 1200];
 export const hero = (property) => {
   const im = gallery[property][0];
   const base = `/img/g/${property}/${im.id}`;

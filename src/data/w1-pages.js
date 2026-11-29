@@ -2,7 +2,7 @@
 // FAQ, and LocalBusiness data. It lives in this file, not in the shared data files, so no other page's content or sitemap <lastmod> changes. Every figure is read from offers.js,
 // landmarks.js and site.js, never typed here. No travel time anywhere: distances are kilometres by road. One Infinity fact is still owed by the operator (the move-in date); it is an "ask" placeholder and carries no fact.
 import { offers } from './offers.js';
-import { placeOf, km, eonKm, eonIs, officesNamed } from './landmarks.js';
+import { placeOf, km, eonKm, eonIs } from './landmarks.js';
 import { GOODLUCK_AC } from './goodluck-ac.js';
 import { places, phone } from './site.js';
 import { quick, quickFor } from './quick-answers.js';
@@ -28,7 +28,7 @@ const ASK = `Please ask us on WhatsApp or call ${phone}.`;
 export const infinity = {
   title: titleTests.pages['/pg-in-kharadi'].proposed, // title test, 15 Nov 2026 (src/data/title-tests.js)
   description: `${NAME.infinity}: ${eon.phases[0].km.toFixed(1)} km by road to EON IT Park Phase 1, ${eon.phases[1].km.toFixed(1)} km to Phase 2. Rooms from ${ic('Double Sharing AC')} per person, meals included, 3-month lock-in.`, // audit ticket 06, M2, approved by Shashi 19 Nov 2026; the EON km are read from landmarks.js, the price from offers.js
-  commuteHeading: `Offices near the PG: ${officesNamed(undefined, { longIds: ['wtc-kharadi', 'bny'] })}`, // used by /pg-in-kharadi
+  commuteHeading: 'How far is Housed Infinity PG from Kharadi IT parks?', // used by /pg-in-kharadi (29 Nov 2026)
   glance: [
     `Double Sharing AC ${ic('Double Sharing AC')} per person a month`,
     `Single AC ${ic('Single AC')} a month`,

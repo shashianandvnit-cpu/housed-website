@@ -421,10 +421,10 @@ p,li{text-wrap:pretty}
 .cta-bar{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:10px;border:0;border-radius:22px;background:#0b1f1e;box-shadow:0 14px 32px rgba(11,31,30,.3)}
 .cta-bar .btn--ghost{color:#fff;border-color:rgba(255,255,255,.55)}
 /* ghost buttons and links on the ink bands: the teal text is 3.4:1 on ink, so they turn white; light-surface hover and press keep dark text */
-.dark .btn--ghost,.page-h .btn--ghost{color:#fff;border-color:rgba(255,255,255,.55)}
+.dark .btn--ghost,.page-h .btn--ghost,.title .btn--ghost{color:#fff;border-color:rgba(255,255,255,.55)}
 .page-h p a{color:#fff}
-.dark .btn--ghost:active,.page-h .btn--ghost:active,.cta-bar .btn--ghost:active{background:rgba(255,255,255,.16)}
-@media (hover:hover) and (pointer:fine){.dark .btn--ghost:hover,.page-h .btn--ghost:hover,.cta-bar .btn--ghost:hover{color:var(--accent-hover)}}
+.dark .btn--ghost:active,.page-h .btn--ghost:active,.title .btn--ghost:active,.cta-bar .btn--ghost:active{background:rgba(255,255,255,.16)}
+@media (hover:hover) and (pointer:fine){.dark .btn--ghost:hover,.page-h .btn--ghost:hover,.title .btn--ghost:hover,.cta-bar .btn--ghost:hover{color:var(--accent-hover)}}
 .foot{background:var(--dark);color:var(--on-dark);border-top:0;margin-top:56px}
 .foot .n{color:#fff}.foot a{color:#fff}
 @media (max-width:1023.98px){.foot{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}}

@@ -30,7 +30,7 @@ for (const k of ['infinity', 'goodluck']) {
     for (const re of [/lock-in[^.]*3 months/i, /deposit[^.]*one month[^.]*refundable/i, /electricity[^.]*actuals/i, /meals/i]) assert.match(t, re);
   });
   test(`${k}: visible "Last updated" date`, () => {
-    const [iso, label] = { infinity: ['2026-11-29', '29 November 2026'], goodluck: ['2026-11-22', '22 November 2026'] }[k]; // /pg-in-kharadi changed on 29 Nov 2026; the Goodluck page did not
+    const [iso, label] = { infinity: ['2026-11-29', '29 November 2026'], goodluck: ['2026-11-29', '29 November 2026'] }[k]; // both property pages changed on 29 Nov 2026 (design audit item 2: the first-screen buttons)
     assert.match(html[k], new RegExp(`Last updated:?\\s*<time datetime="${iso}">${label}</time>`));
   });
   test(`${k}: title and H1 are the exact Business Profile names (the 19 Nov lock was lifted by Shashi, 22 Nov 2026)`, () => {

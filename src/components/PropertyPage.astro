@@ -55,6 +55,13 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
       {!ledeText && <div class="sub m-only">{c.sub}</div>}
       <Rating property={c.key} class="m-only" />
       <div class="addr d-only"><span>{c.addrShort}</span><span class="rating"><a href={profiles[c.key]}>Read reviews on Google</a></span></div>
+      {/* Desktop first screen (design audit 29 Nov 2026, item 2): below 1024 px the sticky bar already holds these two. */}
+      <div class="d-only">
+        <p class="cta-row hero-row">
+          <a class="btn" href={c.wa} ping={waPing}>WhatsApp us</a>
+          <a class="btn btn--ghost" href="tel:+918000580800" ping={callPing}>Call</a>
+        </p>
+      </div>
       {ledeText && <p class="lede">{ledeText}</p>}
       {af && <p class="lede" data-answer>{af.answer}</p>}
       {c.glance && (
@@ -174,4 +181,5 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
   .glance ul{margin:0;padding-left:1.1rem;display:grid;gap:2px}
   .glance li{font-size:.9375rem;line-height:1.4}
   .title .glance{color:var(--on-dark)}
+  .hero-row{max-width:34rem;margin:4px 0}
 </style>

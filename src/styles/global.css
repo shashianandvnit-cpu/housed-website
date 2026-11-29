@@ -450,6 +450,8 @@ p,li{text-wrap:pretty}
 .title .lede,.page-h .lede{color:var(--on-dark)}
 /* design audit 29 Nov 2026: one slot per item, kept apart so that any one item can be reverted on its own */
 /* slot 4 */
+/* design audit 29 Nov 2026, item 4: h5 and h6 fell to the browser's 12 px and 10 px. Markup unchanged. */
+[aria-labelledby="dt-h"] :is(h4,h5,h6){font-size:1rem}
 
 /* slot 6 */
 

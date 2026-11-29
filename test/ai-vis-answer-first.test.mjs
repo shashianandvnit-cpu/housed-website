@@ -40,12 +40,11 @@ for (const k of ['infinity', 'goodluck']) {
   });
 }
 
-test('infinity: table of Single AC 17,000 and Double Sharing AC 10,000 per person per month, no non-AC; link to the new page; WhatsApp and call', () => {
+test('infinity: table of Single AC 17,000, Single Non-AC 15,000 and Double Sharing AC 10,000 per person per month; link to the new page; WhatsApp and call', () => {
   const t = table('infinity');
   assert.ok(t);
   assert.match(text(t), /per person per month/i);
-  assert.deepEqual(rowsOf(t).map((r) => [r[0], r[1].match(/₹[\d,]+/)[0]]), [['Single AC', '₹17,000'], ['Double Sharing AC', '₹10,000']]);
-  assert.ok(!/non-?\s?AC/i.test(text(html.infinity.match(/<body[\s\S]*<\/body>/)[0])), 'no non-AC on /pg-in-kharadi');
+  assert.deepEqual(rowsOf(t).map((r) => [r[0], r[1].match(/₹[\d,]+/)[0]]), [['Single AC', '₹17,000'], ['Single Non-AC', '₹15,000'], ['Double Sharing AC', '₹10,000']]); // 29 Nov 2026: /pg-in-kharadi shows Single Non-AC at ₹15,000 (test/seo29-a-non-ac.test.mjs)
   assert.match(html.infinity, /href="\/single-or-double-room-in-kharadi"/);
 });
 

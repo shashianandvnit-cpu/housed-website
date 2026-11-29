@@ -117,11 +117,11 @@ export const VARIANT = {
   'girls-pg-in-viman-nagar': 0, 'pg-near-symbiosis-viman-nagar': 1, 'working-women-pg-viman-nagar': 2, faq: 0,
 };
 
-/** The quick answers a page shows: the PG's wording for that page. /pg-in-kharadi swaps the non-AC price and the distance answers. */
+/** The quick answers a page shows: the PG's wording for that page. /pg-in-kharadi swaps the price and the distance answers. */
 export const quickFor = (property, page) => quick(property, VARIANT[page]).map((f) => {
   if (page !== 'pg-in-kharadi') return f;
-  // 24 Oct 2026 (operator): /pg-in-kharadi gives no Single non-AC and its own distance wording; no Infinity page makes an availability claim (see the "How do I find out which rooms are open" answer above).
-  if (/non-AC/.test(f.a) && /prices/.test(f.q)) return { q: f.q, a: `A single AC room is ${rate('Single AC')} a month and a double sharing AC room is ${rate('Double Sharing AC')} per person a month. Both rooms are air-conditioned.` };
+  // /pg-in-kharadi gives Single Non-AC with the other rents (29 Nov 2026) and its own distance wording (24 Oct); no Infinity page makes an availability claim (see the "How do I find out which rooms are open" answer above).
+  if (/prices/.test(f.q)) return { q: f.q, a: `A single AC room is ${rate('Single AC')} a month, a single non-AC room is ${offers.infinity.listingsOnly['Single non-AC']} a month and a double sharing AC room is ${rate('Double Sharing AC')} per person a month. Meals are included in all of them, and electricity is billed on actuals.` };
   if (/How far/.test(f.q)) return { q: 'Which offices is Housed Infinity PG near?', a: `Housed Infinity PG is near ${eonKm()} by road. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are nearby too, and the offices list on this page gives the distance to each by road.` };
   return f;
 });

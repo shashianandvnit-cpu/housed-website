@@ -44,7 +44,7 @@ test('W1 (2): each page has one LodgingBusiness + LocalBusiness with name, addre
     assert.equal(nodes(html[p]).filter((x) => x['@type'] === 'FAQPage').length, 1, `${p}: one FAQPage`);
   }
   const inf = nodes(html['pg-in-kharadi']).find((n) => [n['@type']].flat().includes('LocalBusiness'));
-  assert.deepEqual(inf.makesOffer.map((o) => o.priceSpecification.price).sort(), ['10000', '17000'], 'Infinity: the two locked prices only');
+  assert.deepEqual(inf.makesOffer.map((o) => o.priceSpecification.price).sort(), ['10000', '15000', '17000'], 'Infinity: the three locked prices only'); // 29 Nov 2026: /pg-in-kharadi shows Single Non-AC at ₹15,000 (test/seo29-a-non-ac.test.mjs)
   assert.equal(nodes(html.index).filter((x) => x['@type'] === 'Organization').length, 1, 'the home page keeps the Organization');
   for (const p of PAGES) assert.equal(nodes(html[p]).find((n) => [n['@type']].flat().includes('LocalBusiness')).openingHours, 'Mo-Su 00:00-24:00', `${p}: openingHours`);
 });
@@ -72,11 +72,11 @@ test('W1 (4): eight to sixteen FAQ rows in the page and in the FAQPage, the same
   assert.match(visible(html['pg-in-kharadi']), /Can I cook at Housed Infinity PG\? Yes, residents can cook\. Cooking is in the pantry room/);
 });
 
-test('W1 (5): an "At a glance" block at the top of each page: six facts at Goodluck, five at Infinity (the "Rated ... reviews" line left on 19 Nov 2026)', () => {
+test('W1 (5): an "At a glance" block at the top of each page: six facts at Goodluck and at Infinity (the "Rated ... reviews" line left on 19 Nov 2026)', () => {
   for (const p of PAGES) {
     const m = html[p].match(/<section class="glance"[\s\S]*?<\/section>/);
     assert.ok(m, p);
-    assert.equal([...m[0].matchAll(/<li>/g)].length, p === 'pg-in-kharadi' ? 5 : 6, `${p}: facts`);
+    assert.equal([...m[0].matchAll(/<li>/g)].length, 6, `${p}: facts`);
     assert.ok(!/Rated|reviews/i.test(m[0]), `${p}: no rating line in the glance list`);
     assert.ok(html[p].indexOf('class="glance"') < html[p].indexOf('id="quick-'), `${p}: before the quick answers`);
   }
@@ -90,15 +90,13 @@ test('W1 (6): no text about the other PG in the body, the form or the footer (th
   assert.match(visible(html['girls-pg-in-viman-nagar']), /Kharadi/, 'the header keeps one link to the other property');
   const TIME = /\bminutes?\b|\bmins?\b(?!-)|by drive|drive time|\bdrive\b|-minute/i;
   for (const p of PAGES) { assert.doesNotMatch(visible(html[p]), TIME, `${p} text`); assert.doesNotMatch(JSON.stringify(ld(html[p])), TIME, `${p} JSON-LD`); }
-  // Single non-AC: the one FAQ line kept on /pg-in-kharadi on 24 Oct 2026 was removed on 15 Nov 2026 (AI-74 batch 1): no Infinity room without AC anywhere on the page, in text or JSON-LD
-  const nonAc = (visible(html['pg-in-kharadi']).match(/non-?\s?AC|without AC/gi) ?? []).length;
-  assert.equal(nonAc, 0, 'no "without AC" on the Infinity page');
-  assert.ok(!/non-?\s?AC|without AC/i.test(html['pg-in-kharadi'].match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g).join('')), 'no "without AC" in the Infinity JSON-LD');
+  // 29 Nov 2026: /pg-in-kharadi shows Single Non-AC at ₹15,000 (test/seo29-a-non-ac.test.mjs); ₹14,000 (the sales discount) is never written
+  assert.doesNotMatch(html['pg-in-kharadi'], /14,000|14000/);
   assert.doesNotMatch(visible(html['girls-pg-in-viman-nagar']), /non-?AC/i);
 });
 
 test('AI-40 W2: pest control, repairs in the Housed app with a resident technician, RO drinking water and the room types are answered on both property pages, in the page, the FAQPage and ai/faq.json', () => {
-  const need = [['pg-in-kharadi', 'Housed Infinity PG', /Single and double sharing rooms: Single AC is ₹17,000 a month, and Double Sharing AC is ₹10,000 per person a month, for 2 people only/],
+  const need = [['pg-in-kharadi', 'Housed Infinity PG', /Single and double sharing rooms: Single AC is ₹17,000 a month, Single Non-AC is ₹15,000 a month, and Double Sharing AC is ₹10,000 per person a month, for 2 people only/],
                 ['girls-pg-in-viman-nagar', 'Goodluck Girls PG', /Triple, double and single sharing rooms: Triple sharing is ₹11,500 a month, Double starts from ₹15,000 and Single from ₹22,000\./]];
   for (const [p, name, rooms] of need) {
     const t = visible(html[p]), ldText = JSON.stringify(nodes(html[p]).find((n) => n['@type'] === 'FAQPage'));

@@ -13,6 +13,7 @@ import { NAME } from './names.js';
 const ic = (label) => offers.infinity.priceCards.find((c) => c.l === label).v;
 const gl = (label) => offers.goodluck.rows.find((r) => r.k === label).v;
 const eon = placeOf('infinity', 'eon-it-park');
+const nonAc = offers.infinity.listingsOnly['Single non-AC']; // /pg-in-kharadi shows the Single room, so it gives this price too (29 Nov 2026)
 const law = placeOf('goodluck', 'symbiosis-law-school'), scmc = placeOf('goodluck', 'symbiosis-scmc'), sky = placeOf('goodluck', 'sky-one-corporate-park');
 const parks = ['poloroche-business-avenue', 'panchshil-business-park-tower-b', 'sky-one-corporate-park', 'weikfield-it-citi-info-park', 'solitaire-business-hub'].map((id) => placeOf('goodluck', id).km);
 const kmRange = `${Math.min(...parks).toFixed(1)} to ${Math.max(...parks).toFixed(1)} km`;
@@ -31,12 +32,13 @@ export const infinity = {
   glance: [
     `Double Sharing AC ${ic('Double Sharing AC')} per person a month`,
     `Single AC ${ic('Single AC')} a month`,
+    `Single Non-AC ${nonAc} a month`,
     'Meals included',
     `Near ${eonKm()} by road`,
     "Deposit one month's rent, lock-in 3 months",
   ],
   faqs: [
-    { q: 'How much is a PG in Kharadi?', a: `A Single AC room is ${ic('Single AC')} a month and a Double Sharing AC room is ${ic('Double Sharing AC')} per person a month, with meals included.` },
+    { q: 'How much is a PG in Kharadi?', a: `A Single AC room is ${ic('Single AC')} a month, a Single Non-AC room is ${nonAc} a month and a Double Sharing AC room is ${ic('Double Sharing AC')} per person a month, with meals included.` },
     { q: 'Is there a PG near EON IT Park?', a: `Yes. ${eonIs(' from Housed Infinity PG')}.` },
     { q: 'Does the PG in Kharadi include food?', a: 'Yes, meals are included in the rent.' },
     std(kharadiFaqs, 'What is the security deposit?'),
@@ -45,7 +47,7 @@ export const infinity = {
     std(kharadiFaqs, 'Is parking available?'),
     std(kharadiFaqs, 'How do I book or visit?', true),
     // AI-40 W2 (15 Nov 2026, operator facts): the three upkeep answers are the same at both PGs; the room types are not (Infinity has no triple room, Goodluck does).
-    { q: 'What room types does Housed Infinity PG have?', a: `Single and double sharing rooms: Single AC is ${ic('Single AC')} a month, and Double Sharing AC is ${ic('Double Sharing AC')} per person a month, for 2 people only, with meals included.` },
+    { q: 'What room types does Housed Infinity PG have?', a: `Single and double sharing rooms: Single AC is ${ic('Single AC')} a month, Single Non-AC is ${nonAc} a month, and Double Sharing AC is ${ic('Double Sharing AC')} per person a month, for 2 people only, with meals included.` },
     { q: 'Is pest control done at Housed Infinity PG?', a: 'Yes, pest control is scheduled at Housed Infinity PG.' },
     { q: 'How do I get something repaired at Housed Infinity PG?', a: 'Raise the repair in the Housed app. A technician is resident at the PG.' },
     { q: 'What drinking water does Housed Infinity PG provide?', a: 'Drinking water is RO, bought from an authorised vendor.' },

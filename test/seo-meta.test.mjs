@@ -324,9 +324,10 @@ test('each property is one LodgingBusiness with a stable @id, geo and image, def
     // The property page carries its LodgingBusiness inside one @graph with its FAQPage (A8), so it has no @context of its own; the entity is the same.
     // SEO W1 (26 Oct 2026): the two property pages type their LodgingBusiness LodgingBusiness + LocalBusiness and /girls-pg-in-viman-nagar lists its offers; the entity (id, name, address, geo, phone) is the same.
     const f = (p) => { const { '@context': _, ...n } = nodes(p).find((n) => n['@id'] === ID[k] && Object.keys(n).length > 2); const t = { ...n, '@type': [n['@type']].flat()[0] }; if (page === 'girls-pg-in-viman-nagar') delete t.makesOffer; delete t.openingHours; return t; }; // the property pages add openingHours (operator, 26 Oct 2026)
-    // /pg-in-kharadi leaves Single non-AC out of its description and offers (24 Oct 2026, operator); everything else is the same entity.
+    // /pg-in-kharadi and the AC page leave Single non-AC out of the shared description and offers (24 Oct 2026); /pg-in-kharadi adds its own Single Non-AC offer (29 Nov 2026), set aside here. Everything else is the same entity.
     const same = (n) => (page === 'pg-in-kharadi' || page === 'ac-pg-in-kharadi' ? { ...n, description: n.description.replace('Single AC, Single non-AC and Double Sharing AC rooms', 'Single AC and Double Sharing AC rooms'), makesOffer: n.makesOffer.filter((o) => !o.name.includes('non-AC')) } : n);
-    assert.deepEqual(same(f('index')), f(page), `${k}: / and ${page} define one entity`);
+    const own = f(page); if (page === 'pg-in-kharadi') own.makesOffer = own.makesOffer.filter((o) => o.name !== 'Single Non-AC room');
+    assert.deepEqual(same(f('index')), own, `${k}: / and ${page} define one entity`);
   }
   const full = (p, id) => nodes(p).find((n) => n['@id'] === id && Object.keys(n).length > 2);
   const inf = full('pg-in-kharadi', ID.infinity), gl = full('girls-pg-in-viman-nagar', ID.goodluck);

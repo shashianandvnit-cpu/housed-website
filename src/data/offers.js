@@ -7,7 +7,8 @@ export const offers = {
     ],
     rows: [{ k: 'Single AC', v: '₹17,000' }, { k: 'Double Sharing AC, per person', v: '₹10,000' }],
     note: 'Per month, meals included. Electricity on actuals. 1-month deposit, 3-month lock-in. ₹1,000 pre-booking fee, adjusted against rent.',
-    // Q7 (operator, 17 Nov 2026): Single non-AC is ₹15,000 in the portal listings only (AI-92). No page reads listingsOnly, so no page shows it.
+    // Q7 (operator, 17 Nov 2026): Single non-AC is ₹15,000 in the portal listings (AI-92), and on the web only on a page that shows the Single room (18 Nov):
+    // /single-or-double-room-in-kharadi (21 Nov) and /pg-in-kharadi (29 Nov).
     listingsOnly: { 'Single non-AC': '₹15,000' },
     // The two room cards with a photo (gallery.js id), shared by the Kharadi page and the AC page.
     rooms: [

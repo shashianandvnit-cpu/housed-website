@@ -354,6 +354,7 @@ p,li{text-wrap:pretty}
 .pc .v{font-size:var(--f-p);letter-spacing:-.02em;line-height:1}
 .pc .l{color:var(--text)}
 .pc-row .pc:nth-child(3){flex-basis:auto}
+.pc-row .pc:last-child:nth-child(even){grid-column:1/-1}
 .terms{line-height:1.5}
 /* sections */
 .sec,.prose,.fgroup,.quick,.side{padding-block:clamp(36px,7vw,72px)}

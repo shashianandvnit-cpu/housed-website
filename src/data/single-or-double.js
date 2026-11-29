@@ -5,9 +5,9 @@ import { offers } from './offers.js';
 import { placeOf, km } from './landmarks.js';
 
 export const PATH = '/single-or-double-room-in-kharadi';
-import { UPDATED, UPDATED_LABEL } from './updated.js'; // one source for every date the pages state (22 Nov 2026)
-export const LAST_UPDATED = UPDATED;
-export const LAST_UPDATED_LABEL = UPDATED_LABEL;
+import { dateOf } from './updated.js'; // this page's date, the same day the sitemap gives
+export const LAST_UPDATED = dateOf(PATH).iso;
+export const LAST_UPDATED_LABEL = dateOf(PATH).label;
 
 const rent = (l) => offers.infinity.priceCards.find((c) => c.l === l).v;
 export const R = { singleAc: rent('Single AC'), singleNonAc: offers.infinity.listingsOnly['Single non-AC'], doubleAc: rent('Double Sharing AC') };

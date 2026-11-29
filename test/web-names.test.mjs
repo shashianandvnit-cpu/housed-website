@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { places, sameAs } from '../src/data/site.js';
-import { UPDATED, UPDATED_LABEL, UPDATED_SHORT } from '../src/data/updated.js';
+import { dateOf } from '../src/data/updated.js';
 
 const INF = 'Housed Infinity PG - Kharadi Branch', GL = 'Goodluck Girls PG - Viman Nagar Branch';
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-names-'));
@@ -173,13 +173,15 @@ test('skip link: on the two money pages it goes to the H1 and the H1 is its targ
   for (const p of ['index', 'ac-pg-in-kharadi', 'faq']) assert.match(html[p], /<a class="skip" href="#main">/, `${p} keeps #main`);
 });
 
-test('one date: the visible "Last updated", the footer date and WebSite.dateModified all read src/data/updated.js', () => {
+test('one date per page: the visible "Last updated", the footer date and WebSite.dateModified all read src/data/updated.js', () => {
   for (const p of ALL.filter((x) => x !== '404')) {
     const w = nodes(p).find((n) => n['@type'] === 'WebSite');
-    assert.equal(w.dateModified, UPDATED, `${p} WebSite.dateModified`);
-    assert.ok(html[p].includes(`<p class="updated">Updated ${UPDATED_SHORT}</p>`), `${p} footer date`);
+    const d = dateOf(p === 'index' ? '/' : `/${p}`);
+    assert.equal(w.dateModified, d.iso, `${p} WebSite.dateModified`);
+    assert.ok(html[p].includes(`<p class="updated">Updated ${d.short}</p>`), `${p} footer date`);
   }
   for (const p of [...Object.keys(MONEY), 'single-or-double-room-in-kharadi']) {
-    assert.ok(html[p].includes(`<time datetime="${UPDATED}">${UPDATED_LABEL}</time>`), `${p} visible Last updated`);
+    const d = dateOf(`/${p}`);
+    assert.ok(html[p].includes(`<time datetime="${d.iso}">${d.label}</time>`), `${p} visible Last updated`);
   }
 });

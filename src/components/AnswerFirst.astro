@@ -1,9 +1,11 @@
 ---
 // The pricing table, the visible "Last updated" date and, on /pg-in-kharadi, the link to the single-or-double page. The answer paragraph itself is
 // printed by PropertyPage right under the H1. Existing classes only.
-import { answerFirst, LAST_UPDATED, LAST_UPDATED_LABEL } from '../data/answer-first.js';
+import { answerFirst } from '../data/answer-first.js';
+import { dateOf, pathOf } from '../data/updated.js';
 const { property } = Astro.props;
 const a = answerFirst[property];
+const date = dateOf(pathOf(Astro.url.pathname));
 ---
 <section class="prose" aria-labelledby="af-rent">
   <h2 id="af-rent">{a.table.heading}</h2>
@@ -15,5 +17,5 @@ const a = answerFirst[property];
     </table>
   </div>
   {a.link && <p>Not sure which room to take? The <a href={a.link.href}>{a.link.label}</a> page compares them.</p>}
-  <p>Last updated: <time datetime={LAST_UPDATED}>{LAST_UPDATED_LABEL}</time></p>
+  <p>Last updated: <time datetime={date.iso}>{date.label}</time></p>
 </section>

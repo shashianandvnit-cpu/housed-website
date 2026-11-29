@@ -148,10 +148,10 @@ test('sitemap: every URL has a lastmod that is a real date, not in the future: t
 
 test('AEO pass: WebSite.dateModified is the build date on every page; the head links the sitemap; Organization sameAs carries the Housed Instagram and Facebook Page (once)', async () => {
   // WebSite.dateModified is the typed date of the last content change (BUILD_DATE in src/layouts/Base.astro since 30 Oct 2026), not the clock: this test read the clock and only passed on the day the constant was bumped.
-  const { UPDATED: today } = await import('../src/data/updated.js'); // one source for the footer, the visible Last updated lines and WebSite.dateModified (22 Nov 2026)
+  const { dateOf } = await import('../src/data/updated.js'); // one date per page, from the lastmod ledger (29 Nov 2026)
   for (const p of PAGES) {
     const web = ld(p).flatMap((b) => b['@graph'] ?? [b]).find((n) => n['@type'] === 'WebSite');
-    assert.equal(web.dateModified, today, `${p}: dateModified`);
+    assert.equal(web.dateModified, dateOf(p === 'index' ? '/' : `/${p}`).iso, `${p}: dateModified`);
     assert.ok(html[p].includes('<link rel="sitemap" type="application/xml" href="/sitemap.xml"'), `${p}: sitemap link`);
   }
   const org = ld('index').flatMap((b) => b['@graph'] ?? [b]).find((n) => n['@type'] === 'Organization');

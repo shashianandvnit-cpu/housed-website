@@ -5,7 +5,7 @@ import '../styles/global.css';
 import { SITE, sameAs, ping, PHONE_E164, PREVIEW } from '../data/site.js';
 import { lodgingRef, resolveRefs } from '../data/schema.js';
 import { NAME, BOTH } from '../data/names.js';
-import { UPDATED } from '../data/updated.js';
+import { dateOf, pathOf } from '../data/updated.js';
 interface Props { title: string; description: string; path: string; noindex?: boolean; schema?: object | object[]; breadcrumb?: [string, string][]; wide?: boolean; wa?: string; infinityOnly?: boolean; goodluckOnly?: boolean; skipTo?: string; noOrganization?: boolean; preload?: { href: string; srcset: string; sizes: string; type?: string } }
 const { title, description, path, noindex = false, schema, breadcrumb, wide = false, wa = 'https://wa.me/918000580800?text=Hi%20Housed', infinityOnly = false, goodluckOnly = false, noOrganization = false, preload, skipTo = '#main' } = Astro.props;
 // og:site_name and og:image:alt are the property's exact Google Business Profile name on a page of one PG, and both short names on a page that covers both (22 Nov 2026).
@@ -20,7 +20,7 @@ const gadsOn = !PREVIEW && /^AW-\d+$/.test(GADS.tag) && /^AW-\d+\/[\w-]+$/.test(
 // allow_ad_personalization_signals:false keeps the config call from setting Google's remarketing (view-through) cookie.
 const gadsTag = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GADS.tag}',{allow_ad_personalization_signals:false});var seen={};function once(k){try{if(sessionStorage.getItem('hc_'+k))return false;sessionStorage.setItem('hc_'+k,'1')}catch(x){if(seen[k])return false;seen[k]=1}return true}function phone(){try{return matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)}catch(x){return false}}document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="wa.me"],a[href^="tel:"]');if(!a)return;var tel=(a.getAttribute('href')||'').indexOf('tel:')===0;if(tel&&!phone())return;if(!once(tel?'call':'wa'))return;gtag('event','conversion',{send_to:tel?'${GADS.call}':'${GADS.wa}',transport_type:'beacon'})},true);var ev=['scroll','click','keydown','touchstart'],tm,loaded=false;function loadGtag(){if(loaded)return;loaded=true;clearTimeout(tm);ev.forEach(function(t){document.removeEventListener(t,loadGtag,true)});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GADS.tag}';document.head.appendChild(s)}ev.forEach(function(t){document.addEventListener(t,loadGtag,{capture:true,passive:true})});tm=setTimeout(loadGtag,5000);`;
 
-const current = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/\/$/, '') || '/';
+const current = pathOf(Astro.url.pathname);
 const ogImage = new URL('/img/brand/og.png', Astro.site).toString();
 const allNav = [['/pg-in-kharadi', 'Kharadi'], ['/ac-pg-in-kharadi', 'AC PG'], ['/girls-pg-in-viman-nagar', 'Viman Nagar'], ['/working-women-pg-viman-nagar', 'Working Women'], ['/pg-near-eon-it-park', 'Near EON IT Park'], ['/pg-near-symbiosis-viman-nagar', 'Near Symbiosis'], ['/faq', 'FAQ']];
 // A page of the Infinity PG alone links no Viman Nagar page.
@@ -28,7 +28,7 @@ const allNav = [['/pg-in-kharadi', 'Kharadi'], ['/ac-pg-in-kharadi', 'AC PG'], [
 const nav = infinityOnly ? allNav.filter(([href]) => !/viman|symbiosis/.test(href)) : goodluckOnly ? allNav.filter(([href]) => !/ac-pg|eon/.test(href)) : allNav;
 
 // Site-wide structured data on every page: Organization and WebSite. Page-specific blocks come from the page.
-const BUILD_DATE = UPDATED; // WebSite.dateModified, the footer date and the visible "Last updated" lines all read src/data/updated.js
+const BUILD_DATE = dateOf(current).iso; // this page's date: WebSite.dateModified, the footer date, the visible "Last updated" line and the sitemap all read the ledger (src/data/updated.js)
 const organization = {
   '@context': 'https://schema.org',
   '@type': 'Organization',

@@ -1,5 +1,6 @@
-// Sitemap <lastmod> from each page's real last change (audit item 6, 19 Nov 2026). lastmod-ledger.json (committed) records, for every built page, the hash of its HTML and the day that
-// HTML last changed. The build reads it (astro.config.mjs); `node scripts/lastmod-ledger.mjs --update` after a build stamps today on the pages whose HTML differs and leaves the rest;
+// Sitemap <lastmod> and on-page dates from each page's real last change (audit item 6, 19 Nov 2026; narrowed 29 Nov 2026). lastmod-ledger.json (committed) records, for every built page,
+// the hash of its title, meta description and main text and the day those last changed. The build reads it (astro.config.mjs, src/data/updated.js); `node scripts/lastmod-ledger.mjs --update`
+// after a build stamps today on the pages whose content differs and leaves the rest (then build again so the pages print the new dates);
 // `--check` exits 1 when the ledger is stale (test/lastmod-ledger.test.mjs runs the same comparison). Options: --dist <dir> (default dist), --ledger <file> (default lastmod-ledger.json).
 // The old rule (date of the last commit to any file a page imports) moved nearly every page whenever a shared data file changed.
 import crypto from 'node:crypto';
@@ -10,10 +11,25 @@ import { fileURLToPath } from 'node:url';
 const slugOf = (f) => (f === 'index.html' ? '/' : '/' + f.replace(/\.html$/, ''));
 export const hashHtml = (buf) => crypto.createHash('sha256').update(buf).digest('hex').slice(0, 16);
 
-/** { '/': hash, '/faq': hash, ... } for every built page in `dist` (404 left out). */
+/** What moves a page's date: its title, meta description and main text. Not the header, footer, sticky bar, booking form, scripts, structured data, attributes or the dates themselves. */
+export function pageContent(html) {
+  const at = html.indexOf('<body');
+  if (at < 0) return html;
+  const title = html.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? '';
+  const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
+  const text = html.slice(at)
+    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<noscript[\s\S]*?<\/noscript>|<!--[\s\S]*?-->/g, ' ')
+    .replace(/<a class="skip"[\s\S]*?<\/a>|<div class="hd">[\s\S]*?<\/details>\s*<\/div>/g, ' ')
+    .replace(/<footer\b[\s\S]*?<\/footer>|<div class="cta-bar">[\s\S]*?<\/div>|<div id="wa-form"[\s\S]*?<\/div>/g, ' ')
+    .replace(/<p>Last updated: <time\b[\s\S]*?<\/p>/g, ' ')
+    .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  return [title, description, text].join('\n');
+}
+
+/** { '/': content hash, '/faq': hash, ... } for every built page in `dist` (404 left out). */
 export function pageHashes(dist) {
   const out = {};
-  for (const f of fs.readdirSync(dist).filter((x) => x.endsWith('.html') && x !== '404.html').sort()) out[slugOf(f)] = hashHtml(fs.readFileSync(path.join(dist, f)));
+  for (const f of fs.readdirSync(dist).filter((x) => x.endsWith('.html') && x !== '404.html').sort()) out[slugOf(f)] = hashHtml(pageContent(fs.readFileSync(path.join(dist, f), 'utf8')));
   return out;
 }
 /** A new ledger: a page whose hash changed or that is new gets `today`; an unchanged page keeps its entry; a page no longer built is dropped. The input is not mutated. */

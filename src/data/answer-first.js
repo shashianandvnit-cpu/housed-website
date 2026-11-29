@@ -1,13 +1,10 @@
 // Released 21 Nov 2026 (Shashi 21 Nov 23:55, brought forward from 25 Nov): the answer-first block, the pricing table and the "Last updated" date on /pg-in-kharadi and /girls-pg-in-viman-nagar.
 // Facts only from offers.js, landmarks.js and the corrections log: deposit one month refundable (19 Nov), lock-in 3 months, electricity on actuals. Goodluck: girls only,
-// Triple and Double from only (no single, no four-sharing, no AC price). LAST_UPDATED is the day the block's content last changed; bump it with each edit.
+// Triple and Double from only (no single, no four-sharing, no AC price). The "Last updated" date under the block is the page's own (updated.js).
 import { offers } from './offers.js';
 import { placeOf, km } from './landmarks.js';
 import { NAME } from './names.js';
 
-import { UPDATED, UPDATED_LABEL } from './updated.js'; // one source for every date the pages state (22 Nov 2026)
-export const LAST_UPDATED = UPDATED;
-export const LAST_UPDATED_LABEL = UPDATED_LABEL;
 const inf = (l) => offers.infinity.priceCards.find((c) => c.l === l).v;
 const gl = (k) => offers.goodluck.rows.find((r) => r.k === k).v;
 const eon = placeOf('infinity', 'eon-it-park'), scmc = placeOf('goodluck', 'symbiosis-scmc');

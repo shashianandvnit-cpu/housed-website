@@ -2,6 +2,7 @@
 // median of 3 runs, reads four live pages. LCP over 2500 ms or CLS over 0.1 is a WARNING, never a block; the medians go into the deploy record.
 //   node scripts/speed-check.mjs [--base https://www.housed.co.in] [--json out.json]     a dry run against the live site: prints the table and the warnings, writes nothing else
 // DEPLOY_SPEED_LIGHTHOUSE names the lighthouse binary (tests use a fake), DEPLOY_SPEED_BASE the site, CHROME_PATH the browser.
+// Browser (27 Nov 2026): the default is the Chrome for Testing that Playwright installed (see chromeRoots below); /Applications Google Chrome is only a fallback.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -48,22 +49,30 @@ export async function measure({ base = BASE, run, pages = PAGES, runs = RUNS }) 
 }
 
 // ---- the real Lighthouse ----
-export function findChrome() {
-  if (process.env.CHROME_PATH && fs.existsSync(process.env.CHROME_PATH)) return process.env.CHROME_PATH;
-  const sys = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-  if (fs.existsSync(sys)) return sys;
-  const root = path.join(os.homedir(), '.cache', 'puppeteer', 'chrome');
-  if (fs.existsSync(root)) for (const v of fs.readdirSync(root).sort().reverse()) {
-    const c = path.join(root, v, 'chrome-mac-arm64', 'Google Chrome for Testing.app', 'Contents', 'MacOS', 'Google Chrome for Testing');
-    if (fs.existsSync(c)) return c;
-  }
-  return null;
+const M6_PLAYWRIGHT = '/Volumes/M6Data/Mini/caches/playwright'; // PLAYWRIGHT_BROWSERS_PATH on the mini (~/.zshenv); named here for shells that do not read it
+const SYSTEM_CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const CFT = ['chrome-mac-arm64', 'Google Chrome for Testing.app', 'Contents', 'MacOS', 'Google Chrome for Testing'];
+/** Folders that may hold a Playwright Chrome for Testing (chromium-<revision>), in the order they are tried. */
+export const chromeRoots = (env = process.env, home = os.homedir()) => [...new Set([env.PLAYWRIGHT_BROWSERS_PATH, M6_PLAYWRIGHT, path.join(home, 'Library', 'Caches', 'ms-playwright'), path.join(home, '.hermes', 'tools')].filter(Boolean))];
+const newestIn = (root, prefix) => {
+  if (!fs.existsSync(root)) return null;
+  const dirs = fs.readdirSync(root).filter((d) => d.startsWith(prefix)).sort((a, b) => b.localeCompare(a, 'en', { numeric: true }));
+  return dirs.map((d) => path.join(root, d, ...CFT)).find((c) => fs.existsSync(c)) ?? null;
+};
+/** CHROME_PATH, then Playwright's Chrome for Testing (the default), then an installed Google Chrome, then puppeteer's cache. Null when none is there; nothing is ever downloaded. */
+export function findChrome({ env = process.env, home = os.homedir(), roots = chromeRoots(env, home), system = SYSTEM_CHROME } = {}) {
+  if (env.CHROME_PATH && fs.existsSync(env.CHROME_PATH)) return env.CHROME_PATH;
+  for (const root of roots) { const c = newestIn(root, 'chromium-'); if (c) return c; }
+  if (fs.existsSync(system)) return system;
+  return newestIn(path.join(home, '.cache', 'puppeteer', 'chrome'), '');
 }
+const noBrowser = () => `no browser for Lighthouse: no Chrome for Testing in ${chromeRoots().join(', ')}, and no Google Chrome in /Applications. Set CHROME_PATH to a browser binary (see CLAUDE.md, speed check); nothing is downloaded`;
 export const lighthouseBin = (cwd = process.cwd()) => process.env.DEPLOY_SPEED_LIGHTHOUSE || path.join(cwd, 'node_modules', '.bin', 'lighthouse');
 /** One mobile performance run through the site's own lighthouse binary; throws with a short reason on any failure. */
 export function runLighthouse(url, { bin = lighthouseBin(), chrome = findChrome() } = {}) {
   if (!fs.existsSync(bin)) throw new Error(`lighthouse not found at ${bin}`);
-  const env = { ...process.env, ...(chrome ? { CHROME_PATH: chrome } : {}), NO_UPDATE_NOTIFIER: '1' };
+  if (!chrome) throw new Error(noBrowser());
+  const env = { ...process.env, CHROME_PATH: chrome, NO_UPDATE_NOTIFIER: '1' };
   const r = spawnSync(bin, [url, '--form-factor=mobile', '--only-categories=performance', '--output=json', '--output-path=stdout', '--quiet', '--chrome-flags=--headless=new --no-sandbox'], { encoding: 'utf8', env, maxBuffer: 128 * 1024 * 1024, timeout: 240000 });
   if (r.error) throw new Error(`lighthouse could not start: ${r.error.message}`);
   if (r.status !== 0) throw new Error(`lighthouse exit ${r.status ?? r.signal}: ${(r.stderr || '').trim().slice(-120)}`);

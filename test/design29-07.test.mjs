@@ -5,5 +5,5 @@ import fs from 'node:fs';
 import { page, css, PROPERTY } from './design29-build.mjs';
 
 test('item 7: running text is capped at 62 characters wide', () => {
-  assert.match(css('faq'), /\.lede,\.page-h p,\.quick \.qa p,\.prose p,\.prose li,\.faq-list details p,\.sec \.lead\{max-width:62ch\}/);
+  assert.match(css('faq'), /\.lede,\.page-h p:not\(\.cta-row\),\.quick \.qa p,\.prose p:not\(\.cta-row\),\.prose li,\.faq-list details p,\.sec \.lead\{max-width:62ch\}/);
 });

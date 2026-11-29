@@ -459,4 +459,4 @@ p,li{text-wrap:pretty}
 
 /* slot 7 */
 /* design audit 29 Nov 2026, item 7: at most 62 characters (the '0' width) a line. Last, so it wins over the 46rem and 640px caps above. */
-.lede,.page-h p,.quick .qa p,.prose p,.prose li,.faq-list details p,.sec .lead{max-width:62ch}
+.lede,.page-h p:not(.cta-row),.quick .qa p,.prose p:not(.cta-row),.prose li,.faq-list details p,.sec .lead{max-width:62ch}

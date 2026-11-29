@@ -447,3 +447,9 @@ p,li{text-wrap:pretty}
 /* definition-first opening line (gsc-v3): under the title, in the ink band, compact */
 .lede{font-size:1rem;line-height:1.5;margin:0;max-width:46rem}
 .title .lede,.page-h .lede{color:var(--on-dark)}
+/* design audit 29 Nov 2026: one slot per item, kept apart so that any one item can be reverted on its own */
+/* slot 4 */
+
+/* slot 6 */
+
+/* slot 7 */

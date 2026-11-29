@@ -55,13 +55,16 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
       {c.h1Sub && <div class="sub">{c.h1Sub}</div>}
       {!ledeText && <div class="sub m-only">{c.sub}</div>}
       <Rating property={c.key} class="m-only" />
-      <div class="addr d-only"><span>{c.addrShort}</span><span class="rating"><a href={profiles[c.key]}>Read reviews on Google</a></span></div>
-      {/* Desktop first screen (design audit 29 Nov 2026, item 2): below 1024 px the sticky bar already holds these two. */}
-      <div class="d-only">
-        <p class="cta-row hero-row">
-          <a class="btn" href={c.wa} ping={waPing}>WhatsApp us</a>
-          <a class="btn btn--ghost" href="tel:+918000580800" ping={callPing}>Call</a>
-        </p>
+      {/* One row from 1024 px, so the buttons do not push the photo down; below that the wrapper is not there (display:contents). */}
+      <div class="hero-meta">
+        <div class="addr d-only"><span>{c.addrShort}</span><span class="rating"><a href={profiles[c.key]}>Read reviews on Google</a></span></div>
+        {/* Desktop first screen (design audit 29 Nov 2026, item 2): below 1024 px the sticky bar already holds these two. */}
+        <div class="d-only">
+          <p class="cta-row hero-row">
+            <a class="btn" href={c.wa} ping={waPing}>WhatsApp us</a>
+            <a class="btn btn--ghost" href="tel:+918000580800" ping={callPing}>Call</a>
+          </p>
+        </div>
       </div>
       {ledeText && <p class="lede">{ledeText}</p>}
       {af && <p class="lede" data-answer>{af.answer}</p>}
@@ -183,4 +186,17 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
   .glance li{font-size:1rem;line-height:1.4}
   .title .glance{color:var(--on-dark)}
   .hero-row{max-width:34rem;margin:4px 0}
+  /* 29 Nov 2026: items 2, 5, 6 and 7 had pushed the photo down 53 to 118 px. Spacing only, so that it starts no lower than before them. */
+  .hero-meta{display:contents}
+  .top .title{padding-top:16px;gap:6px}
+  .top .title .glance{margin-top:2px}
+  .top .title .rating a{margin-block:-11px}
+  .top .gallery{margin-top:10px}
+  @media (min-width:1024px){
+    .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}
+    .hero-meta>div:last-child{flex:0 1 20rem}
+    .hero-meta .hero-row{margin:0}
+    .hero-meta .hero-row .btn{flex:1 1 8rem}
+    .top .gallery{margin-top:14px}
+  }
 </style>

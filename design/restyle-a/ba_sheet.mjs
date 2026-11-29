@@ -12,6 +12,8 @@ const head = execSync('git rev-parse HEAD').toString().trim();
 const ist = (d) => new Date(d).toLocaleString('en-GB', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' IST';
 const PAGES = [['index', '/'], ['pg-in-kharadi', '/pg-in-kharadi'], ['girls-pg-in-viman-nagar', '/girls-pg-in-viman-nagar']];
 const COL = 700, SLICE = 1250;
+// Chrome starts before the image work: started after it, the launch timed out twice (30 Nov).
+const browser = await puppeteer.launch({ executablePath: findChrome(), headless: true, protocolTimeout: 240000 });
 const img = async (buf) => `data:image/jpeg;base64,${(await sharp(buf).jpeg({ quality: 82 }).toBuffer()).toString('base64')}`;
 const file = (k, p, w, long) => path.join(IN, 'png', `${k}-${p}-${w}${long ? '-long' : ''}.png`);
 const sized = async (f, w) => { const b = await sharp(f).resize({ width: w === 390 ? 390 : COL }).png().toBuffer(); return { b, ...(await sharp(b).metadata()) }; };
@@ -69,7 +71,6 @@ const css = `body{margin:0;font:15px/1.5 -apple-system,sans-serif;background:#ff
 table{border-collapse:collapse;margin:6px 0 12px}td,th{border:1px solid #bbb;padding:3px 8px;text-align:left}.notes{max-width:900px}`;
 const doc = (body, extra = '') => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Garden before and after</title><style>${css}${extra}</style><body>${body}</body></html>`;
 fs.writeFileSync(`${OUT}.html`, doc(notes + screen));
-const browser = await puppeteer.launch({ executablePath: findChrome(), headless: true, protocolTimeout: 240000 });
 const page = await browser.newPage();
 await page.setContent(doc(notes + print, '@page{size:1460px 1400px;margin:0}.sheet{break-before:page}.notes{break-inside:auto}'), { waitUntil: 'load', timeout: 120000 });
 await page.pdf({ path: `${OUT}.pdf`, preferCSSPageSize: true, printBackground: true, timeout: 240000 });

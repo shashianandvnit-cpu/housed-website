@@ -88,7 +88,8 @@ export const lodging = (key, { without } = {}) => {
     geo: { '@type': 'GeoCoordinates', latitude: origin.lat, longitude: origin.lng },
     hasMap: p.maps,
     areaServed: AREA[key],
-    openingHours: 'Mo-Su 00:00-24:00', // operator, 26 Oct 2026: both Business Profiles read open 24 hours (also set in asLocalBusiness, w1-pages.js)
+    // Goodluck 09:00-22:00 (operator, 29 Nov 2026). Infinity 24 hours (operator, 26 Oct 2026: its Business Profile read open 24 hours).
+    openingHours: key === 'goodluck' ? 'Mo-Su 09:00-22:00' : 'Mo-Su 00:00-24:00',
     amenityFeature: f.amenityFeature,
     ...(f.makesOffer ? { makesOffer: f.makesOffer } : {}),
     parentOrganization: PARENT,

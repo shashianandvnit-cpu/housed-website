@@ -1,5 +1,5 @@
 // SEO audit fixes, item c (29 Nov 2026): the home page's Goodluck node lists Double and Triple Offers as the Goodluck page words them (no Single); the Organization
-// and both LodgingBusiness entities carry the sales line's contactPoint, answered 9 am to 10 pm IST (corrections log, 24 Nov). @type and openingHours are untouched.
+// and both LodgingBusiness entities carry the sales line's contactPoint, answered 9 am to 10 pm IST (corrections log, 24 Nov). @type is untouched; Goodluck openingHours are 09:00-22:00 (29 Nov 2026), Infinity's stay 24 hours.
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -26,8 +26,10 @@ test('Organization and every full LodgingBusiness definition carry the contactPo
   for (const [p, key] of [['index', 'infinity'], ['index', 'goodluck'], ['pg-in-kharadi', 'infinity'], ['ac-pg-in-kharadi', 'infinity'], ['pg-near-eon-it-park', 'infinity'],
     ['girls-pg-in-viman-nagar', 'goodluck'], ['working-women-pg-viman-nagar', 'goodluck'], ['pg-near-symbiosis-viman-nagar', 'goodluck']]) assert.deepEqual(entity(p, key).contactPoint, CONTACT, `${p} ${key}`);
 });
-test('@type and openingHours are as they were', () => {
-  for (const key of ['infinity', 'goodluck']) assert.deepEqual([entity('index', key)['@type'], entity('index', key).openingHours], ['LodgingBusiness', 'Mo-Su 00:00-24:00']);
-  for (const [p, key] of [['pg-in-kharadi', 'infinity'], ['girls-pg-in-viman-nagar', 'goodluck']]) assert.deepEqual([entity(p, key)['@type'], entity(p, key).openingHours], [['LodgingBusiness', 'LocalBusiness'], 'Mo-Su 00:00-24:00']);
+const HOURS = { infinity: 'Mo-Su 00:00-24:00', goodluck: 'Mo-Su 09:00-22:00' };
+test('@type is as it was; Goodluck is open 09:00-22:00 every day on every page that defines it, Infinity 24 hours', () => {
+  for (const key of ['infinity', 'goodluck']) assert.deepEqual([entity('index', key)['@type'], entity('index', key).openingHours], ['LodgingBusiness', HOURS[key]]);
+  for (const [p, key] of [['pg-in-kharadi', 'infinity'], ['girls-pg-in-viman-nagar', 'goodluck']]) assert.deepEqual([entity(p, key)['@type'], entity(p, key).openingHours], [['LodgingBusiness', 'LocalBusiness'], HOURS[key]]);
+  for (const p of ['working-women-pg-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'pg-near-business-parks-viman-nagar']) { const n = entity(p, 'goodluck'); if (n?.address) assert.equal(n.openingHours, HOURS.goodluck, p); }
   assert.equal(nodes('index').find((n) => n['@type'] === 'Organization').openingHours, undefined);
 });

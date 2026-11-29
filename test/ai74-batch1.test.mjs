@@ -43,11 +43,11 @@ test('every page JSON-LD references only ids that page defines (subOrganization 
   assert.equal(nodes('faq').find((n) => n['@type'] === 'Organization').subOrganization, undefined);
 });
 
-test('Infinity schema address is the Business Profile string; Goodluck opening hours are unchanged', () => {
+test('Infinity schema address is the Business Profile string; Goodluck opening hours are 09:00-22:00', () => {
   const inf = nodes('pg-in-kharadi').find((n) => n['@id'] === 'https://www.housed.co.in/#housed-infinity' && n.address);
   assert.equal(inf.address.streetAddress, 'Pune - Nagar Rd, near Chandan Marbles, Tulaja Bhawani Nagar, Kharadi');
   const gl = nodes('girls-pg-in-viman-nagar').find((n) => n['@id'] === 'https://www.housed.co.in/#housed-goodluck' && n.address);
-  assert.equal(gl.openingHours, 'Mo-Su 00:00-24:00');
+  assert.equal(gl.openingHours, 'Mo-Su 09:00-22:00');
   assert.equal(gl.address.streetAddress, 'Ganga Nebula, B4, Mhada Colony, Viman Nagar');
 });
 

@@ -46,7 +46,7 @@ test('W1 (2): each page has one LodgingBusiness + LocalBusiness with name, addre
   const inf = nodes(html['pg-in-kharadi']).find((n) => [n['@type']].flat().includes('LocalBusiness'));
   assert.deepEqual(inf.makesOffer.map((o) => o.priceSpecification.price).sort(), ['10000', '17000'], 'Infinity: the two locked prices only');
   assert.equal(nodes(html.index).filter((x) => x['@type'] === 'Organization').length, 1, 'the home page keeps the Organization');
-  for (const p of PAGES) assert.equal(nodes(html[p]).find((n) => [n['@type']].flat().includes('LocalBusiness')).openingHours, 'Mo-Su 00:00-24:00', `${p}: openingHours`);
+  for (const p of PAGES) assert.equal(nodes(html[p]).find((n) => [n['@type']].flat().includes('LocalBusiness')).openingHours, p === 'girls-pg-in-viman-nagar' ? 'Mo-Su 09:00-22:00' : 'Mo-Su 00:00-24:00', `${p}: openingHours`);
 });
 
 test('W1 (3): every page is its own canonical (a utm or www variant collapses to the clean URL)', () => {

@@ -99,7 +99,6 @@ export const goodluckQuick = () => quick('goodluck', 0).map((f) => (/^How far/.t
 export const asLocalBusiness = (node, offerList) => ({
   ...node,
   '@type': ['LodgingBusiness', 'LocalBusiness'],
-  openingHours: 'Mo-Su 00:00-24:00', // operator, 26 Oct 2026: both Business Profiles read open 24 hours
   // "from" prices are minimums (minPrice), not fixed prices.
   ...(offerList ? { makesOffer: offerList.map(([name, price, from]) => ({ '@type': 'Offer', name, description: `${name}: ${from ? 'from ' : ''}₹${Number(price).toLocaleString('en-IN')} a month, meals included`, priceSpecification: { '@type': 'UnitPriceSpecification', [from ? 'minPrice' : 'price']: String(price), priceCurrency: 'INR', unitText: 'MONTH' } })) } : {}),
 });

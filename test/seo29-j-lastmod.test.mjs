@@ -34,7 +34,7 @@ before(() => { const r = spawnSync('npx', ['astro', 'build', '--outDir', OUT], {
 test('every sitemap URL: sitemap lastmod = ledger date = footer date = WebSite.dateModified = every on-page "Last updated"', () => {
   const ledger = readLedger('lastmod-ledger.json');
   const urls = [...fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8').matchAll(/<loc>https:\/\/www\.housed\.co\.in(\/[^<]*)<\/loc><lastmod>([^<]+)<\/lastmod>/g)];
-  assert.equal(urls.length, 20);
+  assert.equal(urls.length, 19);
   for (const [, p, lastmod] of urls) {
     const h = fs.readFileSync(path.join(OUT, p === '/' ? 'index.html' : `${p.slice(1)}.html`), 'utf8');
     const d = dateOf(p, ledger);

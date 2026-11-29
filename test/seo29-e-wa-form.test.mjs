@@ -45,6 +45,9 @@ test('a past date is announced in the status line; an accepted or empty date is 
   assert.equal(v.change(), '', 'the line clears when the date is corrected');
 });
 
+// The pages recorded at 968efad that are still built: /pg-in-viman-nagar became a 301 on 29 Nov 2026.
+const FORM_PAGES = Object.entries(BEFORE).filter(([p]) => p !== 'pg-in-viman-nagar');
+
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-seo29e-'));
 const read = (p) => fs.readFileSync(path.join(OUT, `${p}.html`), 'utf8');
 before(() => { const r = spawnSync('npx', ['astro', 'build', '--outDir', OUT], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stdout + r.stderr); });
@@ -52,7 +55,7 @@ const formOf = (h) => h.match(/<div id="wa-form"[\s\S]*?<\/div>/)[0];
 
 test('each form page keeps its prefill link and sends the same property value', () => {
   assert.ok(Object.keys(BEFORE).length >= 5);
-  for (const [p, was] of Object.entries(BEFORE)) {
+  for (const [p, was] of FORM_PAGES) {
     const form = formOf(read(p));
     assert.equal(form.match(/<a id="w-send"[^>]*?href="([^"]*)"/)[1], was.send, p);
     if (was.options.length === 1) {
@@ -64,7 +67,7 @@ test('each form page keeps its prefill link and sends the same property value', 
   }
 });
 test('production build: a polite status line, and the button is described by a hint that exists', () => {
-  for (const p of Object.keys(BEFORE)) {
+  for (const [p] of FORM_PAGES) {
     const form = formOf(read(p));
     assert.match(form, /<p id="w-status" class="note" role="status" aria-live="polite"><\/p>/, p);
     assert.match(form, /<a id="w-send"[^>]*aria-describedby="w-hint"/, p);

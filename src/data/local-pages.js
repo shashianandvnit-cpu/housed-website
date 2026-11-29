@@ -49,33 +49,6 @@ const section = (id, heading, extra) => ({ id, heading, ...extra });
 const nearQ = (who, text) => ({ q: `Is there a PG for women near ${who}?`, a: `Yes. ${text}` });
 
 export const localPages = {
-  'pg-in-viman-nagar': {
-    key: 'goodluck', path: '/pg-in-viman-nagar', parent: '/girls-pg-in-viman-nagar', parentLabel: 'Girls PG in Viman Nagar',
-    short: 'PG in Viman Nagar, women only',
-    title: 'PG in Viman Nagar for Women: Pure Veg, Jain',
-    description: `PG in Viman Nagar for women only: pure veg kitchen with Jain options, meals included, triple sharing ${rateG('Triple sharing')}.`,
-    h1: 'PG in Viman Nagar for Women', h1Tag: ', pure veg', h1Sub: 'Jain options available. Women only: working women and Symbiosis students.',
-    waText: 'Hi Goodluck Girls PG, I am enquiring about PG in Viman Nagar for women.',
-    intro: `Goodluck Girls PG is a PG for women only (working women and Symbiosis students) in Viman Nagar, Pune at ${ADDR_G}. Triple sharing rent is ${rateG('Triple sharing')} per month. Rooms, photos and reviews are on the`,
-    roomsHeading: 'Rooms and rent', cardHeading: 'Distances from the PG in Viman Nagar', quick: false,
-    summary: `Goodluck Girls PG is a PG for women only for working women and Symbiosis students, at ${ADDR_G}.`,
-    sections: [
-      section('who', 'Who this PG in Viman Nagar is for', { paragraphs: [`Goodluck Girls PG is a PG for women only for working women and Symbiosis students. It is located at ${ADDR_G}.`, `From the PG by road, nearest first: ${nearestFirst('goodluck', ['symbiosis-scmc', 'symbiosis-law-school'])}.`] }),
-      section('included', 'Meals and what is included', { paragraphs: [MEALS_G], items: INCLUDED_G }),
-      section('terms', 'Booking terms', { items: termsShort(G) }),
-    ],
-    links: [['/girls-pg-in-viman-nagar', 'Girls PG in Viman Nagar: rooms, photos and reviews'], ['/pg-near-symbiosis-viman-nagar', 'PG near Symbiosis'], ['/working-women-pg-viman-nagar', 'Working women PG in Viman Nagar'], ['/pg-near-business-parks-viman-nagar', 'PG near Viman Nagar offices']],
-    faqs: [
-      { q: 'Is there a PG in Viman Nagar for women?', a: `Yes. Goodluck Girls PG is a PG for women only in Viman Nagar, Pune, at ${ADDR_G}.` },
-      { q: 'How much does a PG in Viman Nagar cost at Goodluck Girls PG?', a: `Triple sharing: ${rateG('Triple sharing')} per month, with electricity on actuals. Double sharing: from ${rateG('Double from')} per month. Single: from ${rateG('Single from')} per month. ${GOODLUCK_AC}` },
-      { q: 'Are meals included?', a: 'Yes. Pure vegetarian meals with Jain options are included, and mini cooking is allowed per house rules.' },
-      { q: 'Is Jain food available?', a: `Yes. ${MEALS_G}` },
-      { q: 'How far is Symbiosis Law School from the PG?', a: `Symbiosis Law School is ${gl('symbiosis-law-school')} from the PG.` },
-      { q: 'What security does the PG have?', a: 'The PG has a boom barrier, biometric access, CCTV and three-tier security: society gate guards 24x7, a lady caretaker and a male guard for our building.' },
-      { q: 'What are the deposit, lock-in and notice period?', a: "The deposit is one month's rent with a 3-month lock-in and 30-day notice; there is no brokerage and a one-time non-refundable pre-booking fee of ₹1,000 adjusted against the first month's rent." },
-      { q: 'Is brokerage charged?', a: 'No, there is no brokerage.' },
-    ],
-  },
   'pg-near-business-parks-viman-nagar': {
     key: 'goodluck', path: '/pg-near-business-parks-viman-nagar', parent: '/girls-pg-in-viman-nagar', parentLabel: 'Girls PG in Viman Nagar',
     short: 'PG near Viman Nagar offices',
@@ -90,7 +63,7 @@ export const localPages = {
       section('closest', 'Which place is closest', { paragraphs: [closestG(), `From the PG by road, nearest first: ${nearestFirst('goodluck', ['panchshil-business-park-tower-b', 'solitaire-business-hub', 'poloroche-business-avenue', 'sky-one-corporate-park', 'weikfield-it-citi-info-park'])}.`] }),
       section('included', 'Meals and what is included', { paragraphs: [MEALS_G], items: INCLUDED_G }),
     ],
-    links: [['/girls-pg-in-viman-nagar', 'Girls PG in Viman Nagar: rooms, photos and reviews'], ['/pg-in-viman-nagar', 'PG in Viman Nagar for women'], ['/pg-near-symbiosis-viman-nagar', 'PG near Symbiosis'], ['/working-women-pg-viman-nagar', 'Working women PG in Viman Nagar']],
+    links: [['/girls-pg-in-viman-nagar', 'Girls PG in Viman Nagar: rooms, photos and reviews'], ['/girls-pg-in-viman-nagar', 'PG in Viman Nagar for women'], ['/pg-near-symbiosis-viman-nagar', 'PG near Symbiosis'], ['/working-women-pg-viman-nagar', 'Working women PG in Viman Nagar']],
     faqs: [
       nearQ('Panchshil Business Park Tower B', `Goodluck Girls PG is ${gl('panchshil-business-park-tower-b')} from Panchshil Business Park Tower B. Goodluck Girls PG is a PG for women only.`),
       nearQ('Solitaire Business Hub', `Goodluck Girls PG is ${gl('solitaire-business-hub')} from Solitaire Business Hub. Goodluck Girls PG is a PG for women only.`),

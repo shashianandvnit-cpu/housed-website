@@ -23,7 +23,7 @@ const nodes = (p) => ld(p).flatMap((b) => b['@graph'] ?? [b]);
 const MONEY = { 'pg-in-kharadi': 'infinity', 'girls-pg-in-viman-nagar': 'goodluck' };
 const NAME = { infinity: INF, goodluck: GL };
 const INF_PAGES = ['pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-eon-it-park', 'pg-near-offices-kharadi', 'working-professionals-pg-kharadi', 'single-room-pg-in-kharadi', 'single-or-double-room-in-kharadi'];
-const GL_PAGES = ['girls-pg-in-viman-nagar', 'pg-in-viman-nagar', 'pg-near-business-parks-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'working-women-pg-viman-nagar'];
+const GL_PAGES = ['girls-pg-in-viman-nagar', 'pg-near-business-parks-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'working-women-pg-viman-nagar'];
 const SHARED = ['index', 'faq', 'contact', 'rules', 'terms', 'privacy', 'sitemap', 'pg-guide-kharadi-viman-nagar', '404'];
 const ALL = [...INF_PAGES, ...GL_PAGES, ...SHARED];
 
@@ -98,12 +98,12 @@ test('Viman Nagar and Kharadi stay separate: no Goodluck, Viman or Symbiosis in 
   for (const p of GL_PAGES) assert.equal(meta(p, 'og:site_name'), GL);
 });
 
-test('no MobileApplication, rating or review markup anywhere, and no Organization on the eight property pages (audit 01 stays in)', () => {
+test('no MobileApplication, rating or review markup anywhere, and no Organization on the seven property pages (audit 01 stays in)', () => {
   for (const p of ALL) {
     const s = JSON.stringify(ld(p));
     assert.doesNotMatch(s, /MobileApplication|aggregateRating|ratingValue|reviewCount|"review"/, p);
   }
-  for (const p of ['pg-near-eon-it-park', 'pg-near-offices-kharadi', 'working-professionals-pg-kharadi', 'single-room-pg-in-kharadi', 'pg-in-viman-nagar', 'pg-near-business-parks-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'working-women-pg-viman-nagar']) {
+  for (const p of ['pg-near-eon-it-park', 'pg-near-offices-kharadi', 'working-professionals-pg-kharadi', 'single-room-pg-in-kharadi', 'pg-near-business-parks-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'working-women-pg-viman-nagar']) {
     assert.ok(!nodes(p).some((n) => n['@type'] === 'Organization'), `${p} carries no site Organization`);
   }
   const org = nodes('index').find((n) => n['@type'] === 'Organization');

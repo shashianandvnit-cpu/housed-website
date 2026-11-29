@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process';
 
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-ai74-'));
 const PAGES = ['index', 'pg-in-kharadi', 'ac-pg-in-kharadi', 'single-room-pg-in-kharadi', 'working-professionals-pg-kharadi', 'pg-near-eon-it-park', 'pg-near-offices-kharadi',
-  'girls-pg-in-viman-nagar', 'pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'pg-near-business-parks-viman-nagar', 'faq', 'pg-guide-kharadi-viman-nagar',
+  'girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'pg-near-business-parks-viman-nagar', 'faq', 'pg-guide-kharadi-viman-nagar',
   'contact', 'privacy', 'rules', 'terms', 'sitemap'];
 const INFINITY = ['pg-in-kharadi', 'ac-pg-in-kharadi', 'single-room-pg-in-kharadi', 'working-professionals-pg-kharadi', 'pg-near-eon-it-park', 'pg-near-offices-kharadi'];
 const html = {};

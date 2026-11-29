@@ -13,7 +13,7 @@ import { places } from '../src/data/site.js';
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-rating-'));
 const PAGES = {
   'pg-in-kharadi': 'infinity', 'ac-pg-in-kharadi': 'infinity', 'pg-near-eon-it-park': 'infinity', 'single-room-pg-in-kharadi': 'infinity', 'working-professionals-pg-kharadi': 'infinity', 'pg-near-offices-kharadi': 'infinity',
-  'girls-pg-in-viman-nagar': 'goodluck', 'pg-near-symbiosis-viman-nagar': 'goodluck', 'pg-in-viman-nagar': 'goodluck', 'pg-near-business-parks-viman-nagar': 'goodluck', 'working-women-pg-viman-nagar': 'goodluck',
+  'girls-pg-in-viman-nagar': 'goodluck', 'pg-near-symbiosis-viman-nagar': 'goodluck', 'pg-near-business-parks-viman-nagar': 'goodluck', 'working-women-pg-viman-nagar': 'goodluck',
 };
 const html = {};
 before(() => {

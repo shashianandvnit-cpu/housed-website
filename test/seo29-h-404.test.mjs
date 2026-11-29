@@ -20,7 +20,7 @@ test('the 404 has no canonical, no hreflang and no JSON-LD, and stays noindex', 
 
 test('every other page keeps one canonical, both hreflang lines and its JSON-LD', () => {
   const pages = fs.readdirSync(OUT).filter((f) => f.endsWith('.html') && f !== '404.html');
-  assert.ok(pages.length >= 20);
+  assert.ok(pages.length >= 19);
   for (const f of pages) {
     const h = read(f);
     assert.equal(count(h, CANON), 1, `${f} canonical`);

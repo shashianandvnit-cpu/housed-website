@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-audit01-'));
 const INFINITY = ['pg-near-eon-it-park', 'pg-near-offices-kharadi', 'working-professionals-pg-kharadi', 'single-room-pg-in-kharadi'];
-const GOODLUCK = ['pg-in-viman-nagar', 'pg-near-business-parks-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'working-women-pg-viman-nagar'];
+const GOODLUCK = ['pg-near-business-parks-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'working-women-pg-viman-nagar'];
 const html = {};
 before(() => {
   const r = spawnSync('npx', ['astro', 'build', '--outDir', OUT], { encoding: 'utf8' });
@@ -18,7 +18,7 @@ before(() => {
 const blocks = (h) => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 const nodes = (h) => blocks(h).flatMap((b) => b['@graph'] ?? [b]);
 
-test('the eight property pages carry no Organization and no author/publisher link to it', () => {
+test('the seven property pages carry no Organization and no author/publisher link to it', () => {
   for (const p of [...INFINITY, ...GOODLUCK]) {
     assert.equal(nodes(html[p]).filter((n) => n['@type'] === 'Organization').length, 0, `${p}: no Organization`);
     const site = nodes(html[p]).find((n) => n['@type'] === 'WebSite');
@@ -38,6 +38,6 @@ test('each page still defines its own LodgingBusiness, and the home page keeps t
   assert.ok(org && org.subOrganization.length === 2, 'home Organization names both');
 });
 
-test('no rating or review markup appears on the eight pages', () => {
+test('no rating or review markup appears on the seven pages', () => {
   for (const p of [...INFINITY, ...GOODLUCK]) assert.ok(!/aggregateRating|ratingValue|reviewCount/i.test(JSON.stringify(blocks(html[p]))), p);
 });

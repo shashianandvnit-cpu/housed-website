@@ -72,7 +72,7 @@ test('no other page carries the reviews block; pages of one PG carry only that P
     if (!['pg-in-kharadi', 'girls-pg-in-viman-nagar'].includes(p)) assert.ok(!/gr-block/.test(h), p);
     for (const [k, m] of [['infinity', INF_MAP], ['goodluck', GL_MAP]]) {
       const inf = ['ac-pg-in-kharadi', 'pg-in-kharadi', 'single-room-pg-in-kharadi', 'working-professionals-pg-kharadi', 'pg-near-offices-kharadi', 'pg-near-eon-it-park'].includes(p);
-      const gl = ['girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'pg-near-business-parks-viman-nagar', 'pg-in-viman-nagar'].includes(p);
+      const gl = ['girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'pg-near-business-parks-viman-nagar'].includes(p);
       if ((k === 'goodluck' && inf) || (k === 'infinity' && gl)) assert.ok(!decode(h).includes(m), `${p} must not carry the ${k} map`);
     }
   }

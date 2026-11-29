@@ -15,7 +15,7 @@ const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/
 before(() => {
   const r = spawnSync('npx', ['astro', 'build', '--outDir', OUT], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stdout + r.stderr);
-  for (const f of ['girls-pg-in-viman-nagar', 'pg-in-kharadi', 'pg-in-viman-nagar']) html[f] = fs.readFileSync(path.join(OUT, `${f}.html`), 'utf8');
+  for (const f of ['girls-pg-in-viman-nagar', 'pg-in-kharadi']) html[f] = fs.readFileSync(path.join(OUT, `${f}.html`), 'utf8');
 });
 
 test('girls page: the H1 leads with the exact profile name (names release, 22 Nov 2026), keeps "pure veg", one H1; title is the profile-name title', () => {

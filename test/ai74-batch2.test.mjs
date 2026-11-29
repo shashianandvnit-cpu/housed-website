@@ -15,7 +15,7 @@ const text = (h) => decode(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\
 before(() => {
   const r = spawnSync('npx', ['astro', 'build', '--outDir', OUT], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stdout + r.stderr);
-  for (const p of ['index', 'pg-near-symbiosis-viman-nagar', 'pg-in-viman-nagar', 'pg-near-eon-it-park', 'pg-in-kharadi']) html[p] = fs.readFileSync(path.join(OUT, `${p}.html`), 'utf8');
+  for (const p of ['index', 'pg-near-symbiosis-viman-nagar', 'pg-near-eon-it-park', 'pg-in-kharadi']) html[p] = fs.readFileSync(path.join(OUT, `${p}.html`), 'utf8');
 });
 
 test('the Symbiosis page opens with a line that answers the hostel search: girls only, km by road, room types, prices, meals; food first (GE1)', () => {
@@ -42,7 +42,7 @@ test('the home page Goodluck card links once to the Symbiosis page', () => {
 test('below-the-fold images: the home second card photo has a real src with native lazy loading; the commute map on landmark pages is a lazy picture with a real src (24 Nov 2026); the first photo is untouched', () => {
   assert.match(html['index'], /<img src="\/img\/g\/goodluck\/11_room-800\.webp"[^>]*loading="lazy"/);
   assert.doesNotMatch(html['index'], /<img data-src=|<noscript><img src="\/img\/g\/goodluck/);
-  for (const p of ['pg-near-eon-it-park', 'pg-in-viman-nagar', 'pg-near-symbiosis-viman-nagar']) {
+  for (const p of ['pg-near-eon-it-park', 'pg-near-symbiosis-viman-nagar']) {
     assert.match(html[p], /<picture>\s*<source type="image\/avif" srcset="\/img\/map\/[a-z]+-[a-z0-9]+\.avif"\s*\/?>\s*<source type="image\/webp" srcset="\/img\/map\/[a-z]+-[a-z0-9]+\.webp"\s*\/?>\s*<img src="\/map\/[a-z]+\.png\?v=[^"]*" width="600" height="300" loading="lazy"/, p);
     assert.doesNotMatch(html[p], /<img data-src="\/map\//, `${p}: the map no longer waits on a data-src`);
   }

@@ -10,7 +10,7 @@ import { spawnSync } from 'node:child_process';
 
 const TARGET = '/single-or-double-room-in-kharadi';
 const LINKED = ['ac-pg-in-kharadi', 'single-room-pg-in-kharadi', 'working-professionals-pg-kharadi'];
-const VIMAN = ['girls-pg-in-viman-nagar', 'pg-in-viman-nagar', 'pg-near-business-parks-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'working-women-pg-viman-nagar'];
+const VIMAN = ['girls-pg-in-viman-nagar', 'pg-near-business-parks-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'working-women-pg-viman-nagar'];
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-roomlink-'));
 const html = {};
 const mainOf = (h) => h.slice(h.indexOf('<main'), h.lastIndexOf('</main>'));

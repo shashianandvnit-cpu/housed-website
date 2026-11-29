@@ -14,7 +14,6 @@ const GL = { alt: 'Building facade seen from the lane, with the Housed GoodLuck 
 // D site-wide (Shashi 19 Nov 2026 22:09): every property and local page. key = the phrase that must be in the H4, H5 and H6 headings of the block.
 const PAGES = {
   eon: { file: 'pg-near-eon-it-park.html', key: 'EON IT Park', ...INF },
-  viman: { file: 'pg-in-viman-nagar.html', key: 'Viman Nagar', ...GL },
   kharadi: { file: 'pg-in-kharadi.html', key: 'Kharadi', ...INF },
   ac: { file: 'ac-pg-in-kharadi.html', key: 'Kharadi', ...INF },
   single: { file: 'single-room-pg-in-kharadi.html', key: 'Kharadi', ...INF },
@@ -37,7 +36,7 @@ before(() => {
   all = fs.readdirSync(OUT).filter((f) => f.endsWith('.html'));
 });
 
-test('exactly the eleven property and local pages carry one test block; no other page does', () => {
+test('exactly the ten property and local pages carry one test block; no other page does', () => {
   for (const f of all) {
     const h = fs.readFileSync(path.join(OUT, f), 'utf8');
     const isTest = Object.values(PAGES).some((p) => p.file === f);

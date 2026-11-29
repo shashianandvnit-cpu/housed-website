@@ -16,3 +16,7 @@ test('item 8: the rent table on both property pages is left-aligned and ruled; t
     if (p.startsWith('girls')) assert.doesNotMatch(table, /single|\bAC\b/i);
   }
 });
+
+test('item 8 fix: a wider rent table would scroll inside its box, not the page', () => {
+  for (const p of PROPERTY) assert.match(css(p), /\.cmp-wrap\{overflow-x:auto\}/, p);
+});

@@ -21,6 +21,7 @@ const date = dateOf(pathOf(Astro.url.pathname));
 </section>
 <style is:global>
   /* The rent table (design audit 29 Nov 2026, item 8): the layout the other two .cmp tables use; text colour and size are left as they were. */
+  .cmp-wrap{overflow-x:auto}
   .cmp[data-pricing]{border-collapse:collapse;width:100%;max-width:46rem;font-variant-numeric:tabular-nums}
   .cmp[data-pricing] caption{text-align:left;padding-bottom:8px}
   .cmp[data-pricing] th,.cmp[data-pricing] td{border-bottom:1px solid var(--rule);padding:10px 12px 10px 0;text-align:left;vertical-align:top}

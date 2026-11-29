@@ -192,6 +192,8 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
   .top .title .glance{margin-top:2px}
   .top .title .rating a{margin-block:-11px}
   .top .gallery{margin-top:10px}
+  /* Restyle A (30 Nov): the Garden type had moved the photo 5 px up at 400 to 430 px wide, enough for the photo to out-measure the opening paragraph as the largest paint. This gives the 5 px back. */
+  @media (min-width:400px) and (max-width:430.98px){.top .gallery{margin-top:15px}}
   @media (min-width:1024px){
     .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}
     .hero-meta>div:last-child{flex:0 1 20rem}

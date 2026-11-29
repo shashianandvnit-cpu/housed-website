@@ -41,8 +41,10 @@
 /sitemap.html /sitemap 301
 # BEGIN generated: files under public/img (rewritten by scripts/gen-redirects.mjs on every build)
 /fonts/OFL-HankenGrotesk.txt /fonts/OFL-HankenGrotesk.txt 200
+/fonts/OFL-Manrope.txt /fonts/OFL-Manrope.txt 200
 /fonts/OFL-Vollkorn.txt /fonts/OFL-Vollkorn.txt 200
 /fonts/hanken-grotesk.woff2 /fonts/hanken-grotesk.woff2 200
+/fonts/manrope-rupee.woff2 /fonts/manrope-rupee.woff2 200
 /fonts/vollkorn-600.woff2 /fonts/vollkorn-600.woff2 200
 /img/brand/icon-16.png /img/brand/icon-16.png 200
 /img/brand/icon-180.png /img/brand/icon-180.png 200

@@ -20,3 +20,17 @@ test('paragraphs in a dark prose section use the on-dark colour', () => {
   assert.match(css, /\.dark\.prose p\{[^}]*color:var\(--on-dark\)/);
   assert.ok(css.indexOf('.dark.prose p{') > css.indexOf('.prose p,.prose li{'), 'the dark rule comes after the light one');
 });
+
+test('outline buttons change on hover, as they did before the restyle', () => {
+  assert.ok(!css.includes('.btn--ghost,.btn--ghost:hover{'), 'the resting rule also sets the hover look, so hover does nothing');
+  assert.ok(css.indexOf('.btn--ghost:hover{background:var(--surface);color:var(--text)}') > css.indexOf('.btn--ghost{background:transparent;color:var(--text);border:1px solid'), 'a hover rule follows the resting rule');
+  assert.match(css, /\.dark \.btn--ghost:hover\{background:rgba\(255,255,255,\.16\);color:var\(--ground\)\}/); // .btn:hover would otherwise set the filled button's text colour
+});
+
+test('folded FAQ questions use the body font, as on /faq', () => {
+  assert.match(css, /\.faq-list summary h3\{font-family:inherit;letter-spacing:normal;font-variant-numeric:normal\}/);
+});
+
+test('the rupee sign has a web font face of its own (Hanken Grotesk has no rupee)', () => {
+  assert.match(css, /@font-face\{font-family:"Hanken Grotesk";src:url\(\/fonts\/manrope-rupee\.woff2\)[^}]*unicode-range:U\+20B9\}/);
+});

@@ -29,12 +29,12 @@ test('every route has a 200 line; the property, landmark, AC and FAQ pages also 
 test('the fonts the stylesheet names are in public/fonts and listed in _redirects', () => {
   const css = read('src/styles/global.css');
   const urls = [...css.matchAll(/url\((\/fonts\/[^)]+)\)/g)].map((m) => m[1]);
-  assert.deepEqual(urls.sort(), ['/fonts/hanken-grotesk.woff2', '/fonts/vollkorn-600.woff2']); // Garden restyle, 30 Nov 2026
+  assert.deepEqual(urls.sort(), ['/fonts/hanken-grotesk.woff2', '/fonts/manrope-rupee.woff2', '/fonts/vollkorn-600.woff2']); // Garden restyle, 30 Nov 2026; Manrope kept for the rupee sign only
   const red = read('public/_redirects');
   for (const u of urls) { assert.ok(fs.existsSync(`public${u}`), u); assert.ok(red.includes(`${u} ${u} 200`), u); }
   assert.ok(fs.statSync('public/fonts/vollkorn-600.woff2').size < 20000);
-  assert.ok(urls.reduce((n, u) => n + fs.statSync(`public${u}`).size, 0) < 34000); // no heavier than the Manrope + Newsreader pair it replaces (33,900 bytes)
-  for (const f of ['OFL-Vollkorn.txt', 'OFL-HankenGrotesk.txt']) assert.ok(fs.existsSync(`public/fonts/${f}`), f);
+  assert.ok(urls.reduce((n, u) => n + fs.statSync(`public${u}`).size, 0) <= 33900); // no heavier than the Manrope + Newsreader pair it replaces (33,900 bytes)
+  for (const f of ['OFL-Vollkorn.txt', 'OFL-HankenGrotesk.txt', 'OFL-Manrope.txt']) assert.ok(fs.existsSync(`public/fonts/${f}`), f);
 });
 
 test('the navigation and the footer link to the AC page and both landmark pages', () => {

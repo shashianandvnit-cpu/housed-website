@@ -44,4 +44,4 @@ Full suite, Lighthouse mobile median of 3 on six pages, layout probe, `sloplint`
 
 ## Effort so far (30 Nov, one session, from the 00:55 start)
 - Phase 0: about 3 minutes. Cost more than expected: a guard hook blocked the first install command.
-- Phase 1: about 12 minutes. Cost more than expected: Google Fonts served one file per weight; heading sizes needed two tuning rounds; the 7:1 muted rule was found late and needed a re-shoot; a hook blocked a scratch clean-up; one Chrome launch timed out.
+- Phase 1: about 10 minutes. Cost more than expected: Google Fonts served one file per weight; heading sizes needed two tuning rounds; the 7:1 muted rule was found late and needed a re-shoot; a hook blocked a scratch clean-up; one Chrome launch timed out.

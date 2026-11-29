@@ -448,6 +448,8 @@ p,li{text-wrap:pretty}
 .foot a,.more-links a{overflow-wrap:anywhere}
 .cta-bar .btn{overflow-wrap:anywhere}
 @media (max-width:359.98px){.cta-bar .btn{white-space:normal}}
+/* the three-button home bar: from 360 px the bar spacing widens and "Viman Nagar" ran 2 px past its button */
+@media (min-width:360px) and (max-width:379.98px){.cta-bar .btn[aria-label^="WhatsApp"]{flex:1 1 auto}}
 /* definition-first opening line (gsc-v3): under the title, in the title band, compact */
 .lede{font-size:1rem;line-height:1.5;margin:0;max-width:46rem}
 .title .lede,.page-h .lede{color:var(--body-2)}

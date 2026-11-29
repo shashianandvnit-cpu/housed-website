@@ -46,6 +46,7 @@ const faqSchema = faqPage([...dedupeFaqs(namedFaqs('infinity', faqInfinityQuick(
   schema={faqSchema}
   breadcrumb={[['Home', '/'], ['FAQ', '/faq']]}
 >
+  <div role="region" aria-label="Introduction">
   <section class="page-h">
     <h1>Frequently asked questions</h1>
     <p>Answers on prices, food, security, location, booking and policies for both PGs, grouped by topic under each PG.</p>
@@ -58,6 +59,7 @@ const faqSchema = faqPage([...dedupeFaqs(namedFaqs('infinity', faqInfinityQuick(
       {prepared.map((g) => <li><a href={`#${g.id}`}>{g.name.split(',')[0]}</a></li>)}
     </ul>
   </section>
+  </div>
   <main id="main" tabindex="-1" class="stripe">
     {prepared.map((g) => (
       <section class="fgroup" aria-labelledby={g.id}>

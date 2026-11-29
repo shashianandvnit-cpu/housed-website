@@ -94,7 +94,7 @@ const blocks = resolveRefs([...(noOrganization ? [] : [organization]), website, 
   <body>
     <a class="skip" href={skipTo}>Skip to main content</a>
     <div class="wrap">
-      <div class="hd">
+      <header class="hd">
         <a class="brand" href="/" aria-label="Housed, home"><img src="/img/brand/logo.svg" width="134" height="24" alt="Housed" /></a>
         <nav aria-label="Main">
           <ul>
@@ -113,7 +113,7 @@ const blocks = resolveRefs([...(noOrganization ? [] : [organization]), website, 
             </ul>
           </nav>
         </details>
-      </div>
+      </header>
       <slot />
     </div>
     <script is:inline set:html={gclidRef} />

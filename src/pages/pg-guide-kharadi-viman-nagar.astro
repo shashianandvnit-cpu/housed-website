@@ -14,6 +14,7 @@ const schema = faqPage(dedupeFaqs(guide.questions, guide.faqs), ['infinity', 'go
 ---
 <Base title={guide.title} description={guide.description} path={guide.path} wa={wa} schema={schema}
   breadcrumb={[['Home', '/'], ['PG Guide', guide.path]]}>
+  <div role="region" aria-label="Introduction">
   <section class="page-h">
     <h1>{guide.h1}</h1>
     <p>{guide.sub}</p>
@@ -27,6 +28,7 @@ const schema = faqPage(dedupeFaqs(guide.questions, guide.faqs), ['infinity', 'go
       <a class="btn btn--ghost" href="tel:+918000580800" ping={callPing}>Call 080005 80800</a>
     </p>
   </section>
+  </div>
   <main id="main" tabindex="-1">
     <section class="prose" aria-labelledby="nine">
       <h2 id="nine">{guide.questionsHeading}</h2>

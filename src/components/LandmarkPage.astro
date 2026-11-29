@@ -32,6 +32,7 @@ const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quic
 <Base title={l.title} description={l.description} path={l.path} wa={wa} schema={inGraph(lodging(l.key), faqSchema)} preload={heroPreload(l.key)}
   infinityOnly={l.key === 'infinity'} goodluckOnly={l.key === 'goodluck'} noOrganization
   breadcrumb={[['Home', '/'], [l.parentLabel, l.parent], [l.short, l.path]]}>
+  <div role="region" aria-label="Introduction">
   <section class="page-h">
     <h1>{l.h1}{l.h1Tag}</h1>
     {l.h1Sub && <p>{l.h1Sub}</p>}
@@ -45,6 +46,7 @@ const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quic
       <a class="btn btn--ghost" href="tel:+918000580800" ping={callPing}>Call 080005 80800</a>
     </p>
   </section>
+  </div>
   <main id="main" tabindex="-1">
     <CommuteCard which={l.key} note={l.cardNote} heading={l.cardHeading} />
     {l.bands && (

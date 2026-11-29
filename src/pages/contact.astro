@@ -13,6 +13,7 @@ const call = ping('call', Astro.url.pathname), wa = ping('wa', Astro.url.pathnam
   path="/contact"
   breadcrumb={[['Home', '/'], ['Contact', '/contact']]}
 >
+  <div role="region" aria-label="Introduction">
   <section class="page-h">
     <h1>Contact the two PGs</h1>
     <p>Call or message us on WhatsApp, or write to us by email. The two PGs share one phone number and one email address.</p>
@@ -21,6 +22,7 @@ const call = ping('call', Astro.url.pathname), wa = ping('wa', Astro.url.pathnam
       <a class="btn btn--ghost" href="tel:+918000580800" ping={call}>Call {phone}</a>
     </p>
   </section>
+  </div>
   <main id="main" tabindex="-1" class="stripe">
     <section class="prose" aria-labelledby="reach">
       <h2 id="reach">Phone, WhatsApp and email</h2>

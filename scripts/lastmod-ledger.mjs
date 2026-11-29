@@ -19,7 +19,7 @@ export function pageContent(html) {
   const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
   const text = html.slice(at)
     .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<noscript[\s\S]*?<\/noscript>|<!--[\s\S]*?-->/g, ' ')
-    .replace(/<a class="skip"[\s\S]*?<\/a>|<div class="hd">[\s\S]*?<\/details>\s*<\/div>/g, ' ')
+    .replace(/<a class="skip"[\s\S]*?<\/a>|<(div|header) class="hd">[\s\S]*?<\/details>\s*<\/\1>/g, ' ')
     .replace(/<footer\b[\s\S]*?<\/footer>|<div class="cta-bar">[\s\S]*?<\/div>|<div id="wa-form"[\s\S]*?<\/div>/g, ' ')
     .replace(/<p>Last updated: <time\b[\s\S]*?<\/p>/g, ' ')
     .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();

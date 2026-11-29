@@ -17,10 +17,12 @@ const groups = [
   path="/sitemap"
   breadcrumb={[['Home', '/'], ['Sitemap', '/sitemap']]}
 >
+  <div role="region" aria-label="Introduction">
   <section class="page-h">
     <h1>Sitemap</h1>
     <p>Every page on this site, grouped by PG.</p>
   </section>
+  </div>
   <main id="main" tabindex="-1" class="stripe">
     {groups.map((g) => (
       <section class="prose" aria-labelledby={`sm-${g.id}`}>

@@ -21,6 +21,7 @@ const faqSchema = faqPage(dedupeFaqs(quick('goodluck', VARIANT['working-women-pg
 <Base title={w.title} description={w.description} path={w.path} wa={wa} schema={inGraph(lodging('goodluck'), faqSchema)}
   goodluckOnly noOrganization
   breadcrumb={[['Home', '/'], [w.parentLabel, w.parent], [w.short, w.path]]}>
+  <div role="region" aria-label="Introduction">
   <section class="page-h">
     <h1>{w.h1}{w.h1Tag}<span class="d-only">{w.h1Wide}</span></h1>
     {w.h1Sub && <p>{w.h1Sub}</p>}
@@ -30,6 +31,7 @@ const faqSchema = faqPage(dedupeFaqs(quick('goodluck', VARIANT['working-women-pg
       <a class="btn btn--ghost" href="tel:+918000580800" ping={callPing}>Call 080005 80800</a>
     </p>
   </section>
+  </div>
   <main id="main" tabindex="-1">
     <section class="prose" aria-labelledby="whom">
       <h2 id="whom">{w.whom.heading}</h2>

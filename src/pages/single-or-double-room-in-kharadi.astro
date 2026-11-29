@@ -15,6 +15,7 @@ const crumbs = [['Home', '/'], ['PG in Kharadi', '/pg-in-kharadi'], ['Single or 
 const breadcrumbSchema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE}${href === '/' ? '/' : href}` })) };
 ---
 <Base title={title} description={description} path={PATH} wa={wa} infinityOnly noOrganization schema={inGraph(faqPage(faqs), breadcrumbSchema)} breadcrumb={crumbs}>
+  <div role="region" aria-label="Introduction">
   <section class="page-h">
     <nav aria-label="Breadcrumb"><p>{crumbs.map(([name, href], i) => <>{i > 0 && ' › '}{i < crumbs.length - 1 ? <a href={href}>{name}</a> : <span aria-current="page">{name}</span>}</>)}</p></nav>
     <h1>Single or double room in Kharadi</h1>
@@ -25,6 +26,7 @@ const breadcrumbSchema = { '@context': 'https://schema.org', '@type': 'Breadcrum
     </p>
     <p>Last updated: <time datetime={LAST_UPDATED}>{LAST_UPDATED_LABEL}</time></p>
   </section>
+  </div>
   <main id="main" tabindex="-1">
     <section class="prose" aria-labelledby="prices">
       <h2 id="prices">Rent for each room</h2>

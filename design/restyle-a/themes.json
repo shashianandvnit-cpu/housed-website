@@ -1,0 +1,458 @@
+{
+ "atelier": {
+  "name": "Atelier",
+  "display": "Sentient",
+  "body": "Hanken Grotesk",
+  "why": "limewash paper, umber ink, slate-blue accent, hairlines",
+  "preload": [
+   "sentient-400",
+   "hanken-grotesk-latin-400"
+  ],
+  "theme_color": "oklch(94.5% 0.01 76)",
+  "colours": {
+   "paper": "oklch(94.5% 0.01 76)",
+   "surface": "oklch(91.8% 0.013 74)",
+   "ink": "oklch(19% 0.024 52)",
+   "accent": "oklch(41% 0.075 248)",
+   "button": "oklch(19% 0.024 52)",
+   "dark band": "oklch(88% 0.015 72)"
+  },
+  "pairs": [
+   [
+    "body text on paper",
+    "oklch(19% 0.024 52)",
+    "oklch(94.5% 0.01 76)"
+   ],
+   [
+    "muted text on surface",
+    "oklch(40.5% 0.014 60)",
+    "oklch(91.8% 0.013 74)"
+   ],
+   [
+    "muted text on paper",
+    "oklch(40.5% 0.014 60)",
+    "oklch(94.5% 0.01 76)"
+   ],
+   [
+    "link on paper",
+    "oklch(41% 0.075 248)",
+    "oklch(94.5% 0.01 76)"
+   ],
+   [
+    "link on surface",
+    "oklch(41% 0.075 248)",
+    "oklch(91.8% 0.013 74)"
+   ],
+   [
+    "button label",
+    "oklch(96% 0.008 76)",
+    "oklch(19% 0.024 52)"
+   ],
+   [
+    "title band small text",
+    "oklch(31% 0.018 54)",
+    "oklch(91.8% 0.013 74)"
+   ],
+   [
+    "dark band small text",
+    "oklch(31% 0.018 54)",
+    "oklch(88% 0.015 72)"
+   ],
+   [
+    "room card small text",
+    "oklch(31% 0.018 54)",
+    "oklch(97.6% 0.007 82)"
+   ],
+   [
+    "room price",
+    "oklch(19% 0.024 52)",
+    "oklch(97.6% 0.007 82)"
+   ],
+   [
+    "first price card",
+    "oklch(19% 0.024 52)",
+    "oklch(97.6% 0.007 82)"
+   ]
+  ]
+ },
+ "kiln": {
+  "name": "Kiln (the one dark option)",
+  "display": "Boska",
+  "body": "Geist",
+  "why": "near-black ground, cream ink, one ember accent, large radius",
+  "preload": [
+   "boska-500",
+   "geist-latin-400"
+  ],
+  "theme_color": "oklch(13% 0.012 40)",
+  "colours": {
+   "paper": "oklch(13% 0.012 40)",
+   "surface": "oklch(17.5% 0.016 40)",
+   "ink": "oklch(94% 0.02 80)",
+   "accent": "oklch(70% 0.2 45)",
+   "button": "oklch(70% 0.2 45)",
+   "dark band": "oklch(17.5% 0.016 40)"
+  },
+  "pairs": [
+   [
+    "body text on paper",
+    "oklch(94% 0.02 80)",
+    "oklch(13% 0.012 40)"
+   ],
+   [
+    "muted text on surface",
+    "oklch(72.0% 0.03 60)",
+    "oklch(17.5% 0.016 40)"
+   ],
+   [
+    "muted text on paper",
+    "oklch(72.0% 0.03 60)",
+    "oklch(13% 0.012 40)"
+   ],
+   [
+    "link on paper",
+    "oklch(70% 0.2 45)",
+    "oklch(13% 0.012 40)"
+   ],
+   [
+    "link on surface",
+    "oklch(70% 0.2 45)",
+    "oklch(17.5% 0.016 40)"
+   ],
+   [
+    "button label",
+    "oklch(14% 0.02 40)",
+    "oklch(70% 0.2 45)"
+   ],
+   [
+    "title band small text",
+    "oklch(80% 0.025 70)",
+    "oklch(13% 0.012 40)"
+   ],
+   [
+    "dark band small text",
+    "oklch(78% 0.025 70)",
+    "oklch(17.5% 0.016 40)"
+   ],
+   [
+    "room card small text",
+    "oklch(78% 0.025 70)",
+    "oklch(22% 0.018 40)"
+   ],
+   [
+    "room price",
+    "oklch(89% 0.14 78)",
+    "oklch(22% 0.018 40)"
+   ],
+   [
+    "first price card",
+    "oklch(94% 0.02 80)",
+    "oklch(22% 0.07 22)"
+   ]
+  ]
+ },
+ "terrazzo": {
+  "name": "Terrazzo",
+  "display": "Syne",
+  "body": "Onest",
+  "why": "off-white paper, white cards in ink rules, hard offset shadow, rust accent",
+  "preload": [
+   "syne-latin-700",
+   "onest-latin-400"
+  ],
+  "theme_color": "oklch(96% 0.009 82)",
+  "colours": {
+   "paper": "oklch(96% 0.009 82)",
+   "surface": "oklch(92% 0.012 82)",
+   "ink": "oklch(16% 0.006 60)",
+   "accent": "oklch(50% 0.15 38)",
+   "button": "oklch(16% 0.006 60)",
+   "dark band": "oklch(16% 0.006 60)"
+  },
+  "pairs": [
+   [
+    "body text on paper",
+    "oklch(16% 0.006 60)",
+    "oklch(96% 0.009 82)"
+   ],
+   [
+    "muted text on surface",
+    "oklch(40.5% 0.01 60)",
+    "oklch(92% 0.012 82)"
+   ],
+   [
+    "muted text on paper",
+    "oklch(40.5% 0.01 60)",
+    "oklch(96% 0.009 82)"
+   ],
+   [
+    "link on paper",
+    "oklch(50% 0.15 38)",
+    "oklch(96% 0.009 82)"
+   ],
+   [
+    "link on surface",
+    "oklch(50% 0.15 38)",
+    "oklch(92% 0.012 82)"
+   ],
+   [
+    "button label",
+    "oklch(99.5% 0.003 82)",
+    "oklch(16% 0.006 60)"
+   ],
+   [
+    "title band small text",
+    "oklch(27% 0.006 60)",
+    "oklch(92% 0.012 82)"
+   ],
+   [
+    "dark band small text",
+    "oklch(80% 0.012 80)",
+    "oklch(16% 0.006 60)"
+   ],
+   [
+    "room card small text",
+    "oklch(80% 0.012 80)",
+    "oklch(24% 0.006 60)"
+   ],
+   [
+    "room price",
+    "oklch(84% 0.09 60)",
+    "oklch(24% 0.006 60)"
+   ],
+   [
+    "first price card",
+    "oklch(16% 0.006 60)",
+    "oklch(99.5% 0.003 82)"
+   ]
+  ]
+ },
+ "wayfind": {
+  "name": "Wayfind",
+  "display": "Chivo Mono",
+  "body": "Chivo Mono",
+  "why": "cool grey paper, blue-black ink, square 2px borders, cobalt accent, amber figures on ink",
+  "preload": [
+   "chivo-mono-latin-800",
+   "chivo-mono-latin-400"
+  ],
+  "theme_color": "oklch(95.5% 0.006 250)",
+  "colours": {
+   "paper": "oklch(95.5% 0.006 250)",
+   "surface": "oklch(91% 0.009 250)",
+   "ink": "oklch(16% 0.014 262)",
+   "accent": "oklch(49% 0.22 264)",
+   "button": "oklch(49% 0.22 264)",
+   "dark band": "oklch(16% 0.014 262)"
+  },
+  "pairs": [
+   [
+    "body text on paper",
+    "oklch(16% 0.014 262)",
+    "oklch(95.5% 0.006 250)"
+   ],
+   [
+    "muted text on surface",
+    "oklch(40.0% 0.016 260)",
+    "oklch(91% 0.009 250)"
+   ],
+   [
+    "muted text on paper",
+    "oklch(40.0% 0.016 260)",
+    "oklch(95.5% 0.006 250)"
+   ],
+   [
+    "link on paper",
+    "oklch(49% 0.22 264)",
+    "oklch(95.5% 0.006 250)"
+   ],
+   [
+    "link on surface",
+    "oklch(49% 0.22 264)",
+    "oklch(91% 0.009 250)"
+   ],
+   [
+    "button label",
+    "oklch(99.5% 0.003 250)",
+    "oklch(49% 0.22 264)"
+   ],
+   [
+    "title band small text",
+    "oklch(29% 0.014 262)",
+    "oklch(91% 0.009 250)"
+   ],
+   [
+    "dark band small text",
+    "oklch(80% 0.011 250)",
+    "oklch(16% 0.014 262)"
+   ],
+   [
+    "room card small text",
+    "oklch(80% 0.011 250)",
+    "oklch(23% 0.014 262)"
+   ],
+   [
+    "room price",
+    "oklch(81% 0.16 82)",
+    "oklch(23% 0.014 262)"
+   ],
+   [
+    "first price card",
+    "oklch(96% 0.005 250)",
+    "oklch(16% 0.014 262)"
+   ]
+  ]
+ },
+ "solstice": {
+  "name": "Solstice",
+  "display": "Yeseva One",
+  "body": "Archivo",
+  "why": "cream paper, warm brown ink, gold hairlines, hard paper shadow, vermilion accent, pill buttons",
+  "preload": [
+   "yeseva-one-latin-400",
+   "archivo-latin-400"
+  ],
+  "theme_color": "oklch(94% 0.03 80)",
+  "colours": {
+   "paper": "oklch(94% 0.03 80)",
+   "surface": "oklch(89% 0.05 80)",
+   "ink": "oklch(27% 0.05 50)",
+   "accent": "oklch(50% 0.19 24)",
+   "button": "oklch(50% 0.19 24)",
+   "dark band": "oklch(27% 0.05 40)"
+  },
+  "pairs": [
+   [
+    "body text on paper",
+    "oklch(27% 0.05 50)",
+    "oklch(94% 0.03 80)"
+   ],
+   [
+    "muted text on surface",
+    "oklch(38.5% 0.06 55)",
+    "oklch(89% 0.05 80)"
+   ],
+   [
+    "muted text on paper",
+    "oklch(38.5% 0.06 55)",
+    "oklch(94% 0.03 80)"
+   ],
+   [
+    "link on paper",
+    "oklch(50% 0.19 24)",
+    "oklch(94% 0.03 80)"
+   ],
+   [
+    "link on surface",
+    "oklch(50% 0.19 24)",
+    "oklch(89% 0.05 80)"
+   ],
+   [
+    "button label",
+    "oklch(97% 0.02 85)",
+    "oklch(50% 0.19 24)"
+   ],
+   [
+    "title band small text",
+    "oklch(36% 0.05 50)",
+    "oklch(94% 0.03 80)"
+   ],
+   [
+    "dark band small text",
+    "oklch(82% 0.05 78)",
+    "oklch(27% 0.05 40)"
+   ],
+   [
+    "room card small text",
+    "oklch(82% 0.05 78)",
+    "oklch(33% 0.05 40)"
+   ],
+   [
+    "room price",
+    "oklch(84% 0.11 80)",
+    "oklch(33% 0.05 40)"
+   ],
+   [
+    "first price card",
+    "oklch(27% 0.05 50)",
+    "oklch(97% 0.02 85)"
+   ]
+  ]
+ },
+ "garden": {
+  "name": "Garden",
+  "display": "Vollkorn",
+  "body": "Hanken Grotesk",
+  "why": "warm oat paper, deep green ink, soft tints, flat surfaces, leaf-green accent, pill buttons",
+  "preload": [
+   "vollkorn-latin-600",
+   "hanken-grotesk-latin-400"
+  ],
+  "theme_color": "oklch(95.8% 0.024 90)",
+  "colours": {
+   "paper": "oklch(95.8% 0.024 90)",
+   "surface": "oklch(92.6% 0.03 90)",
+   "ink": "oklch(23% 0.05 152)",
+   "accent": "oklch(44% 0.13 142)",
+   "button": "oklch(44% 0.13 142)",
+   "dark band": "oklch(23% 0.05 152)"
+  },
+  "pairs": [
+   [
+    "body text on paper",
+    "oklch(23% 0.05 152)",
+    "oklch(95.8% 0.024 90)"
+   ],
+   [
+    "muted text on surface",
+    "oklch(40.5% 0.034 142)",
+    "oklch(92.6% 0.03 90)"
+   ],
+   [
+    "muted text on paper",
+    "oklch(40.5% 0.034 142)",
+    "oklch(95.8% 0.024 90)"
+   ],
+   [
+    "link on paper",
+    "oklch(44% 0.13 142)",
+    "oklch(95.8% 0.024 90)"
+   ],
+   [
+    "link on surface",
+    "oklch(44% 0.13 142)",
+    "oklch(92.6% 0.03 90)"
+   ],
+   [
+    "button label",
+    "oklch(97% 0.015 95)",
+    "oklch(44% 0.13 142)"
+   ],
+   [
+    "title band small text",
+    "oklch(33% 0.048 150)",
+    "oklch(92.6% 0.03 90)"
+   ],
+   [
+    "dark band small text",
+    "oklch(84% 0.03 112)",
+    "oklch(23% 0.05 152)"
+   ],
+   [
+    "room card small text",
+    "oklch(84% 0.03 112)",
+    "oklch(29% 0.05 152)"
+   ],
+   [
+    "room price",
+    "oklch(86% 0.075 128)",
+    "oklch(29% 0.05 152)"
+   ],
+   [
+    "first price card",
+    "oklch(23% 0.05 152)",
+    "oklch(86% 0.075 128)"
+   ]
+  ]
+ }
+}

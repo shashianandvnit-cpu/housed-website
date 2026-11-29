@@ -1,0 +1,80 @@
+{
+ "atelier": {
+  "body text on paper": 15.77,
+  "muted text on surface": 7.09,
+  "muted text on paper": 7.7,
+  "link on paper": 7.48,
+  "link on surface": 6.89,
+  "button label": 16.49,
+  "title band small text": 10.36,
+  "dark band small text": 9.2,
+  "room card small text": 12.33,
+  "room price": 17.29,
+  "first price card": 17.29
+ },
+ "kiln": {
+  "body text on paper": 16.88,
+  "muted text on surface": 7.62,
+  "muted text on paper": 8.07,
+  "link on paper": 6.99,
+  "link on surface": 6.6,
+  "button label": 6.93,
+  "title band small text": 10.75,
+  "dark band small text": 9.47,
+  "room card small text": 8.66,
+  "room price": 11.86,
+  "first price card": 14.8
+ },
+ "terrazzo": {
+  "body text on paper": 17.28,
+  "muted text on surface": 7.13,
+  "muted text on paper": 8.05,
+  "link on paper": 5.73,
+  "link on surface": 5.08,
+  "button label": 19.14,
+  "title band small text": 11.9,
+  "dark band small text": 10.39,
+  "room card small text": 8.81,
+  "room price": 9.89,
+  "first price card": 19.14
+ },
+ "wayfind": {
+  "body text on paper": 17.04,
+  "muted text on surface": 7.05,
+  "muted text on paper": 8.08,
+  "link on paper": 5.84,
+  "link on surface": 5.1,
+  "button label": 6.56,
+  "title band small text": 10.81,
+  "dark band small text": 10.4,
+  "room card small text": 9.05,
+  "room price": 9.22,
+  "first price card": 17.29
+ },
+ "solstice": {
+  "body text on paper": 12.79,
+  "muted text on surface": 7.17,
+  "muted text on paper": 8.37,
+  "link on paper": 5.56,
+  "link on surface": 4.76,
+  "button label": 6.08,
+  "title band small text": 9.25,
+  "dark band small text": 8.73,
+  "room card small text": 7.1,
+  "room price": 7.55,
+  "first price card": 14.0
+ },
+ "garden": {
+  "body text on paper": 14.74,
+  "muted text on surface": 7.15,
+  "muted text on paper": 7.87,
+  "link on paper": 6.52,
+  "link on surface": 5.92,
+  "button label": 6.76,
+  "title band small text": 9.63,
+  "dark band small text": 10.25,
+  "room card small text": 8.52,
+  "room price": 9.23,
+  "first price card": 11.09
+ }
+}

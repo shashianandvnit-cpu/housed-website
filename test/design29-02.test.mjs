@@ -12,7 +12,7 @@ test('item 2: both property pages offer WhatsApp us and Call on the desktop firs
     assert.match(row, /<a class="btn" href="https:\/\/wa\.me\/918000580800\?text=[^"]+" ping="[^"]+k=wa[^"]*"[^>]*>WhatsApp us<\/a>/);
     assert.match(row, /<a class="btn btn--ghost" href="tel:\+918000580800" ping="[^"]+k=call[^"]*"[^>]*>Call<\/a>/);
     assert.doesNotMatch(row.replace(/<[^>]+>/g, ' '), /80005/);
-    assert.match(css(p), /\.title \.btn--ghost\{[^}]*color:#fff/);
+    assert.match(css(p), /\.title \.btn--ghost\{[^}]*color:var\(--text\)/); // Garden restyle, 30 Nov 2026: the title band is light, so the Call outline is ink, not white
   }
 });
 

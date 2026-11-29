@@ -181,10 +181,10 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
 <style is:global>
   /* "At a glance" (SEO W1, 26 Oct 2026): six facts under the opening line of the two property pages. Here, not in global.css, so no other page's HTML changes. */
   .glance{margin-top:12px;max-width:46rem}
-  .glance h2{font-size:.8125rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+  .glance h2{font-family:var(--font);font-size:.875rem;font-weight:700;letter-spacing:0;margin:0 0 6px}
   .glance ul{margin:0;padding-left:1.1rem;display:grid;gap:2px}
   .glance li{font-size:1rem;line-height:1.4}
-  .title .glance{color:var(--on-dark)}
+  .title .glance{color:var(--body-2)}
   .hero-row{max-width:34rem;margin:4px 0}
   /* 29 Nov 2026: items 2, 5, 6 and 7 had pushed the photo down 53 to 118 px. Spacing only, so that it starts no lower than before them. */
   .hero-meta{display:contents}

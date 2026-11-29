@@ -55,7 +55,7 @@ const blocks = resolveRefs([...(noOrganization ? [] : [organization]), website, 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f7f1df" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {!notFound && <link rel="canonical" href={canonical} />}
@@ -65,8 +65,8 @@ const blocks = resolveRefs([...(noOrganization ? [] : [organization]), website, 
     <link rel="ard" href="/.well-known/ard.json" />
     <link rel="ai-catalog" href="/ai-catalog.json" />
     {preload && <link rel="preload" as="image" href={preload.href} imagesrcset={preload.srcset} imagesizes={preload.sizes} type={preload.type} fetchpriority="high" />}
-    <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/newsreader-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/vollkorn-600.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="16x16" href="/img/brand/icon-16.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/img/brand/icon-32.png" />

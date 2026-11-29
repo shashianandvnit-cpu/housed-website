@@ -2,6 +2,7 @@
 // Contact: built only from facts already published on the site (addresses, phone, email, WhatsApp; src/data/site.js and the footer).
 import Base from '../layouts/Base.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import StickyHome from '../components/StickyHome.astro';
 import { places, phone, ping } from '../data/site.js';
 const i = places.infinity, g = places.goodluck;
 const call = ping('call', Astro.url.pathname), wa = ping('wa', Astro.url.pathname);
@@ -44,4 +45,5 @@ const call = ping('call', Astro.url.pathname), wa = ping('wa', Astro.url.pathnam
     </section>
   </main>
   <SiteFooter />
+  <StickyHome />
 </Base>

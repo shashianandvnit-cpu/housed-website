@@ -50,7 +50,7 @@ const notes = `<section class="notes"><h1>Housed restyle, Phase 2: Garden, befor
 <li>test/site-wiring.test.mjs: it named the old font files. It now names the two new files and their licence files, with the size limits (Vollkorn under 20,000 bytes, total under 34,000).</li>
 <li>test/design29-02.test.mjs: it pinned the old white outline of the Call button on the former dark band. It now pins the text colour.</li></ul>
 <p>No test that pins a fact or wording changed.</p>
-<h2>Effort</h2><p>Phase 0 about 3 minutes, Phase 1 about 10 minutes, Phase 2 about 25 minutes of session time (30 Nov, from 01:18 IST). Cost more than expected: the suite caught an old colour; a long title pushed the photo down at 360; the screenshot server first served the logo with the wrong type.</p></section>`;
+<h2>Effort</h2><p>Phase 0 about 3 minutes, Phase 1 about 10 minutes, Phase 2 about 22 minutes of session time (30 Nov, 01:19 to 01:41 IST). Cost more than expected: the suite caught an old colour; a long title pushed the photo down at 360; the screenshot server first served the logo with the wrong type.</p></section>`;
 
 let screen = '', print = '';
 for (const [p, label] of PAGES) for (const w of [390, 1440]) {

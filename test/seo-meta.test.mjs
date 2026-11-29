@@ -151,7 +151,8 @@ test('AEO pass: WebSite.dateModified is the build date on every page; the head l
   const { dateOf } = await import('../src/data/updated.js'); // one date per page, from the lastmod ledger (29 Nov 2026)
   for (const p of PAGES) {
     const web = ld(p).flatMap((b) => b['@graph'] ?? [b]).find((n) => n['@type'] === 'WebSite');
-    assert.equal(web.dateModified, dateOf(p === 'index' ? '/' : `/${p}`).iso, `${p}: dateModified`);
+    if (p === '404') assert.equal(web, undefined, '404: no structured data (29 Nov 2026)');
+    else assert.equal(web.dateModified, dateOf(p === 'index' ? '/' : `/${p}`).iso, `${p}: dateModified`);
     assert.ok(html[p].includes('<link rel="sitemap" type="application/xml" href="/sitemap.xml"'), `${p}: sitemap link`);
   }
   const org = ld('index').flatMap((b) => b['@graph'] ?? [b]).find((n) => n['@type'] === 'Organization');

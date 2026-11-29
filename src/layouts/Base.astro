@@ -11,6 +11,7 @@ const { title, description, path, noindex = false, schema, breadcrumb, wide = fa
 // og:site_name and og:image:alt are the property's exact Google Business Profile name on a page of one PG, and both short names on a page that covers both (22 Nov 2026).
 const siteName = infinityOnly ? NAME.infinity : goodluckOnly ? NAME.goodluck : BOTH;
 const canonical = new URL(path, Astro.site).toString();
+const notFound = path === '/404'; // the 404 answers for any unknown URL: no canonical, language alternates or JSON-LD (29 Nov 2026)
 // Google Ads tag for customer 4923367529: the tag ID and the two conversion labels (send_to) live here and nowhere else. If any of them is not a real value,
 // or on a PREVIEW build, no tag is written and nothing is sent to Google.
 const GADS = { tag: 'AW-17888936740', wa: 'AW-17888936740/RTvUCKzo36MdEKSGjtJC', call: 'AW-17888936740/z6gtCK_o36MdEKSGjtJC' };
@@ -57,9 +58,9 @@ const blocks = resolveRefs([...(noOrganization ? [] : [organization]), website, 
     <meta name="theme-color" content="#ffffff" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="en-IN" href={canonical} />
-    <link rel="alternate" hreflang="x-default" href={canonical} />
+    {!notFound && <link rel="canonical" href={canonical} />}
+    {!notFound && <link rel="alternate" hreflang="en-IN" href={canonical} />}
+    {!notFound && <link rel="alternate" hreflang="x-default" href={canonical} />}
     {!PREVIEW && <link rel="sitemap" type="application/xml" href="/sitemap.xml" />}
     <link rel="ard" href="/.well-known/ard.json" />
     <link rel="ai-catalog" href="/ai-catalog.json" />
@@ -86,7 +87,7 @@ const blocks = resolveRefs([...(noOrganization ? [] : [organization]), website, 
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     {PREVIEW ? <meta name="robots" content="noindex,nofollow" /> : noindex && <meta name="robots" content="noindex" />}
-    {blocks.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b)} />)}
+    {!notFound && blocks.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b)} />)}
     <script is:inline>document.documentElement.className += ' js';</script>
     {gadsOn && <script is:inline set:html={gadsTag} />}
   </head>

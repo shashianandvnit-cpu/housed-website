@@ -22,8 +22,8 @@ const infinityShown = namedFaqs('infinity', kharadiFaqs).map((f) => {
   return f;
 });
 const groups = [
-  { id: 'kharadi', key: 'infinity', name: 'Housed Infinity PG, Kharadi', page: '/pg-in-kharadi', faqs: infinityShown, topics: topics.map(([k, l]) => (k === 'commute' ? [k, 'Location'] : [k, l])), wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity%20PG', cta: 'WhatsApp Infinity' },
-  { id: 'viman', key: 'goodluck', topics, name: 'Goodluck Girls PG, Viman Nagar (girls only)', page: '/girls-pg-in-viman-nagar', faqs: vimanShown, wa: 'https://wa.me/918000580800?text=Hi%20Goodluck%20Girls%20PG', cta: 'WhatsApp Goodluck' },
+  { id: 'kharadi', key: 'infinity', name: 'Housed Infinity PG, Kharadi', page: '/pg-in-kharadi', more: 'Housed Infinity PG Kharadi details and prices', faqs: infinityShown, topics: topics.map(([k, l]) => (k === 'commute' ? [k, 'Location'] : [k, l])), wa: 'https://wa.me/918000580800?text=Hi%20Housed%20Infinity%20PG', cta: 'WhatsApp Infinity' },
+  { id: 'viman', key: 'goodluck', topics, name: 'Goodluck Girls PG, Viman Nagar (girls only)', page: '/girls-pg-in-viman-nagar', more: 'Goodluck Girls PG Viman Nagar details and prices', faqs: vimanShown, wa: 'https://wa.me/918000580800?text=Hi%20Goodluck%20Girls%20PG', cta: 'WhatsApp Goodluck' },
 ];
 // Render order is topic by topic; the first six questions of each property start open.
 const OPEN = 6;
@@ -66,7 +66,7 @@ const faqSchema = faqPage([...dedupeFaqs(namedFaqs('infinity', faqInfinityQuick(
           <li><a href={`#quick-${g.id}`}>Quick answers</a></li>
           {g.sections.map((s) => <li><a href={`#${g.id}-${s.key}`}>{s.label}</a></li>)}
         </ul>
-        <p class="cta-row"><a class="btn btn--ghost" href={g.page}>Full details and prices</a> <a class="btn" href={g.wa} ping={ping('wa', Astro.url.pathname)}>{g.cta}</a></p>
+        <p class="cta-row"><a class="btn btn--ghost" href={g.page}>{g.more}</a> <a class="btn" href={g.wa} ping={ping('wa', Astro.url.pathname)}>{g.cta}</a></p>
         {g.key === 'infinity' ? (
           <section class="quick" aria-labelledby={`quick-${g.id}`}>
             <h3 id={`quick-${g.id}`} class="qh">{`Quick answers: ${g.name.split(',')[0]}`}</h3>

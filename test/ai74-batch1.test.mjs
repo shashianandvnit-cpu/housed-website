@@ -56,8 +56,8 @@ test('a contextual link to /single-room-pg-in-kharadi names the Single AC room, 
 });
 
 test('"Book a visit" is on the home page and /working-women-pg-viman-nagar and goes to the PG visit form', () => {
-  assert.match(html['index'], /href="\/pg-in-kharadi#visit"[^>]*>Book a visit<\/a>/);
-  assert.match(html['index'], /href="\/girls-pg-in-viman-nagar#visit"[^>]*>Book a visit<\/a>/);
+  assert.match(html['index'], /href="\/pg-in-kharadi#visit"[^>]*>Book a visit in Kharadi<\/a>/);
+  assert.match(html['index'], /href="\/girls-pg-in-viman-nagar#visit"[^>]*>Book a visit in Viman Nagar<\/a>/);
   assert.match(html['working-women-pg-viman-nagar'], /class="btn btn--ghost" href="\/girls-pg-in-viman-nagar#visit">Book a visit<\/a>/);
   assert.match(html['girls-pg-in-viman-nagar'], /id="visit"/);
   assert.match(html['pg-in-kharadi'], /id="visit"/);

@@ -454,5 +454,7 @@ p,li{text-wrap:pretty}
 [aria-labelledby="dt-h"] :is(h4,h5,h6){font-size:1rem}
 
 /* slot 6 */
+/* design audit 29 Nov 2026, item 6: a link that stands alone gets a 44 px target. position keeps the home card links above the card's stretched link. */
+.rating a,.solo>a{position:relative;display:inline-flex;align-items:center;min-height:44px}
 
 /* slot 7 */

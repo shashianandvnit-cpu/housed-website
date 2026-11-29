@@ -3,7 +3,7 @@ import Icon from '../components/Icon.astro';
 import gclidRef from '../scripts/gclid-ref.js?raw';
 import '../styles/global.css';
 import { SITE, sameAs, ping, PHONE_E164, PREVIEW } from '../data/site.js';
-import { lodgingRef, resolveRefs } from '../data/schema.js';
+import { lodgingRef, resolveRefs, SALES_CONTACT } from '../data/schema.js';
 import { NAME, BOTH } from '../data/names.js';
 import { dateOf, pathOf } from '../data/updated.js';
 interface Props { title: string; description: string; path: string; noindex?: boolean; schema?: object | object[]; breadcrumb?: [string, string][]; wide?: boolean; wa?: string; infinityOnly?: boolean; goodluckOnly?: boolean; skipTo?: string; noOrganization?: boolean; preload?: { href: string; srcset: string; sizes: string; type?: string } }
@@ -39,6 +39,7 @@ const organization = {
   logo: `${SITE}/img/brand/logo.png`,
   description: 'Housed runs two PGs in Pune: Housed Infinity PG in Kharadi from ₹10,000 and Goodluck Girls PG, a PG for women in Viman Nagar from ₹11,500.',
   telephone: PHONE_E164,
+  contactPoint: SALES_CONTACT,
   email: 'housed.india@gmail.com',
   sameAs,
   subOrganization: [lodgingRef('infinity'), lodgingRef('goodluck')], // defined in full on each PG's own page (src/data/schema.js)

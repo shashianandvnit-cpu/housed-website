@@ -12,6 +12,9 @@ const APP_STORES = siteSameAs.filter((u) => /^https:\/\/(apps\.apple\.com|play\.
 const PARENT = { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Housed', url: `${SITE}/` };
 const IDS = { infinity: `${SITE}/#housed-infinity`, goodluck: `${SITE}/#housed-goodluck` };
 export const lodgingRef = (key) => ({ '@id': IDS[key] });
+// The sales line and when it is answered: 9 am to 10 pm IST, written as local time (Shashi 24 Nov 2026, corrections log; test/web-phone-hours.test.mjs). On the Organization and both PG entities (29 Nov 2026).
+export const SALES_CONTACT = { '@type': 'ContactPoint', contactType: 'sales', telephone: PHONE_E164,
+  hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '09:00', closes: '22:00' } };
 
 // What is specific to each PG; everything else (name, url, phone, pin, image, map) is read from the shared data files.
 // name is the Google listing name exactly (places[key].gbp); alternateName is the earlier site name, so both resolve to the one entity. Visitors read the short display name in copy.
@@ -78,6 +81,7 @@ export const lodging = (key, { without } = {}) => {
     url: `${SITE}${p.page}`,
     description: f.description,
     telephone: PHONE_E164,
+    contactPoint: SALES_CONTACT,
     priceRange: f.priceRange,
     image: `${SITE}/img/g/${key}/${gallery[key][0].id}-1200.webp`,
     address: { '@type': 'PostalAddress', streetAddress: f.streetAddress, addressLocality: 'Pune', addressRegion: 'Maharashtra', postalCode: '411014', addressCountry: 'IN' },

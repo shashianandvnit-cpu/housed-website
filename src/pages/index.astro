@@ -8,18 +8,21 @@ import { about } from '../data/about.js';
 import { titleTests } from '../data/title-tests.js';
 import { kharadiFaqs, vimanFaqs } from '../data/faqs.js';
 import { faqPage, lodging, inGraph } from '../data/schema.js';
+import { asLocalBusiness, goodluckOffers } from '../data/w1-pages.js';
 import { NAME, namedFaqs } from '../data/names.js';
 const kFaqs = namedFaqs('infinity', kharadiFaqs.filter((f) => !f.x));
 const vFaqs = namedFaqs('goodluck', vimanFaqs.filter((f) => !f.x));
 const faqs = [...kFaqs, ...vFaqs];
 const faqSchema = faqPage(faqs, ['infinity', 'goodluck']);
 const i = places.infinity, g = places.goodluck;
+// The Goodluck entity's offers on the home page: Triple and Double as the Goodluck page words them; no Single (it is not marketed, 18 Nov 2026).
+const { makesOffer: goodluckHomeOffers } = asLocalBusiness({}, goodluckOffers.filter(([name]) => name !== 'Single'));
 ---
 <Base
   title={titleTests.pages['/'].proposed}
   description={`Two PGs in Pune: ${NAME.infinity} from ₹10,000 and ${NAME.goodluck}, girls only, from ₹11,500.`}
   path="/"
-  schema={inGraph(lodging('infinity'), lodging('goodluck'), faqSchema)}
+  schema={inGraph(lodging('infinity'), { ...lodging('goodluck'), makesOffer: goodluckHomeOffers }, faqSchema)}
   preload={{ href: '/img/g/infinity/02_room-800.webp', srcset: '/img/g/infinity/02_room-400.webp 400w, /img/g/infinity/02_room-800.webp 800w, /img/g/infinity/02_room-1200.webp 864w', sizes: '(min-width: 768px) 46vw, 100vw' }}
 >
   <section class="page-h">

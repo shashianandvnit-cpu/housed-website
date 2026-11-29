@@ -1,0 +1,17 @@
+// Restyle A, Phase 3 (30 Nov): two text colour rules that made text unreadable. The browser check is design/restyle-a/gates_contrast.mjs.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+const css = fs.readFileSync('src/styles/global.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+
+test('a link colour inside a page header never reaches the buttons', () => {
+  const rules = [...css.matchAll(/([^{}]+)\{[^{}]*\}/g)].map((m) => m[1].trim());
+  const bare = rules.flatMap((s) => s.split(',')).map((s) => s.trim()).filter((s) => /(^|\s)\.page-h p a$/.test(s));
+  assert.deepEqual(bare, [], '.page-h p a also matches the .btn links in .cta-row and overrides their text colour');
+});
+
+test('paragraphs in a dark prose section use the on-dark colour', () => {
+  assert.match(css, /\.dark\.prose p\{[^}]*color:var\(--on-dark\)/);
+  assert.ok(css.indexOf('.dark.prose p{') > css.indexOf('.prose p,.prose li{'), 'the dark rule comes after the light one');
+});

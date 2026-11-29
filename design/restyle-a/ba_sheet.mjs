@@ -12,8 +12,8 @@ const head = execSync('git rev-parse HEAD').toString().trim();
 const ist = (d) => new Date(d).toLocaleString('en-GB', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' IST';
 const PAGES = [['index', '/'], ['pg-in-kharadi', '/pg-in-kharadi'], ['girls-pg-in-viman-nagar', '/girls-pg-in-viman-nagar']];
 const COL = 700, SLICE = 1250;
-// Chrome starts before the image work: started after it, the launch timed out twice (30 Nov).
-const browser = await puppeteer.launch({ executablePath: findChrome(), headless: true, protocolTimeout: 240000 });
+// A long launch timeout: the first Chrome start on the mini can take more than 30 seconds (30 Nov).
+const browser = await puppeteer.launch({ executablePath: findChrome(), headless: true, timeout: 150000, protocolTimeout: 240000 });
 const img = async (buf) => `data:image/jpeg;base64,${(await sharp(buf).jpeg({ quality: 82 }).toBuffer()).toString('base64')}`;
 const file = (k, p, w, long) => path.join(IN, 'png', `${k}-${p}-${w}${long ? '-long' : ''}.png`);
 const sized = async (f, w) => { const b = await sharp(f).resize({ width: w === 390 ? 390 : COL }).png().toBuffer(); return { b, ...(await sharp(b).metadata()) }; };

@@ -18,7 +18,7 @@ const measure = () => {
   const shown = (e) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
   const bar = document.querySelector('.cta-bar'); const barTop = bar && shown(bar) ? bar.getBoundingClientRect().top : vh;
   const contacts = [...document.querySelectorAll('a[href^="tel:"], a[href*="wa.me"]')].filter(shown).filter((a) => { const r = a.getBoundingClientRect(); return r.bottom > 0 && r.top < vh && (a.closest('.cta-bar') || r.bottom <= barTop + 1); }).length;
-  const gal = document.querySelector('.gallery'); const firstImg = [...document.querySelectorAll('main img')].find(shown);
+  const gal = [...document.querySelectorAll('.gallery, .hero-photo')].find(shown); const firstImg = [...document.querySelectorAll('main img')].find(shown);
   const links = [...document.querySelectorAll('.solo>a, .rating a, .btn, .cta-bar a')].filter(shown).map((a) => ({ t: a.innerText.trim().replace(/\s+/g, ' ').slice(0, 40), h: Math.round(a.getBoundingClientRect().height), clipped: a.scrollWidth > a.clientWidth + 1 }));
   const cpl = [...document.querySelectorAll('p, li')].filter(shown).filter((e) => e.innerText.trim().length > 120).map((e) => { const lines = Math.max(1, Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight))); return lines > 1 ? Math.round(e.innerText.trim().length / lines) : 0; });
   return { sideways: document.documentElement.scrollWidth - vw, docH: document.documentElement.scrollHeight, contacts, photoTop: gal ? Math.round(gal.getBoundingClientRect().top) : null, imgTop: firstImg ? Math.round(firstImg.getBoundingClientRect().top) : null, links, maxCpl: Math.max(0, ...cpl), body: parseFloat(getComputedStyle(document.body).fontSize) };

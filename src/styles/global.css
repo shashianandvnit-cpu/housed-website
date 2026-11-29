@@ -418,10 +418,12 @@ p,li{text-wrap:pretty}
 .dark .btn--ghost:active{background:rgba(255,255,255,.16)}
 .page-h p a:not(.btn),.title a:not(.btn),.page-h .rating a{color:var(--text)}
 .dark.prose p{color:var(--on-dark)}
+.dark :focus-visible,.foot :focus-visible,.photo-viewer :focus-visible{outline-color:var(--ground)}
 .title .btn--ghost{color:var(--text)}
 /* Vollkorn is wider than Newsreader: on narrow phones a title would take one more line and push the photo down */
 @media (max-width:379.98px){.title h1{font-size:2rem}.page-h h1.h1-balance{font-size:1.6875rem}}
-@media (max-width:430.98px){.page-h h1{font-size:1.875rem}body:has(.page-h) .sec h2{font-size:1.5rem}}
+@media (max-width:430.98px){.page-h h1{font-size:1.875rem}}
+@media (min-width:431px) and (max-width:1023.98px){.page-h h1:not(.h1-balance){font-size:1.875rem;max-width:16em}}
 .foot{background:var(--dark);color:var(--on-dark);border-top:0;margin-top:56px}
 .foot .n{color:var(--ground)}.foot a{color:var(--ground)}
 @media (max-width:1023.98px){.foot{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}}

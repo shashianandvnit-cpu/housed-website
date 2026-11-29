@@ -11,6 +11,11 @@ test('a link colour inside a page header never reaches the buttons', () => {
   assert.deepEqual(bare, [], '.page-h p a also matches the .btn links in .cta-row and overrides their text colour');
 });
 
+test('the focus ring on the dark footer and in the photo viewer is the light colour', () => {
+  const rule = css.match(/([^{}]*):focus-visible\{outline-color:var\(--ground\)\}/g)?.join(' ') ?? '';
+  for (const box of ['.foot', '.photo-viewer', '.dark']) assert.ok(rule.includes(`${box} :focus-visible`), `${box} has a light focus ring`);
+});
+
 test('paragraphs in a dark prose section use the on-dark colour', () => {
   assert.match(css, /\.dark\.prose p\{[^}]*color:var\(--on-dark\)/);
   assert.ok(css.indexOf('.dark.prose p{') > css.indexOf('.prose p,.prose li{'), 'the dark rule comes after the light one');

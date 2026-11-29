@@ -36,16 +36,16 @@ test('the answer-first block: 40 to 80 words, directly under the H1, names the t
   const t = text(m[1]);
   const n = t.split(/\s+/).length;
   assert.ok(n >= 40 && n <= 80, `${n} words`);
-  for (const s of ['₹17,000', '₹15,000', '₹10,000']) assert.ok(t.includes(s), s);
+  for (const s of ['₹17,000', '₹10,000']) assert.ok(t.includes(s), s);
   assert.ok(h.indexOf('data-answer') < h.indexOf('<table'), 'the answer comes before the table');
 });
 
-test('pricing table: per person per month, Single AC 17,000, Single Non-AC 15,000, Double Sharing AC 10,000', () => {
+test('pricing table: per person per month, Single AC 17,000, Double Sharing AC 10,000', () => {
   const t = h.match(/<table[\s\S]*?<\/table>/)[0];
   assert.match(text(t), /per person per month/i);
   const rows = [...t.matchAll(/<tr>\s*<th scope="row">([\s\S]*?)<\/th>([\s\S]*?)<\/tr>/g)].map((m) => [text(m[1]), text(m[2])]);
-  assert.deepEqual(rows.map((r) => r[0]), ['Single AC', 'Single Non-AC', 'Double Sharing AC']);
-  assert.ok(rows[0][1].includes('₹17,000') && rows[1][1].includes('₹15,000') && rows[2][1].includes('₹10,000'));
+  assert.deepEqual(rows.map((r) => r[0]), ['Single AC', 'Double Sharing AC']);
+  assert.ok(rows[0][1].includes('₹17,000') && rows[1][1].includes('₹10,000'));
 });
 
 test('the same in every room: meals (pure veg), electricity on actuals, deposit one month refundable, lock-in 3 months, 24x7 CCTV', () => {

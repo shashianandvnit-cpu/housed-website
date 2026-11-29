@@ -1,5 +1,5 @@
 // AI-93 / Q7 (17 Nov 2026, operator): Infinity's Single non-AC is Rs 15,000 in the portal listings only. offers.js records it under listingsOnly, which no page reads,
-// so no rendered page changes (21 Nov 2026: the new page /single-or-double-room-in-kharadi reads the Single non-AC price, on a page that shows the Single room). The price cards and rows that pages render are untouched.
+// so no rendered page changes (29 Nov 2026, Shashi: Single non-AC is not marketed, so no page reads it; seo29-m-no-non-ac.test.mjs holds that). The price cards and rows that pages render are untouched.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { offers } from '../src/data/offers.js';

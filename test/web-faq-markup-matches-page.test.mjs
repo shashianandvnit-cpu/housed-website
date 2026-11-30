@@ -7,8 +7,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { tmpDir } from './tmp.mjs';
 
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-faqmatch-'));
+const OUT = tmpDir('housed-faqmatch-');
 const PAGES = ['index', 'faq', 'ac-pg-in-kharadi', 'pg-near-offices-kharadi', 'working-professionals-pg-kharadi', 'pg-guide-kharadi-viman-nagar'];
 const html = {};
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');

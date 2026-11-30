@@ -5,8 +5,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { tmpDir } from './tmp.mjs';
 
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-seo29d-'));
+const OUT = tmpDir('housed-seo29d-');
 const read = (p) => fs.readFileSync(path.join(OUT, `${p}.html`), 'utf8');
 const links = (p) => [...read(p).matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].map((m) => ({ href: m[1].match(/href="([^"]*)"/)?.[1], aria: m[1].match(/aria-label="([^"]*)"/)?.[1], text: m[2].replace(/<[^>]+>/g, '').trim() }));
 before(() => { const r = spawnSync('npx', ['astro', 'build', '--outDir', OUT], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stdout + r.stderr); });

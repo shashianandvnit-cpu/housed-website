@@ -8,8 +8,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { places } from '../src/data/site.js';
+import { tmpDir } from './tmp.mjs';
 
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-loc-'));
+const OUT = tmpDir('housed-loc-');
 const html = {};
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const text = (h) => decode(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')).trim();

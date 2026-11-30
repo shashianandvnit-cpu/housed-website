@@ -6,8 +6,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { tmpDir } from './tmp.mjs';
 
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-meals-'));
+const OUT = tmpDir('housed-meals-');
 const PHRASE = /breakfast and dinner (?:are )?included/i;
 const GOODLUCK = /Goodluck|girls|Jain|Viman Nagar|women|ladies|female|Symbiosis/i;
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');

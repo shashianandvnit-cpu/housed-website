@@ -5,8 +5,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { tmpDir } from './tmp.mjs';
 
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-wai1-'));
+const OUT = tmpDir('housed-wai1-');
 const html = {};
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const visible = (h) => decode(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').replace(/Updated \d{1,2} [A-Z][a-z]{2} 2026/, ''); // the footer's Updated line is the one allowed year (web bundle W-2); its date moves with BUILD_DATE

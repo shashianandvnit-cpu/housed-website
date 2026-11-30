@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { median, extractRun, summarizePage, warningsFor, measure, findChrome, chromeRoots, runLighthouse, PAGES, LIMITS, RUNS } from '../scripts/speed-check.mjs';
+import { tmpDir } from './tmp.mjs';
 
 const lhr = (lcp, cls, score = 0.99, v = '13.6.0') => ({ lighthouseVersion: v, categories: { performance: { score } }, audits: { 'largest-contentful-paint': { numericValue: lcp }, 'cumulative-layout-shift': { numericValue: cls } } });
 
@@ -62,7 +63,7 @@ const cft = (root, rev) => {
   const p = path.join(root, `chromium-${rev}`, 'chrome-mac-arm64', 'Google Chrome for Testing.app', 'Contents', 'MacOS', 'Google Chrome for Testing');
   fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, ''); return p;
 };
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'housed-chrome-'));
+const tmp = () => tmpDir('housed-chrome-');
 const NOWHERE = '/nonexistent/chrome';
 
 test('the browser folders, in order: PLAYWRIGHT_BROWSERS_PATH, the mini cache on M6Data, Playwright\'s macOS default, ~/.hermes/tools', () => {

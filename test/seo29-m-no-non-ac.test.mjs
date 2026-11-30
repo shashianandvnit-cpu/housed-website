@@ -6,8 +6,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { tmpDir } from './tmp.mjs';
 
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-seo29m-'));
+const OUT = tmpDir('housed-seo29m-');
 // Every page of the Infinity PG alone.
 const INFINITY = ['pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-eon-it-park', 'pg-near-offices-kharadi', 'working-professionals-pg-kharadi', 'single-room-pg-in-kharadi', 'single-or-double-room-in-kharadi'];
 const NO_AC = /non[-\s]?a\/?c\b|non[-\s]air|without\s+(an?\s+)?(a\/?c\b|air)/i;

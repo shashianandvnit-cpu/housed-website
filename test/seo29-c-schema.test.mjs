@@ -6,8 +6,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { tmpDir } from './tmp.mjs';
 
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-seo29c-'));
+const OUT = tmpDir('housed-seo29c-');
 const nodes = (p) => [...fs.readFileSync(path.join(OUT, `${p}.html`), 'utf8').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => { const b = JSON.parse(m[1]); return b['@graph'] ?? [b]; });
 const entity = (p, key) => nodes(p).find((n) => n['@id'] === `https://www.housed.co.in/#housed-${key}` && n.name);
 before(() => { const r = spawnSync('npx', ['astro', 'build', '--outDir', OUT], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stdout + r.stderr); });

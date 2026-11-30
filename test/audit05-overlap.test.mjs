@@ -5,8 +5,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { tmpDir } from './tmp.mjs';
 
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-audit05-'));
+const OUT = tmpDir('housed-audit05-');
 // the skill copy is not tracked in git (.gitignore), so it is read from the main checkout; the test skips when the script is absent
 const OVERLAP = path.join(os.homedir(), 'HousedPG/website/.claude/skills/service-area-pages/scripts/overlap.py');
 const PAGES = ['single-room-pg-in-kharadi', 'working-professionals-pg-kharadi', 'pg-near-eon-it-park', 'ac-pg-in-kharadi', 'pg-near-offices-kharadi', 'pg-in-kharadi'];

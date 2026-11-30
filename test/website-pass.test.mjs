@@ -12,11 +12,12 @@ import { quick, quickFor, VARIANT } from '../src/data/quick-answers.js';
 import { acQuick } from '../src/data/ac-quick.js'; // W-AI1: the AC page's quick answers carry no Single non-AC
 import { faqInfinityQuick } from '../src/data/faq-infinity.js';
 import { infinityQuick, goodluckQuick } from '../src/data/w1-pages.js';
+import { tmpDir } from './tmp.mjs';
 // SEO W1 (26 Oct 2026): the two property pages have their own quick-answer lists (src/data/w1-pages.js).
 const PROPERTY_PAGES = ['pg-in-kharadi', 'girls-pg-in-viman-nagar', 'ac-pg-in-kharadi']; // the AC page carries no Organization either (A1 batch, 17 Nov 2026)
 const quickOf = (p, prop) => (p === 'ac-pg-in-kharadi' ? acQuick() : p === 'pg-in-kharadi' ? infinityQuick() : p === 'girls-pg-in-viman-nagar' ? goodluckQuick() : quickFor(prop, p));
 
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-pass-'));
+const OUT = tmpDir('housed-pass-');
 const INFINITY = ['pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-eon-it-park'];
 const GOODLUCK = ['girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-symbiosis-viman-nagar'];
 const PAGES = ['index', ...INFINITY, ...GOODLUCK, 'faq'];

@@ -7,8 +7,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { tmpDir } from './tmp.mjs';
 
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-dtest-'));
+const OUT = tmpDir('housed-dtest-');
 const INF = { alt: 'Housed Infinity PG building with the vertical Housed sign', other: /Viman|Goodluck|Symbiosis|girls?\b|women|ladies|female/i };
 const GL = { alt: 'Building facade seen from the lane, with the Housed GoodLuck sign, a large tree and a paved path', other: /Kharadi|Infinity|EON|working professionals|\bsingle non-AC/i };
 // D site-wide (Shashi 19 Nov 2026 22:09): every property and local page. key = the phrase that must be in the H4, H5 and H6 headings of the block.

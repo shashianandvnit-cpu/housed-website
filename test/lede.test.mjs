@@ -10,11 +10,12 @@ import { placeOf } from '../src/data/landmarks.js';
 import { lede } from '../src/data/lede.js';
 import { ledeKharadi } from '../src/data/lede-kharadi.js';
 import { goodluck as w1Goodluck, infinity as w1Infinity } from '../src/data/w1-pages.js';
+import { tmpDir } from './tmp.mjs';
 // W-AI1 (26 Oct 2026): /pg-in-kharadi's opening line is in lede-kharadi.js (lede.js is shared, so editing it would move other pages' sitemap lastmod).
 // SEO W1 (26 Oct 2026): /girls-pg-in-viman-nagar's line carries no travel time and is in w1-pages.js.
 const ledeOf = (p) => (p === '/pg-in-kharadi' ? ledeKharadi : p === '/girls-pg-in-viman-nagar' ? w1Goodluck.lede : lede[p]);
 
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-lede-'));
+const OUT = tmpDir('housed-lede-');
 const PATHS = ['/pg-in-kharadi', '/pg-near-eon-it-park', '/girls-pg-in-viman-nagar'];
 const html = {};
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');

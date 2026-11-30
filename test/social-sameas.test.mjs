@@ -8,6 +8,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { socialProfiles } from '../src/data/social-profiles.js';
 import { sameAs } from '../src/data/site.js';
+import { tmpDir } from './tmp.mjs';
 
 const SIX = [
   ['LinkedIn', 'https://www.linkedin.com/company/housed-pg-pune'],
@@ -17,7 +18,7 @@ const SIX = [
   ['Facebook', 'https://www.facebook.com/housedpg'],
   ['Instagram', 'https://www.instagram.com/housed_coliving/'],
 ];
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-social-'));
+const OUT = tmpDir('housed-social-');
 let pages = [];
 before(() => {
   const r = spawnSync('npx', ['astro', 'build', '--outDir', OUT], { encoding: 'utf8' });

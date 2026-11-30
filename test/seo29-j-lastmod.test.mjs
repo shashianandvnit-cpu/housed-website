@@ -8,6 +8,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { pageContent, readLedger } from '../scripts/lastmod-ledger.mjs';
 import { dateOf, pathOf } from '../src/data/updated.js';
+import { tmpDir } from './tmp.mjs';
 
 const page = ({ title = 'T', desc = 'D', main = '<h1>H</h1><p>Body text</p>', head = '', header = '<a>Menu</a>', foot = 'Foot', form = 'Name', ld = '1', date = '2026-11-22', cls = 'a' } = {}) =>
   `<!doctype html><html><head><title>${title}</title><meta name="description" content="${desc}">${head}<script type="application/ld+json">{"v":${ld}}</script></head><body><a class="skip" href="#main">Skip</a><div class="wrap"><div class="hd"><nav>${header}</nav><details class="menu"><nav>${header}</nav></details></div><div class="${cls}">${main}<p>Last updated: <time datetime="${date}">${date}</time></p></div><aside><div id="wa-form" class="waf"><label>${form}</label></div></aside><footer class="foot">${foot}<p class="updated">Updated ${date}</p></footer><div class="cta-bar"><a>${foot}</a></div></div><script>${ld}</script></body></html>`;
@@ -29,7 +30,7 @@ test('pathOf: the ledger key of a built address', () => {
   assert.deepEqual(['/', '/index.html', '/faq', '/faq.html', '/faq/'].map(pathOf), ['/', '/', '/faq', '/faq', '/faq']);
 });
 
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-seo29j-'));
+const OUT = tmpDir('housed-seo29j-');
 before(() => { const r = spawnSync('npx', ['astro', 'build', '--outDir', OUT], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stdout + r.stderr); });
 test('every sitemap URL: sitemap lastmod = ledger date = footer date = WebSite.dateModified = every on-page "Last updated"', () => {
   const ledger = readLedger('lastmod-ledger.json');

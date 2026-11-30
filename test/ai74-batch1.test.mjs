@@ -6,8 +6,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { tmpDir } from './tmp.mjs';
 
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-ai74-'));
+const OUT = tmpDir('housed-ai74-');
 const PAGES = ['index', 'pg-in-kharadi', 'ac-pg-in-kharadi', 'single-room-pg-in-kharadi', 'working-professionals-pg-kharadi', 'pg-near-eon-it-park', 'pg-near-offices-kharadi',
   'girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'pg-near-business-parks-viman-nagar', 'faq', 'pg-guide-kharadi-viman-nagar',
   'contact', 'privacy', 'rules', 'terms', 'sitemap'];

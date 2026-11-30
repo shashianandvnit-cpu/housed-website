@@ -6,8 +6,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { acPage } from '../src/data/ac-page.js';
+import { tmpDir } from './tmp.mjs';
 
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-audit03-'));
+const OUT = tmpDir('housed-audit03-');
 let html;
 before(() => {
   const r = spawnSync('npx', ['astro', 'build', '--outDir', OUT], { encoding: 'utf8' });

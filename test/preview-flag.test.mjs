@@ -5,8 +5,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { tmpDir } from './tmp.mjs';
 
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-preview-'));
+const OUT = tmpDir('housed-preview-');
 let pages;
 before(() => {
   const r = spawnSync('npx', ['astro', 'build', '--outDir', OUT], { encoding: 'utf8', env: { ...process.env, PREVIEW: '1' } });

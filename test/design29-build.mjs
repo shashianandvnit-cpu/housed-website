@@ -5,8 +5,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { tmpDir } from './tmp.mjs';
 
-export const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-da29-'));
+export const OUT = tmpDir('housed-da29-');
 export const page = (slug) => fs.readFileSync(path.join(OUT, `${slug}.html`), 'utf8');
 /** All CSS of a built page: linked files and inline <style> blocks, in page order. */
 export const css = (slug) => [...page(slug).matchAll(/<link rel="stylesheet" href="([^"]+)"|<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => (m[1] ? fs.readFileSync(path.join(OUT, m[1]), 'utf8') : m[2])).join('\n');

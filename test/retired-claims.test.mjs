@@ -8,10 +8,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { offers } from '../src/data/offers.js';
+import { tmpDir } from './tmp.mjs';
 
 const RETIRED = /no (?:price|rent|rate) (?:increase|hike)s?|(?:price|rent|rate)s? (?:increase|hike)s?\s+before\s+dec|locked[- ](?:in )?(?:rates?|prices?|rent)|(?:rates?|prices?) (?:are |stay )?locked|no surprise (?:hikes?|increases?)|price (?:freeze|lock)/i;
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-retired-'));
+const OUT = tmpDir('housed-retired-');
 let girls = '';
 before(() => {
   const r = spawnSync('npx', ['astro', 'build', '--outDir', OUT], { encoding: 'utf8' });

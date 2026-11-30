@@ -8,9 +8,10 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { places, sameAs } from '../src/data/site.js';
 import { dateOf } from '../src/data/updated.js';
+import { tmpDir } from './tmp.mjs';
 
 const INF = 'Housed Infinity PG - Kharadi Branch', GL = 'Goodluck Girls PG - Viman Nagar Branch';
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-names-'));
+const OUT = tmpDir('housed-names-');
 const html = {}, files = {};
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const text = (h) => decode(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')).trim();

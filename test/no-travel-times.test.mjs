@@ -6,8 +6,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { tmpDir } from './tmp.mjs';
 
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-notimes-'));
+const OUT = tmpDir('housed-notimes-');
 const walkDir = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walkDir(path.join(d, e.name)) : [path.join(d, e.name)]));
 // Same cleaning for every file: drop styles, scripts other than JSON-LD, tags, and the travelmode URL parameter, then look at what a reader or a crawler sees.
 const visible = (s) => s.replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<script(?![^>]*ld\+json)[\s\S]*?<\/script>/g, ' ').replace(/travelmode=driving/g, ' ').replace(/<[^>]+>/g, ' ');

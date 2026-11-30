@@ -11,11 +11,12 @@ import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
 import { commute, mapVersion } from '../src/data/landmarks.js';
 import { places } from '../src/data/site.js';
+import { tmpDir } from './tmp.mjs';
 
 const require = createRequire(import.meta.url);
 const sharp = require('sharp');
 const ROOT = new URL('..', import.meta.url).pathname;
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-map-'));
+const OUT = tmpDir('housed-map-');
 const BUDGET = { avif: 70000, webp: 90000 }; // bytes; the PNG was 135,287 and 118,018
 const html = {};
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');

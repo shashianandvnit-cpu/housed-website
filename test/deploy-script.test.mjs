@@ -5,11 +5,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { tmpDir } from './tmp.mjs';
 
 const SCRIPT = path.resolve('scripts/deploy.mjs');
 const LOG = (d) => path.join(d, 'calls.log');
 function setup({ noindex = false } = {}) {
-  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-deploy-'));
+  const d = tmpDir('housed-deploy-');
   const bin = path.join(d, 'bin'); fs.mkdirSync(bin);
   fs.mkdirSync(path.join(d, 'dist'));
   const page = (url, extra = '') => `<!doctype html><html><head><meta charset="utf-8"><link rel="canonical" href="${url}">${extra}</head><body></body></html>`;

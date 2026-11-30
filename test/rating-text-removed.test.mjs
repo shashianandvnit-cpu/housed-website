@@ -9,8 +9,9 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { profiles } from '../src/data/reviews.js';
 import { places } from '../src/data/site.js';
+import { tmpDir } from './tmp.mjs';
 
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-rating-'));
+const OUT = tmpDir('housed-rating-');
 const PAGES = {
   'pg-in-kharadi': 'infinity', 'ac-pg-in-kharadi': 'infinity', 'pg-near-eon-it-park': 'infinity', 'single-room-pg-in-kharadi': 'infinity', 'working-professionals-pg-kharadi': 'infinity', 'pg-near-offices-kharadi': 'infinity',
   'girls-pg-in-viman-nagar': 'goodluck', 'pg-near-symbiosis-viman-nagar': 'goodluck', 'pg-near-business-parks-viman-nagar': 'goodluck', 'working-women-pg-viman-nagar': 'goodluck',

@@ -7,8 +7,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { pageHashes, updateLedger, lastmodFor, staleSlugs } from '../scripts/lastmod-ledger.mjs';
+import { tmpDir } from './tmp.mjs';
 
-const mk = (pages) => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-ledger-')); for (const [n, h] of Object.entries(pages)) fs.writeFileSync(path.join(d, n), h); return d; };
+const mk = (pages) => { const d = tmpDir('housed-ledger-'); for (const [n, h] of Object.entries(pages)) fs.writeFileSync(path.join(d, n), h); return d; };
 
 test('pageHashes: one hash per built page, 404 left out, "/" for index', () => {
   const d = mk({ 'index.html': 'home', 'faq.html': 'faq', '404.html': 'nope', 'sitemap.xml': '<x/>' });

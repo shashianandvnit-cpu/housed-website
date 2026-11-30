@@ -6,8 +6,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { tmpDir } from './tmp.mjs';
 
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-meals-sched-'));
+const OUT = tmpDir('housed-meals-sched-');
 const SCHEDULE = /breakfast|lunch|dinner|all three meals|\b7:30\b|\b9:30\b|9:00 am|twice daily|\b2 a day\b/i;
 const files = {};
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));

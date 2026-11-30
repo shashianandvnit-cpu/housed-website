@@ -11,8 +11,9 @@ import { commute } from '../src/data/landmarks.js';
 import { places } from '../src/data/site.js';
 import { acPage } from '../src/data/ac-page.js';
 import { infinity as w1Infinity } from '../src/data/w1-pages.js';
+import { tmpDir } from './tmp.mjs';
 
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-build-'));
+const OUT = tmpDir('housed-build-');
 const PAGES = ['index', 'pg-in-kharadi', 'ac-pg-in-kharadi', 'girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-eon-it-park', 'pg-near-symbiosis-viman-nagar', 'faq', 'terms', 'rules', 'privacy', 'sitemap', '404'];
 const html = {};
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');

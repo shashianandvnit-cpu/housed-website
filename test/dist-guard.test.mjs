@@ -7,11 +7,12 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { audit, blocksAll } from '../scripts/dist-guard.mjs';
+import { tmpDir } from './tmp.mjs';
 
 let OUT = process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : null;
 before(() => {
   if (OUT) return;
-  OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-guard-'));
+  OUT = tmpDir('housed-guard-');
   const r = spawnSync('npx', ['astro', 'build', '--outDir', OUT], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stdout + r.stderr);
 });
@@ -22,7 +23,7 @@ test('the built site is clean: every sitemap page has its own canonical and no n
 });
 
 // The guard must fail when it should: each case is a copy of the built site with one thing broken.
-const broken = (mutate) => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-guard-bad-')); fs.cpSync(OUT, d, { recursive: true }); mutate(d); return audit(d); };
+const broken = (mutate) => { const d = tmpDir('housed-guard-bad-'); fs.cpSync(OUT, d, { recursive: true }); mutate(d); return audit(d); };
 const edit = (d, file, fn) => { const p = path.join(d, file); fs.writeFileSync(p, fn(fs.readFileSync(p, 'utf8'))); };
 
 test('the guard fails on a noindex meta tag', () => {

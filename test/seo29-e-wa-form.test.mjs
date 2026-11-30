@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
 import { spawnSync } from 'node:child_process';
+import { tmpDir } from './tmp.mjs';
 
 const file = (p) => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
 const NEW = file('../src/scripts/wa-form.js'), OLD = file('./fixtures/wa-form.968efad.js'), GCLID = file('../src/scripts/gclid-ref.js');
@@ -48,7 +49,7 @@ test('a past date is announced in the status line; an accepted or empty date is 
 // The pages recorded at 968efad that are still built: /pg-in-viman-nagar became a 301 on 29 Nov 2026.
 const FORM_PAGES = Object.entries(BEFORE).filter(([p]) => p !== 'pg-in-viman-nagar');
 
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-seo29e-'));
+const OUT = tmpDir('housed-seo29e-');
 const read = (p) => fs.readFileSync(path.join(OUT, `${p}.html`), 'utf8');
 before(() => { const r = spawnSync('npx', ['astro', 'build', '--outDir', OUT], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stdout + r.stderr); });
 const formOf = (h) => h.match(/<div id="wa-form"[\s\S]*?<\/div>/)[0];

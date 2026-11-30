@@ -9,6 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { mapEmbeds } from '../src/data/map-embeds.js';
 import { mapSrc } from '../src/data/footer-extras.js';
 import { googleReviews, profiles } from '../src/data/reviews.js';
+import { tmpDir } from './tmp.mjs';
 
 const INF_MAP = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.187189377359!2d73.94516399999999!3d18.565597699999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c345f8a20873%3A0xfb8985a584ac7c59!2sHoused%20Infinity%20PG%20-%20Kharadi%20Branch!5e0!3m2!1sen!2sin!4v1795143768775!5m2!1sen!2sin';
 const GL_MAP = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.1252982827823!2d73.9097348!3d18.568388999999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c15074484a9f%3A0x4cc0bcc0303bee4f!2sGoodluck%20Girls%20PG%20-%20Viman%20Nagar%20Branch!5e0!3m2!1sen!2sin!4v1795143835556!5m2!1sen!2sin';
@@ -27,7 +28,7 @@ const GL = [
   ['Shalini', 'The food is tasty and hygienic, the housekeeping is regular, and the rooms are clean, comfortable, and well-maintained.'],
   ['Rani', 'I had a wonderful experience staying at Goodluck PG for 2 years. The environment was comfortable, safe, and friendly, and the facilities were good.'],
 ];
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-hs022data-'));
+const OUT = tmpDir('housed-hs022data-');
 const html = {};
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 before(() => {

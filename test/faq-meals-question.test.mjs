@@ -6,8 +6,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { tmpDir } from './tmp.mjs';
 
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-faqmeals-'));
+const OUT = tmpDir('housed-faqmeals-');
 const read = (f) => fs.readFileSync(path.join(OUT, f), 'utf8');
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const faqNames = (h) => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => { const j = JSON.parse(m[1]); return j['@graph'] ?? [j]; }).filter((n) => n['@type'] === 'FAQPage').flatMap((n) => n.mainEntity.map((e) => [e.name, e.acceptedAnswer.text]));

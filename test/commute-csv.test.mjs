@@ -7,6 +7,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { commute, commuteMeta, faqDrive, aboutDrive, driveNote, km } from '../src/data/landmarks.js';
 import { kharadiFaqs, vimanFaqs } from '../src/data/faqs.js';
+import { tmpDir } from './tmp.mjs';
 
 const CSV = 'src/data/sources/Infinity_nearby_offices_2026-10-17.csv';
 // An independent, five-line reader (the script has its own): header, then company,building,drive minutes,km,walk minutes.
@@ -118,7 +119,7 @@ test('no source file still points at a place that left the card (Global Business
 
 test('scripts/commute-from-csv.mjs: --write puts the CSV numbers into landmarks.js whatever was there, and the check passes afterwards', () => {
   const realBefore = fs.readFileSync('src/data/landmarks.js', 'utf8');
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'csv-'));
+  const tmp = tmpDir('csv-');
   const file = path.join(tmp, 'landmarks.js');
   let src = fs.readFileSync('src/data/landmarks.js', 'utf8');
   const wrong = (_m, a, b) => `${a}99${b}99`; // km 99, min 99

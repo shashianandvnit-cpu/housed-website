@@ -7,11 +7,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { tmpDir } from './tmp.mjs';
 
 const TARGET = '/single-or-double-room-in-kharadi';
 const LINKED = ['ac-pg-in-kharadi', 'single-room-pg-in-kharadi', 'working-professionals-pg-kharadi'];
 const VIMAN = ['girls-pg-in-viman-nagar', 'pg-near-business-parks-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'working-women-pg-viman-nagar'];
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-roomlink-'));
+const OUT = tmpDir('housed-roomlink-');
 const html = {};
 const mainOf = (h) => h.slice(h.indexOf('<main'), h.lastIndexOf('</main>'));
 const links = (h) => [...h.matchAll(/<a\b[^>]*href="([^"#?]*)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => ({ href: m[1].replace('https://www.housed.co.in', '') || '/', text: m[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() }));

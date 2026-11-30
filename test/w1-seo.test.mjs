@@ -7,8 +7,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { infinity, goodluck } from '../src/data/w1-pages.js';
+import { tmpDir } from './tmp.mjs';
 
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-w1-'));
+const OUT = tmpDir('housed-w1-');
 const PAGES = ['pg-in-kharadi', 'girls-pg-in-viman-nagar'];
 const html = {};
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');

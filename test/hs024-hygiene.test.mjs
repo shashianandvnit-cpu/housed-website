@@ -9,11 +9,12 @@ import { spawnSync } from 'node:child_process';
 import { places, sameAs } from '../src/data/site.js';
 import { profiles } from '../src/data/reviews.js';
 import { commute } from '../src/data/landmarks.js';
+import { tmpDir } from './tmp.mjs';
 
 const INF = 'https://www.google.com/maps/place/Housed+Infinity+PG+-+Kharadi+Branch/@18.5655977,73.945164,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2c345f8a20873:0xfb8985a584ac7c59!8m2!3d18.5655977!4d73.945164';
 const GL = 'https://www.google.com/maps/place/Goodluck+Girls+PG+-+Viman+Nagar+Branch/@18.568389,73.9097348,17z/data=!3m1!4b1!4m6!3m5!1s0x3bc2c15074484a9f:0x4cc0bcc0303bee4f!8m2!3d18.568389!4d73.9097348';
 const SHORT = /share\.google|maps\.app\.goo\.gl|goo\.gl\/|g\.co\/|bit\.ly|tinyurl|t\.co\/|lnkd\.in|youtu\.be/i;
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'housed-hs024-'));
+const OUT = tmpDir('housed-hs024-');
 const walkDir = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walkDir(path.join(d, e.name)) : [path.join(d, e.name)]));
 let files = [];
 before(() => {

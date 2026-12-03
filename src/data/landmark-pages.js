@@ -1,7 +1,7 @@
 // Landmark pages: one per property, written from facts already on the property page. Every drive time and distance in the copy comes from
 // the commute data in landmarks.js, so the page, the FAQ and the card always agree.
 import { kharadiFaqs, vimanFaqs, parentFaqs } from './faqs.js';
-import { placeOf, km, driveNote, faqDrive, kharadiDistance, kharadiNear, kharadiFar, eonIs } from './landmarks.js';
+import { placeOf, km, driveNote, faqDrive, kharadiDistance, kharadiNear, kharadiFar, eonIs, extraPlaces } from './landmarks.js';
 import { offers } from './offers.js';
 import { goodluckHead } from './goodluck-title.js';
 import { places } from './site.js';
@@ -23,6 +23,9 @@ export const trust = [
 const rate = (label) => offers.infinity.priceCards.find((c) => c.l === label).v;
 const answer = (list, start) => list.find((f) => f.q.startsWith(start)).a;
 // The offices within 2 km other than WTC Kharadi (which has its own question above), named from the commute data.
+// Zensar Knowledge Park: 3.1 km by road (extraPlaces, HS-055); the EON page says it from the data, in agreement with /pg-near-offices-kharadi.
+const zensar = extraPlaces.infinity.find((p) => p.id === 'zensar-knowledge-park');
+const zensarIs = `${zensar.name} is ${zensar.km.toFixed(1)} km by road from the PG`;
 const otherNear = (() => {
   const ps = ['city-vista', 'panchshil-business-hub'].map((id) => placeOf('infinity', id));
   if (ps.some((p) => p.km > 2)) throw new Error('otherNear: a named office is no longer within 2 km');
@@ -54,11 +57,11 @@ export const landmarks = {
     },
     sections: [{ id: 'phases', heading: 'The two phases of EON IT Park', paragraphs: [eonPhases] }],
     intro: `The PG is on Pune Nagar Road in Tulaja Bhawani Nagar, Kharadi. ${eonIs()}, and this page gives the distance to seven offices and tech parks. Rooms, photos and reviews are on the`,
-    nearNote: 'Zensar and the Kharadi bypass are in the same part of Kharadi; message us on WhatsApp for directions to either.',
+    nearNote: `${zensarIs}. The Kharadi bypass is in the same part of Kharadi; message us on WhatsApp for directions.`,
     faqs: [
       { q: 'Is there a PG near EON IT Park?', a: `Yes. Housed Infinity PG is a PG for working professionals on Pune Nagar Road, in Tulaja Bhawani Nagar, Kharadi. ${eonIs(' from it')}.` },
       { q: 'How far is the PG from EON IT Park and WTC Kharadi?', a: `${kharadiDistance()} ${eonIs(' from the PG')}. ${driveNote('infinity')}` },
-      { q: 'Which other offices are near the PG?', a: `${otherNear.names} are within 2 km of the PG. ${kharadiFar().byRoad} For Zensar and the Kharadi bypass, message us on WhatsApp for directions.` },
+      { q: 'Which other offices are near the PG?', a: `${otherNear.names} are within 2 km of the PG. ${kharadiFar().byRoad} ${zensarIs}. For the Kharadi bypass, message us on WhatsApp for directions.` },
       { q: 'Where is the PG?', a: `${places.infinity.address}. Each row of the commute list opens Google Maps directions from the PG.` },
       { q: 'What does the PG near EON IT Park cost?', a: `A Single AC room is ${rate('Single AC')} a month and a Double Sharing AC room ${rate('Double Sharing AC')} per person, with meals included and electricity on actuals.` },
       { q: 'Are meals included?', a: 'Yes. Meals, home-cooked vegetarian, are included in the rent.' },

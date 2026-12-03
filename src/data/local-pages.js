@@ -1,7 +1,7 @@
 // The four local-search pages built from the operator's drafts of 30 Oct 2026 (BU/upload/local_seo_drafts_2026-10-30.html), in the landmark-page template
 // (LandmarkPage.astro), plus the guide's data. Every distance and price is read from landmarks.js and offers.js, never typed here.
 // Each page stands alone: drop one by deleting its key here and its file in src/pages; the footer links follow this list.
-import { placeOf, km, eonIs, eonKm, nearestFirst, driveNote } from './landmarks.js';
+import { placeOf, km, eonIs, eonKm, nearestFirst, driveNote, extraPlaces } from './landmarks.js';
 import { offers } from './offers.js';
 import { GOODLUCK_AC } from './goodluck-ac.js';
 import { places } from './site.js';
@@ -33,10 +33,18 @@ const PRICES_G = `Triple sharing ${rateG('Triple sharing')} a month, double shar
 const ADDR_I = places.infinity.address.replace(', Pune, Maharashtra 411014', ', Pune 411014');
 const ADDR_G = places.goodluck.address.replace(', Pune, Maharashtra 411014', ', Pune 411014');
 
-const closestI = () => {
+// HS-055: `extraIds` are places a page names in its text that are not on the card (extraPlaces). The sentence then says what the data says: every card office is within the farthest card figure,
+// and the named extra is farther, at its own km. Nothing is counted in words ("all seven" is gone for such a page). With no extras the sentence is the one every other Kharadi page already has.
+const closestI = (extraIds = []) => {
   const all = ['bny', 'city-vista', 'panchshil-business-hub', 'wtc-kharadi', 'itpp', 'gera-commerzone', 'eon-it-park'].map((id) => placeOf('infinity', id));
   const kms = all.flatMap((p) => (p.phases ? p.phases.map((x) => x.km) : [p.km]));
   const near = all.filter((p) => !p.phases).reduce((x, y) => (y.km < x.km ? y : x));
+  if (extraIds.length) {
+    const [x, ...more] = extraPlaces.infinity.filter((e) => extraIds.includes(e.id));
+    if (!x || more.length) throw new Error('closestI: name exactly one extra place');
+    if (x.km <= Math.max(...kms)) throw new Error('closestI: an extra place must be farther than every card place');
+    return `${near.long ?? near.name} is the closest, at ${km(near)} from the PG. Every office on the list above is within ${Math.max(...kms).toFixed(1)} km of the PG; ${x.name} is farther, at ${x.km.toFixed(1)} km by road.`;
+  }
   return `${near.long ?? near.name} is the closest, at ${km(near)} from the PG. All seven places on the list above are within ${Math.max(...kms).toFixed(1)} km of the PG.`;
 };
 const closestG = () => {
@@ -151,14 +159,14 @@ export const localPages = {
     roomsHeading: 'Rooms and rent', cardHeading: 'Distance from the PG to each office or tech park', quick: false,
     summary: `Housed Infinity PG is a PG for working professionals in Kharadi, Pune, at ${ADDR_I}.`,
     sections: [
-      section('closest', 'Which office is closest', { paragraphs: [closestI(), `From the PG by road, nearest first: ${nearestFirst('infinity')}.`] }),
+      section('closest', 'Which office is closest', { paragraphs: [closestI(['zensar-knowledge-park']), `From the PG by road, nearest first: ${nearestFirst('infinity', undefined, { full: ['itpp'], extra: ['zensar-knowledge-park'] })}.`] }),
       section('included', 'Meals and what is included', { paragraphs: [MEALS_I], items: INCLUDED_I }),
     ],
     links: [['/pg-in-kharadi', 'PG in Kharadi: rooms, photos and reviews'], ['/pg-near-eon-it-park', 'PG near EON IT Park'], ['/working-professionals-pg-kharadi', 'PG for working professionals in Kharadi']],
     faqs: [
       { q: 'Is there a PG near WTC Kharadi?', a: `Yes. Housed Infinity PG is a PG for working professionals at ${ADDR_I}, and WTC Kharadi is ${inf('wtc-kharadi')} from the PG.` },
       { q: 'Is there a PG near Gera Commerzone?', a: `Yes. Housed Infinity PG is a PG for working professionals at ${ADDR_I}, and Gera Commerzone is ${inf('gera-commerzone')} from the PG.` },
-      { q: 'Is there a PG near ITPP?', a: `Yes. Housed Infinity PG is a PG for working professionals at ${ADDR_I}, and ITPP is ${inf('itpp')} from the PG.` },
+      { q: 'Is there a PG near ITPP?', a: `Yes. Housed Infinity PG is a PG for working professionals at ${ADDR_I}, and International Tech Park Pune (ITPP) is ${inf('itpp')} from the PG.` },
       { q: 'Is there a PG near BNY?', a: `Yes. BNY (Prestige Alphatech) is ${inf('bny')} from Housed Infinity PG, a PG for working professionals in Kharadi, Pune.` },
       { q: 'Is there a PG near City Vista?', a: `Yes. Housed Infinity PG is a PG for working professionals at ${ADDR_I}, and City Vista is ${inf('city-vista')} from the PG.` },
       { q: 'Is there a PG near Panchshil Business Hub?', a: `Yes. Housed Infinity PG is a PG for working professionals at ${ADDR_I}, and Panchshil Business Hub is ${inf('panchshil-business-hub')} from the PG.` },

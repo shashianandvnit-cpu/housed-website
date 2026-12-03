@@ -34,7 +34,7 @@ export const commute = {
       { id: 'panchshil-business-hub', csv: 'Panchshil Business Hub', name: 'Panchshil Business Hub', lat: 18.5562366, lng: 73.9442003, fid: '0x3bc2c3f6ef7a3541:0x322a2b4241270dc8', km: 1.6, min: 4 },
       { id: 'bny', csv: 'BNY', name: 'BNY', long: 'BNY (Prestige Alphatech)', lat: 18.5562934, lng: 73.9385749, osm: 'way/1134553968', km: 1.4, min: 5 },
       { id: 'wtc-kharadi', csv: 'World Trade Center Pune', name: 'WTC Kharadi', long: 'World Trade Center (WTC) Kharadi', lat: 18.5522991, lng: 73.9480975, fid: '0x3bc2c3c4e6d47d57:0x1498d250fd70ddd8', km: 1.8, min: 5 },
-      { id: 'itpp', csv: 'International Tech Park Pune (ITPP)', name: 'ITPP', lat: 18.5615918, lng: 73.9552464, fid: '0x3bc2c376ec6af44f:0xd3ee9968f2453572', km: 1.8, min: 5 },
+      { id: 'itpp', csv: 'International Tech Park Pune (ITPP)', name: 'ITPP', fullName: 'International Tech Park Pune (ITPP)', lat: 18.5615918, lng: 73.9552464, fid: '0x3bc2c376ec6af44f:0xd3ee9968f2453572', km: 1.8, min: 5 },
       { id: 'gera-commerzone', csv: 'Gera Commerzone', name: 'Gera Commerzone', lat: 18.5548527, lng: 73.955664, src: 'Google Maps place "Gera Commerzone Kharadi" (operator, 17 Oct 2026)', km: 2.1, min: 6 },
     ],
   },
@@ -81,11 +81,17 @@ export const mapVersion = (key) => {
   return h.toString(36);
 };
 
+/** Places a page names in its text but the card and its map do not show (the card and its map are the seven places above; a new row would need a new map image, a paid Static Maps call).
+ *  Zensar Knowledge Park: 3.1 km by road, Google Maps, measured by Claude in Chrome on 3 Dec 2026 from the PG pin 18.565598, 73.945164 (report chrome_zensar_distance_2026-12-03.md, HS-055). Km only. */
+export const extraPlaces = {
+  infinity: [{ id: 'zensar-knowledge-park', name: 'Zensar Knowledge Park', km: 3.1, src: 'Google Maps, measured by Claude in Chrome on 3 Dec 2026 from 18.565598, 73.945164 (chrome_zensar_distance_2026-12-03.md)' }],
+};
+
 const joinAnd = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
 /** The places of a PG, nearest first, as one sentence tail: "BNY (Prestige Alphatech) 1.4 km, City Vista 1.5 km, A and B 1.8 km each, ...". Distances in km by road; an entry with phases (EON IT Park) is split into its phases;
 . `ids` picks the places (default all); equal distances keep their alphabetical order. Built from the commute data, so it cannot disagree with the card (AI-62, 15 Nov 2026). */
-export const nearestFirst = (key, ids) => joinAnd(commute[key].places.filter((p) => !ids || ids.includes(p.id))
-  .flatMap((p) => (p.phases ? p.phases.map((x) => ({ label: `${p.name} ${x.label}`, km: x.km })) : [{ label: p.long ?? p.name, km: p.km }]))
+export const nearestFirst = (key, ids, { full = [], extra = [] } = {}) => joinAnd([...commute[key].places.filter((p) => !ids || ids.includes(p.id)), ...(extraPlaces[key] ?? []).filter((p) => extra.includes(p.id))]
+  .flatMap((p) => (p.phases ? p.phases.map((x) => ({ label: `${p.name} ${x.label}`, km: x.km })) : [{ label: full.includes(p.id) ? (p.fullName ?? p.long ?? p.name) : (p.long ?? p.name), km: p.km }]))
   .sort((a, b) => a.km - b.km || a.label.localeCompare(b.label))
   .map((r) => `${r.label} ${r.km.toFixed(1)} km`));
 /** One place of a PG, by id. */

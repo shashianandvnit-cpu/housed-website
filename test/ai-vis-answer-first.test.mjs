@@ -54,8 +54,7 @@ test('infinity: table of Single AC 17,000 and Double Sharing AC 10,000 per perso
 test('goodluck: table of Triple 11,500 and Double from 15,000 only; girls only; no single, four-sharing or AC upgrade price in the new block', () => {
   const t = table('goodluck');
   assert.ok(t);
-  assert.deepEqual(rowsOf(t).map((r) => [r[0], r[1].match(/₹[\d,]+/)[0]]), [['Triple sharing', '₹11,500'], ['Double sharing', '₹15,000']]);
-  assert.match(rowsOf(t)[1][1], /from/i);
+  assert.deepEqual(rowsOf(t).map((r) => [r[0], r[1].match(/₹[\d,]+/)[0]]), [['Triple sharing', '₹11,500'], ['Double sharing', '₹15,000'], ['Bigger double room', '₹17,500']]);
   const mine = `${answer('goodluck')} ${text(t)}`;
   assert.match(mine, /girls[- ]only/i);
   assert.ok(!/single|four|4-sharing|quad|AC\b|air.?condition|upgrade|22,000/i.test(mine), mine);

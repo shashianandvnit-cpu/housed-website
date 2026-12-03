@@ -18,9 +18,9 @@ const CONTACT = { '@type': 'ContactPoint', contactType: 'sales', telephone: '+91
 
 test('home #housed-goodluck: the Goodluck page\'s Triple and Double offers, and no Single', () => {
   const home = entity('index', 'goodluck').makesOffer, page = entity('girls-pg-in-viman-nagar', 'goodluck').makesOffer;
-  assert.deepEqual(home.map((o) => o.name), ['Triple sharing', 'Double sharing']);
-  assert.deepEqual(home, page.filter((o) => o.name !== 'Single'));
-  assert.deepEqual(page.map((o) => o.name), ['Triple sharing', 'Double sharing', 'Single'], 'the Goodluck page is unchanged');
+  assert.deepEqual(home.map((o) => o.name), ['Triple sharing', 'Double sharing', 'Bigger double room']);
+  assert.deepEqual(home, page);
+  assert.ok(!page.some((o) => o.name === 'Single'), 'no Goodluck single offer (HS-056 F)');
 });
 test('Organization and every full LodgingBusiness definition carry the contactPoint', () => {
   assert.deepEqual(nodes('index').find((n) => n['@type'] === 'Organization').contactPoint, CONTACT);

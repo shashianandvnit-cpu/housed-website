@@ -1,11 +1,12 @@
 // SEO W1 (26 Oct 2026, operator): the two property pages, /pg-in-kharadi and /girls-pg-in-viman-nagar, each with a query-led title and description, an "At a glance" block, its own
 // FAQ, and LocalBusiness data. It lives in this file, not in the shared data files, so no other page's content or sitemap <lastmod> changes. Every figure is read from offers.js,
 // landmarks.js and site.js, never typed here. No travel time anywhere: distances are kilometres by road. One Infinity fact is still owed by the operator (the move-in date); it is an "ask" placeholder and carries no fact.
-import { offers } from './offers.js';
+import { offers, goodluckSharing } from './offers.js';
 import { placeOf, km, eonKm, eonIs } from './landmarks.js';
 import { GOODLUCK_AC } from './goodluck-ac.js';
 import { places, phone } from './site.js';
 import { quick, quickFor } from './quick-answers.js';
+import { SAFETY_GOODLUCK, NOT_AFFILIATED } from './shared-sentences.js';
 import { kharadiFaqs, vimanFaqs } from './faqs.js';
 import { titleTests } from './title-tests.js';
 import { NAME } from './names.js';
@@ -51,6 +52,8 @@ export const infinity = {
     { q: 'What drinking water does Housed Infinity PG provide?', a: 'Drinking water is RO, bought from an authorised vendor.' },
     advanceFaq,
     depositRefundFaq,
+    // HS-056 D (Shashi, 3 Dec 2026): the visible premium question on /pg-in-kharadi, the approved answer from faqs.js, no new price. "Luxury" is dropped from the question, the answer is word for word.
+    { q: 'Is Housed Infinity PG a premium PG?', a: std(kharadiFaqs, 'Is this a premium or luxury PG?').a },
   ],
 };
 /** /pg-in-kharadi's quick answers: the shared list as it is. Cooking is confirmed by the operator (26 Oct 2026: the Business Profile and /rules say residents may cook in the pantry room), so its answer stays. */
@@ -61,17 +64,17 @@ export const goodluck = {
   sub: `Goodluck Girls PG · girls only · ${km(law)} to Symbiosis Law School`,
   commuteHeading: 'Places nearby',
   commuteNote: 'Approximate distances by road from the PG. Tap a row for directions in Google Maps.',
-  suits: `Goodluck Girls PG is a ladies PG in Viman Nagar, a girls-only PG for working women and Symbiosis students, with meals included. Triple sharing is ${gl('Triple sharing')} with electricity on actuals; Double sharing starts from ${gl('Double from')} and Single from ${gl('Single from')}. It is ${km(law)} from Symbiosis Law School, ${km(scmc)} from the Symbiosis Centre for Media and Communication and ${km(sky)} from Sky One Corporate Park, by road. Residents are 100% female, with a boom barrier, biometric entry, 24x7 CCTV and a guard on duty.`,
+  suits: `Goodluck Girls PG is a ladies PG in Viman Nagar, a girls-only PG for working women and Symbiosis students, with meals included. ${goodluckSharing()} Electricity is on actuals. It is ${km(law)} from Symbiosis Law School, ${km(scmc)} from the Symbiosis Centre for Media and Communication and ${km(sky)} from Sky One Corporate Park, by road. Residents are 100% female. ${SAFETY_GOODLUCK} ${NOT_AFFILIATED}`,
   glance: [
     `Triple sharing ${gl('Triple sharing')} a month. ${GOODLUCK_AC}`,
-    `Double sharing from ${gl('Double from')}, single from ${gl('Single from')}`,
+    `Double sharing ${gl('Double sharing')}, or ${gl('Bigger double room')} for the bigger double room`,
     'Girls only, for working women and Symbiosis students',
     'Meals included, pure veg with Jain options',
     `Symbiosis Law School ${km(law)} from the PG by road`,
     "Deposit one month's rent, lock-in 3 months",
   ],
   faqs: [
-    { q: 'How much is a girls PG in Viman Nagar?', a: `Triple sharing is ${gl('Triple sharing')} a month, double sharing starts from ${gl('Double from')} and single from ${gl('Single from')}. ${GOODLUCK_AC}` },
+    { q: 'How much is a girls PG in Viman Nagar?', a: `${goodluckSharing()} ${GOODLUCK_AC}` },
     { q: 'Is there a girls PG near Symbiosis in Viman Nagar?', a: `Yes, Goodluck Girls PG is ${km(scmc)} from the Symbiosis Centre for Media and Communication and ${km(law)} from Symbiosis Law School, by road.` },
     { q: 'Is Goodluck Girls PG only for girls?', a: 'Yes, it is 100% female only, with no males and no co-ed.' },
     { q: 'Is food included at the girls PG?', a: 'Yes, meals are included, pure veg, cooked in our own kitchen, with Jain options.' },
@@ -82,7 +85,7 @@ export const goodluck = {
     std(vimanFaqs, 'Is parking available?'),
     std(vimanFaqs, 'How do I book or visit?', true),
     // AI-40 W2 (15 Nov 2026, operator facts): Goodluck has triple sharing as well as double and single, so its room answer never says "single and double only".
-    { q: 'What room types does Goodluck Girls PG have?', a: `Triple, double and single sharing rooms: Triple sharing is ${gl('Triple sharing')} a month, Double starts from ${gl('Double from')} and Single from ${gl('Single from')}.` },
+    { q: 'What room types does Goodluck Girls PG have?', a: `${goodluckSharing()}` },
     { q: 'Is pest control done at Goodluck Girls PG?', a: 'Yes, pest control is scheduled at Goodluck Girls PG.' },
     { q: 'How do I get something repaired at Goodluck Girls PG?', a: 'Raise the repair in the Housed app. A technician is resident at the PG.' },
     { q: 'What drinking water does Goodluck Girls PG provide?', a: 'Drinking water is RO, bought from an authorised vendor.' },
@@ -103,4 +106,4 @@ export const asLocalBusiness = (node, offerList) => ({
   ...(offerList ? { makesOffer: offerList.map(([name, price, from]) => ({ '@type': 'Offer', name, description: `${name}: ${from ? 'from ' : ''}₹${Number(price).toLocaleString('en-IN')} a month, meals included`, priceSpecification: { '@type': 'UnitPriceSpecification', [from ? 'minPrice' : 'price']: String(price), priceCurrency: 'INR', unitText: 'MONTH' } })) } : {}),
 });
 const num = (v) => v.replace(/[^\d]/g, '');
-export const goodluckOffers = [['Triple sharing', num(gl('Triple sharing'))], ['Double sharing', num(gl('Double from')), true], ['Single', num(gl('Single from')), true]];
+export const goodluckOffers = [['Triple sharing', num(gl('Triple sharing'))], ['Double sharing', num(gl('Double sharing'))], ['Bigger double room', num(gl('Bigger double room'))]];

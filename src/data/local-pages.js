@@ -2,10 +2,11 @@
 // (LandmarkPage.astro), plus the guide's data. Every distance and price is read from landmarks.js and offers.js, never typed here.
 // Each page stands alone: drop one by deleting its key here and its file in src/pages; the footer links follow this list.
 import { placeOf, km, eonIs, eonKm, nearestFirst, driveNote, extraPlaces } from './landmarks.js';
-import { offers } from './offers.js';
+import { offers, goodluckSharing } from './offers.js';
 import { GOODLUCK_AC } from './goodluck-ac.js';
 import { places } from './site.js';
 import { NAME } from './names.js';
+import { NOTICE, SAFETY_INFINITY, SAFETY_GOODLUCK } from './shared-sentences.js';
 
 const I = offers.infinity, G = offers.goodluck;
 const gl = (id) => km(placeOf('goodluck', id));
@@ -30,7 +31,7 @@ const ROOM_LINK = ['/single-or-double-room-in-kharadi', 'Single or double room i
 const INCLUDED_G = ['Meals included', '100 Mbps WiFi', 'Daily housekeeping', 'Attached washroom in every room', 'Power backup in common areas', 'Boom barrier, biometric, CCTV, three-tier security', 'Self-service laundry', 'Two-wheeler parking'];
 const MEALS_G = 'Pure vegetarian with Jain options; meals included. Mini cooking allowed per house rules.';
 const PRICES_I = `Single AC ${rateI('Single AC')} a month and Double Sharing AC ${rateI('Double Sharing AC')} per person a month, both with meals included.`;
-const PRICES_G = `Triple sharing ${rateG('Triple sharing')} a month, double sharing from ${rateG('Double from')} and single from ${rateG('Single from')}. ${GOODLUCK_AC} Electricity on actuals.`;
+const PRICES_G = `${goodluckSharing()} ${GOODLUCK_AC} Electricity on actuals.`;
 const ADDR_I = places.infinity.address.replace(', Pune, Maharashtra 411014', ', Pune 411014');
 const ADDR_G = places.goodluck.address.replace(', Pune, Maharashtra 411014', ', Pune 411014');
 
@@ -71,6 +72,8 @@ export const localPages = {
     sections: [
       section('closest', 'Which place is closest', { paragraphs: [closestG(), `From the PG by road, nearest first: ${nearestFirst('goodluck', ['panchshil-business-park-tower-b', 'solitaire-business-hub', 'poloroche-business-avenue', 'sky-one-corporate-park', 'weikfield-it-citi-info-park'])}.`] }),
       section('included', 'Meals and what is included', { paragraphs: [MEALS_G], items: INCLUDED_G }),
+      section('safety', 'Safety', { paragraphs: [SAFETY_GOODLUCK] }),
+      section('notice', 'Notice period', { paragraphs: [NOTICE] }),
     ],
     links: [['/girls-pg-in-viman-nagar', 'Girls PG in Viman Nagar: rooms, photos and reviews'], ['/girls-pg-in-viman-nagar', 'PG in Viman Nagar for women'], ['/pg-near-symbiosis-viman-nagar', 'PG near Symbiosis'], ['/working-women-pg-viman-nagar', 'Working women PG in Viman Nagar']],
     faqs: [
@@ -80,7 +83,7 @@ export const localPages = {
       nearQ('Sky One Corporate Park', `Goodluck Girls PG is ${gl('sky-one-corporate-park')} from Sky One Corporate Park. Goodluck Girls PG is a PG for women only.`),
       nearQ('Weikfield IT Citi Info Park', `Goodluck Girls PG is ${gl('weikfield-it-citi-info-park')} from Weikfield IT Citi Info Park. Goodluck Girls PG is a PG for women only.`),
       nearQ('Symbiosis Law School', `Goodluck Girls PG is ${gl('symbiosis-law-school')} from Symbiosis Law School. Goodluck Girls PG is a PG for women only.`),
-      { q: 'What does a room cost?', a: `A triple sharing room costs ${rateG('Triple sharing')} per month with electricity on actuals; double sharing is from ${rateG('Double from')} per month; single is from ${rateG('Single from')} per month. ${GOODLUCK_AC}` },
+      { q: 'What does a room cost?', a: `${goodluckSharing()} Electricity is on actuals. ${GOODLUCK_AC}` },
       { q: 'Is Jain food available?', a: `Yes. ${MEALS_G}` },
     ],
   },
@@ -133,6 +136,7 @@ export const localPages = {
         '300 Mbps WiFi.',
       ] }),
       section('who', 'Who the single room is for', { paragraphs: [`A working professional in Kharadi who wants a private room close to the office. ${closestI()}`] }),
+      section('safety', 'Safety', { paragraphs: [SAFETY_INFINITY] }),
       section('included', 'Meals with the single room', { paragraphs: [`Meals are included in the ${rateI('Single AC')} rent and are pure vegetarian. The rent also covers WiFi, AC, daily housekeeping and maintenance; the working professionals page has the full list.`] }),
       section('terms', 'Booking the single room', { items: [`A ${feeOf(I)} pre-booking fee holds the room, is non-refundable and is adjusted against the first month's rent.`, "The deposit is one month's rent, the lock-in is 3 months, the notice period is 30 days and there is no brokerage.", 'The full terms, including refunds and rent dates, are on the Terms page.'] }),
     ],
@@ -162,6 +166,7 @@ export const localPages = {
     sections: [
       section('closest', 'Which office is closest', { paragraphs: [closestI(['zensar-knowledge-park']), `From the PG by road, nearest first: ${nearestFirst('infinity', undefined, { full: ['itpp'], extra: ['zensar-knowledge-park'] })}.`] }),
       section('included', 'Meals and what is included', { paragraphs: [MEALS_I], items: INCLUDED_I }),
+      section('notice', 'Notice period', { paragraphs: [NOTICE] }),
     ],
     links: [['/pg-in-kharadi', 'PG in Kharadi: rooms, photos and reviews'], ['/pg-near-eon-it-park', 'PG near EON IT Park'], ['/working-professionals-pg-kharadi', 'PG for working professionals in Kharadi']],
     faqs: [
@@ -216,7 +221,7 @@ export const guide = {
     { q: 'Which PG in Kharadi is for working professionals?', a: 'Housed Infinity PG is a PG for working professionals in Kharadi, Pune.' },
     { q: 'Which PG in Viman Nagar is for women?', a: `Goodluck Girls PG is a PG for women only at ${ADDR_G}.` },
     { q: 'What does a room cost in Kharadi at Housed Infinity PG?', a: `A Single AC room costs ${rateI('Single AC')} per month with meals included, and a Double Sharing AC room is ${rateI('Double Sharing AC')} per person per month with meals included, at Housed Infinity PG in Kharadi.` },
-    { q: 'What does a room cost in Viman Nagar at Goodluck Girls PG?', a: `A triple sharing room costs ${rateG('Triple sharing')} per month; double sharing is from ${rateG('Double from')} and single from ${rateG('Single from')}, with electricity on actuals. ${GOODLUCK_AC}` },
+    { q: 'What does a room cost in Viman Nagar at Goodluck Girls PG?', a: `${goodluckSharing()} Electricity is on actuals. ${GOODLUCK_AC}` },
     { q: 'How far is EON IT Park from Housed Infinity PG?', a: `${eonIs(' from the PG')}.` },
     { q: 'How far is Symbiosis Law School from Goodluck Girls PG?', a: `Symbiosis Law School is ${gl('symbiosis-law-school')} from the PG at ${ADDR_G}.` },
     { q: 'Are meals included at Housed Infinity PG?', a: 'Yes. Meals are included, and residents may cook in the pantry room at Housed Infinity PG.' },

@@ -4,7 +4,7 @@
 // and the three Goodluck pages follow the same practice. Variant 0 is the property page's and the one /faq shows.
 // Prices and drive times are read from offers.js and landmarks.js, never typed here. The Kharadi distance is the operator's standard (kharadiDistance in landmarks.js,
 // 16 Oct 2026, reworded 17 Oct 2026); the offices within 2 km are named from kharadiNear(), never typed here.
-import { offers } from './offers.js';
+import { offers, goodluckSharing } from './offers.js';
 import { placeOf, km, kharadiNear, eonKm, eonIs } from './landmarks.js';
 import { GOODLUCK_AC } from './goodluck-ac.js';
 import { places } from './site.js';
@@ -19,7 +19,7 @@ const skyKm = km(placeOf('goodluck', 'sky-one-corporate-park'));
 const FEE = ['A ₹1,000 pre-booking fee holds the room and is adjusted against rent.', 'A ₹1,000 pre-booking fee holds the room, and the amount is adjusted against rent.', 'The room is held with a ₹1,000 pre-booking fee, which is adjusted against rent.'];
 const PHONE = '080005 80800';
 const PRICES_I = (a, b) => `Single AC is ${a} a month and Double Sharing AC is ${b} per person a month, with meals included.`;
-const PRICES_G = () => `Triple sharing is ${gl('Triple sharing')} a month, double sharing is from ${gl('Double from')} and single is from ${gl('Single from')}.`;
+const PRICES_G = () => goodluckSharing();
 
 // [question, answer] x 3 wordings per topic. The Infinity pages: /pg-in-kharadi, /ac-pg-in-kharadi, /pg-near-eon-it-park.
 // The Goodluck pages: /girls-pg-in-viman-nagar, /pg-near-symbiosis-viman-nagar, /working-women-pg-viman-nagar.
@@ -73,9 +73,9 @@ const goodluck = [
     ['Is Goodluck Girls PG for working women or students?', 'Both. It is a PG for women, and working professionals and students live here in about equal numbers. Goodluck Girls PG is a PG for women in Viman Nagar, Pune, and meals are included in the rent.'],
   ],
   [
-    ['What are the room types and prices at Goodluck Girls PG?', `Triple sharing is ${gl('Triple sharing')} a month, double sharing is from ${gl('Double from')} and single is from ${gl('Single from')}. ${GOODLUCK_AC} Meals, WiFi and housekeeping are included in the rent.`],
-    ['What does a bed cost at the PG near Symbiosis?', `A triple sharing room is ${gl('Triple sharing')} a month. Double sharing rooms start from ${gl('Double from')} and single rooms from ${gl('Single from')}. ${GOODLUCK_AC}`],
-    ['Which rooms can a working woman choose, and at what price?', `Choose triple sharing at ${gl('Triple sharing')} a month, double sharing from ${gl('Double from')} or single from ${gl('Single from')}. ${GOODLUCK_AC} Meals, WiFi and housekeeping are covered by the rent.`],
+    ['What are the room types and prices at Goodluck Girls PG?', `${goodluckSharing()} ${GOODLUCK_AC} Meals, WiFi and housekeeping are included in the rent.`],
+    ['What does a bed cost at the PG near Symbiosis?', `${goodluckSharing()} ${GOODLUCK_AC}`],
+    ['Which rooms can a working woman choose, and at what price?', `${goodluckSharing()} ${GOODLUCK_AC} Meals, WiFi and housekeeping are covered by the rent.`],
   ],
   [
     ['What is included in the rent at Goodluck Girls PG?', `Meals, WiFi and housekeeping are included in the rent. Electricity is charged on actuals. Meals are pure vegetarian with Jain options. ${GOODLUCK_AC} Every room has an attached washroom.`],

@@ -1,5 +1,6 @@
 // "About this PG": six plain declarative sentences per property. Every fact is already published elsewhere on the page.
 import { aboutDrive, kharadiDistance } from './landmarks.js';
+import { goodluckSharing } from './offers.js';
 export const about = {
   infinity: [
     'Housed Infinity PG is a PG in Kharadi, Pune for working professionals, close to EON IT Park.',
@@ -12,7 +13,7 @@ export const about = {
   ],
   goodluck: [
     'Goodluck Girls PG is a girls-only PG in Viman Nagar, Pune, a ladies PG for working women and Symbiosis students.',
-    'Triple sharing is ₹11,500 monthly with electricity on actuals, while Double sharing starts from ₹15,000 and Single from ₹22,000.',
+    `${goodluckSharing()} Electricity is on actuals.`,
     'Meals are included: pure veg, cooked in our own kitchen.',
     'The deposit is one month and the lock-in is three months.',
     aboutDrive('goodluck'),

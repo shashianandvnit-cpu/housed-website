@@ -59,9 +59,7 @@ const c = {
     { name: 'Triple sharing', photo: null, // no photo shows three beds; the card is text only (a two-bed photo would show the wrong room type)
       desc: 'Electricity on actuals. Meals, WiFi and daily housekeeping included. Every room has an attached washroom.', price: '₹11,500', unit: 'per month', unitWide: '' },
     { name: 'Double sharing', photo: '11_room',
-      desc: 'Meals, WiFi and daily housekeeping included. Every room has an attached washroom.', price: '₹15,000', unit: 'prices start from, per month', unitWide: '' },
-    { name: 'Single', photo: '03_room',
-      desc: 'Meals, WiFi and daily housekeeping included. Every room has an attached washroom.', price: '₹22,000', unit: 'prices start from, per month', unitWide: '' },
+      desc: `Meals, WiFi and daily housekeeping included. Every room has an attached washroom. ${offers.goodluck.rows.find((r) => r.k === 'Bigger double room').v} for the bigger double room.`, price: '₹15,000', unit: 'per month', unitWide: '' },
   ],
   sideRows: offers.goodluck.rows,
   sideNote: offers.goodluck.note,

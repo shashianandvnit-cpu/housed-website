@@ -67,7 +67,7 @@ test('"Book a visit" is on the home page and /working-women-pg-viman-nagar and g
 test('/faq and the guide show room types and prices in the first block, with the price cards of the other pages', () => {
   for (const p of ['faq', 'pg-guide-kharadi-viman-nagar']) {
     const head = html[p].slice(html[p].indexOf('<section class="page-h">'), html[p].indexOf('<main'));
-    for (const s of ['Single AC', '₹17,000', 'Double Sharing AC', '₹10,000', 'Triple sharing', '₹11,500', 'Double sharing, from', '₹15,000']) assert.ok(head.includes(s), `${p} first block lacks ${s}`);
+    for (const s of ['Single AC', '₹17,000', 'Double Sharing AC', '₹10,000', 'Triple sharing', '₹11,500', 'Double sharing', '₹15,000', '₹17,500 for the bigger double room']) assert.ok(head.includes(s), `${p} first block lacks ${s}`);
     assert.equal((head.match(/class="pc-row"/g) ?? []).length, 2, p);
   }
 });

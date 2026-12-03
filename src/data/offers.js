@@ -21,10 +21,15 @@ export const offers = {
   goodluck: {
     priceCards: [
       { l: 'Triple sharing', v: '₹11,500', n: 'per month, electricity on actuals' },
-      { l: 'Double sharing, from', v: '₹15,000', n: 'Single from ₹22,000, meals included' },
+      { l: 'Double sharing', v: '₹15,000', n: 'per month, meals included; ₹17,500 for the bigger double room' },
     ],
-    rows: [{ k: 'Triple sharing', v: '₹11,500' }, { k: 'Double from', v: '₹15,000' }, { k: 'Single from', v: '₹22,000' }],
+    // 3 Dec 2026 (Shashi, 17:12 IST, HS-056): the Goodluck single price is off the website; the double is ₹15,000, or ₹17,500 for the bigger double room (a room-size difference only; no other reason is written).
+    rows: [{ k: 'Triple sharing', v: '₹11,500' }, { k: 'Double sharing', v: '₹15,000' }, { k: 'Bigger double room', v: '₹17,500' }],
     note: 'Per month. Electricity on actuals; meals, WiFi and housekeeping included. 1-month deposit, 3-month lock-in. ₹1,000 pre-booking fee, adjusted against rent.',
     terms: '1-month deposit · 3-month lock-in · 1-month notice · electricity on actuals · no brokerage · ₹1,000 pre-booking fee, non-refundable, adjusted against rent',
   },
 };
+
+/** The one Goodluck sharing sentence (Shashi, 3 Dec 2026, 17:12 IST). Every page, FAQ answer and generated file that states the Triple and Double prices uses it; figures come from `rows` above. */
+const gRow = (k) => offers.goodluck.rows.find((r) => r.k === k).v;
+export const goodluckSharing = () => `Triple sharing is ${gRow('Triple sharing')} a month and double sharing is ${gRow('Double sharing')}, or ${gRow('Bigger double room')} for the bigger double room.`;

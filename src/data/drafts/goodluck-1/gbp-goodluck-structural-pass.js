@@ -2,11 +2,11 @@
 // structural pass on the Goodluck Girls PG - Viman Nagar Branch Business Profile, drawn from the 8 Oct logged-out read of the profile and the nine named competitors plus the
 // other top-3 listings (BU/reports/goodluck_competitor_profiles_2026-10-08.md) and the 7 Oct rank read (competitor_ranks_viman_2026-10-07.md).
 // Prices and distances are READ from offers.js and landmarks.js. A service is named as the query it should answer, as typed in the rank read.
-import { offers } from '../../offers.js';
+import { offers, goodluckSharing } from '../../offers.js';
 import { placeOf, km } from '../../landmarks.js';
 
 const row = (k) => offers.goodluck.rows.find((r) => r.k === k).v;
-const triple = row('Triple sharing'), dbl = row('Double from'), single = row('Single from');
+const triple = row('Triple sharing'), sharing = goodluckSharing(); // 3 Dec 2026 (HS-056 F): no single price in any Goodluck text
 const scmc = placeOf('goodluck', 'symbiosis-scmc'), law = placeOf('goodluck', 'symbiosis-law-school');
 const RENT_INCLUDES = 'Breakfast and dinner (pure veg, cooked in our own kitchen), WiFi and daily housekeeping are included; electricity is on actuals.';
 
@@ -30,15 +30,14 @@ export const gbpGoodluckPass = {
   // 2. Services: one per query, named as the query, priced from offers.js. Each description is under 300 characters and states only published facts.
   //    The Phoenix and airport services carry no distance because landmarks.js has no such place yet (see needs).
   services: [
-    { name: 'PG in Viman Nagar', price: triple, priceNote: 'from, per month', desc: `Girls-only PG at Ganga Nebula, Mhada Colony, Viman Nagar. Triple sharing ${triple}, Double from ${dbl}, Single from ${single} a month. ${RENT_INCLUDES}` },
+    { name: 'PG in Viman Nagar', price: triple, priceNote: 'from, per month', desc: `Girls-only PG at Ganga Nebula, Mhada Colony, Viman Nagar. ${sharing} ${RENT_INCLUDES}` },
     { name: 'Girls PG in Viman Nagar', price: triple, priceNote: 'from, per month', desc: `100% female, no males, no co-ed. Biometric entry, boom barrier, 24x7 CCTV and a guard on duty. ${RENT_INCLUDES}` },
     { name: 'Ladies PG Viman Nagar', price: triple, priceNote: 'from, per month', desc: `Ladies PG for working women and Symbiosis students. ${RENT_INCLUDES}` },
-    { name: 'Working Women PG Viman Nagar', price: triple, priceNote: 'from, per month', desc: `For working women: breakfast and dinner included, WiFi 100 Mbps, daily housekeeping. Triple sharing ${triple}, Double from ${dbl}, Single from ${single}. Electricity on actuals.` },
+    { name: 'Working Women PG Viman Nagar', price: triple, priceNote: 'from, per month', desc: `For working women: breakfast and dinner included, WiFi 100 Mbps, daily housekeeping. ${sharing} Electricity on actuals.` },
     { name: 'PG near Symbiosis Viman Nagar', price: triple, priceNote: 'from, per month', desc: `By road: Symbiosis Centre for Media and Communication ${km(scmc)}, Symbiosis Law School ${km(law)}. ${RENT_INCLUDES}` },
     { name: 'PG near Symbiosis Law School', price: triple, priceNote: 'from, per month', desc: `Symbiosis Law School is ${km(law)} away by road. Girls only; breakfast and dinner included.` },
     { name: 'Veg PG Viman Nagar', price: triple, priceNote: 'from, per month', desc: 'Pure veg, cooked in our own kitchen, with Jain options. Breakfast 7:30 to 9:00 am and dinner 7:30 to 9:30 pm are included in the rent.' },
-    { name: 'AC PG Viman Nagar', price: triple, priceNote: 'from, per month, without AC', desc: `AC is available on request at an extra charge. The prices shown (Triple sharing ${triple}, Double from ${dbl}, Single from ${single}) are without AC. Meals, WiFi and daily housekeeping included.` },
-    { name: 'Single Room PG Viman Nagar', price: single, priceNote: 'from, per month', desc: `Single room from ${single} a month. Breakfast and dinner, WiFi and daily housekeeping included; electricity on actuals.` },
+    { name: 'AC PG Viman Nagar', price: triple, priceNote: 'from, per month, without AC', desc: `AC is available on request at an extra charge. The prices shown (${sharing}) are without AC. Meals, WiFi and daily housekeeping included.` },
     { name: 'PG near Phoenix Mall Viman Nagar', price: triple, priceNote: 'from, per month', desc: `Girls-only PG in Viman Nagar. ${RENT_INCLUDES}`, needs: "No distance to Phoenix Marketcity on the site yet: add the place to landmarks.js with scripts/compute-commute.mjs, then add 'N km by road' here." },
     { name: 'PG near Pune Airport', price: triple, priceNote: 'from, per month', desc: `Girls-only PG in Viman Nagar. ${RENT_INCLUDES}`, needs: "No distance to Pune Airport on the site yet (the airport is where Goodluck is not in the top 20 on any point): add it to landmarks.js first; do not state a distance before." },
     { name: 'Female PG Viman Nagar', price: triple, priceNote: 'from, per month', desc: `Women only: residents are 100% female. ${RENT_INCLUDES}` },
@@ -52,7 +51,7 @@ export const gbpGoodluckPass = {
   attributes: { alreadyShown: ['Identifies as women-owned'], proposeIfTrue: ['Free Wi-Fi (the site says 100 Mbps WiFi)'], doNotClaim: ['wheelchair-accessible entrance, car park, seating or toilet', 'LGBTQ+ friendly', 'assistive hearing loop'] },
   // 5. Posts. Newest visible owner post: 8 Aug 2026. One competitor (SMART LIVING PG) had a post 15 hours old at the read. A 3 to 16 Oct schedule with captions and photos already exists
   //    (mktg/gbp_posts_2026-10/schedule.md); the profile still shows the August post, so either it was not published or the limited view does not show a newer one.
-  posts: { newestVisible: '2026-08-08', cadence: 'weekly, one post per query theme in rotation', themes: ['veg meals and Jain options', 'working women: tech parks within 4 to 5 min', 'Symbiosis: 3 and 4 min', 'AC: Triple sharing covers AC', 'single room from ' + single, 'security and visitors'], source: 'mktg/gbp_posts_2026-10/schedule.md' },
+  posts: { newestVisible: '2026-08-08', cadence: 'weekly, one post per query theme in rotation', themes: ['veg meals and Jain options', 'working women: tech parks within 4 to 5 min', 'Symbiosis: 3 and 4 min', 'AC: Triple sharing covers AC', 'security and visitors'], source: 'mktg/gbp_posts_2026-10/schedule.md' },
   // 6. Not changed: the business name stays the real-world name (some competitors put search phrases in the name; that is outside Google's guidelines and is not proposed), the website link and its utm tags, the phone number.
   keep: ['name', 'website link and utm tags', 'phone +91 80005 80800', 'the description already live'],
   // 7. Needs a signed-in read before it is acted on.

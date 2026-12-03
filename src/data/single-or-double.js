@@ -6,6 +6,7 @@ import { NAME } from './names.js';
 import { placeOf, km } from './landmarks.js';
 
 export const PATH = '/single-or-double-room-in-kharadi';
+import { NOTICE } from './shared-sentences.js';
 import { dateOf } from './updated.js'; // this page's date, the same day the sitemap gives
 export const LAST_UPDATED = dateOf(PATH).iso;
 export const LAST_UPDATED_LABEL = dateOf(PATH).label;
@@ -29,7 +30,7 @@ export const table = {
   ],
 };
 
-export const same = ['Meals included, pure veg', 'Electricity on actuals', 'Deposit one month, refundable', 'Lock-in 3 months', '24x7 CCTV'];
+export const same = ['Meals included, pure veg', 'Electricity on actuals', 'Deposit one month, refundable', 'Lock-in 3 months', NOTICE, '24x7 CCTV'];
 
 const rows = [
   ['BNY (Prestige Alphatech)', 'bny'], ['World Trade Center (WTC) Kharadi', 'wtc-kharadi'], ['EON IT Park', 'eon-it-park'], ['Gera Commerzone', 'gera-commerzone'],
@@ -43,6 +44,7 @@ export const gapMonthly = gap(num(R.singleAc) - num(R.doubleAc));
 export const choose = [
   `A Single room has no roommates. Single AC is ${R.singleAc} a month.`,
   `A Double Sharing AC room is for two people only. At ${R.doubleAc} per person it costs ${gapMonthly} a month less per person than a Single AC room.`,
+  'There is no triple sharing. Rooms are single or double sharing.',
 ];
 
 export const faqs = [

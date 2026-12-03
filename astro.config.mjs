@@ -13,6 +13,8 @@ import { workingWomenPage } from './src/data/working-women-page.js';
 import { goodluckHead } from './src/data/goodluck-title.js';
 import { properties, propertiesMarkdown } from './src/data/geo-facts.js';
 import { NAME, BOTH } from './src/data/names.js';
+import { offers } from './src/data/offers.js';
+const goodluckRow = (k) => offers.goodluck.rows.find((r) => r.k === k).v;
 import { pageMarkdown, withoutDc2 } from './scripts/page-text.mjs';
 import { pageHashes, lastmodFor, readLedger } from './scripts/lastmod-ledger.mjs';
 
@@ -136,9 +138,10 @@ export default defineConfig({
         offers: [
           { property: NAME.infinity, room: 'Single AC', price: '₹17,000 per month' },
           { property: NAME.infinity, room: 'Double Sharing AC (2 people only)', price: '₹10,000 per person per month' },
-          { property: NAME.goodluck, room: 'Triple sharing', price: '₹11,500 per month, electricity on actuals' },
-          { property: NAME.goodluck, room: 'Double sharing', price: 'from ₹15,000 per month' },
-          { property: NAME.goodluck, room: 'Single', price: 'from ₹22,000 per month' },
+          // HS-056 F and addendum (3 Dec 2026): Goodluck prices are read from offers.js; no single price.
+          { property: NAME.goodluck, room: 'Triple sharing', price: `${goodluckRow('Triple sharing')} per month, electricity on actuals` },
+          { property: NAME.goodluck, room: 'Double sharing', price: `${goodluckRow('Double sharing')} per month` },
+          { property: NAME.goodluck, room: 'Bigger double room', price: `${goodluckRow('Bigger double room')} per month` },
         ],
         features: [
           'Meals included, vegetarian and home-cooked',

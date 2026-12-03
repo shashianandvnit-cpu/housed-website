@@ -2,7 +2,7 @@
 // Nothing here is a new fact: distances come from landmarks.js, rents from offers.js, the address from site.js, the wording rules are the site's own.
 // To end it on a page, delete its key here; to end it everywhere, empty `dTest`. The page returns to its earlier build. Revert rule: see reports/web_d_sitewide_2026-11-19.md.
 import { eonIs, nearestFirst, placeOf, km } from './landmarks.js';
-import { offers } from './offers.js';
+import { offers, goodluckSharing } from './offers.js';
 import { places } from './site.js';
 import { GOODLUCK_AC } from './goodluck-ac.js';
 import { linkPhrases } from './page-links.js';
@@ -31,8 +31,8 @@ const G = {
   who: 'Women only: working women and Symbiosis students. Pure vegetarian meals with Jain options are included.',
   dist: `From the PG by road, nearest first: ${nearestFirst('goodluck', ['symbiosis-scmc', 'symbiosis-law-school'])}.`,
   distLong: `The Symbiosis Centre for Media and Communication is ${km(placeOf('goodluck', 'symbiosis-scmc'))} by road and Symbiosis Law School ${km(placeOf('goodluck', 'symbiosis-law-school'))}.`,
-  rent: `Triple sharing ${rateG('Triple sharing')} a month, double sharing from ${rateG('Double from')} and single from ${rateG('Single from')}. ${GOODLUCK_AC} Electricity on actuals.`,
-  rentLong: `Rent is triple sharing ${rateG('Triple sharing')} a month, double sharing from ${rateG('Double from')} and single from ${rateG('Single from')}, with pure vegetarian meals and Jain options included.`,
+  rent: `${goodluckSharing()} ${GOODLUCK_AC} Electricity on actuals.`,
+  rentLong: `${goodluckSharing()} Pure vegetarian meals are included, with Jain options.`,
   addr: `${places.goodluck.address}.`,
 };
 const NEAR = (list) => `Other ways people search for it: ${list.join(', ')}.`;
@@ -68,7 +68,7 @@ export const dTest = {
   '/pg-in-viman-nagar': entry({
     prop: 'goodluck', topic: 'PG in Viman Nagar for women', alt: ', Goodluck Girls PG, a women-only PG in Viman Nagar, Pune', bold: ['PG for women only', 'Viman Nagar'],
     h4: { h: "Women's PG in Viman Nagar, pure veg", p: G.who, bold: ['Women only', 'Jain options'] },
-    ...vimanRows('Girls PG in Viman Nagar near Symbiosis', 'Triple, double and single rooms in Viman Nagar'),
+    ...vimanRows('Girls PG in Viman Nagar near Symbiosis', 'Triple and double rooms in Viman Nagar'),
     nearMe: 'ladies PG near me in Viman Nagar',
     lead: `Goodluck Girls PG is a PG for women only in Viman Nagar, Pune, for working women and Symbiosis students. ${G.distLong}`,
     variants: ['girls PG in Viman Nagar', "women's PG in Viman Nagar", 'paying guest for women in Viman Nagar', 'PG for girls near me in Viman Nagar'],
@@ -119,7 +119,7 @@ export const dTest = {
   '/girls-pg-in-viman-nagar': entry({
     prop: 'goodluck', topic: 'Girls PG in Viman Nagar', alt: `, ${places.goodluck.gbp}`, bold: ['Girls PG in Viman Nagar'],
     h4: { h: 'Girls PG in Viman Nagar for working women and students', p: G.who, bold: ['Women only', 'Jain options'] },
-    ...vimanRows('Girls PG in Viman Nagar near Symbiosis', 'Triple, double and single rooms in Viman Nagar'),
+    ...vimanRows('Girls PG in Viman Nagar near Symbiosis', 'Triple and double rooms in Viman Nagar'),
     nearMe: 'girls PG near me in Viman Nagar',
     lead: `Goodluck Girls PG is a girls PG in Viman Nagar, Pune, for working women and Symbiosis students. ${G.distLong}`,
     variants: ['ladies PG in Viman Nagar', 'women PG in Viman Nagar', 'female PG in Viman Nagar', 'paying guest for girls in Viman Nagar'],
@@ -127,7 +127,7 @@ export const dTest = {
   '/working-women-pg-viman-nagar': entry({
     prop: 'goodluck', topic: 'Working women PG in Viman Nagar', alt: undefined, bold: ['Working women PG in Viman Nagar'],
     h4: { h: 'Working women PG in Viman Nagar, pure veg', p: G.who, bold: ['Women only', 'Jain options'] },
-    ...vimanRows('Working women PG in Viman Nagar near Symbiosis', 'Triple, double and single rooms for working women in Viman Nagar'),
+    ...vimanRows('Working women PG in Viman Nagar near Symbiosis', 'Triple and double rooms for working women in Viman Nagar'),
     nearMe: 'working women PG near me in Viman Nagar',
     lead: `Goodluck Girls PG is a PG for working women in Viman Nagar, Pune. ${G.distLong}`,
     variants: ['PG for working women in Viman Nagar', 'ladies PG for working women in Viman Nagar', 'paying guest for working women in Viman Nagar', 'women PG in Viman Nagar'],
@@ -135,7 +135,7 @@ export const dTest = {
   '/pg-near-symbiosis-viman-nagar': entry({
     prop: 'goodluck', topic: 'Girls PG near Symbiosis', alt: ', a girls PG near Symbiosis in Viman Nagar, Pune', bold: ['Girls PG near Symbiosis'],
     h4: { h: 'Girls PG near Symbiosis in Viman Nagar', p: G.who, bold: ['Women only', 'Jain options'] },
-    ...vimanRows('Distances to Symbiosis from the girls PG', 'Triple, double and single rooms near Symbiosis'),
+    ...vimanRows('Distances to Symbiosis from the girls PG', 'Triple and double rooms near Symbiosis'),
     nearMe: 'girls PG near me near Symbiosis in Viman Nagar',
     lead: `Goodluck Girls PG is a girls-only PG in Viman Nagar, Pune, near Symbiosis. ${G.distLong}`,
     variants: ['PG near Symbiosis Viman Nagar', 'ladies PG near Symbiosis', 'paying guest for girls near Symbiosis', 'women PG near Symbiosis Law School'],
@@ -143,7 +143,7 @@ export const dTest = {
   '/pg-near-business-parks-viman-nagar': entry({
     prop: 'goodluck', topic: 'PG near Viman Nagar offices', alt: ', Goodluck Girls PG, a PG for women near Viman Nagar offices', bold: ['PG for women only'],
     h4: { h: "Women's PG near Viman Nagar offices", p: G.who, bold: ['Women only', 'Jain options'] },
-    ...vimanRows('PG near Viman Nagar business parks', 'Triple, double and single rooms near Viman Nagar offices', `From the PG by road, nearest first: ${nearestFirst('goodluck', ['panchshil-business-park-tower-b', 'solitaire-business-hub', 'poloroche-business-avenue', 'sky-one-corporate-park', 'weikfield-it-citi-info-park'])}.`),
+    ...vimanRows('PG near Viman Nagar business parks', 'Triple and double rooms near Viman Nagar offices', `From the PG by road, nearest first: ${nearestFirst('goodluck', ['panchshil-business-park-tower-b', 'solitaire-business-hub', 'poloroche-business-avenue', 'sky-one-corporate-park', 'weikfield-it-citi-info-park'])}.`),
     nearMe: 'PG for women near me in Viman Nagar offices',
     lead: `Goodluck Girls PG is a PG for women only in Viman Nagar, Pune. Panchshil Business Park Tower B is ${km(placeOf('goodluck', 'panchshil-business-park-tower-b'))} from the PG and Solitaire Business Hub is ${km(placeOf('goodluck', 'solitaire-business-hub'))}.`,
     variants: ['PG near Viman Nagar business parks', 'women PG near Panchshil Business Park', 'ladies PG near Solitaire Business Hub', 'paying guest for working women near Viman Nagar offices'],

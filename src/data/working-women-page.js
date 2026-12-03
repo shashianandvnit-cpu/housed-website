@@ -1,8 +1,9 @@
 // /working-women-pg-viman-nagar: who Goodluck Girls PG is for, safety, meals, rent, the Viman Nagar tech-park commute and an FAQ. Same shape as ac-page.js. Every sentence
 // restates a fact already published on the Goodluck page, the FAQ, the rules or the commute card; prices and drive times are READ from offers.js, landmarks.js and faqs.js, never retyped.
 // Not stated, because the site does not publish it: curfew and visiting rules (DC2), the number of rooms, the age of residents, any claim about other PGs. (Drafted 8 Oct on branch goodluck-1, built 8 Oct.)
+import { SAFETY_GOODLUCK } from './shared-sentences.js';
 import { placeOf, faqDrive, driveNote, km } from './landmarks.js';
-import { offers } from './offers.js';
+import { offers, goodluckSharing } from './offers.js';
 import { GOODLUCK_AC } from './goodluck-ac.js';
 import { goodluckHead } from './goodluck-title.js';
 import { vimanFaqs } from './faqs.js';
@@ -14,8 +15,6 @@ const sky = placeOf('goodluck', 'sky-one-corporate-park');
 const wf = placeOf('goodluck', 'weikfield-it-citi-info-park');
 const law = placeOf('goodluck', 'symbiosis-law-school');
 const triple = offers.goodluck.rows.find((r) => r.k === 'Triple sharing').v;
-const dbl = offers.goodluck.rows.find((r) => r.k === 'Double from').v;
-const single = offers.goodluck.rows.find((r) => r.k === 'Single from').v;
 const vfaq = (start) => {
   const f = vimanFaqs.find((x) => x.q.startsWith(start));
   if (!f) throw new Error(`working-women-page: Goodluck FAQ not found: ${start}`);
@@ -35,7 +34,7 @@ export const workingWomenPage = {
   h1Tag: ', pure veg',
   h1Sub: goodluckHead.h1Sub,
   h1Wide: ', girls only',
-  intro: `${NAME.goodluck} is a girls-only PG in Viman Nagar for working women and Symbiosis students; residents are 100% female. Triple sharing is ${triple} a month, Double sharing starts from ${dbl} and Single from ${single}, with meals included and electricity on actuals. Sky One Corporate Park is ${km(sky)} away by road and Weikfield IT Citi Info Park ${km(wf)}.`,
+  intro: `${NAME.goodluck} is a girls-only PG in Viman Nagar for working women and Symbiosis students; residents are 100% female. ${goodluckSharing()} Meals are included and electricity is on actuals. Sky One Corporate Park is ${km(sky)} away by road and Weikfield IT Citi Info Park ${km(wf)}.`,
   waText: 'Hi Goodluck Girls PG, I am looking for a PG in Viman Nagar for a working woman',
   whom: {
     heading: 'Who it is for',
@@ -49,7 +48,7 @@ export const workingWomenPage = {
   safety: {
     heading: 'Safety',
     items: [
-      { t: 'Entry is by biometric, there is a boom barrier at the gate, CCTV runs 24x7, and security is three-tier: society gate guards 24x7, a lady caretaker and a male guard for our building.' },
+      { t: SAFETY_GOODLUCK },
     ],
   },
   meals: {
@@ -71,5 +70,5 @@ export const workingWomenPage = {
     vfaq('Is there a lock-in period'),
     vfaq('How do I book or visit'),
   ],
-  summary: `Goodluck Girls PG is a girls-only PG for working women and Symbiosis students at Ganga Nebula, Mhada Colony, Viman Nagar, Pune ${places.goodluck.address.slice(-6)}. Triple sharing is ${triple}, Double sharing from ${dbl} and Single from ${single} per month, with meals included (pure veg, cooked in our own kitchen). Sky One Corporate Park is ${km(sky)} away by road and Symbiosis Law School ${km(law)}.`,
+  summary: `Goodluck Girls PG is a girls-only PG for working women and Symbiosis students at Ganga Nebula, Mhada Colony, Viman Nagar, Pune ${places.goodluck.address.slice(-6)}. ${goodluckSharing()} Meals are included (pure veg, cooked in our own kitchen). Sky One Corporate Park is ${km(sky)} away by road and Symbiosis Law School ${km(law)}.`,
 };

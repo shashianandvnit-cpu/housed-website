@@ -38,11 +38,12 @@ test('no source data or component under src carries a retired claim', () => {
 });
 
 test('Goodluck Single card, price rows and Offer markup match Config PRICING_SINGLE (22,000); Triple 11,500; Double from 15,000', () => {
-  assert.equal(offers.goodluck.rows.find((r) => r.k === 'Single from').v, '₹22,000');
+  assert.equal(offers.goodluck.rows.some((r) => /single/i.test(r.k)), false, 'no single row in Goodluck data (HS-056 F, 3 Dec 2026)');
+  assert.equal(offers.goodluck.rows.find((r) => r.k === 'Bigger double room').v, '₹17,500');
   assert.equal(offers.goodluck.rows.find((r) => r.k === 'Triple sharing').v, '₹11,500');
-  assert.equal(offers.goodluck.rows.find((r) => r.k === 'Double from').v, '₹15,000');
+  assert.equal(offers.goodluck.rows.find((r) => r.k === 'Double sharing').v, '₹15,000');
   const rooms = girls.match(/<section[^>]*aria-labelledby="rooms"[\s\S]*?<\/section>/)[0];
   const cards = [...rooms.matchAll(/<li class="room">([\s\S]*?)<\/li>/g)].map((m) => [m[1].match(/<h3[^>]*>([\s\S]*?)<\/h3>/)[1].trim(), m[1].match(/<div class="p">\s*(₹[\d,]+)/)[1]]);
-  assert.deepEqual(cards, [['Triple sharing', '₹11,500'], ['Double sharing', '₹15,000'], ['Single', '₹22,000']]);
-  assert.match(girls, /"name":"Single","description":"Single: from ₹22,000 a month/);
+  assert.deepEqual(cards, [['Triple sharing', '₹11,500'], ['Double sharing', '₹15,000']]);
+  assert.doesNotMatch(girls, /"name":"Single"/);
 });

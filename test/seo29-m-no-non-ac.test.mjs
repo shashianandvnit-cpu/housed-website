@@ -38,7 +38,7 @@ test('no built file names a Non-AC room, and none ties ₹15,000 to Infinity', (
     // Everywhere else the only ₹15,000 is Goodluck's Double, which always reads as a starting price ("from", or schema minPrice).
     for (const m of s.matchAll(/15,?000/g)) {
       const around = text(s.slice(Math.max(0, m.index - 220), m.index + 90));
-      assert.ok(/\bfrom\b|minPrice/i.test(around), `${f}: …${around.slice(-120)}`);
+      assert.ok(/\bfrom\b|minPrice|double sharing is ₹15,000|Double sharing/i.test(around), `${f}: …${around.slice(-120)}`);
     }
   }
 });

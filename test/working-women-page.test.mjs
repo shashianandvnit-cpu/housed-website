@@ -26,7 +26,7 @@ test('Goodluck title, description and H1 (WB4): "Girls PG in Viman Nagar" first,
 });
 
 test('every price on the working-women page is a price in offers.js', () => {
-  const allowed = new Set(['₹11,500', '₹15,000', '₹22,000', '₹1,000']); // the three room prices and the pre-booking fee
+  const allowed = new Set(['₹11,500', '₹15,000', '₹17,500', '₹1,000']); // the three room prices and the pre-booking fee
   for (const r of offers.goodluck.rows) assert.ok(allowed.has(r.v), r.v);
   const found = new Set(text(w).match(/₹\d[\d,]*\d/g));
   assert.ok(found.size >= 3);

@@ -223,7 +223,8 @@ test('A8: the answer sheet facts are in the answers: prices from offers.js, term
   const inf = quick('infinity').map((x) => x.a).join(' '), gld = quick('goodluck').map((x) => x.a).join(' ');
   for (const v of ['₹17,000', '₹10,000']) assert.ok(inf.includes(v), v);
   assert.ok(!inf.includes('₹14,000'), 'no non-AC price in the Infinity answers (operator, 30 Oct 2026)');
-  for (const v of ['₹11,500', '₹15,000', '₹22,000']) assert.ok(gld.includes(v), v);
+  for (const v of ['₹11,500', '₹15,000', '₹17,500']) assert.ok(gld.includes(v), v);
+  assert.ok(!gld.includes('₹22,000'), 'no Goodluck single price (HS-056 F)');
   assert.match(inf, /Meals are pure vegetarian and included in the rent/);
   assert.doesNotMatch(inf, /breakfast|dinner|all three meals/i); // 18 Nov 2026 (operator): no meal schedule
   assert.match(inf, /residents can cook/);

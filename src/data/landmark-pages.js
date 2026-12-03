@@ -2,10 +2,11 @@
 // the commute data in landmarks.js, so the page, the FAQ and the card always agree.
 import { kharadiFaqs, vimanFaqs, parentFaqs } from './faqs.js';
 import { placeOf, km, driveNote, faqDrive, kharadiDistance, kharadiNear, kharadiFar, eonIs, extraPlaces } from './landmarks.js';
-import { offers } from './offers.js';
+import { offers, goodluckSharing } from './offers.js';
 import { goodluckHead } from './goodluck-title.js';
 import { places } from './site.js';
 import { NAME } from './names.js';
+import { SAFETY_INFINITY } from './shared-sentences.js';
 const eon = placeOf('infinity', 'eon-it-park');
 // AI-62 (15 Nov 2026): the one paragraph only each landmark page carries, worked out from the commute data.
 const gera = placeOf('infinity', 'gera-commerzone');
@@ -56,7 +57,7 @@ export const landmarks = {
         'The commute card above lists each office with its distance by road, and each row opens directions in Google Maps.',
       ],
     },
-    sections: [{ id: 'phases', heading: 'The two phases of EON IT Park', paragraphs: [eonPhases] }],
+    sections: [{ id: 'phases', heading: 'The two phases of EON IT Park', paragraphs: [eonPhases] }, { id: 'safety', heading: 'Safety', paragraphs: [SAFETY_INFINITY] }],
     intro: `The PG is on Pune Nagar Road in Tulaja Bhawani Nagar, Kharadi. ${eonIs()}, and this page gives the distance to seven offices and tech parks. Rooms, photos and reviews are on the`,
     nearNote: `${zensarIs}. The Kharadi bypass is in the same part of Kharadi; message us on WhatsApp for directions.`,
     faqs: [
@@ -82,10 +83,10 @@ export const landmarks = {
     h1Tag: ', pure veg',
     h1Sub: goodluckHead.h1Sub,
     // AI-74 batch 2: the answer to the Symbiosis-hostel searches in the opening lines (food first, as GE1 asks; then girls-only, km by road, rooms, prices, meals). Figures come from offers.js and landmarks.js; the PG is a neighbour of the campuses, not a Symbiosis hostel.
-    lede: `Pure veg, cooked in our own kitchen, with Jain options. ${NAME.goodluck} is a girls-only PG in Viman Nagar near Symbiosis, ${km(scmc)} by road from the Symbiosis Centre for Media and Communication and ${km(law)} from Symbiosis Law School: Triple sharing ${offers.goodluck.rows.find((r) => r.k === 'Triple sharing').v} a month, Double from ${offers.goodluck.rows.find((r) => r.k === 'Double from').v} and Single from ${offers.goodluck.rows.find((r) => r.k === 'Single from').v}, with meals included. It is an independent PG near the campuses, not a Symbiosis hostel.`,
+    lede: `Pure veg, cooked in our own kitchen, with Jain options. ${NAME.goodluck} is a girls-only PG in Viman Nagar near Symbiosis, ${km(scmc)} by road from the Symbiosis Centre for Media and Communication and ${km(law)} from Symbiosis Law School, with meals included. ${goodluckSharing()} It is an independent PG near the campuses, not a Symbiosis hostel.`,
     waText: 'Hi, I am enquiring about Goodluck Girls PG near Symbiosis. Please share availability.',
     roomsHeading: 'What does a girls PG near Symbiosis cost?',
-    summary: `Goodluck Girls PG is a girls-only PG for working women and Symbiosis students in Mhada Colony, Viman Nagar, ${km(scmc)} to ${km(law)} by road from the Symbiosis Centre for Media and Communication and Symbiosis Law School. It has Triple sharing at ₹11,500, Double sharing from ₹15,000 and Single from ₹22,000 per month, with meals included and electricity on actuals.`,
+    summary: `Goodluck Girls PG is a girls-only PG for working women and Symbiosis students in Mhada Colony, Viman Nagar, ${km(scmc)} to ${km(law)} by road from the Symbiosis Centre for Media and Communication and Symbiosis Law School. ${goodluckSharing()} Meals are included and electricity is on actuals.`,
     sections: [{ id: 'campuses', heading: 'The two Symbiosis campuses', paragraphs: [`Goodluck Girls PG is ${km(scmc)} by road from the Symbiosis Centre for Media and Communication and ${km(law)} from Symbiosis Law School, so the Law School is ${(law.km - scmc.km).toFixed(1)} km further from the PG than the Centre. Triple sharing is ${offers.goodluck.rows.find((r) => r.k === 'Triple sharing').v} a month.`] }],
     trust,
     parentFaqs,

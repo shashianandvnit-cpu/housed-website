@@ -21,5 +21,5 @@ test('item 2 fix: the first-screen buttons alone do not move a page date', async
   const doc = (row) => `<html><head><title>t</title></head><body><main>Main text.${row}</main></body></html>`;
   assert.equal(pageContent(doc('<p class="cta-row hero-row" data-x><a class="btn" href="#">WhatsApp us</a><a href="#">Call</a></p>')).replace(/\s+/g, ' '), pageContent(doc(' ')).replace(/\s+/g, ' '));
   const dates = JSON.parse(fs.readFileSync('lastmod-ledger.json', 'utf8')).pages;
-  assert.equal(dates['/girls-pg-in-viman-nagar'].lastmod, '2026-11-22');
+  assert.equal(dates['/girls-pg-in-viman-nagar'].lastmod, '2026-12-03'); // HS-055 (3 Dec 2026): its quick answer gained a link, so its text really changed
 });

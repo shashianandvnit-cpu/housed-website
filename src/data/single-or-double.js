@@ -2,6 +2,7 @@
 // landmarks.js, the terms from the corrections log (deposit one month, refundable, 19 Nov; lock-in 3 months). Kilometres by road only. No travel time, offer, year, meal
 // timing or other operator. Single AC and Double Sharing AC only (Shashi, 29 Nov 2026).
 import { offers } from './offers.js';
+import { NAME } from './names.js';
 import { placeOf, km } from './landmarks.js';
 
 export const PATH = '/single-or-double-room-in-kharadi';
@@ -17,7 +18,7 @@ const num = (s) => Number(s.replace(/[^\d]/g, ''));
 export const title = `Single or double room in Kharadi, ${R.doubleAc} to ${R.singleAc}`;
 export const description = `Single or double room at Housed Infinity PG in Kharadi: Single AC ${R.singleAc}, Double Sharing AC ${R.doubleAc} per person a month, meals included.`;
 
-export const answer = `Take a Single AC room if you want a room to yourself: ${R.singleAc} a month. Take a Double Sharing AC room if you are happy to share with one person and want the lowest rent: ${R.doubleAc} per person a month. Meals are included in every room at Housed Infinity PG, a PG for working professionals in Kharadi.`;
+export const answer = `Take a Single AC room if you want a room to yourself: ${R.singleAc} a month. Take a Double Sharing AC room if you are happy to share with one person and want the lowest rent: ${R.doubleAc} per person a month. Meals are included in every room at ${NAME.infinity}, a PG for working professionals in Kharadi.`;
 
 export const table = {
   caption: 'Rent per person per month at Housed Infinity PG',

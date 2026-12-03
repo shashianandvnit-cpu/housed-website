@@ -5,6 +5,7 @@ import { placeOf, km, eonIs, eonKm, nearestFirst, driveNote, extraPlaces } from 
 import { offers } from './offers.js';
 import { GOODLUCK_AC } from './goodluck-ac.js';
 import { places } from './site.js';
+import { NAME } from './names.js';
 
 const I = offers.infinity, G = offers.goodluck;
 const gl = (id) => km(placeOf('goodluck', id));
@@ -64,7 +65,7 @@ export const localPages = {
     description: `PG for women near Viman Nagar business parks and Symbiosis: pure veg kitchen with Jain options, meals included, triple sharing ${rateG('Triple sharing')}.`,
     h1: 'PG near Viman Nagar Offices for Women', h1Tag: ', pure veg', h1Sub: 'Jain options available. Goodluck Girls PG is for women only.',
     waText: 'Hi Goodluck Girls PG, I work in Viman Nagar and am enquiring about a room near my office.',
-    intro: `Goodluck Girls PG is a PG for women only in Viman Nagar, Pune. Panchshil Business Park Tower B is ${gl('panchshil-business-park-tower-b')} from the PG and Solitaire Business Hub is ${gl('solitaire-business-hub')}. Rooms, photos and reviews are on the`,
+    intro: `${NAME.goodluck} is a PG for women only in Viman Nagar, Pune. Panchshil Business Park Tower B is ${gl('panchshil-business-park-tower-b')} from the PG and Solitaire Business Hub is ${gl('solitaire-business-hub')}. Rooms, photos and reviews are on the`,
     roomsHeading: 'Rooms and rent', cardHeading: 'Distance from the PG to each office park and college', quick: false,
     summary: `Goodluck Girls PG is a PG for women only in Viman Nagar, Pune, at ${ADDR_G}.`,
     sections: [
@@ -90,7 +91,7 @@ export const localPages = {
     description: `PG in Kharadi for working professionals: Single AC ${rateI('Single AC')} and Double Sharing AC ${rateI('Double Sharing AC')} per person, meals included, 300 Mbps WiFi.`,
     h1: 'PG for Working Professionals in Kharadi, Pune', h1Sub: 'Housed Infinity PG: for working professionals, near EON IT Park.',
     waText: 'Hi Housed Infinity PG, I am enquiring about the PG for working professionals in Kharadi.',
-    intro: `Housed Infinity PG is a PG for working professionals in Kharadi, Pune at ${ADDR_I}. ${PRICES_I} Rooms, photos and reviews are on the`,
+    intro: `${NAME.infinity} is a PG for working professionals in Kharadi, Pune at ${ADDR_I}. ${PRICES_I} Rooms, photos and reviews are on the`,
     roomsHeading: 'Rooms and rent', cardHeading: 'Offices and tech parks near the PG', quick: false,
     summary: `Housed Infinity PG is a PG for working professionals in Kharadi, Pune, at ${ADDR_I}.`,
     sections: [
@@ -119,7 +120,7 @@ export const localPages = {
     description: `Single room PG in Kharadi: a private AC room with an attached washroom at ${rateI('Single AC')} a month, meals included, near EON IT Park, WTC and BNY.`,
     h1: 'Single Room PG in Kharadi', h1Tag: ', private AC room', h1Sub: 'Housed Infinity PG: for working professionals, near EON IT Park.',
     waText: 'Hi Housed Infinity PG, I am enquiring about a single room in Kharadi.',
-    intro: `Housed Infinity PG in Kharadi, Pune has a private Single AC room at ${rateI('Single AC')} a month, with no roommates, an attached washroom and meals included. The PG is at ${ADDR_I}. Rooms, photos and reviews are on the`,
+    intro: `${NAME.infinity} in Kharadi, Pune has a private Single AC room at ${rateI('Single AC')} a month, with no roommates, an attached washroom and meals included. The PG is at ${ADDR_I}. Rooms, photos and reviews are on the`,
     roomsHeading: 'The single room and the double room', cardHeading: 'How far the single room is from the offices', cardNote: `${driveNote('infinity')} Each row opens directions in Google Maps.`, quick: false,
     summary: `Housed Infinity PG has a private Single AC room in Kharadi, Pune at ${rateI('Single AC')} a month with meals included, at ${ADDR_I}.`,
     sections: [
@@ -155,7 +156,7 @@ export const localPages = {
     description: `PG for working professionals near Kharadi offices: ${officesNamedShort()}.`,
     h1: 'PG near Kharadi Offices and IT Parks', h1Sub: 'Housed Infinity PG: for working professionals.',
     waText: 'Hi Housed Infinity PG, I work in Kharadi and am enquiring about a room near my office.',
-    intro: `Housed Infinity PG is a PG for working professionals in Kharadi, Pune, near Chandan Marbles and Tulaja Bhawani Nagar at Pune - Nagar Rd. World Trade Center (WTC) Kharadi is ${inf('wtc-kharadi')} from the PG and Gera Commerzone is ${inf('gera-commerzone')}. Rooms, photos and reviews are on the`,
+    intro: `${NAME.infinity} is a PG for working professionals in Kharadi, Pune, near Chandan Marbles and Tulaja Bhawani Nagar at Pune - Nagar Rd. World Trade Center (WTC) Kharadi is ${inf('wtc-kharadi')} from the PG and Gera Commerzone is ${inf('gera-commerzone')}. Rooms, photos and reviews are on the`,
     roomsHeading: 'Rooms and rent', cardHeading: 'Distance from the PG to each office or tech park', quick: false,
     summary: `Housed Infinity PG is a PG for working professionals in Kharadi, Pune, at ${ADDR_I}.`,
     sections: [

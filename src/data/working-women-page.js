@@ -7,6 +7,7 @@ import { GOODLUCK_AC } from './goodluck-ac.js';
 import { goodluckHead } from './goodluck-title.js';
 import { vimanFaqs } from './faqs.js';
 import { places, SITE } from './site.js';
+import { NAME } from './names.js';
 
 const TECH = ['poloroche-business-avenue', 'sky-one-corporate-park', 'weikfield-it-citi-info-park', 'solitaire-business-hub', 'panchshil-business-park-tower-b'];
 const sky = placeOf('goodluck', 'sky-one-corporate-park');
@@ -34,7 +35,7 @@ export const workingWomenPage = {
   h1Tag: ', pure veg',
   h1Sub: goodluckHead.h1Sub,
   h1Wide: ', girls only',
-  intro: `Goodluck Girls PG is a girls-only PG in Viman Nagar for working women and Symbiosis students; residents are 100% female. Triple sharing is ${triple} a month, Double sharing starts from ${dbl} and Single from ${single}, with meals included and electricity on actuals. Sky One Corporate Park is ${km(sky)} away by road and Weikfield IT Citi Info Park ${km(wf)}.`,
+  intro: `${NAME.goodluck} is a girls-only PG in Viman Nagar for working women and Symbiosis students; residents are 100% female. Triple sharing is ${triple} a month, Double sharing starts from ${dbl} and Single from ${single}, with meals included and electricity on actuals. Sky One Corporate Park is ${km(sky)} away by road and Weikfield IT Citi Info Park ${km(wf)}.`,
   waText: 'Hi Goodluck Girls PG, I am looking for a PG in Viman Nagar for a working woman',
   whom: {
     heading: 'Who it is for',

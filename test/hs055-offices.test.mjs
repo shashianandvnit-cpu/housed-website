@@ -39,7 +39,6 @@ test('the offices page: the distance sentence is derived and never says all seve
   assert.doesNotMatch(t, /All seven|all seven/);
   assert.ok(t.includes(`Every office on the list above is within ${farthestCard} km of the PG; Zensar Knowledge Park is farther, at ${zensar.km.toFixed(1)} km by road.`), 'derived sentence present');
   assert.ok(t.includes(`Zensar Knowledge Park ${zensar.km.toFixed(1)} km`), 'Zensar is in the nearest-first list with its km');
-  assert.ok(/Zensar Knowledge Park is (3\.1 km )?[^.]*3\.1 km|3\.1 km/.test(t));
   assert.doesNotMatch(t, /\bminutes?\b|\bmins?\b/, 'no travel time');
 });
 

@@ -5,6 +5,7 @@ import { placeOf, km, driveNote, faqDrive, kharadiDistance, kharadiNear, kharadi
 import { offers } from './offers.js';
 import { goodluckHead } from './goodluck-title.js';
 import { places } from './site.js';
+import { NAME } from './names.js';
 const eon = placeOf('infinity', 'eon-it-park');
 // AI-62 (15 Nov 2026): the one paragraph only each landmark page carries, worked out from the commute data.
 const gera = placeOf('infinity', 'gera-commerzone');
@@ -81,7 +82,7 @@ export const landmarks = {
     h1Tag: ', pure veg',
     h1Sub: goodluckHead.h1Sub,
     // AI-74 batch 2: the answer to the Symbiosis-hostel searches in the opening lines (food first, as GE1 asks; then girls-only, km by road, rooms, prices, meals). Figures come from offers.js and landmarks.js; the PG is a neighbour of the campuses, not a Symbiosis hostel.
-    lede: `Pure veg, cooked in our own kitchen, with Jain options. Goodluck Girls PG is a girls-only PG in Viman Nagar near Symbiosis, ${km(scmc)} by road from the Symbiosis Centre for Media and Communication and ${km(law)} from Symbiosis Law School: Triple sharing ${offers.goodluck.rows.find((r) => r.k === 'Triple sharing').v} a month, Double from ${offers.goodluck.rows.find((r) => r.k === 'Double from').v} and Single from ${offers.goodluck.rows.find((r) => r.k === 'Single from').v}, with meals included. It is an independent PG near the campuses, not a Symbiosis hostel.`,
+    lede: `Pure veg, cooked in our own kitchen, with Jain options. ${NAME.goodluck} is a girls-only PG in Viman Nagar near Symbiosis, ${km(scmc)} by road from the Symbiosis Centre for Media and Communication and ${km(law)} from Symbiosis Law School: Triple sharing ${offers.goodluck.rows.find((r) => r.k === 'Triple sharing').v} a month, Double from ${offers.goodluck.rows.find((r) => r.k === 'Double from').v} and Single from ${offers.goodluck.rows.find((r) => r.k === 'Single from').v}, with meals included. It is an independent PG near the campuses, not a Symbiosis hostel.`,
     waText: 'Hi, I am enquiring about Goodluck Girls PG near Symbiosis. Please share availability.',
     roomsHeading: 'What does a girls PG near Symbiosis cost?',
     summary: `Goodluck Girls PG is a girls-only PG for working women and Symbiosis students in Mhada Colony, Viman Nagar, ${km(scmc)} to ${km(law)} by road from the Symbiosis Centre for Media and Communication and Symbiosis Law School. It has Triple sharing at ₹11,500, Double sharing from ₹15,000 and Single from ₹22,000 per month, with meals included and electricity on actuals.`,

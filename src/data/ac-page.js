@@ -39,7 +39,7 @@ export const acPage = {
   whom: {
     heading: 'Which room is for whom',
     rows: [
-      { k: 'Single AC room', v: singleAc, t: 'A private room with AC and no roommates, for a working professional who wants a private single room.' },
+      { k: 'Single AC room', v: singleAc, t: 'A private room with AC and no roommates, for a working professional who wants a private single room.', link: ['/single-room-pg-in-kharadi', 'Single room PG in Kharadi, Pune'] },
       { k: 'Double Sharing AC room', v: `${doubleAc} per person`, t: 'A room with AC for 2 people only, priced per person.' },
     ],
     note: 'Any working professional can take either room, and meals are included in both.',

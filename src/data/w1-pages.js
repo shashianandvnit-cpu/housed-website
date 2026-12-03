@@ -92,7 +92,7 @@ export const goodluck = {
 };
 /** /girls-pg-in-viman-nagar's quick answers: the shared list, with the distance answer in kilometres by road (no walk time, no drive time). */
 export const goodluckQuick = () => quick('goodluck', 0).map((f) => (/^How far/.test(f.q)
-  ? { q: f.q, a: `Symbiosis Law School is about ${km(law)} and the Symbiosis Centre for Media and Communication about ${km(scmc)} from the PG, by road. Sky One Corporate Park is about ${km(sky)}, and Weikfield IT Citi Info Park and the other Viman Nagar business parks are ${kmRange} away.` }
+  ? { q: f.q, a: `Symbiosis Law School is about ${km(law)} and the Symbiosis Centre for Media and Communication about ${km(scmc)} from the PG, by road. Sky One Corporate Park is about ${km(sky)}, and Weikfield IT Citi Info Park and the other Viman Nagar business parks are ${kmRange} away. More offices are on the PG near Viman Nagar offices for women page.` }
   : f));
 
 /** The page's LodgingBusiness node as LocalBusiness data too (a LodgingBusiness is a LocalBusiness), with the offers of that PG. */

@@ -40,7 +40,7 @@ export const workingWomenPage = {
   whom: {
     heading: 'Who it is for',
     items: [
-      { t: 'Goodluck Girls PG is 100% female only. No males, no co-ed. Working women and Symbiosis students stay here.' },
+      { t: 'Goodluck Girls PG is 100% female only. No males, no co-ed. Working women and Symbiosis students stay here.', link: ['/pg-near-business-parks-viman-nagar', 'PG near Viman Nagar offices for women'] },
       { t: `The rent covers meals, WiFi and daily housekeeping. ${GOODLUCK_AC}` },
       { t: 'The kitchen is in-house and pure vegetarian, with Jain options.' },
       { t: 'Every room has an attached washroom.' },

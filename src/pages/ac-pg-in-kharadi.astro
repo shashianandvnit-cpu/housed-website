@@ -93,7 +93,7 @@ const priceCards = offers.infinity.priceCards.filter((c) => c.l !== 'Single non-
       {a.whom.rows.map((r) => (
         <div class="whom">
           <div class="srow"><span class="k">{r.k}</span><span class="v">{r.v}</span></div>
-          <p>{r.t}</p>
+          <p>{r.t}{r.link && <> (<a href={r.link[0]}>{r.link[1]}</a>)</>}</p>
         </div>
       ))}
       <p class="terms">{a.whom.note}</p>

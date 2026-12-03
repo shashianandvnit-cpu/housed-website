@@ -8,6 +8,7 @@ import { offers } from './offers.js';
 import { placeOf, km, kharadiNear, eonKm, eonIs } from './landmarks.js';
 import { GOODLUCK_AC } from './goodluck-ac.js';
 import { places } from './site.js';
+import { linkPhrases } from './page-links.js';
 
 const rate = (label) => offers.infinity.priceCards.find((c) => c.l === label).v;
 const gl = (label) => offers.goodluck.rows.find((r) => r.k === label).v;
@@ -119,15 +120,18 @@ export const VARIANT = {
 
 /** The quick answers a page shows: the PG's wording for that page. /pg-in-kharadi swaps the non-AC price and the distance answers. */
 export const quickFor = (property, page) => quick(property, VARIANT[page]).map((f) => {
+  // HS-055 task 3 (3 Dec 2026): the AC page's distance answer links the offices page, from a sentence added to the answer (plain in the structured data).
+  if (page === 'ac-pg-in-kharadi' && /are all within 2 km\./.test(f.a)) return { q: f.q, a: f.a.replace(' The PG near EON IT Park page', ' More offices are on the PG near WTC Kharadi, Gera Commerzone page. The PG near EON IT Park page') };
   if (page !== 'pg-in-kharadi') return f;
   // 24 Oct 2026 (operator): /pg-in-kharadi gives no Single non-AC and its own distance wording; no Infinity page makes an availability claim (see the "How do I find out which rooms are open" answer above).
   if (/non-AC/.test(f.a) && /prices/.test(f.q)) return { q: f.q, a: `A single AC room is ${rate('Single AC')} a month and a double sharing AC room is ${rate('Double Sharing AC')} per person a month. Both rooms are air-conditioned.` };
-  if (/How far/.test(f.q)) return { q: 'Which offices is Housed Infinity PG near?', a: `Housed Infinity PG is near ${eonKm()} by road. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are nearby too, and the offices list on this page gives the distance to each by road.` };
+  if (/How far/.test(f.q)) return { q: 'Which offices is Housed Infinity PG near?', a: `Housed Infinity PG is near ${eonKm()} by road. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are nearby too, and the offices list on this page gives the distance to each by road. More offices are on the PG near WTC Kharadi, Gera Commerzone page.` };
+  if (f.q === 'Who is Housed Infinity PG in Kharadi for?') return { q: f.q, a: `${f.a} The PG for working professionals near Kharadi page has the rooms and what each includes.` };
   return f;
 });
 
 /** Where an answer names a page of the site, link it (the text stays plain in the structured data). */
-export const linkify = (a) => a
+export const linkify = (a) => linkPhrases(a
   .replace(/&/g, '&amp;').replace(/</g, '&lt;')
   .replace('Terms page', '<a href="/terms">Terms page</a>')
-  .replace('House rules', '<a href="/rules">House rules</a>');
+  .replace('House rules', '<a href="/rules">House rules</a>'));

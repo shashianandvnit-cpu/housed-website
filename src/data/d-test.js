@@ -5,6 +5,7 @@ import { eonIs, nearestFirst, placeOf, km } from './landmarks.js';
 import { offers } from './offers.js';
 import { places } from './site.js';
 import { GOODLUCK_AC } from './goodluck-ac.js';
+import { linkPhrases } from './page-links.js';
 
 const rateI = (label) => offers.infinity.priceCards.find((c) => c.l === label).v;
 const rateG = (label) => offers.goodluck.rows.find((r) => r.k === label).v;
@@ -12,7 +13,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 
 /** Escape the text, then wrap the first occurrence of each term in <strong>. Terms are matched as written (case-sensitive). */
 const inf = (id) => km(placeOf('infinity', id));
-export const boldTerms = (text, terms) => terms.reduce((s, t) => s.replace(esc(t), `<strong>${esc(t)}</strong>`), esc(text));
+export const boldTerms = (text, terms) => linkPhrases(terms.reduce((s, t) => s.replace(esc(t), `<strong>${esc(t)}</strong>`), esc(text)));
 
 
 // The facts, each already on the pages that use it.
@@ -61,7 +62,7 @@ export const dTest = {
     h4: { h: 'PG for working professionals near EON IT Park', p: I.dist4, bold: ['EON IT Park'] },
     ...kharadiRows('Single AC and Double Sharing AC rooms near EON IT Park', 'Meals included at the PG near EON IT Park'),
     nearMe: 'PG near me close to EON IT Park',
-    lead: `Housed Infinity PG is a PG near EON IT Park for working professionals, on Pune Nagar Road in Tulaja Bhawani Nagar, Kharadi, Pune. ${I.dist4}`,
+    lead: `Housed Infinity PG is a PG near EON IT Park for working professionals, on Pune Nagar Road in Tulaja Bhawani Nagar, Kharadi, Pune. ${I.dist4} For the rooms, see the PG for working professionals near Kharadi page.`,
     variants: ['paying guest near EON IT Park', 'PG in Kharadi near EON IT Park', 'PG near EON Free Zone', 'PG for working professionals near me in Kharadi', 'PG near International Tech Park in Kharadi'],
   }),
   '/pg-in-viman-nagar': entry({

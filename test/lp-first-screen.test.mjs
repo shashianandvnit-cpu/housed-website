@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { OUT, page, PROPERTY } from './design29-build.mjs';
 import { places } from '../src/data/site.js';
-import { goodluckSharing } from '../src/data/offers.js';
+import { offers, goodluckSharing } from '../src/data/offers.js';
 
 const text = (h) => h.replace(/<(script|style|dialog)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const KEY = { 'pg-in-kharadi': 'infinity', 'girls-pg-in-viman-nagar': 'goodluck' };
@@ -34,10 +34,27 @@ test('ad group words that were missing are now in the visible text', () => {
   for (const [p, words] of [['girls-pg-in-viman-nagar', ['girls hostel']]]) for (const w of words) assert.ok(text(page(p)).includes(w), `${p}: ${w}`);
 });
 
-test('every sentence that states the Goodluck sharing prices names Goodluck Girls PG, generated files included', () => {
+// Any wording: a sentence with a Goodluck figure must name the PG, unless it is a bare label (room name, figure and unit words only: price cards, table cells, list rows).
+const FIGURE = new RegExp(offers.goodluck.rows.map((r) => r.v.replace('₹', '')).flatMap((v) => [v, v.replace(',', '')]).join('|'));
+const LABEL = new Set('prices triple double sharing bigger room for the per month a meals included electricity on actuals or'.split(' '));
+const isLabel = (s) => (s.toLowerCase().match(/[a-z]+/g) ?? []).every((w) => LABEL.has(w));
+const unnamed = (block) => block.split(/(?<=[.?!])\s+/).filter((s) => FIGURE.test(s) && !s.includes('Goodluck') && !isLabel(s));
+const strings = (o) => (typeof o === 'string' ? [o] : o && typeof o === 'object' ? Object.values(o).flatMap(strings) : []);
+const plain = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const blocksOf = (f, s) => {
+  if (f.endsWith('.json')) return strings(JSON.parse(s));
+  if (!f.endsWith('.html')) return s.split('\n');
+  const ld = [...s.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap((m) => strings(JSON.parse(m[1])));
+  return [...ld, ...[...s.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').matchAll(/<(p|li|dd|caption)\b[^>]*>([\s\S]*?)<\/\1>/g)].map((m) => plain(m[2]))];
+};
+
+test('every sentence that states a Goodluck price names Goodluck, in any wording, generated files included', () => {
+  for (const bad of ['Triple sharing is ₹11,500 a month.', 'Rooms start from ₹11,500.', 'A double bed costs ₹15,000.', 'The bigger double room is ₹17,500.']) assert.equal(unnamed(bad).length, 1, bad);
+  for (const ok of ['Triple sharing ₹11,500 a month.', '₹15,000 per month', 'At Goodluck Girls PG, triple sharing is ₹11,500.']) assert.equal(unnamed(ok).length, 0, ok);
   assert.match(goodluckSharing(), /^At Goodluck Girls PG, [^.]*₹11,500[^.]*₹15,000[^.]*₹17,500[^.]*\.$/);
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
-  for (const f of walk(OUT).filter((f) => /\.(html|txt|json)$/.test(f))) assert.ok(!/(?<!At Goodluck Girls PG, )[Tt]riple sharing is ₹/.test(fs.readFileSync(f, 'utf8')), path.basename(f));
+  const found = walk(OUT).filter((f) => /\.(html|txt|json)$/.test(f)).flatMap((f) => blocksOf(f, fs.readFileSync(f, 'utf8')).flatMap(unnamed).map((s) => `${path.basename(f)}: ${s}`));
+  assert.deepEqual(found, []);
 });
 
 test('the EON page says near the top, in one sentence, that Housed Infinity PG is 1.8 km from EON IT Park', () => {

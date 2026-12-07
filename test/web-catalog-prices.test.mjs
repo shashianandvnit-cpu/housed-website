@@ -21,7 +21,8 @@ test('the catalog states the Infinity prices exactly as offers.js does', () => {
 
 test('the catalog states the Goodluck prices exactly as offers.js does', () => {
   const t = row('goodluck', 'Triple sharing'), d = row('goodluck', 'Double sharing'), b = row('goodluck', 'Bigger double room');
-  const sentence = `At Goodluck Girls PG, triple sharing is ${t} a month and double sharing is ${d}, or ${b} for the bigger double room.`;
-  assert.ok(desc('girls-pg-in-viman-nagar').includes(sentence));
-  assert.ok(desc('pg-near-symbiosis-viman-nagar').includes(sentence));
+  const rents = `triple sharing is ${t} a month and double sharing is ${d}, or ${b} for the bigger double room.`;
+  // 8 Dec 2026: the property entry already opens with the PG's name, so its price clause follows "where" instead of naming it again.
+  assert.ok(desc('girls-pg-in-viman-nagar').includes(`where ${rents}`));
+  assert.ok(desc('pg-near-symbiosis-viman-nagar').includes(`At Goodluck Girls PG, ${rents}`));
 });

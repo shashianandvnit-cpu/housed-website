@@ -1,0 +1,21 @@
+---
+// First screen (8 Dec 2026): who it is for and how far, then the rent table. Used under the H1 of the two property pages and /single-room-pg-in-kharadi.
+const { a } = Astro.props;
+---
+<p class="who">{a.first}</p>
+<div class="cmp-wrap">
+  <table class="cmp" data-pricing>
+    <caption>{a.table.caption}</caption>
+    <thead><tr>{a.table.cols.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+    <tbody>{a.table.rows.map((r) => <tr><th scope="row">{r[0]}</th>{r.slice(1).map((v) => <td>{v}</td>)}</tr>)}</tbody>
+  </table>
+</div>
+<style is:global>
+  .title .who,.page-h p.who{margin:0;font-weight:600;max-width:46rem}
+  /* The rent table (design audit 29 Nov 2026, item 8): the layout the other two .cmp tables use; text colour and size are left as they were. */
+  .cmp-wrap{overflow-x:auto}
+  .cmp[data-pricing]{border-collapse:collapse;width:100%;max-width:46rem;font-variant-numeric:tabular-nums}
+  .cmp[data-pricing] caption{text-align:left;padding-bottom:8px}
+  .cmp[data-pricing] th,.cmp[data-pricing] td{border-bottom:1px solid var(--rule);padding:10px 12px 10px 0;text-align:left;vertical-align:top}
+  .title .cmp[data-pricing] th,.title .cmp[data-pricing] td,.page-h .cmp[data-pricing] th,.page-h .cmp[data-pricing] td{padding-block:6px}
+</style>

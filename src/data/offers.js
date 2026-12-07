@@ -32,4 +32,5 @@ export const offers = {
 
 /** The one Goodluck sharing sentence (Shashi, 3 Dec 2026, 17:12 IST). Every page, FAQ answer and generated file that states the Triple and Double prices uses it; figures come from `rows` above. */
 const gRow = (k) => offers.goodluck.rows.find((r) => r.k === k).v;
-export const goodluckSharing = () => `At Goodluck Girls PG, triple sharing is ${gRow('Triple sharing')} a month and double sharing is ${gRow('Double sharing')}, or ${gRow('Bigger double room')} for the bigger double room.`;
+export const goodluckRents = () => `triple sharing is ${gRow('Triple sharing')} a month and double sharing is ${gRow('Double sharing')}, or ${gRow('Bigger double room')} for the bigger double room`; // for a sentence or row that has already named the PG
+export const goodluckSharing = () => `At Goodluck Girls PG, ${goodluckRents()}.`;

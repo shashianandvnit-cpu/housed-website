@@ -1,5 +1,5 @@
 ---
-// The rent table's styles (the table itself is under the H1, printed by PropertyPage), the visible "Last updated" date and, on /pg-in-kharadi, the link to the single-or-double page. The answer paragraph itself is
+// The visible "Last updated" date and, on /pg-in-kharadi, the link to the single-or-double page. The answer paragraph itself is
 // printed by PropertyPage right under the H1. Existing classes only.
 import { answerFirst } from '../data/answer-first.js';
 import { dateOf, pathOf } from '../data/updated.js';
@@ -11,10 +11,3 @@ const date = dateOf(pathOf(Astro.url.pathname));
   {a.link && <p>Not sure which room to take? The <a href={a.link.href}>{a.link.label}</a> page compares them.</p>}
   <p>Last updated: <time datetime={date.iso}>{date.label}</time></p>
 </div>
-<style is:global>
-  /* The rent table (design audit 29 Nov 2026, item 8): the layout the other two .cmp tables use; text colour and size are left as they were. */
-  .cmp-wrap{overflow-x:auto}
-  .cmp[data-pricing]{border-collapse:collapse;width:100%;max-width:46rem;font-variant-numeric:tabular-nums}
-  .cmp[data-pricing] caption{text-align:left;padding-bottom:8px}
-  .cmp[data-pricing] th,.cmp[data-pricing] td{border-bottom:1px solid var(--rule);padding:10px 12px 10px 0;text-align:left;vertical-align:top}
-</style>

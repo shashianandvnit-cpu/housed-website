@@ -2,7 +2,7 @@
 // (LandmarkPage.astro), plus the guide's data. Every distance and price is read from landmarks.js and offers.js, never typed here.
 // Each page stands alone: drop one by deleting its key here and its file in src/pages; the footer links follow this list.
 import { placeOf, km, eonIs, eonKm, nearestFirst, driveNote, extraPlaces } from './landmarks.js';
-import { offers, goodluckSharing } from './offers.js';
+import { offers, goodluckSharing, goodluckRents } from './offers.js';
 import { GOODLUCK_AC } from './goodluck-ac.js';
 import { places } from './site.js';
 import { NAME } from './names.js';
@@ -31,7 +31,6 @@ const ROOM_LINK = ['/single-or-double-room-in-kharadi', 'Single or double room i
 const INCLUDED_G = ['Meals included', '100 Mbps WiFi', 'Daily housekeeping', 'Attached washroom in every room', 'Power backup in common areas', 'Boom barrier, biometric, CCTV, three-tier security', 'Self-service laundry', 'Two-wheeler parking'];
 const MEALS_G = 'Pure vegetarian with Jain options; meals included. Mini cooking allowed per house rules.';
 const PRICES_I = `Single AC ${rateI('Single AC')} a month and Double Sharing AC ${rateI('Double Sharing AC')} per person a month, both with meals included.`;
-const PRICES_G = `${goodluckSharing()} ${GOODLUCK_AC} Electricity on actuals.`;
 const ADDR_I = places.infinity.address.replace(', Pune, Maharashtra 411014', ', Pune 411014');
 const ADDR_G = places.goodluck.address.replace(', Pune, Maharashtra 411014', ', Pune 411014');
 
@@ -222,7 +221,7 @@ export const guide = {
     ['Infinity rooms', PRICES_I],
     ['Infinity: EON IT Park', eonIs(' from the PG')],
     ['Goodluck Girls PG, Viman Nagar', 'For women only: working women and Symbiosis students'],
-    ['Goodluck rooms', PRICES_G],
+    ['Goodluck rooms', `Triple sharing${goodluckRents().slice('triple sharing'.length)}. ${GOODLUCK_AC} Electricity on actuals.`],
     ['Goodluck: Symbiosis Law School', `${gl('symbiosis-law-school')} from the PG`],
   ],
   faqs: [

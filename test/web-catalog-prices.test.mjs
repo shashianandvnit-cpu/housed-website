@@ -21,7 +21,7 @@ test('the catalog states the Infinity prices exactly as offers.js does', () => {
 
 test('the catalog states the Goodluck prices exactly as offers.js does', () => {
   const t = row('goodluck', 'Triple sharing'), d = row('goodluck', 'Double sharing'), b = row('goodluck', 'Bigger double room');
-  const sentence = `Triple sharing is ${t} a month and double sharing is ${d}, or ${b} for the bigger double room.`;
+  const sentence = `At Goodluck Girls PG, triple sharing is ${t} a month and double sharing is ${d}, or ${b} for the bigger double room.`;
   assert.ok(desc('girls-pg-in-viman-nagar').includes(sentence));
   assert.ok(desc('pg-near-symbiosis-viman-nagar').includes(sentence));
 });

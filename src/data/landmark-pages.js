@@ -38,6 +38,7 @@ export const landmarks = {
   infinity: {
     key: 'infinity',
     path: '/pg-near-eon-it-park',
+    topLine: `Housed Infinity PG is ${placeOf('infinity', 'eon-it-park').phases[0].km.toFixed(1)} km by road from EON IT Park Phase 1.`, // 8 Dec 2026: one liftable sentence under the H1
     parent: '/pg-in-kharadi',
     parentLabel: 'PG in Kharadi',
     short: 'PG near EON IT Park',
@@ -87,7 +88,7 @@ export const landmarks = {
     waText: 'Hi, I am enquiring about Goodluck Girls PG near Symbiosis. Please share availability.',
     roomsHeading: 'What does a girls PG near Symbiosis cost?',
     summary: `Goodluck Girls PG is a girls-only PG for working women and Symbiosis students in Mhada Colony, Viman Nagar, ${km(scmc)} to ${km(law)} by road from the Symbiosis Centre for Media and Communication and Symbiosis Law School. ${goodluckSharing()} Meals are included and electricity is on actuals.`,
-    sections: [{ id: 'campuses', heading: 'The two Symbiosis campuses', paragraphs: [`Goodluck Girls PG is ${km(scmc)} by road from the Symbiosis Centre for Media and Communication and ${km(law)} from Symbiosis Law School, so the Law School is ${(law.km - scmc.km).toFixed(1)} km further from the PG than the Centre. Triple sharing is ${offers.goodluck.rows.find((r) => r.k === 'Triple sharing').v} a month.`] }],
+    sections: [{ id: 'campuses', heading: 'The two Symbiosis campuses', paragraphs: [`Goodluck Girls PG is ${km(scmc)} by road from the Symbiosis Centre for Media and Communication and ${km(law)} from Symbiosis Law School, so the Law School is ${(law.km - scmc.km).toFixed(1)} km further from the PG than the Centre. At Goodluck Girls PG, triple sharing is ${offers.goodluck.rows.find((r) => r.k === 'Triple sharing').v} a month.`] }],
     trust,
     parentFaqs,
     intro: `Pure veg, cooked in our own kitchen, with Jain options. Goodluck Girls PG is a girls-only PG for working women and Symbiosis students in Mhada Colony, Viman Nagar, ${km(scmc)} to ${km(law)} by road from the Symbiosis Centre for Media and Communication and Symbiosis Law School. This page gives the distances to seven places around it. Rooms, photos and reviews are on the`,

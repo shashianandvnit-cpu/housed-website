@@ -67,7 +67,7 @@ test('F: the Goodluck single price is on no built page, no generated AI file and
   }
 });
 
-const SHARING = 'Triple sharing is ₹11,500 a month and double sharing is ₹15,000, or ₹17,500 for the bigger double room.';
+const SHARING = 'At Goodluck Girls PG, triple sharing is ₹11,500 a month and double sharing is ₹15,000, or ₹17,500 for the bigger double room.';
 test('F: each Goodluck page carries the sharing sentence (addendum, 17:12 IST), the figures from data, and no single price', () => {
   for (const f of GOODLUCK) {
     const m = mainText(page[f]);

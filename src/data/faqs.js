@@ -52,7 +52,7 @@ export const parentFaqs = [
 export const vimanFaqs = [
   { t: 'prices', q: 'What does a girls PG in Viman Nagar cost at Goodluck Girls PG?', a: `${goodluckSharing()} Electricity is on actuals.` },
   { t: 'prices', q: 'What is included in the rent?', a: 'Meals (pure veg, cooked in our own kitchen), WiFi and daily housekeeping are included. Every room has an attached washroom. ' + GOODLUCK_AC },
-  { t: 'policies', q: 'Is this a premium or luxury PG?', a: 'The rent includes meals (pure veg, cooked in our own kitchen), daily housekeeping and WiFi. ' + GOODLUCK_AC + ' Security is a boom barrier, biometric entry, 24x7 CCTV and a guard on duty. Prices start at ₹11,500 per month.' },
+  { t: 'policies', q: 'Is this a premium or luxury PG?', a: 'The rent includes meals (pure veg, cooked in our own kitchen), daily housekeeping and WiFi. ' + GOODLUCK_AC + ' Security is a boom barrier, biometric entry, 24x7 CCTV and a guard on duty. Prices at Goodluck Girls PG start at ₹11,500 per month.' },
   { t: 'prices', q: 'Is electricity charged separately?', a: 'Yes. Electricity is on actuals for every room type, including Triple sharing.' },
   { t: 'policies', q: 'Is this PG only for girls?', a: 'Yes. Goodluck Girls PG is 100% female only. No males, no co-ed.' },
   ...parentFaqs,

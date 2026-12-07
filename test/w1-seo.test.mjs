@@ -100,7 +100,7 @@ test('W1 (6): no text about the other PG in the body, the form or the footer (th
 
 test('AI-40 W2: pest control, repairs in the Housed app with a resident technician, RO drinking water and the room types are answered on both property pages, in the page, the FAQPage and ai/faq.json', () => {
   const need = [['pg-in-kharadi', 'Housed Infinity PG', /Single and double sharing rooms: Single AC is ₹17,000 a month, and Double Sharing AC is ₹10,000 per person a month, for 2 people only/],
-                ['girls-pg-in-viman-nagar', 'Goodluck Girls PG', /Triple sharing is ₹11,500 a month and double sharing is ₹15,000, or ₹17,500 for the bigger double room\./]];
+                ['girls-pg-in-viman-nagar', 'Goodluck Girls PG', /At Goodluck Girls PG, triple sharing is ₹11,500 a month and double sharing is ₹15,000, or ₹17,500 for the bigger double room\./]];
   for (const [p, name, rooms] of need) {
     const t = visible(html[p]), ldText = JSON.stringify(nodes(html[p]).find((n) => n['@type'] === 'FAQPage'));
     for (const frag of [`pest control is scheduled at ${name}`, 'Raise the repair in the Housed app. A technician is resident at the PG.', 'Drinking water is RO, bought from an authorised vendor.']) {

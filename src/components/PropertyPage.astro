@@ -54,6 +54,17 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
       <h1 id="h1" tabindex="-1">{c.h1}{c.h1Tag}<span class="d-only">{c.h1Wide}</span></h1>
       {c.h1Sub && <div class="sub">{c.h1Sub}</div>}
       {!ledeText && <div class="sub m-only">{c.sub}</div>}
+      {/* First screen (8 Dec 2026): who it is for, how far, and the rent table, ahead of everything else. WhatsApp and call are the bottom bar. */}
+      {af && <p class="who">{af.first}</p>}
+      {af && (
+        <div class="cmp-wrap">
+          <table class="cmp" data-pricing>
+            <caption>{af.table.caption}</caption>
+            <thead><tr>{af.table.cols.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+            <tbody>{af.table.rows.map((r) => <tr><th scope="row">{r[0]}</th>{r.slice(1).map((v) => <td>{v}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+      )}
       <Rating property={c.key} class="m-only" />
       {/* One row from 1024 px, so the buttons do not push the photo down; below that the wrapper is not there (display:contents). */}
       <div class="hero-meta">
@@ -185,6 +196,8 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
   .glance ul{margin:0;padding-left:1.1rem;display:grid;gap:2px}
   .glance li{font-size:1rem;line-height:1.4}
   .title .glance{color:var(--body-2)}
+  .title .who{margin:0;font-weight:600;max-width:46rem}
+  .title .cmp[data-pricing] th,.title .cmp[data-pricing] td{padding-block:6px}
   .hero-row{max-width:34rem;margin:4px 0}
   /* 29 Nov 2026: items 2, 5, 6 and 7 had pushed the photo down 53 to 118 px. Spacing only, so that it starts no lower than before them. */
   .hero-meta{display:contents}

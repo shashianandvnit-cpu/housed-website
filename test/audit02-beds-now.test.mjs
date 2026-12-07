@@ -32,6 +32,6 @@ test('each of the four pages still answers how to ask, with WhatsApp and the pho
   for (const p of ['working-women-pg-viman-nagar', 'girls-pg-in-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'faq']) {
     const t = decode(files[`${p}.html`]);
     assert.match(t, /WhatsApp/, p);
-    assert.match(t, /Triple sharing is ₹11,500 a month/, p);
+    assert.match(t, /At Goodluck Girls PG, triple sharing is ₹11,500 a month/, p);
   }
 });

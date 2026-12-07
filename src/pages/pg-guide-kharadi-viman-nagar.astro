@@ -10,7 +10,7 @@ import { places, ping } from '../data/site.js';
 import { offers } from '../data/offers.js';
 const wa = `https://wa.me/918000580800?text=${encodeURIComponent(guide.waText)}`;
 const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
-const schema = faqPage(dedupeFaqs(guide.questions, guide.faqs), ['infinity', 'goodluck']);
+const schema = faqPage(dedupeFaqs(guide.short, guide.questions, guide.faqs), ['infinity', 'goodluck']);
 ---
 <Base title={guide.title} description={guide.description} path={guide.path} wa={wa} schema={schema}
   breadcrumb={[['Home', '/'], ['PG Guide', guide.path]]}>
@@ -30,6 +30,15 @@ const schema = faqPage(dedupeFaqs(guide.questions, guide.faqs), ['infinity', 'go
   </section>
   </div>
   <main id="main" tabindex="-1">
+    <section class="prose" aria-labelledby="short">
+      <h2 id="short">{guide.shortHeading}</h2>
+      {guide.short.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))}
+    </section>
     <section class="prose" aria-labelledby="nine">
       <h2 id="nine">{guide.questionsHeading}</h2>
       <p>{guide.questionsLead}</p>

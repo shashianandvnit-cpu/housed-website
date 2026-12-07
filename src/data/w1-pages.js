@@ -64,7 +64,7 @@ export const goodluck = {
   sub: `Goodluck Girls PG · girls only · ${km(law)} to Symbiosis Law School`,
   commuteHeading: 'Places nearby',
   commuteNote: 'Approximate distances by road from the PG. Tap a row for directions in Google Maps.',
-  suits: `Goodluck Girls PG is a ladies PG in Viman Nagar, a girls-only PG for working women and Symbiosis students, with meals included. ${goodluckSharing()} Electricity is on actuals. It is ${km(law)} from Symbiosis Law School, ${km(scmc)} from the Symbiosis Centre for Media and Communication and ${km(sky)} from Sky One Corporate Park, by road. Residents are 100% female. ${SAFETY_GOODLUCK} ${NOT_AFFILIATED}`,
+  suits: `Goodluck Girls PG is a ladies PG in Viman Nagar, a girls-only PG for working women and Symbiosis students, with meals included. ${goodluckSharing()} Electricity is on actuals. It is ${km(law)} from Symbiosis Law School, ${km(scmc)} from the Symbiosis Centre for Media and Communication and ${km(sky)} from Sky One Corporate Park, by road. Residents are 100% female. ${SAFETY_GOODLUCK} ${NOT_AFFILIATED} If you are looking for a girls hostel in Viman Nagar, Pune, Goodluck Girls PG is a private PG, not a college hostel.`,
   glance: [
     `Triple sharing ${gl('Triple sharing')} a month. ${GOODLUCK_AC}`,
     `Double sharing ${gl('Double sharing')}, or ${gl('Bigger double room')} for the bigger double room`,

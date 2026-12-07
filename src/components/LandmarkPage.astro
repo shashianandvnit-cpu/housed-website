@@ -36,6 +36,7 @@ const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quic
   <section class="page-h">
     <h1>{l.h1}{l.h1Tag}</h1>
     {l.h1Sub && <p>{l.h1Sub}</p>}
+    {l.topLine && <p class="top-line">{l.topLine}</p>}
     {ledeText && <p class="lede">{ledeText}</p>}
     <Rating property={l.key} />
     <HeroPhoto property={l.key} altSuffix={dt?.altSuffix} />

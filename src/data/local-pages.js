@@ -196,6 +196,14 @@ export const guide = {
   sub: 'Nine questions to ask any PG before you pay, with our answers.',
   waText: 'Hi Housed, I read your PG guide for Kharadi and Viman Nagar. My area: Kharadi / Viman Nagar.',
   intro: `Housed Infinity PG is a PG for working professionals in Kharadi, Pune at ${ADDR_I}. Goodluck Girls PG is a PG for women only in Viman Nagar, Pune.`,
+  // 8 Dec 2026: four searches answered in a few sentences each. General advice, then what is true at our PGs.
+  shortHeading: 'Short answers',
+  short: [
+    { q: 'How do I find a PG in Kharadi without a broker?', a: 'Contact the PG directly, visit it, and ask for the rent, deposit, lock-in and notice terms in writing. Housed Infinity PG in Kharadi is booked directly with us, with no brokerage: WhatsApp or call 8000580800.' },
+    { q: 'Should I take a flat or a PG when starting a job?', a: 'A PG suits you if you want a furnished room and meals without arranging furniture, cooking or utilities yourself. A flat suits you if you want your own kitchen and house rules. Compare the full monthly cost and the lock-in of both. At Housed, meals are included, electricity is on actuals and the lock-in is 3 months.' },
+    { q: 'How do I check that a PG is safe for a girl student?', a: `Visit in person. Ask who can enter and how, whether there is CCTV, who is on duty at night and who to call in an emergency, and read the house rules. At Goodluck Girls PG: ${SAFETY_GOODLUCK.charAt(0).toLowerCase()}${SAFETY_GOODLUCK.slice(1)}` },
+    { q: 'What should a parent check in a Viman Nagar PG?', a: `Check the distance to the college by road, see the room and the washroom, ask about the food, and get the deposit, refund and notice terms in writing. Goodluck Girls PG is ${placeOf('goodluck', 'symbiosis-law-school').km.toFixed(1)} km by road from Symbiosis Law School, is girls only and serves pure veg meals with Jain options.` },
+  ],
   questionsHeading: 'Nine questions to ask any PG before you pay',
   questionsLead: 'Ask these at every PG you visit, in Kharadi, Viman Nagar or anywhere else in Pune, and ask for the answers in writing. Our answers follow each question.',
   questions: [

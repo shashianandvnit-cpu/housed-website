@@ -32,7 +32,7 @@ const faqs = [...l.faqs, ...(l.parentFaqs ?? [])];
 const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
 const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quick(l.key, VARIANT[l.path.slice(1)]), faqs), [l.key]);
 ---
-<Base title={l.title} description={l.description} path={l.path} wa={wa} schema={inGraph(lodging(l.key), faqSchema)} preload={heroPreload(l.key)}
+<Base title={l.title} description={l.description} path={l.path} wa={wa} schema={inGraph(lodging(l.key), faqSchema)} preload={af ? undefined : heroPreload(l.key)}
   infinityOnly={l.key === 'infinity'} goodluckOnly={l.key === 'goodluck'} noOrganization
   breadcrumb={[['Home', '/'], [l.parentLabel, l.parent], [l.short, l.path]]}>
   <div role="region" aria-label="Introduction">

@@ -31,6 +31,12 @@ test('single room: the table has the one Single AC row; the fact block names the
   assert.ok(!/double|non-?\s?AC|Viman|Goodluck|girls|women|\bmen\b|boys|\bminutes?\b|drive|walk/i.test(mine), mine);
 });
 
+test('no photo preload on the single-room page (its photo starts below the first screen); the other hero pages keep theirs', () => {
+  const preloads = (p) => (page(p).match(/<link rel="preload" as="image"/g) ?? []).length;
+  assert.equal(preloads('single-room-pg-in-kharadi'), 0);
+  for (const p of ['pg-in-kharadi', 'girls-pg-in-viman-nagar', 'pg-near-eon-it-park', 'pg-near-offices-kharadi', 'ac-pg-in-kharadi']) assert.equal(preloads(p), 1, p);
+});
+
 test('Goodluck wording names the PG once in the fact block and each catalog description, and not again in the guide row', () => {
   const count = (s) => (s.match(/Goodluck Girls PG/g) ?? []).length;
   assert.equal(count(text(page('girls-pg-in-viman-nagar').match(/<p class="lede" data-answer[^>]*>([\s\S]*?)<\/p>/)[1])), 1, 'fact block');

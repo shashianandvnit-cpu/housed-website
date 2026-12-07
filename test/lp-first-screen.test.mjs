@@ -45,12 +45,15 @@ const blocksOf = (f, s) => {
   if (f.endsWith('.json')) return strings(JSON.parse(s));
   if (!f.endsWith('.html')) return s.split('\n');
   const ld = [...s.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap((m) => strings(JSON.parse(m[1])));
-  return [...ld, ...[...s.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').matchAll(/<(p|li|dd|caption)\b[^>]*>([\s\S]*?)<\/\1>/g)].map((m) => plain(m[2]))];
+  // All body text, cut at block ends. Spans stay with their block, so a row's own label ("Goodluck rooms") counts as naming the PG.
+  const body = s.replace(/^[\s\S]*?<body\b[^>]*>/, '').replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ');
+  return [...ld, ...body.split(/<\/(?:p|li|dt|dd|caption|div|section|td|th|tr|h[1-6]|summary|a|button|label|option)>|<br\s*\/?>/).map(plain)];
 };
 
 test('every sentence that states a Goodluck price names Goodluck, in any wording, generated files included', () => {
   for (const bad of ['Triple sharing is ₹11,500 a month.', 'Rooms start from ₹11,500.', 'A double bed costs ₹15,000.', 'The bigger double room is ₹17,500.']) assert.equal(unnamed(bad).length, 1, bad);
   for (const ok of ['Triple sharing ₹11,500 a month.', '₹15,000 per month', 'At Goodluck Girls PG, triple sharing is ₹11,500.']) assert.equal(unnamed(ok).length, 0, ok);
+  for (const tag of ['div', 'td', 'h2', 'summary', 'span']) assert.equal(blocksOf('x.html', `<body><${tag} class="x">Rooms start from ₹11,500.</${tag}></body>`).flatMap(unnamed).length, 1, tag);
   assert.match(goodluckSharing(), /^At Goodluck Girls PG, [^.]*₹11,500[^.]*₹15,000[^.]*₹17,500[^.]*\.$/);
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
   const found = walk(OUT).filter((f) => /\.(html|txt|json)$/.test(f)).flatMap((f) => blocksOf(f, fs.readFileSync(f, 'utf8')).flatMap(unnamed).map((s) => `${path.basename(f)}: ${s}`));

@@ -14,11 +14,11 @@ const seen = (h) => {
 const LIST = [
   'EON IT Park',
   'City Vista',
-  'Panchshil Business Hub: Citi, BP Business Solutions',
+  'Panchshil Business Hub: Citi',
   'BNY (Prestige Alphatech)',
   'World Trade Center (WTC) Kharadi',
   'International Tech Park Pune (ITPP): Deloitte USI, KPMG Global Services',
-  'Gera Commerzone',
+  'Gera Commerzone: BP Business Solutions',
   'Zensar Knowledge Park',
   'Nyati Plaza',
 ];

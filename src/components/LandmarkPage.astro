@@ -45,6 +45,13 @@ const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quic
     {af && <p class="lede" data-answer>{af.answer}</p>}
     <Rating property={l.key} />
     <HeroPhoto property={l.key} altSuffix={dt?.altSuffix} lazy={!!af} />
+    {l.officeList && (
+      <>
+        <p class="office-line"><strong>{l.officeLine}</strong></p>
+        <ul class="office-list">{l.officeList.map((o) => <li>{o}</li>)}</ul>
+        <p><a class="btn" href={l.routeUrl}>Check the route from your office</a></p>
+      </>
+    )}
     <div class="pc-row">{o.priceCards.map((c) => <div class="pc"><div class="l">{c.l}</div><div class="v">{c.v}</div><div class="n">{c.n}</div></div>)}</div>
     {dt ? <p><Fragment set:html={boldTerms(l.intro, dt.bold)} /> <a href={l.parent}>{l.parentLabel}</a> page.</p> : <p>{l.intro} <a href={l.parent}>{l.parentLabel}</a> page.</p>}
     <p class="cta-row">
@@ -54,7 +61,7 @@ const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quic
   </section>
   </div>
   <main id="main" tabindex="-1">
-    <CommuteCard which={l.key} note={l.cardNote} heading={l.cardHeading} rows={l.cardRows} />
+    {!l.officeList && <CommuteCard which={l.key} note={l.cardNote} heading={l.cardHeading} />}
     {l.bands && (
       <section class="prose" aria-labelledby="bands">
         <h2 id="bands">{l.bands.heading}</h2>

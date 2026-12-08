@@ -1,5 +1,5 @@
 // HS-055 task 1 (3 Dec 2026): /pg-near-offices-kharadi named Zensar Knowledge Park at 3.1 km by road (Google Maps, measured by Claude in Chrome on 3 Dec 2026 from 18.565598, 73.945164)
-// and wrote ITPP as International Tech Park Pune (ITPP) (the Google place id in landmarks.js resolves to that place, checked 3 Dec 2026). Since HS-081 (8 Dec 2026) the offices page shows bands, not km;
+// and wrote ITPP as International Tech Park Pune (ITPP) (the Google place id in landmarks.js resolves to that place, checked 3 Dec 2026). Since HS-081 (8 Dec 2026) the offices page shows no figure;
 // the full-name rule stays there, and the EON page keeps Zensar's figure from the data.
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
@@ -33,13 +33,12 @@ test('Zensar Knowledge Park is data: 3.1 km, a source that names Google Maps and
   assert.ok(zensar.km > Math.max(...cardKms), 'it is farther than every mapped place');
 });
 
-// HS-081 (8 Dec 2026) replaced the exact figures on the offices page with bands (test/hs081.test.mjs); the wording rule for ITPP stays.
-test('the offices page writes ITPP as International Tech Park Pune (ITPP) where it first names it in the list, the text and the answer', () => {
-  const html = pages['pg-near-offices-kharadi'], t = mainText(html);
-  const list = html.match(/<ol class="commute">[\s\S]*?<\/ol>/)[0];
-  assert.ok(list.indexOf('International Tech Park Pune (ITPP)') > 0, 'full name in the list');
-  assert.ok(list.indexOf('International Tech Park Pune (ITPP)') < list.indexOf('Block 1, ITPP'), 'named in full before the short form');
-  assert.match(t, /International Tech Park Pune \(ITPP\) is within \d km and about \d+ minutes' drive from the PG/);
+// HS-081 (8 Dec 2026) took every figure off the offices page (test/hs081.test.mjs); the wording rule for ITPP stays.
+test('the offices page writes ITPP as International Tech Park Pune (ITPP) where it first names it in the text', () => {
+  const t = mainText(pages['pg-near-offices-kharadi']), html = decode(pages['pg-near-offices-kharadi']);
+  const body = html.slice(html.indexOf('<h1'));
+  assert.equal(body.indexOf('ITPP'), body.indexOf('International Tech Park Pune (ITPP)') + 'International Tech Park Pune ('.length);
+  assert.ok(t.includes('International Tech Park Pune (ITPP)'), 'full name in the ITPP answer');
   assert.doesNotMatch(t, /All seven|all seven/);
 });
 

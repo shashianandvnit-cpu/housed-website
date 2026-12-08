@@ -4,7 +4,6 @@
 import { eonIs, nearestFirst, placeOf, km } from './landmarks.js';
 import { offers, goodluckSharing } from './offers.js';
 import { places } from './site.js';
-import { bandOf } from './office-bands.js';
 import { GOODLUCK_AC } from './goodluck-ac.js';
 import { linkPhrases } from './page-links.js';
 
@@ -110,10 +109,10 @@ export const dTest = {
   }),
   '/pg-near-offices-kharadi': entry({
     prop: 'infinity', topic: 'PG near Kharadi offices', alt: ', a PG for working professionals near Kharadi offices and IT parks, Pune', bold: ['PG for working professionals'],
-    h4: { h: 'PG near Kharadi offices and IT parks', p: `World Trade Center (WTC) Kharadi is ${bandOf('wtc-kharadi')} from the PG, and Gera Commerzone is ${bandOf('gera-commerzone')}.`, bold: ['WTC'] },
+    h4: { h: 'PG near Kharadi offices and IT parks', p: 'Offices listed on this page include World Trade Center (WTC) Kharadi and Gera Commerzone.', bold: ['WTC'] },
     ...kharadiRows('Single AC and Double Sharing AC rooms near Kharadi offices', 'Meals included at the PG near Kharadi offices'),
     nearMe: 'PG near me in Kharadi near offices',
-    lead: `Housed Infinity PG is a PG for working professionals near Kharadi offices. World Trade Center (WTC) Kharadi is ${bandOf('wtc-kharadi')} from the PG, and Gera Commerzone is ${bandOf('gera-commerzone')}.`,
+    lead: `Housed Infinity PG is a PG for working professionals near Kharadi offices, including World Trade Center (WTC) Kharadi and Gera Commerzone.`,
     variants: ['PG near WTC Kharadi', 'PG near Gera Commerzone', 'PG near ITPP Kharadi', 'paying guest near Kharadi offices'],
   }),
   '/girls-pg-in-viman-nagar': entry({

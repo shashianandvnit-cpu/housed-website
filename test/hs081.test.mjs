@@ -1,43 +1,54 @@
-// HS-081 (8 Dec 2026): /pg-near-offices-kharadi shows each office as a band, never an exact figure; the single-room photo, now below the first screen, loads lazily.
+// HS-081 option B (Shashi 8 Dec 2026): /pg-near-offices-kharadi shows one line, the office names and a route button, with no distance or time figure. The single-room photo, now below the first screen, loads lazily.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { OUT, page } from './design29-build.mjs';
-import { officeRows, band } from '../src/data/office-bands.js';
+import { page } from './design29-build.mjs';
 
 const decode = (s) => s.replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"');
-const text = (h) => decode(h.replace(/<(style|dialog)[\s\S]*?<\/\1>/g, ' ').replace(/<script(?![^>]*ld\+json)[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
-const BAND = /^within [235] km and about (5|10|15) minutes' drive$/;
+const text = (h) => decode(h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')).trim();
+// Everything a reader or crawler can get: body text, title, meta, alt and aria text, structured data. Styles and executable scripts are out.
+const seen = (h) => {
+  const bare = h.replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<script(?![^>]*ld\+json)[\s\S]*?<\/script>/g, ' ');
+  const attrs = [...bare.matchAll(/ (?:content|aria-label|alt|title)="([^"]*)"/g)].map((m) => m[1]).filter((s) => !/width=device/.test(s)).join(' ');
+  return decode(`${text(bare)} ${attrs}`);
+};
+const LIST = [
+  'EON IT Park',
+  'City Vista',
+  'Panchshil Business Hub: Citi, BP Business Solutions',
+  'BNY (Prestige Alphatech)',
+  'World Trade Center (WTC) Kharadi',
+  'International Tech Park Pune (ITPP): Deloitte USI, KPMG Global Services',
+  'Gera Commerzone',
+  'Zensar Knowledge Park',
+  'Nyati Plaza',
+];
 
-test('bands round up from the reading: distance to 2, 3 or 5 km; the middle of the typical time to 5, 10 or 15 minutes', () => {
-  assert.equal(band({ km: 1.9, lo: 5, hi: 7 }), "within 2 km and about 10 minutes' drive");
-  assert.equal(band({ km: 2.0, lo: 4, hi: 6 }), "within 2 km and about 5 minutes' drive");
-  assert.equal(band({ km: 3.1, lo: 7, hi: 12 }), "within 5 km and about 10 minutes' drive");
-  assert.throws(() => band({ km: 5.1, lo: 4, hi: 6 }));
-  assert.throws(() => band({ km: 2, lo: 16, hi: 20 }));
-});
-
-test('the offices list has one row for every office searched in the ads, each with a band and a directions link', () => {
-  const list = page('pg-near-offices-kharadi').match(/<ol class="commute">[\s\S]*?<\/ol>/)[0];
-  const rows = [...list.matchAll(/<li><a href="([^"]+)"[\s\S]*?<span class="nm">([^<]+)<\/span>\s*<span class="t">([^<]+)<\/span>/g)].map((m) => [decode(m[1]), decode(m[2]), decode(m[3])]);
-  assert.equal(rows.length, officeRows.length);
-  for (const n of ['EON IT Park', 'Deloitte', 'KPMG', 'Zensar', 'WTC', 'Gera Commerzone', 'Nyati Plaza', 'City Vista', 'International Tech Park Pune (ITPP)']) assert.ok(rows.some((r) => r[1].includes(n)), n);
-  for (const [href, name, b] of rows) {
-    assert.match(b, BAND, name);
-    assert.match(href, /^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&origin=18\.565598,73\.945164&destination=/, name);
-  }
-});
-
-test('the offices page carries no decimal distance anywhere a reader or crawler sees, no Thite, no men or Viman Nagar', () => {
+test('offices: the line, then every office by name with no building twice, then the route button, after the photo and before the price cards', () => {
   const h = page('pg-near-offices-kharadi');
-  const seen = `${text(h)} ${[...h.matchAll(/(?:content|aria-label|alt)="([^"]*)"/g)].map((m) => decode(m[1])).filter((s) => !/^[\d.,\s-]*$|width=|initial-scale/.test(s)).join(' ')}`;
-  assert.deepEqual(seen.match(/\d+\.\d+\s?km/g) ?? [], []);
-  assert.ok(!/thite|viman|goodluck|\bmen\b|\bboys\b|\bgents\b/i.test(seen), seen.match(/thite|viman|goodluck|\bmen\b|\bboys\b|\bgents\b/i)?.[0]);
-  assert.match(seen, /PG for working professionals/);
+  const at = (s) => { const i = h.indexOf(s, h.indexOf('<h1')); assert.ok(i > 0, s); return i; };
+  const order = [at('class="hero-photo'), at('class="office-line"'), at('class="office-list"'), at('Check the route from your office</a>'), at('class="pc-row')];
+  assert.deepEqual([...order].sort((a, b) => a - b), order, String(order));
+  assert.equal(text(h.match(/<p class="office-line"[^>]*>[\s\S]*?<\/p>/)[0]), "Minutes from Kharadi's IT offices");
+  assert.deepEqual([...h.match(/<ul class="office-list"[^>]*>[\s\S]*?<\/ul>/)[0].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => text(m[1])), LIST);
+  assert.doesNotMatch(h, /<section class="sec sec--commute|<ol class="commute"/);
 });
 
-test('"closest" agrees with the other Kharadi pages, which name BNY (Prestige Alphatech): the offices page counts it among its closest', () => {
-  assert.match(text(page('single-room-pg-in-kharadi')), /BNY \(Prestige Alphatech\) is the closest/);
-  assert.match(text(page('pg-near-offices-kharadi')), /BNY \(Prestige Alphatech\), City Vista and Panchshil Business Hub are the closest/);
+test('offices: the button opens directions to the PG pin with no origin; WhatsApp and call stay', () => {
+  const h = page('pg-near-offices-kharadi');
+  const a = h.match(/<a [^>]*>Check the route from your office<\/a>/)[0];
+  assert.equal(decode(a.match(/href="([^"]+)"/)[1]), 'https://www.google.com/maps/dir/?api=1&destination=18.565598,73.945164');
+  assert.match(h, />WhatsApp us<\/a>/);
+  assert.match(h, />Call 080005 80800<\/a>/);
+});
+
+test('offices: no distance or time figure anywhere; the only "minutes" is the line; no Thite, other area or men wording', () => {
+  const s = seen(page('pg-near-offices-kharadi'));
+  assert.deepEqual(s.match(/\bkms?\b|kilomet|\bmetres?\b/gi) ?? [], []);
+  assert.deepEqual(s.match(/\bmin(s|utes?)?\b/gi), ['Minutes']);
+  assert.deepEqual(s.match(/\d\s?(kms?|m|meters?|metres?|mins?|minutes?|hours?|hrs?)\b/gi) ?? [], []);
+  assert.doesNotMatch(s, /the way between/, 'the button starts from the visitor, not from a named office');
+  assert.doesNotMatch(s, /thite|viman|goodluck|symbiosis|\bmen\b|\bboys\b|\bgents\b/i);
+  assert.match(s, /PG for working professionals/);
 });
 
 test('single room: the photo loads lazily with no priority hint; every other hero page keeps eager and high', () => {

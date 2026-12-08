@@ -1,8 +1,7 @@
 // The four local-search pages built from the operator's drafts of 30 Oct 2026 (BU/upload/local_seo_drafts_2026-10-30.html), in the landmark-page template
 // (LandmarkPage.astro), plus the guide's data. Every distance and price is read from landmarks.js and offers.js, never typed here.
 // Each page stands alone: drop one by deleting its key here and its file in src/pages; the footer links follow this list.
-import { placeOf, km, eonIs, eonKm, nearestFirst, driveNote } from './landmarks.js';
-import { officeRows, band, bandOf } from './office-bands.js';
+import { commute, placeOf, km, eonIs, eonKm, nearestFirst, driveNote } from './landmarks.js';
 import { offers, goodluckSharing, goodluckRents } from './offers.js';
 import { GOODLUCK_AC } from './goodluck-ac.js';
 import { places } from './site.js';
@@ -49,6 +48,8 @@ const closestG = () => {
 
 const section = (id, heading, extra) => ({ id, heading, ...extra });
 const nearQ = (who, text) => ({ q: `Is there a PG for women near ${who}?`, a: `Yes. ${text}` });
+
+const nearAnswer = (office) => `Yes. Housed Infinity PG is a PG for working professionals at ${ADDR_I}. If you work at ${office}, the button "Check the route from your office" opens Google Maps directions to the PG.`;
 
 export const localPages = {
   'pg-near-business-parks-viman-nagar': {
@@ -152,25 +153,36 @@ export const localPages = {
     description: 'PG for working professionals near Kharadi offices: WTC Kharadi, Gera Commerzone, ITPP, EON IT Park, City Vista, Zensar and more.',
     h1: 'PG near Kharadi Offices and IT Parks', h1Sub: 'Housed Infinity PG: for working professionals.',
     waText: 'Hi Housed Infinity PG, I work in Kharadi and am enquiring about a room near my office.',
-    intro: `${NAME.infinity} is a PG for working professionals in Kharadi, Pune, near Chandan Marbles and Tulaja Bhawani Nagar at Pune - Nagar Rd. World Trade Center (WTC) Kharadi is ${bandOf('wtc-kharadi')} from the PG, and Gera Commerzone is ${bandOf('gera-commerzone')}. Rooms, photos and reviews are on the`,
-    roomsHeading: 'Rooms and rent', cardHeading: 'Distance from the PG to each office or tech park', quick: false,
-    cardRows: officeRows.map((r) => ({ ...r, band: band(r) })),
-    cardNote: 'Approximate, by road from the PG, in normal daytime traffic. The map shows places 1 to 7. Tap a row to open the route in Google Maps; change the start to check from your own location.',
+    intro: `${NAME.infinity} is a PG for working professionals in Kharadi, Pune, near Chandan Marbles and Tulaja Bhawani Nagar at Pune - Nagar Rd. Rooms, photos and reviews are on the`,
+    roomsHeading: 'Rooms and rent', quick: false,
+    // HS-081 option B (Shashi 8 Dec 2026): names only, no figure. A building appears once; companies in it follow its name. The button leaves the origin blank, so Maps starts from the visitor.
+    officeLine: "Minutes from Kharadi's IT offices",
+    officeList: [
+      'EON IT Park',
+      'City Vista',
+      'Panchshil Business Hub: Citi, BP Business Solutions',
+      'BNY (Prestige Alphatech)',
+      'World Trade Center (WTC) Kharadi',
+      'International Tech Park Pune (ITPP): Deloitte USI, KPMG Global Services',
+      'Gera Commerzone',
+      'Zensar Knowledge Park',
+      'Nyati Plaza',
+    ],
+    routeUrl: `https://www.google.com/maps/dir/?api=1&destination=${commute.infinity.origin.lat},${commute.infinity.origin.lng}`,
     summary: `Housed Infinity PG is a PG for working professionals in Kharadi, Pune, at ${ADDR_I}.`,
     sections: [
-      section('closest', 'Which office is closest', { paragraphs: [`BNY (Prestige Alphatech), City Vista and Panchshil Business Hub are the closest on the list. City Vista and Panchshil Business Hub are each ${bandOf('city-vista')} from the PG, and BNY is ${bandOf('bny')}.`, 'Deloitte USI and KPMG Global Services have offices in Block 1 of International Tech Park Pune (ITPP).'] }),
       section('included', 'Meals and what is included', { paragraphs: [MEALS_I], items: INCLUDED_I }),
       section('notice', 'Notice period', { paragraphs: [NOTICE] }),
     ],
     links: [['/pg-in-kharadi', 'PG in Kharadi: rooms, photos and reviews'], ['/pg-near-eon-it-park', 'PG near EON IT Park'], ['/working-professionals-pg-kharadi', 'PG for working professionals in Kharadi']],
     faqs: [
-      { q: 'Is there a PG near WTC Kharadi?', a: `Yes. Housed Infinity PG is a PG for working professionals at ${ADDR_I}, and WTC Kharadi is ${bandOf('wtc-kharadi')} from the PG.` },
-      { q: 'Is there a PG near Gera Commerzone?', a: `Yes. Housed Infinity PG is a PG for working professionals at ${ADDR_I}, and Gera Commerzone is ${bandOf('gera-commerzone')} from the PG.` },
-      { q: 'Is there a PG near ITPP?', a: `Yes. Housed Infinity PG is a PG for working professionals at ${ADDR_I}, and International Tech Park Pune (ITPP) is ${bandOf('itpp')} from the PG.` },
-      { q: 'Is there a PG near BNY?', a: `Yes. BNY (Prestige Alphatech) is ${bandOf('bny')} from Housed Infinity PG, a PG for working professionals in Kharadi, Pune.` },
-      { q: 'Is there a PG near City Vista?', a: `Yes. Housed Infinity PG is a PG for working professionals at ${ADDR_I}, and City Vista is ${bandOf('city-vista')} from the PG.` },
-      { q: 'Is there a PG near Panchshil Business Hub?', a: `Yes. Housed Infinity PG is a PG for working professionals at ${ADDR_I}, and Panchshil Business Hub is ${bandOf('panchshil-business-hub')} from the PG.` },
-      { q: 'Is there a PG near EON IT Park?', a: `Yes. Housed Infinity PG is a PG for working professionals in Kharadi, Pune. EON IT Park is ${bandOf('eon-it-park')} from it.` },
+      { q: 'Is there a PG near WTC Kharadi?', a: nearAnswer('WTC Kharadi') },
+      { q: 'Is there a PG near Gera Commerzone?', a: nearAnswer('Gera Commerzone') },
+      { q: 'Is there a PG near ITPP?', a: nearAnswer('International Tech Park Pune (ITPP)') },
+      { q: 'Is there a PG near BNY?', a: nearAnswer('BNY (Prestige Alphatech)') },
+      { q: 'Is there a PG near City Vista?', a: nearAnswer('City Vista') },
+      { q: 'Is there a PG near Panchshil Business Hub?', a: nearAnswer('Panchshil Business Hub') },
+      { q: 'Is there a PG near EON IT Park?', a: nearAnswer('EON IT Park') },
       { q: 'What does a room cost?', a: `A Single AC costs ${rateI('Single AC')} per month with meals included; a Double Sharing AC costs ${rateI('Double Sharing AC')} per person per month with meals included.` },
       { q: 'Are meals included?', a: 'Yes. Pure vegetarian meals are included, and residents can cook in the pantry room.' },
     ],

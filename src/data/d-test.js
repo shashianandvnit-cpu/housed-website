@@ -4,6 +4,7 @@
 import { eonIs, nearestFirst, placeOf, km } from './landmarks.js';
 import { offers, goodluckSharing } from './offers.js';
 import { places } from './site.js';
+import { bandOf } from './office-bands.js';
 import { GOODLUCK_AC } from './goodluck-ac.js';
 import { linkPhrases } from './page-links.js';
 
@@ -12,7 +13,6 @@ const rateG = (label) => offers.goodluck.rows.find((r) => r.k === label).v;
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /** Escape the text, then wrap the first occurrence of each term in <strong>. Terms are matched as written (case-sensitive). */
-const inf = (id) => km(placeOf('infinity', id));
 export const boldTerms = (text, terms) => linkPhrases(terms.reduce((s, t) => s.replace(esc(t), `<strong>${esc(t)}</strong>`), esc(text)));
 
 
@@ -110,10 +110,10 @@ export const dTest = {
   }),
   '/pg-near-offices-kharadi': entry({
     prop: 'infinity', topic: 'PG near Kharadi offices', alt: ', a PG for working professionals near Kharadi offices and IT parks, Pune', bold: ['PG for working professionals'],
-    h4: { h: 'PG near Kharadi offices and IT parks', p: `World Trade Center (WTC) Kharadi is ${inf('wtc-kharadi')} from the PG and Gera Commerzone is ${inf('gera-commerzone')}.`, bold: ['WTC'] },
+    h4: { h: 'PG near Kharadi offices and IT parks', p: `World Trade Center (WTC) Kharadi is ${bandOf('wtc-kharadi')} from the PG, and Gera Commerzone is ${bandOf('gera-commerzone')}.`, bold: ['WTC'] },
     ...kharadiRows('Single AC and Double Sharing AC rooms near Kharadi offices', 'Meals included at the PG near Kharadi offices'),
     nearMe: 'PG near me in Kharadi near offices',
-    lead: `Housed Infinity PG is a PG for working professionals near Kharadi offices. World Trade Center (WTC) Kharadi is ${inf('wtc-kharadi')} from the PG and Gera Commerzone is ${inf('gera-commerzone')}.`,
+    lead: `Housed Infinity PG is a PG for working professionals near Kharadi offices. World Trade Center (WTC) Kharadi is ${bandOf('wtc-kharadi')} from the PG, and Gera Commerzone is ${bandOf('gera-commerzone')}.`,
     variants: ['PG near WTC Kharadi', 'PG near Gera Commerzone', 'PG near ITPP Kharadi', 'paying guest near Kharadi offices'],
   }),
   '/girls-pg-in-viman-nagar': entry({

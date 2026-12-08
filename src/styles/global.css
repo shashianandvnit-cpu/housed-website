@@ -304,6 +304,9 @@ main.stripe>section:nth-of-type(even){background:var(--surface)}
 .btn:active{background:var(--accent-hover);transform:scale(.98)}
 .btn--ghost:active,.chips a:active{background:var(--rule)}
 .commute a:active{background:var(--surface)}
+.sec--bands .commute a{display:grid;grid-template-columns:28px 1fr;align-content:center;row-gap:2px}
+.sec--bands .commute .n{grid-row:span 2}
+.sec--bands .commute .t{white-space:normal}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .pcard,.chips a,.btn{transition:transform 140ms var(--ease-out),background-color 160ms ease,color 160ms ease}
   .pcard:hover,.chips a:hover,.btn:hover{transform:translateY(-2px)}

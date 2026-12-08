@@ -25,7 +25,7 @@ export const trust = [
 const rate = (label) => offers.infinity.priceCards.find((c) => c.l === label).v;
 const answer = (list, start) => list.find((f) => f.q.startsWith(start)).a;
 // The offices within 2 km other than WTC Kharadi (which has its own question above), named from the commute data.
-// Zensar Knowledge Park: 3.1 km by road (extraPlaces, HS-055); the EON page says it from the data, in agreement with /pg-near-offices-kharadi.
+// Zensar Knowledge Park: 3.1 km by road (extraPlaces, HS-055); the EON page says it from the data, /pg-near-offices-kharadi shows it as a band instead (HS-081), 5 km, which holds this figure.
 const zensar = extraPlaces.infinity.find((p) => p.id === 'zensar-knowledge-park');
 const zensarIs = `${zensar.name} is ${zensar.km.toFixed(1)} km by road from the PG`;
 const otherNear = (() => {

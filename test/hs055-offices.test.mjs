@@ -1,6 +1,6 @@
-// HS-055 task 1 (3 Dec 2026): /pg-near-offices-kharadi names Zensar Knowledge Park at 3.1 km by road (Google Maps, measured by Claude in Chrome on 3 Dec 2026 from 18.565598, 73.945164)
-// and writes ITPP as International Tech Park Pune (ITPP) (the Google place id in landmarks.js resolves to that place, checked 3 Dec 2026). The distance sentence is worked out from the data,
-// so it cannot say "all seven" or "within 2.2 km" when a farther office is named. The EON page's Zensar line agrees with it (D3). Zensar is not a card row: the card and its map stay the seven places.
+// HS-055 task 1 (3 Dec 2026): /pg-near-offices-kharadi named Zensar Knowledge Park at 3.1 km by road (Google Maps, measured by Claude in Chrome on 3 Dec 2026 from 18.565598, 73.945164)
+// and wrote ITPP as International Tech Park Pune (ITPP) (the Google place id in landmarks.js resolves to that place, checked 3 Dec 2026). Since HS-081 (8 Dec 2026) the offices page shows bands, not km;
+// the full-name rule stays there, and the EON page keeps Zensar's figure from the data.
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -23,32 +23,24 @@ before(() => {
 
 const zensar = extraPlaces.infinity.find((p) => p.id === 'zensar-knowledge-park');
 const cardKms = commute.infinity.places.flatMap((p) => (p.phases ? p.phases.map((x) => x.km) : [p.km]));
-const farthestCard = Math.max(...cardKms).toFixed(1);
 
-test('Zensar Knowledge Park is data: 3.1 km, a source that names Google Maps and the date, not a card row', () => {
+test('Zensar Knowledge Park is data: 3.1 km, a source that names Google Maps and the date, not a map pin', () => {
   assert.equal(zensar.name, 'Zensar Knowledge Park');
   assert.equal(zensar.km, 3.1);
   assert.match(zensar.src, /Google Maps/);
   assert.match(zensar.src, /3 Dec 2026/);
-  assert.equal(commute.infinity.places.some((p) => p.id === 'zensar-knowledge-park'), false, 'the card and its map keep the seven places');
-  assert.ok(zensar.km > Number(farthestCard), 'it is farther than every card place');
+  assert.equal(commute.infinity.places.some((p) => p.id === 'zensar-knowledge-park'), false, 'the map keeps the seven places');
+  assert.ok(zensar.km > Math.max(...cardKms), 'it is farther than every mapped place');
 });
 
-test('the offices page: the distance sentence is derived and never says all seven', () => {
-  const t = mainText(pages['pg-near-offices-kharadi']);
+// HS-081 (8 Dec 2026) replaced the exact figures on the offices page with bands (test/hs081.test.mjs); the wording rule for ITPP stays.
+test('the offices page writes ITPP as International Tech Park Pune (ITPP) where it first names it in the list, the text and the answer', () => {
+  const html = pages['pg-near-offices-kharadi'], t = mainText(html);
+  const list = html.match(/<ol class="commute">[\s\S]*?<\/ol>/)[0];
+  assert.ok(list.indexOf('International Tech Park Pune (ITPP)') > 0, 'full name in the list');
+  assert.ok(list.indexOf('International Tech Park Pune (ITPP)') < list.indexOf('Block 1, ITPP'), 'named in full before the short form');
+  assert.match(t, /International Tech Park Pune \(ITPP\) is within \d km and about \d+ minutes' drive from the PG/);
   assert.doesNotMatch(t, /All seven|all seven/);
-  assert.ok(t.includes(`Every office on the list above is within ${farthestCard} km of the PG; Zensar Knowledge Park is farther, at ${zensar.km.toFixed(1)} km by road.`), 'derived sentence present');
-  assert.ok(t.includes(`Zensar Knowledge Park ${zensar.km.toFixed(1)} km`), 'Zensar is in the nearest-first list with its km');
-  assert.doesNotMatch(t, /\bminutes?\b|\bmins?\b/, 'no travel time');
-});
-
-test('the offices page writes ITPP as International Tech Park Pune (ITPP) where it first names it in the text, and the card keeps ITPP', () => {
-  const t = mainText(pages['pg-near-offices-kharadi']);
-  assert.ok(t.includes('International Tech Park Pune (ITPP) 1.8 km'), 'full name with its km in the nearest-first list');
-  assert.ok(t.includes('International Tech Park Pune (ITPP) is 1.8 km from the PG'), 'full name in the ITPP answer');
-  const card = pages['pg-near-offices-kharadi'].match(/<ol class="commute">[\s\S]*?<\/ol>/)[0];
-  assert.match(card, /ITPP/);
-  assert.doesNotMatch(card, /Zensar/);
 });
 
 test('the EON page says Zensar Knowledge Park is 3.1 km by road, from the data, in the note and in the FAQ answer', () => {

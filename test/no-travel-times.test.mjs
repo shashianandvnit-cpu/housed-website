@@ -13,6 +13,9 @@ const walkDir = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) =>
 // Same cleaning for every file: drop styles, scripts other than JSON-LD, tags, and the travelmode URL parameter, then look at what a reader or a crawler sees.
 const visible = (s) => s.replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<script(?![^>]*ld\+json)[\s\S]*?<\/script>/g, ' ').replace(/travelmode=driving/g, ' ').replace(/<[^>]+>/g, ' ');
 const TRAVEL = /\b\d+(\.\d+)?\s?(?:-|to)?\s?(\d+\s?)?(?:min|mins|minutes?)\b|\bminutes?\b|\bdrive[sn]?\b|\bdriving\b|\bdrove\b|\bwalk(?:s|ed|ing|able)?\b|\bwalking distance\b|\bcommute time\b|\btravel time\b/i;
+// The one exception (Shashi 8 Dec 2026, HS-081): /pg-near-offices-kharadi may say "within N km and about N minutes' drive". Only that phrase, only on that page.
+const EXCEPT = 'pg-near-offices-kharadi.html';
+const allowed = (rel, s) => (rel === EXCEPT ? s.replace(/&#39;/g, "'").replace(/within [235] km and about (?:5|10|15) minutes' drive/g, ' ') : s);
 let files = [];
 before(() => {
   const r = spawnSync('npx', ['astro', 'build', '--outDir', OUT], { encoding: 'utf8' });
@@ -28,7 +31,7 @@ test('the build has pages, llms files and ai/*.json to check', () => {
 
 test('no built page, llms file, ai/*.json, sitemap or catalog carries a travel-time phrase', () => {
   for (const f of files) {
-    const t = visible(fs.readFileSync(f, 'utf8'));
+    const t = allowed(path.relative(OUT, f), visible(fs.readFileSync(f, 'utf8')));
     const m = t.match(new RegExp(`.{0,40}(${TRAVEL.source}).{0,40}`, 'i'));
     assert.ok(!m, `${path.relative(OUT, f)}: ${m && m[0].replace(/\s+/g, ' ')}`);
   }
@@ -38,6 +41,13 @@ test('the checker itself catches the phrases that were removed', () => {
   for (const s of ["6 minutes' drive", 'Gera Commerzone takes 6 minutes', '5 min', '10-15 mins', 'a short walk', 'By drive, ITPP'])
     assert.ok(TRAVEL.test(visible(`<p>${s}</p>`)), s);
   for (const s of ['1.8 km by road', 'min(78vw,320px)', 'Mini fridge']) assert.ok(!TRAVEL.test(visible(`<p>${s}</p>`)), s);
+});
+
+test('the exception is one phrase on one page: other wording there, and the phrase anywhere else, are still caught', () => {
+  const ok = '<p>WTC is within 2 km and about 10 minutes&#39; drive from the PG.</p>';
+  assert.ok(!TRAVEL.test(allowed(EXCEPT, visible(ok))));
+  assert.ok(TRAVEL.test(allowed('pg-in-kharadi.html', visible(ok))));
+  for (const s of ['10 minutes from the PG', "about 7 minutes' drive", 'a short walk', "within 2 km and about 20 minutes' drive"]) assert.ok(TRAVEL.test(allowed(EXCEPT, visible(`<p>${s}</p>`))), s);
 });
 
 test('sources: no travel-time wording in the copy helpers, the commute card or the Business Profile draft', () => {

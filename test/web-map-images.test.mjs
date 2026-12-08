@@ -63,7 +63,8 @@ test('every page with a commute map shows it as AVIF, then WebP, then the PNG; t
     assert.equal(img.width, '600'); assert.equal(img.height, '300');
     assert.equal(img.loading, 'lazy'); assert.equal(img.decoding, 'async'); assert.equal(img.fetchpriority, 'low');
     const n = commute[key].places.length;
-    assert.equal(img.alt, `Map of ${places[key].short} and the ${n} places in the list below, numbered 1 to ${n}. Opens the PG in Google Maps.`, `${p}: alt text unchanged`);
+    const first = p.startsWith('pg-near-offices') ? 'first ' : ''; // HS-081: that page lists more places than the map pins
+    assert.equal(img.alt, `Map of ${places[key].short} and the ${first}${n} places in the list below, numbered 1 to ${n}. Opens the PG in Google Maps.`, `${p}: alt text unchanged`);
     assert.ok(!/data-src|<noscript>/.test(inner), `${p}: no data-src and no noscript copy of the map`);
   }
   assert.ok(seen >= 7, `${seen} pages with a map`);

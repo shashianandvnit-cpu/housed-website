@@ -6,15 +6,15 @@
 import { commute, directionsUrl, km, mapVersion, driveNote } from '../data/landmarks.js';
 import { places } from '../data/site.js';
 // The map is a <picture> (24 Nov 2026): AVIF, then WebP, both made by scripts/gen-map-images.mjs and named with the map's fingerprint, then the PNG the Function serves as the fallback.
-const { which, band = 'alt', note, heading, noTimes: noTimesProp = false } = Astro.props; // heading: a page's own title for the card
+const { which, band = 'alt', note, heading, rows, noTimes: noTimesProp = false } = Astro.props; // heading: a page's own title for the card; rows: a page's own list, each with a band in place of km (HS-081)
 const noTimes = noTimesProp || which === 'infinity' || which === 'goodluck'; // both PGs give distances only (Infinity 24 Oct 2026, Goodluck 26 Oct 2026, operator) // note: replaces the closing line when a page words it itself; noTimes: distances only, no minutes
-const stops = commute[which].places, pg = places[which];
+const onMap = commute[which].places, stops = rows ?? onMap, pg = places[which];
 const mapV = mapVersion(which);
 const mapSrc = `/map/${which}.png?v=${mapV}`;
 const mapAvif = `/img/map/${which}-${mapV}.avif`, mapWebp = `/img/map/${which}-${mapV}.webp`;
-const mapAlt = `Map of ${pg.short} and the ${stops.length} places in the list below, numbered 1 to ${stops.length}. Opens the PG in Google Maps.`;
+const mapAlt = `Map of ${pg.short} and the ${rows ? 'first ' : ''}${onMap.length} places in the list below, numbered 1 to ${onMap.length}. Opens the PG in Google Maps.`;
 ---
-<section class={`sec sec--commute${band ? ` ${band}` : ''}`} aria-labelledby="commute">
+<section class={`sec sec--commute${rows ? ' sec--bands' : ''}${band ? ` ${band}` : ''}`} aria-labelledby="commute">
   <h2 id="commute">{heading ?? (which === 'goodluck' ? 'Places nearby' : noTimes ? 'Offices nearby' : 'Commute from the PG')}</h2>
   <a class="map" href={pg.maps}>
     {/* Below the fold: lazy, async decode, low priority; width and height fix the 2:1 box so it cannot shift the layout or compete for LCP. */}
@@ -26,7 +26,7 @@ const mapAlt = `Map of ${pg.short} and the ${stops.length} places in the list be
   </a>
   <ol class="commute">
     {stops.map((p, i) => (
-      <li><a href={directionsUrl(which, p)} aria-label={`${i + 1} ${p.long ?? p.name} ${km(p)}, by road. Directions in Google Maps.`}><span class="n" aria-hidden="true">{i + 1}</span> <span class="nm">{p.long ?? p.name}</span> <span class="t">{km(p)}</span></a></li>
+      <li><a href={directionsUrl(which, p)} aria-label={`${i + 1} ${p.long ?? p.name} ${p.band ?? km(p)}, by road. Directions in Google Maps.`}><span class="n" aria-hidden="true">{i + 1}</span> <span class="nm">{p.long ?? p.name}</span> <span class="t">{p.band ?? km(p)}</span></a></li>
     ))}
   </ol>
   <p class="note">{note ?? `${driveNote(which)} Tap a row for directions in Google Maps.`}</p>

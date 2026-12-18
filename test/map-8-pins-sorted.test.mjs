@@ -8,15 +8,24 @@ import { page, OUT } from './design29-build.mjs';
 
 const ORDER = ['city-vista', 'ap4-tech-park', 'panchshil-business-hub', 'itpp', 'bny', 'eon-it-park', 'wtc-kharadi', 'gera-commerzone'];
 const SHOWN = { 'city-vista': '0.7 km walk', 'ap4-tech-park': '1.0 km walk', 'panchshil-business-hub': '1.4 km by road', itpp: '1.4 km by road', bny: '1.5 km by road', 'eon-it-park': 'Phase 1 1.8 km, Phase 2 2.2 km by road', 'wtc-kharadi': '1.8 km walk', 'gera-commerzone': '2.1 km walk' };
-const closest = (p) => (p.phases ? p.phases[0].km : p.km); // EON sorts by its closest phase
+const closest = (p) => (p.phases ? Math.min(...p.phases.map((x) => x.km)) : p.km); // EON sorts by its closest phase
 
 test('the Kharadi card order is closest to farthest by the shown km; ties keep the data order; distances and labels are unchanged', () => {
   const ps = cardPlaces('infinity');
   assert.deepEqual(ps.map((p) => p.id), ORDER);
   const kms = ps.map(closest);
   assert.deepEqual(kms, [...kms].sort((a, b) => a - b), 'ascending');
-  for (const p of ps) assert.equal(dist(p), p.id === 'eon-it-park' ? SHOWN[p.id] : `${SHOWN[p.id]}`, p.id);
+  for (const p of ps) assert.equal(dist(p), SHOWN[p.id], p.id);
   assert.equal(commute.infinity.places.length, 8, 'the data keeps all 8 places');
+});
+
+test('EON sorts by its smallest phase distance, not by the phase listed first', () => {
+  const eon = commute.infinity.places.find((p) => p.id === 'eon-it-park');
+  const saved = eon.phases;
+  try {
+    eon.phases = [...saved].reverse(); // Phase 2 (2.2 km) listed first
+    assert.deepEqual(cardPlaces('infinity').map((p) => p.id), ORDER);
+  } finally { eon.phases = saved; }
 });
 
 test('the Goodluck card keeps its order', () => {

@@ -23,9 +23,9 @@ const dry = args.includes('--dry-run');
 const fromAt = args.indexOf('--from');
 if (fromAt >= 0 && !/^https?:\/\/\S+$/.test(args[fromAt + 1] ?? '')) throw new Error('--from needs a URL, for example --from https://www.housed.co.in');
 const from = (fromAt >= 0 ? args[fromAt + 1] : 'https://www.housed.co.in').replace(/\/$/, '');
-const onlyAt = args.indexOf('--only'); // --only <property>: fetch that one map (one Static Maps call), leave the other property's files alone
-const only = onlyAt >= 0 ? args[onlyAt + 1] : null;
-if (only && !Object.hasOwn(commute, only)) throw new Error(`--only needs one of: ${Object.keys(commute).join(', ')}`);
+const onlyAt = args.findIndex((a) => a === '--only' || a.startsWith('--only=')); // --only <property> or --only=<property>: fetch that one map (one Static Maps call), leave the other property's files alone
+const only = onlyAt < 0 ? null : args[onlyAt].startsWith('--only=') ? args[onlyAt].slice(7) : args[onlyAt + 1];
+if (onlyAt >= 0 && !Object.hasOwn(commute, only ?? '')) throw new Error(`--only needs one of: ${Object.keys(commute).join(', ')} (write --only infinity or --only=infinity)`);
 const Q = { avif: { quality: 60, effort: 9 }, webp: { quality: 80, effort: 6 } };
 
 const made = [];

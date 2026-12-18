@@ -57,7 +57,8 @@ export const commute = {
 };
 
 /** The places in the order the card numbers them and the map pins them (pin number = row number). Kharadi: closest first by the shown km, EON by its closest phase, a stable sort so ties keep the array order; Goodluck keeps the array order. */
-export const cardPlaces = (key) => (key === 'infinity' ? [...commute[key].places].sort((a, b) => (a.phases ? a.phases[0].km : a.km) - (b.phases ? b.phases[0].km : b.km)) : commute[key].places);
+const closestKm = (p) => (p.phases ? Math.min(...p.phases.map((x) => x.km)) : p.km);
+export const cardPlaces = (key) => (key === 'infinity' ? [...commute[key].places].sort((a, b) => closestKm(a) - closestKm(b)) : commute[key].places);
 const at = (key, id) => commute[key].places.find((p) => p.id === id);
 /** Google Maps directions from the PG's pin to the place; opens the Maps app on a phone. */
 export const directionsUrl = (key, p) => {
@@ -88,7 +89,7 @@ export const mapVersion = (key) => {
   return h.toString(36);
 };
 
-/** Places a page names in its text that are not on the map (the map is the seven places above; a new pin would need a new map image, a paid Static Maps call).
+/** Places a page names in its text that are not on the map (the map is the eight places above; a new pin would need a new map image, a paid Static Maps call).
  *  Zensar Knowledge Park: 3.1 km by road, Google Maps, measured by Claude in Chrome on 3 Dec 2026 from the PG pin 18.565598, 73.945164 (report chrome_zensar_distance_2026-12-03.md, HS-055). Km only. */
 export const extraPlaces = {
   infinity: [{ id: 'zensar-knowledge-park', name: 'Zensar Knowledge Park', km: 3.1, src: 'Google Maps, measured by Claude in Chrome on 3 Dec 2026 from 18.565598, 73.945164 (chrome_zensar_distance_2026-12-03.md)' }],

@@ -100,11 +100,16 @@ test('flat rents: no rows yet, so no PG-or-flat table is shown; the guide carrie
 test('no iframe on any release page; the footer map is an image linked to directions', () => {
   for (const p of FIVE) {
     assert.ok(!/<iframe/.test(body(p)), p);
-    assert.match(body(p), /<a [^>]*href="https:\/\/www\.google\.com\/maps\/dir\/[^"]*"[^>]*><img [^>]*src="\/img\/map\/[^"]+\.webp"[^>]*loading="lazy"/, p);
+    assert.match(body(p), /<a [^>]*href="https:\/\/www\.google\.com\/maps\/dir\/[^"]*"[^>]*>(?:<picture><source [^>]*>)?<img [^>]*src="\/img\/map\/[^"]+\.webp"[^>]*loading="lazy"/, p);
   }
 });
 
 test('privacy names the callback form fields, ids, recipients and the delivery record', () => {
   const t = text(main('privacy'));
   for (const re of [/your name and mobile number/i, /gclid, gbraid or wbraid/, /campaign and keyword/, /Cloudflare/, /Google Forms|Google/, /last four digits/, /90 days/, /WhatsApp with your name and number/, /call or message you/]) assert.match(t, re);
+});
+
+test('footer map offers the AVIF the commute card already uses, so a page never downloads the same map twice', () => {
+  const f = page('pg-in-kharadi').match(/<footer[\s\S]*<\/footer>/)[0];
+  assert.match(f, /<picture><source type="image\/avif" srcset="\/img\/map\/infinity-[^"]+\.avif">/);
 });

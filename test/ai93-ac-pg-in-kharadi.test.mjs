@@ -21,7 +21,7 @@ before(() => {
 
 test('title, H1 and meta description: the title lost its " | Housed" suffix (names release, Shashi 22 Nov 2026); H1 and meta are the locked ones', () => {
   assert.equal(decode(html.match(/<title>([\s\S]*?)<\/title>/)[1]), 'AC PG in Kharadi: Single AC ₹17,000, Double ₹10,000');
-  assert.equal(decode(html.match(/<meta name="description" content="([^"]*)"/)[1]), 'AC PG in Kharadi: Single AC ₹17,000, Double ₹10,000 per person, near EON IT Park Phase 1 1.8 km by road, World Trade Center (WTC) Kharadi 1.8 km walk.');
+  assert.equal(decode(html.match(/<meta name="description" content="([^"]*)"/)[1]), 'AC PG in Kharadi: Single AC ₹17,000, Double ₹10,000 per person. EON IT Park Phase 1 1.8 km and BNY 1.5 km by road, WTC Kharadi 1.8 km walk.');
   assert.equal(decode(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '')), 'AC PG in Kharadi near EON IT Park');
 });
 

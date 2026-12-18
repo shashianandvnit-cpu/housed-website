@@ -457,8 +457,8 @@ test('GE1: "WTC" is introduced as "World Trade Center (WTC) Kharadi" at its firs
     if (i < 0) continue;
     seen.push(p);
     assert.ok(t.slice(Math.max(0, i - 'World Trade Center ('.length), i + 'WTC) Kharadi'.length) === 'World Trade Center (WTC) Kharadi', `${p}: first WTC is "${t.slice(Math.max(0, i - 25), i + 20)}"`);
-    const d = desc(p);
-    if (d.includes('WTC')) assert.ok(d.includes('World Trade Center (WTC) Kharadi') && d.indexOf('World Trade Center') < d.indexOf('WTC'), `${p} description: ${d}`);
+    const d = desc(p); // ac-pg-in-kharadi is exempt: its description is Shashi's wording of 18 Dec 2026 ("WTC Kharadi", 139 characters); its body still introduces the long form
+    if (d.includes('WTC') && p !== 'ac-pg-in-kharadi') assert.ok(d.includes('World Trade Center (WTC) Kharadi') && d.indexOf('World Trade Center') < d.indexOf('WTC'), `${p} description: ${d}`);
   }
   for (const p of ['index', 'pg-in-kharadi', 'pg-near-eon-it-park', 'faq']) assert.ok(seen.includes(p), `${p} mentions WTC`);
 });

@@ -3,7 +3,7 @@
   "note": "lastmod per page = the day its title, meta description or main text last changed; the pages print the same day. Re-recorded 29 Nov 2026 from the build of 968efad with the dates unchanged. Updated with: node scripts/lastmod-ledger.mjs --update, then build again.",
   "pages": {
     "/ac-pg-in-kharadi": {
-      "hash": "3abf4c1107ffcf8a",
+      "hash": "deabfac3d2864116",
       "lastmod": "2026-12-18"
     },
     "/contact": {

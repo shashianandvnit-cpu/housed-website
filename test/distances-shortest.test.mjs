@@ -12,11 +12,10 @@ const WANT = {
 };
 const text = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 
-test('Kharadi has eight places with AP4 Tech Park last, 1.0 km walk; every place carries a mode and the shortest km Maps read', () => {
+test('Kharadi has eight places with AP4 Tech Park, 1.0 km walk; every place carries a mode and the shortest km Maps read', () => {
   const ps = commute.infinity.places;
   assert.equal(ps.length, 8);
-  assert.equal(ps.at(-1).id, 'ap4-tech-park');
-  assert.equal(ps.at(-1).name, 'AP4 Tech Park');
+  assert.ok(ps.some((p) => p.id === 'ap4-tech-park' && p.name === 'AP4 Tech Park'));
   for (const [key, want] of Object.entries(WANT)) for (const [id, [km, mode]] of Object.entries(want)) {
     const p = placeOf(key, id);
     assert.deepEqual([p.km, p.mode], [km, mode], id);
@@ -55,7 +54,7 @@ test('the readings CSV is named by commuteMeta, has a row per place with both mo
 
 test('built pages: the card lists AP4 as 8 with its mode, no walk figure is called "by road", and every row carries a mode', () => {
   const eon = page('pg-near-eon-it-park');
-  assert.match(text(eon), /8 AP4 Tech Park 1\.0 km walk/);
+  assert.match(text(eon), /2 AP4 Tech Park 1\.0 km walk/); // row 2 since the card is sorted closest first (18 Dec 2026)
   const rows = [...eon.matchAll(/<span class="nm">([^<]*)<\/span> <span class="t">([^<]*)<\/span>/g)].map((m) => [m[1], m[2]]);
   assert.equal(rows.length, 8);
   for (const [, t] of rows) assert.match(t, /(walk|by road)$/, t);

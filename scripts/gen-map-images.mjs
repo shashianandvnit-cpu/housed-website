@@ -2,7 +2,7 @@
 // The page shows them in a <picture> and keeps that PNG as the fallback. The file names carry the map's fingerprint (mapVersion in src/data/landmarks.js), so when a landmark or a pin colour changes,
 // test/web-map-images.test.mjs fails until this script is run again, and the old files are removed here.
 //
-//   node scripts/gen-map-images.mjs [--from https://www.housed.co.in] [--dry-run]
+//   node scripts/gen-map-images.mjs [--from https://www.housed.co.in] [--only infinity|goodluck] [--dry-run]
 //
 // The source must be a deployment that already runs the CURRENT landmarks: the Function asks Google with the key it holds as a secret (nothing here needs or sees that key), and it IGNORES the ?v=
 // on the URL, so a deployment still running old landmarks would hand back the old map, which this script cannot detect (it checks only that the PNG is 1200 x 600). Deploy first, then run it, and
@@ -23,10 +23,13 @@ const dry = args.includes('--dry-run');
 const fromAt = args.indexOf('--from');
 if (fromAt >= 0 && !/^https?:\/\/\S+$/.test(args[fromAt + 1] ?? '')) throw new Error('--from needs a URL, for example --from https://www.housed.co.in');
 const from = (fromAt >= 0 ? args[fromAt + 1] : 'https://www.housed.co.in').replace(/\/$/, '');
+const onlyAt = args.indexOf('--only'); // --only <property>: fetch that one map (one Static Maps call), leave the other property's files alone
+const only = onlyAt >= 0 ? args[onlyAt + 1] : null;
+if (only && !Object.hasOwn(commute, only)) throw new Error(`--only needs one of: ${Object.keys(commute).join(', ')}`);
 const Q = { avif: { quality: 60, effort: 9 }, webp: { quality: 80, effort: 6 } };
 
 const made = [];
-for (const key of Object.keys(commute)) {
+for (const key of Object.keys(commute).filter((k) => !only || k === only)) {
   const v = mapVersion(key);
   const url = `${from}/map/${key}.png?v=${v}`;
   const res = await fetch(url, { headers: { 'User-Agent': 'housed-gen-map-images/1.0' }, signal: AbortSignal.timeout(30000) });

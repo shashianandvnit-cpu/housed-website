@@ -30,7 +30,7 @@ test('a known property builds the Static Maps URL from the landmarks data and ca
   assert.equal(u.searchParams.get('key'), KEY);
   assert.equal(u.searchParams.get('size'), '600x300');
   assert.equal(u.searchParams.get('scale'), '2');
-  assert.equal(u.searchParams.getAll('markers').length, 8); // the PG plus seven places
+  assert.equal(u.searchParams.getAll('markers').length, 9); // the PG plus eight places (18 Dec 2026)
   assert.equal(calls[0].init.headers.Referer, 'https://www.housed.co.in/');
   assert.equal(calls[0].init.redirect, 'manual'); // workerd accepts only follow or manual; a redirect then reads as a non-OK status
   assert.deepEqual(new Uint8Array(await res.arrayBuffer()), PNG);

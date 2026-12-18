@@ -1,7 +1,7 @@
 // The commute data and the helpers that build the card's links and the Static Maps URL.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { commute, commuteMeta, placeOf, directionsUrl, staticMapUrl, mapVersion, km, dist, faqDrive, aboutDrive, driveNote, kharadiDistance } from '../src/data/landmarks.js';
+import { commute, commuteMeta, placeOf, directionsUrl, staticMapUrl, mapVersion, cardPlaces, km, dist, faqDrive, aboutDrive, driveNote, kharadiDistance } from '../src/data/landmarks.js';
 
 test('each PG has its places (Goodluck seven, Kharadi eight since 18 Dec 2026), unique ids, real coordinates near Pune, a Google place id, a distance and a whole drive time of at least 1 minute', () => {
   for (const [key, { origin, places }] of Object.entries(commute)) {
@@ -91,9 +91,8 @@ test('kharadiDistance() is exactly the operator sentence of 17 Oct 2026, and the
   assert.equal(kharadiDistance(), 'Near EON IT Park Phase 1 1.8 km, Phase 2 2.2 km by road. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are within 2 km. ITPP 1.4 km by road, BNY (Prestige Alphatech) 1.5 km by road and Gera Commerzone 2.1 km walk.');
   // the /map function draws its pins from staticMapUrl(), which reads commute.infinity: every place, in card order, at its own lat and lng, and nothing else
   const markers = new URL(staticMapUrl('infinity', 'K')).searchParams.getAll('markers');
-  const pinned = commute.infinity.places.filter((p) => !p.offMap); // AP4 Tech Park is on the card but has no pin until the map image is regenerated (landmarks.js, 18 Dec 2026)
-  assert.equal(commute.infinity.places.length - pinned.length, 1);
-  assert.equal(markers.length, 1 + pinned.length);
+  const pinned = cardPlaces('infinity'); // all 8 pinned, in card order (closest first, 18 Dec 2026)
+  assert.equal(markers.length, 1 + commute.infinity.places.length);
   pinned.forEach((p, i) => assert.ok(markers[i + 1].endsWith(`|${p.lat},${p.lng}`), `${p.id} pin`));
   assert.ok(!staticMapUrl('infinity', 'K').includes('18.5535698'), 'the Global Business Hub pin (18.5535698,73.9493916) is gone from the map');
   // the corrected pins: Gera Commerzone at the Google Maps place "Gera Commerzone Kharadi" (operator), BNY at Prestige Alphatech (OSM); the old Vitthal Nagar pin and the OSM building pin are gone

@@ -9,7 +9,7 @@
 // eight since 18 Dec 2026 (the cap of seven is lifted for AP4 Tech Park, the 8th place). Left off: Barclays (10 min, the farthest candidate) and Global Business Hub (taken off by the operator on 17 Oct 2026).
 // 18 Dec 2026 (Shashi): every km is the SHORTEST Google Maps distance from the PG pin to the place pin, walking or by road, read in the built-in browser; `mode` is 'walk' or 'road' and dist(p) shows it ("1.0 km walk", "1.4 km by road"; a tie is shown by road).
 // The readings, with route names and the date, are in commuteMeta.csv.distances; `node scripts/commute-from-csv.mjs --write` copies km and mode from it (both PGs). EON IT Park stays at the operator's phase figures (30 Oct 2026), by road, until Shashi gives the two Maps places.
-// AP4 Tech Park has `offMap`: it is on the card (row 8) but has no pin on the map image, because a new pin changes the map fingerprint and needs a new Google Static Maps image (a paid call) and a cache purge.
+// Order (18 Dec 2026, Shashi): the Kharadi card and its map list the places closest first by the shown km (EON by its closest phase; ties keep the order of this array), see cardPlaces(). All 8 are pinned and the pin number is the row number. The array order itself feeds the copy (FAQ lists, About), which is unchanged.
 // Goodluck: `km` is the road distance from the PG's pin and `osrmSec` the free-flow drive time in whole seconds from the OSRM driving router, both computed
 // once by `node scripts/compute-commute.mjs --write` (not at every build); `min` is ceil(osrmSec / 60 x commuteMeta.trafficFactor).
 export const commuteMeta = {
@@ -39,7 +39,7 @@ export const commute = {
       { id: 'wtc-kharadi', csv: 'World Trade Center Pune', name: 'WTC Kharadi', long: 'World Trade Center (WTC) Kharadi', lat: 18.5522991, lng: 73.9480975, fid: '0x3bc2c3c4e6d47d57:0x1498d250fd70ddd8', km: 1.8, min: 5, mode: 'walk' },
       { id: 'itpp', csv: 'International Tech Park Pune (ITPP)', name: 'ITPP', lat: 18.5615918, lng: 73.9552464, fid: '0x3bc2c376ec6af44f:0xd3ee9968f2453572', km: 1.4, min: 5, mode: 'road' },
       { id: 'gera-commerzone', csv: 'Gera Commerzone', name: 'Gera Commerzone', lat: 18.5548527, lng: 73.955664, src: 'Google Maps place "Gera Commerzone Kharadi" (operator, 17 Oct 2026)', km: 2.1, min: 6, mode: 'walk' },
-      { id: 'ap4-tech-park', csv: 'AP4 Tech Park', name: 'AP4 Tech Park', lat: 18.5699892, lng: 73.9527223, fid: '0x3bc2c3c7e02e3799:0xc1aa4e3df444023', km: 1.0, min: 8, mode: 'walk', offMap: true },
+      { id: 'ap4-tech-park', csv: 'AP4 Tech Park', name: 'AP4 Tech Park', lat: 18.5699892, lng: 73.9527223, fid: '0x3bc2c3c7e02e3799:0xc1aa4e3df444023', km: 1.0, min: 8, mode: 'walk' },
     ],
   },
   goodluck: {
@@ -56,6 +56,8 @@ export const commute = {
   },
 };
 
+/** The places in the order the card numbers them and the map pins them (pin number = row number). Kharadi: closest first by the shown km, EON by its closest phase, a stable sort so ties keep the array order; Goodluck keeps the array order. */
+export const cardPlaces = (key) => (key === 'infinity' ? [...commute[key].places].sort((a, b) => (a.phases ? a.phases[0].km : a.km) - (b.phases ? b.phases[0].km : b.km)) : commute[key].places);
 const at = (key, id) => commute[key].places.find((p) => p.id === id);
 /** Google Maps directions from the PG's pin to the place; opens the Maps app on a phone. */
 export const directionsUrl = (key, p) => {
@@ -67,7 +69,7 @@ export const directionsUrl = (key, p) => {
 export const staticMapUrl = (key, apiKey) => {
   if (!apiKey) return '';
   const { origin } = commute[key];
-  const places = commute[key].places.filter((p) => !p.offMap);
+  const places = cardPlaces(key);
   const q = [
     'size=600x300', 'scale=2', 'maptype=roadmap', 'language=en', 'region=IN',
     'style=feature:poi|visibility:off', 'style=feature:transit|visibility:off',

@@ -13,6 +13,8 @@ import { withRooms } from '../data/accommodation.js';
 import Opening from '../components/Opening.astro';
 import OfficeTable from '../components/OfficeTable.astro';
 import Proof from '../components/Proof.astro';
+import Chips from '../components/Chips.astro';
+import Booking from '../components/Booking.astro';
 import { acQuick } from '../data/ac-quick.js';
 import { acPage as a } from '../data/ac-page.js';
 import { gallery, roomPhotos } from '../data/gallery.js';
@@ -34,10 +36,13 @@ const rooms = offers.infinity.rooms.map((r) => {
 // The quick answers as this page words them, with no Single non-AC (src/data/ac-quick.js).
 const quickAnswers = acQuick();
 const faqSchema = faqPage(dedupeFaqs(quickAnswers, a.faqs), ['infinity']);
+// The desktop photo beside the H1: the AC room (19 Dec 2026).
+const room = gallery.infinity.find((g) => g.id === '02_room');
+const side = { src: `/img/g/infinity/${room.id}-800.webp`, w: room.w, h: room.h, alt: `${room.alt}, ${place.gbp}` };
 // 26 Oct 2026 (operator): Single non-AC is not marketed on this page, in the visible text or in the structured data.
 const priceCards = offers.infinity.priceCards.filter((c) => c.l !== 'Single non-AC');
 ---
-<Base title={a.title} description={a.description} path={a.path} wa={wa} schema={inGraph(lodging('infinity', { without: 'non-AC' }), faqSchema)} preload={heroPreload('infinity')}
+<Base title={a.title} description={a.description} path={a.path} wa={wa} schema={inGraph(lodging('infinity', { without: 'non-AC' }), faqSchema)} preload={{ ...heroPreload('infinity'), high: false }}
   infinityOnly noOrganization
   breadcrumb={[['Home', '/'], [a.parentLabel, a.parent], [a.short, a.path]]}>
   <div class="pg">
@@ -45,7 +50,8 @@ const priceCards = offers.infinity.priceCards.filter((c) => c.l !== 'Single non-
   <section class="page-h">
     <h1>{a.h1}</h1>
     <div class="pc-row">{priceCards.map((c) => <div class="pc"><div class="l">{c.l}</div><div class="v">{c.v}</div><div class="n">{c.n}</div></div>)}</div>
-    <FirstScreen property="infinity" />
+    <FirstScreen property="infinity" side={side} />
+    <Chips rent="compare" rooms="rooms" location="commute" reviews="said" faq="faqs" />
     <Opening path="/ac-pg-in-kharadi" />
     <HeroPhoto property="infinity" altSuffix={`, ${place.gbp}`} />
     <p class="cta-row">
@@ -119,6 +125,8 @@ const priceCards = offers.infinity.priceCards.filter((c) => c.l !== 'Single non-
       <OfficeTable />
       <p>{a.commute.text} <a href={a.commute.link[0]}>{a.commute.link[1]}</a> page.</p>
     </section>
+
+    <Booking property="infinity" variant={1} />
 
     <section class="side visit" id="visit" aria-labelledby="book">
       <h2 id="book">Book a visit</h2>

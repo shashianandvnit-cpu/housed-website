@@ -479,7 +479,7 @@ p,li{text-wrap:pretty}
 .cbf [hidden]{display:none}
 .cbf .hp{position:absolute;left:-9999px}
 .cbf-status,.cbf-note{margin:0;font-size:var(--f-s);color:var(--muted)}
-.cbf-status:empty{display:none}
+.cbf-status:empty{position:absolute}
 .card-from,.card-or{display:none}
 .side.card .btn{width:100%}
 .f1 .card-rows,.f1 .side.card .snote{display:none}
@@ -500,4 +500,17 @@ p,li{text-wrap:pretty}
 .foot-maps img{display:block;width:100%;height:auto;border-radius:12px}
 @media (max-width:1023.98px){.fs-facts~.pc-row .pc .n{display:none}}
 @media (max-width:420px){.title h1{font-size:1.625rem}}
-@media (max-width:1023.98px) and (max-height:700px){.fs-photo img{aspect-ratio:5/2;object-fit:cover;width:100%;height:auto}}
+.pc .inc{font-size:var(--f-s);line-height:1.25;color:var(--muted)}.srow small.inc{display:block;font-weight:400;font-size:var(--f-s)}
+@media (max-width:1023.98px) and (max-height:760px){.fs-photo img{aspect-ratio:5/2;object-fit:cover;width:100%;height:auto}}
+@media (max-width:1023.98px) and (max-height:700px){.fs>.feat{order:1}.fs-photo img{aspect-ratio:3/1}}
+/* Second pass, 19 Dec 2026: icon row, chips, desktop photo beside the H1, 44 px text links on release pages. */
+.feat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none;text-align:center;font-size:.6875rem;line-height:1.15;color:var(--muted)}
+.feat .icon{display:block}.feat .icon svg{width:20px;height:20px;margin:0 auto 2px;display:block;color:var(--accent)}
+.chips.secs{margin:0;gap:8px;flex-wrap:nowrap}.chips.secs li{flex:1 1 auto}.chips.secs a{width:100%;justify-content:center;padding:0 6px;font-size:.8125rem;white-space:nowrap}
+@media (min-width:1024px){
+  .pg .title,.pg .page-h{position:relative}
+  .pg .title>:is(h1,.sub,p),.pg .page-h>:is(h1,p,.pc-row,.chips,ul),.pg .fs>:not(.fs-photo){max-width:calc(100% - 324px)}
+  .pg .fs-photo{position:absolute;top:28px;right:var(--gx);width:300px}
+  .feat{max-width:420px}
+}
+body:has(.pg) :is(p,li,address)>a:not(.btn):not(.linkblock):not(.chips a){padding-block:14px}

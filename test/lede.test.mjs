@@ -32,7 +32,7 @@ before(() => {
 test('each of the three pages carries its opening line, exactly once, as a visible paragraph', () => {
   for (const p of PATHS) {
     assert.ok(ledeOf(p), `${p} has a line`);
-    const n = html[p].split(`<p class="lede">${ledeOf(p)}</p>`).length - 1;
+    const n = html[p].split(`<p class="lede" data-answer>${ledeOf(p)}</p>`).length - 1;
     assert.equal(n, 1, `${p}: the line appears once`);
   }
 });

@@ -8,12 +8,13 @@ import { lodging, faqPage, dedupeFaqs, inGraph } from '../data/schema.js';
 import { withRooms } from '../data/accommodation.js';
 import { infinity as w1, infinityQuick, asLocalBusiness } from '../data/w1-pages.js';
 import { ledeKharadi } from '../data/lede-kharadi.js';
+import { BOYS_FAQ } from '../data/faqs.js';
 const eon = placeOf('infinity', 'eon-it-park');
 
 const place = places.infinity;
 
 // SEO W1 (26 Oct 2026): the page's FAQ is its own ten questions (src/data/w1-pages.js); the quick answers above it are the shared eight, with the cooking answer held back as an "ask" placeholder.
-const faqs = namedFaqs('infinity', w1.faqs); // every question carries the property name (22 Nov 2026)
+const faqs = [...namedFaqs('infinity', w1.faqs), BOYS_FAQ]; // every question carries the property name (22 Nov 2026)
 const quick = namedFaqs('infinity', infinityQuick());
 // FAQPage structured data is built from the lists that are rendered, so the two always match: the quick answers first, then the questions below them, each question once.
 const faqSchema = faqPage(dedupeFaqs(quick, faqs), ['infinity']);

@@ -25,19 +25,25 @@ import { heroPreload } from '../data/hero.js';
 import { lede } from '../data/lede.js';
 import { dTest, boldTerms } from '../data/d-test.js'; // D test: an entry here adds the test block to that page only
 import DTestBlock from './DTestBlock.astro';
-import RentTable from './RentTable.astro';
-import { answerFirst } from '../data/answer-first.js';
+import Chips from './Chips.astro';
+import Booking from './Booking.astro';
+import { gallery } from '../data/gallery.js';
 const { which } = Astro.props;
 const l = landmarks[which] ?? localPages[which], place = places[l.key], o = offers[l.key];
 const ledeText = l.lede ?? lede[l.path]; // a landmark entry may carry its own opening line (AI-74 batch 2: Symbiosis)
 const dt = dTest[l.path]; // undefined on every page but the two test pages
-const af = l.path === '/single-room-pg-in-kharadi' ? answerFirst.singleRoom : undefined;
+// The desktop photo beside the H1 on a first-screen page: the single AC room (all such pages are Infinity's).
+const room = l.firstScreen && gallery[l.key].find((g) => g.id === '02_room');
+const side = room ? { src: `/img/g/${l.key}/${room.id}-800.webp`, w: room.w, h: room.h, alt: `${room.alt}, ${place.gbp}` } : undefined;
+const from = l.from ?? `From ${o.priceCards.at(-1).v} a month per person, meals included`;
 const wa = `https://wa.me/918000580800?text=${encodeURIComponent(l.waText)}`;
 const faqs = [...l.faqs, ...(l.parentFaqs ?? [])];
 const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
-const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quick(l.key, VARIANT[l.path.slice(1)]), faqs), [l.key]);
+const all = l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quick(l.key, VARIANT[l.path.slice(1)]), faqs);
+const faqSchema = faqPage(all, [l.key]);
+const listed = l.firstScreen ? all : l.faqs; // one list on a first-screen page, each question once, as its FAQPage has them
 ---
-<Base title={l.title} description={l.description} path={l.path} wa={wa} schema={inGraph(lodging(l.key), faqSchema)} preload={af ? undefined : heroPreload(l.key)}
+<Base title={l.title} description={l.description} path={l.path} wa={wa} schema={inGraph(lodging(l.key), faqSchema)} preload={{ ...heroPreload(l.key), high: !l.firstScreen }}
   infinityOnly={l.key === 'infinity'} goodluckOnly={l.key === 'goodluck'} noOrganization
   breadcrumb={[['Home', '/'], [l.parentLabel, l.parent], [l.short, l.path]]}>
   <div class={l.firstScreen ? 'pg' : undefined}>
@@ -46,13 +52,12 @@ const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quic
     <h1>{l.h1}{l.h1Tag}</h1>
     {l.h1Sub && <p>{l.h1Sub}</p>}
     {l.topLine && <p class="top-line">{l.topLine}</p>}
-    {af && <RentTable a={af} />}
     {ledeText && !l.opening && <p class="lede">{ledeText}</p>}
-    {af && <p class="lede" data-answer>{af.answer}</p>}
-    {l.firstScreen ? <FirstScreen property={l.key} from={`From ${o.priceCards.at(-1).v} a month per person, meals included`} /> : <Rating property={l.key} />}
+    {l.firstScreen ? <FirstScreen property={l.key} from={from} side={side} /> : <Rating property={l.key} />}
+    {l.firstScreen && <Chips rent={l.rooms === false ? 'rent' : 'stay'} rooms="see" location={l.officeTable ? 'offices' : 'commute'} reviews="said" faq="faqs" />}
     {l.opening && <Opening path={l.path} />}
-    <HeroPhoto property={l.key} altSuffix={l.opening ? `, ${place.gbp}` : dt?.altSuffix} lazy={!!af} />
-    <div class="pc-row">{o.priceCards.map((c) => <div class="pc"><div class="l">{c.l}</div><div class="v">{c.v}</div><div class="n">{c.n}</div></div>)}</div>
+    <HeroPhoto property={l.key} altSuffix={l.opening ? `, ${place.gbp}` : dt?.altSuffix} />
+    <div class="pc-row" id="rent">{o.priceCards.map((c) => <div class="pc"><div class="l">{c.l}</div><div class="v">{c.v}</div><div class="n">{c.n}</div></div>)}</div>
     {dt ? <p><Fragment set:html={boldTerms(l.intro, dt.bold)} /> <a href={l.parent}>{l.parentLabel}</a> page.</p> : <p>{l.intro} <a href={l.parent}>{l.parentLabel}</a> page.</p>}
     <p class="cta-row">
       <a class="btn" href={wa} ping={waPing}>WhatsApp us</a>
@@ -69,7 +74,7 @@ const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quic
         <p><a class="btn" href={l.routeUrl}>Check the route from your office</a></p>
       </section>
     )}
-    {l.proof && <Proof />}
+    {l.proof && <Proof quotesAt={l.quotesAt} />}
     {l.bands && (
       <section class="prose" aria-labelledby="bands">
         <h2 id="bands">{l.bands.heading}</h2>
@@ -117,17 +122,19 @@ const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quic
     </section>
     )}
 
+    {l.firstScreen && <Booking property={l.key} variant={2} />}
+
     <section class="side visit" id="visit" aria-labelledby="book">
       <h2 id="book">Book a visit</h2>
       <WhatsAppForm property={place.formName} wa={wa} pingWa={waPing} only={place.formName} />
     </section>
 
-    {l.quick !== false && <QuickAnswers property={l.key} page={l.path.slice(1)} level={2} />}
+    {l.quick !== false && !l.firstScreen && <QuickAnswers property={l.key} page={l.path.slice(1)} level={2} />}
 
     <section class="sec faq" aria-labelledby="faqs">
-      <h2 id="faqs">Questions about this PG</h2>
+      <h2 id="faqs">{l.firstScreen ? 'What do people ask before moving in?' : 'Questions about this PG'}</h2>
       <div class="faq-list">
-        {l.faqs.map((f, i) => <FaqRow q={f.q} a={f.a} open={i === 0} />)}
+        {listed.map((f, i) => <FaqRow q={f.q} a={f.a} open={i === 0} />)}
       </div>
     </section>
     <section class="prose alt" aria-label="About this PG">

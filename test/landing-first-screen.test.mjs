@@ -9,7 +9,7 @@ import { page, css, OUT } from './design29-build.mjs';
 import { places, ratingAsOf } from '../src/data/site.js';
 import { facts } from '../src/data/facts.js';
 
-const PAGES = { 'pg-in-kharadi': 'infinity', 'ac-pg-in-kharadi': 'infinity', 'pg-near-offices-kharadi': 'infinity', 'girls-pg-in-viman-nagar': 'goodluck' };
+const PAGES = { 'pg-in-kharadi': 'infinity', 'ac-pg-in-kharadi': 'infinity', 'pg-near-offices-kharadi': 'infinity', 'girls-pg-in-viman-nagar': 'goodluck', 'pg-near-eon-it-park': 'infinity', 'single-room-pg-in-kharadi': 'infinity' };
 const body = (p) => page(p).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
 const text = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const first = (p) => { const b = body(p); return b.slice(b.indexOf('<h1'), b.indexOf('data-first-end')); };
@@ -29,7 +29,7 @@ for (const [p, key] of Object.entries(PAGES)) {
     assert.ok(link[1].startsWith('https://www.google.com/maps/place/'));
     const form = f.match(/<form [^>]*data-callback[\s\S]*?<\/form>/);
     assert.ok(form, 'callback form');
-    assert.equal([...form[0].matchAll(/<input (?![^>]*data-website)[^>]*>/g)].length, 2, 'two visible fields');
+    assert.equal([...form[0].matchAll(/<input (?![^>]*data-trap)[^>]*>/g)].length, 2, 'two visible fields');
     assert.match(form[0], /Request a callback/);
   });
   test(`${p}: the desktop card holds prices, the form, then WhatsApp and Call; the 4-field form is at the bottom only`, () => {
@@ -99,6 +99,37 @@ test('offices: rating and the callback form come before the long opening, so the
   assert.ok(at('data-callback') < at('data-answer'));
 });
 
-test('short phones (under 700 px tall) get a shorter first photo so the callback button clears the bar (390x664, 19 Dec 2026)', () => {
-  assert.match(css('girls-pg-in-viman-nagar'), /height<=700px\)\{\.fs-photo img\{aspect-ratio:5\/2/);
+test('phones up to 760 px tall get a shorter first photo so the callback button clears the bar, icon row included (19 Dec 2026)', () => {
+  assert.match(css('girls-pg-in-viman-nagar'), /height<=760px\)\{\.fs-photo img\{aspect-ratio:5\/2/);
+});
+
+test('one fetchpriority="high" per page, on an image the visitor sees (19 Dec 2026)', () => {
+  for (const p of Object.keys(PAGES)) {
+    const tags = page(p).match(/<[a-z]+ [^>]*fetchpriority="high"[^>]*>/g) ?? [];
+    assert.equal(tags.length, 1, `${p}: ${tags.length}`);
+    assert.match(tags[0], /^<img /, p);
+  }
+});
+
+test('the spam trap is something autofill cannot fill: read-only, not focusable, autocomplete off, a name it ignores', () => {
+  for (const p of Object.keys(PAGES)) {
+    const traps = body(p).match(/<input [^>]*data-trap[^>]*>/g) ?? [];
+    assert.ok(traps.length >= 1, p);
+    for (const t of traps) {
+      for (const re of [/ readonly/, /tabindex="-1"/, /autocomplete="off"/, /aria-hidden="true"/, /name="hx_leave_blank"/]) assert.match(t, re, p);
+      assert.doesNotMatch(t, /website|url|email|name="name"|phone/i, p);
+    }
+  }
+});
+
+test('girls first screen: every room line, phone cards and desktop card, says meals included and electricity on actuals', () => {
+  const h = body('girls-pg-in-viman-nagar');
+  const cards = first('girls-pg-in-viman-nagar').match(/<div class="pc">[\s\S]*?<div class="inc">[^<]*<\/div>/g) ?? [];
+  const rows = h.match(/<div class="srow">[\s\S]*?<\/div>/g) ?? [];
+  assert.equal(cards.length, 2, 'phone cards');
+  assert.equal(rows.length, 3, 'desktop card rows');
+  for (const t of [...cards.map((c) => c.match(/<div class="inc">([^<]*)/)[1]), ...rows]) {
+    assert.match(t, /meals included/i);
+    assert.match(t, /electricity on actuals/i);
+  }
 });

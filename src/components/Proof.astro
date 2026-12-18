@@ -4,7 +4,7 @@ import { gallery, roomPhotos } from '../data/gallery.js';
 import { googleReviews } from '../data/reviews.js';
 const ids = ['02_room', '03_room', '06_bathroom', '04_common-area', '05_common-area'];
 const photos = ids.map((id) => [...gallery.infinity, ...roomPhotos.infinity].find((g) => g.id === id)).filter(Boolean);
-const quotes = googleReviews.infinity.slice(0, 4);
+const quotes = googleReviews.infinity.slice(...(Astro.props.quotesAt ?? [0, 4])); // a page may show the other quotes, so two pages do not repeat one set
 ---
 <section class="prose" aria-labelledby="see">
   <h2 id="see">What do the rooms look like?</h2>
@@ -12,9 +12,11 @@ const quotes = googleReviews.infinity.slice(0, 4);
 </section>
 <section class="prose" aria-labelledby="said">
   <h2 id="said">What do residents say?</h2>
-  {quotes.map((q) => <blockquote><p>{q.quote}</p><cite>{q.name}, Google review</cite></blockquote>)}
+  {quotes.map((q) => <blockquote class="q-card"><p>{q.quote}</p><cite>{q.name}, Google review</cite></blockquote>)}
 </section>
 <style is:global>
   .proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:46rem}
   .proof img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-card)}
+  .q-card{margin:0 0 12px;max-width:46rem;padding:14px 16px;background:var(--ground);border:1px solid var(--rule);border-radius:var(--r-card)}
+  .q-card p{margin:0 0 6px}.q-card cite{font-style:normal;font-weight:700}
 </style>

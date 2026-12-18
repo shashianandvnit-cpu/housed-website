@@ -142,3 +142,14 @@ Run: Lighthouse on the preview, 3 runs, four pages; AI user-agent requests.
 3. Fresh-agent review of the final diff; you type `/review`.
 4. On GO: `npm run deploy`, curl live pages, one test lead on each PG (**a real Sys 1 row each; I ask again before sending**), push main.
 5. Report `~/HousedPG/BU/reports/landing_build_2026-12-19.md`, one line per item.
+
+## Second pass (19 Dec 2026, Shashi's message "Not GO yet. Second pass")
+
+Test first for each; same constraints as above. Not done without input: item 10 (needs Shashi's yes), flat cost table (file with links not received).
+
+- Fixes 1, 2, 3, 7: one high-priority image; spam trap; girls room lines; +91 formats. `callback.test.mjs`, `landing-first-screen.test.mjs`.
+- Fixes 4 to 6: no `<img>` without src (lightbox image created on open, `Gallery.astro`); comparison table becomes one card per room with photo below 1024 px (`RentTable.astro`); tap targets at least 44 px on AC and offices.
+- Item 8: `/pg-near-eon-it-park` and `/single-room-pg-in-kharadi` join `release.js` and `firstScreen`: one FAQ list, no stuffed blocks, rating, price, callback form, question H2s, 45 to 60 word opening.
+- Item 9: girls page H2s phrased as questions.
+- Items 11 to 16: icon row, section chips, quote cards, "How booking works", desktop photo beside H1, FAQ details rows.
+- Then: skill checks on six pages, full suite, preview, screenshots, Lighthouse (3 runs each), one fresh review, report, stop for GO.

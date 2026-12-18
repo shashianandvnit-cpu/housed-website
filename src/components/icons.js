@@ -12,4 +12,7 @@ import app from '@phosphor-icons/core/assets/regular/device-mobile.svg?raw';
 import washroom from '@phosphor-icons/core/assets/regular/toilet.svg?raw';
 import whatsapp from '@phosphor-icons/core/assets/regular/whatsapp-logo.svg?raw';
 
-export const icons = { wifi, power, meals, security, housekeeping, ac, maintenance, laundry, parking, app, whatsapp, washroom };
+import leaf from '@phosphor-icons/core/assets/regular/leaf.svg?raw';
+import fingerprint from '@phosphor-icons/core/assets/regular/fingerprint.svg?raw';
+
+export const icons = { wifi, power, meals, security, housekeeping, ac, maintenance, laundry, parking, app, whatsapp, washroom, leaf, fingerprint };

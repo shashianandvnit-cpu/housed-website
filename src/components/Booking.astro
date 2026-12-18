@@ -1,0 +1,22 @@
+---
+// "How does booking work?" above the bottom form (19 Dec 2026). Every fact is already on the page: the form's two dates, the pre-booking fee, deposit and lock-in.
+import { offers } from '../data/offers.js';
+// The wording differs by page type (variant), as the quick answers do, so the Kharadi pages do not repeat one block (15% limit).
+const { property, variant = 0 } = Astro.props;
+const fee = offers[property].terms.match(/(₹[\d,]+) pre-booking fee/)[1];
+const steps = [
+  ['Send your name, move-in date and visit date with the form below. It opens WhatsApp with your message ready.',
+    `A ${fee} pre-booking fee holds your room. It is non-refundable and is adjusted against your rent.`,
+    "Pay one month's rent as the deposit. The lock-in is 3 months."],
+  ['Fill in the form below with your name and both dates: WhatsApp then opens with the message written for you.',
+    `To hold an AC room, pay the ${fee} pre-booking fee: it is non-refundable and comes off your rent.`,
+    'The deposit equals one month of rent, and you stay for at least 3 months.'],
+  ['Tell us your name and when you want to visit and move in, using the form below, which opens WhatsApp.',
+    `The room is held once the ${fee} pre-booking fee is paid; this non-refundable amount counts towards rent.`,
+    'On moving in you give a deposit worth one month, with a 3-month lock-in.'],
+][variant];
+---
+<section class="prose" aria-labelledby="how" data-booking>
+  <h2 id="how">How does booking work?</h2>
+  <ol>{steps.map((s) => <li>{s}</li>)}</ol>
+</section>

@@ -27,10 +27,10 @@ import SiteFooter from '../components/SiteFooter.astro';
         <li>If you arrived from a Google ad, the ad click identifier (gclid, gbraid or wbraid) and the campaign and keyword values in the link.</li>
       </ul>
       <p>The form sends these to our lead endpoint, which runs on Cloudflare, and it records them in our lead sheet through Google Forms. We use them to call or message you about your enquiry.</p>
-      <p>The endpoint keeps a delivery record for 90 days: the last four digits of your number, the PG, the ad identifiers and whether the save worked. It does not hold your name.</p>
+      <p>The endpoint keeps a delivery record for 90 days: the last four digits of your number, the PG, the ad identifiers, the country the request came from and whether the save worked. It does not hold your name, your full number or your IP address. To limit abuse, it counts the requests from each IP address for up to one hour.</p>
       <p>If the form cannot save your request, it opens WhatsApp with your name and number filled in. Nothing is sent until you press send.</p>
-      <p>If our lead sheet cannot take your request, the endpoint can send your name, number and ad identifiers to our team on Telegram, so that we do not lose your enquiry.</p>
-      <p>Your browser keeps the PG, the last four digits of your number and the date, so that a second tap on the same day does not send it again.</p>
+      <p>If our lead sheet cannot take your request, the endpoint can send your name, number and ad identifiers to our team on Telegram, so that we do not lose your enquiry. It then keeps your number for one hour so that the alert is not sent twice.</p>
+      <p>Your browser keeps the PG, a short code made from your number and the date, so that a second tap on the same day does not send it again.</p>
     </section>
 
     <section class="prose" aria-labelledby="ads">

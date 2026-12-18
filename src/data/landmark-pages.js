@@ -38,6 +38,10 @@ export const landmarks = {
   infinity: {
     key: 'infinity',
     path: '/pg-near-eon-it-park',
+    // 19 Dec 2026: an ad landing page, so it uses the first-screen template: rating, price, callback form, one FAQ list, answer-first opening.
+    firstScreen: true, opening: true, proof: true, quotesAt: [4, 6], cardHeading: 'Which offices are near the PG?',
+    from: `From ${rate('Double Sharing AC')} a month per person, single AC ${rate('Single AC')}, meals included`, // the ads that open this page lead with the single price
+    links: [['/working-professionals-pg-kharadi', 'PG for working professionals near Kharadi']],
     topLine: `Housed Infinity PG is ${placeOf('infinity', 'eon-it-park').phases[0].km.toFixed(1)} km by road from EON IT Park Phase 1.`, // 8 Dec 2026: one liftable sentence under the H1
     parent: '/pg-in-kharadi',
     parentLabel: 'PG in Kharadi',
@@ -52,13 +56,13 @@ export const landmarks = {
     cardNote: `${driveNote('infinity')} Each row opens directions in Google Maps.`,
     // How far each office is, as distances by road (shown under the commute card).
     bands: {
-      heading: 'EON Free Zone and International Tech Park: distances from the PG at Tulaja Bhawani Nagar, Pune Nagar Road, near Chandan Marbles',
+      heading: 'Which offices are within 2 km of the PG?',
       paragraphs: [
         `${kharadiNear().list} are each within 2 km of the PG. ${kharadiFar().byRoad}`,
         'The commute card above lists each office with its shortest Google Maps distance, walking or by road, and each row opens directions in Google Maps.',
       ],
     },
-    sections: [{ id: 'phases', heading: 'The two phases of EON IT Park', paragraphs: [eonPhases] }, { id: 'safety', heading: 'Safety', paragraphs: [SAFETY_INFINITY] }],
+    sections: [{ id: 'phases', heading: 'Where are the two phases of EON IT Park?', paragraphs: [eonPhases] }, { id: 'safety', heading: 'Is the PG safe?', paragraphs: [SAFETY_INFINITY] }],
     intro: `The PG is on Pune Nagar Road in Tulaja Bhawani Nagar, Kharadi. ${eonIs()}, and this page gives the distance to eight offices and tech parks. Rooms, photos and reviews are on the`,
     nearNote: `${zensarIs}. The Kharadi bypass is in the same part of Kharadi; message us on WhatsApp for directions.`,
     faqs: [

@@ -22,7 +22,7 @@ const ROWS = [
   ['pg-in-kharadi', A.offices, 'World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are nearby too, and the offices list on this page gives the distance to each by road.'],
   ['ac-pg-in-kharadi', A.offices, 'World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are all within 2 km.'],
   ['pg-in-kharadi', A.wp, 'Housed Infinity PG is a co-living PG for working professionals in Kharadi, Pune, on Pune - Nagar Rd near Chandan Marbles.'],
-  ['pg-near-eon-it-park', A.wp, 'Housed Infinity PG is a PG near EON IT Park for working professionals, on Pune Nagar Road in Tulaja Bhawani Nagar, Kharadi, Pune.'],
+  ['pg-near-eon-it-park', A.wp, 'Housed Infinity PG is a PG for working professionals on Pune Nagar Road in Tulaja Bhawani Nagar, Kharadi, near EON IT Park.'],
   ['ac-pg-in-kharadi', A.single, 'A private room with AC and no roommates, for a working professional who wants a private single room.'],
   ['girls-pg-in-viman-nagar', A.parks, 'Sky One Corporate Park is about 1.6 km walk, and Weikfield IT Citi Info Park and the other Viman Nagar business parks are 1.0 to 1.7 km away, on foot or by road.'],
   ['working-women-pg-viman-nagar', A.parks, 'Working women and Symbiosis students stay here.'],

@@ -13,14 +13,6 @@ const eon = placeOf('infinity', 'eon-it-park'), scmc = placeOf('goodluck', 'symb
 const fact = (k, at = `${SHORT[k]} is at`) => `${at} ${places[k].address}. Phone 8000580800. The lock-in is 3 months, the deposit is one month and refundable, and electricity is on actuals.`;
 
 export const answerFirst = {
-  // /single-room-pg-in-kharadi (8 Dec 2026): the same first screen, Single AC only.
-  singleRoom: {
-    first: `PG for working professionals in Kharadi: private Single AC room, ${eon.phases[0].km.toFixed(1)} km by road to EON IT Park Phase 1. Meals included.`,
-    // Short name: the page's intro already carries the full profile name once (HS-055).
-    answer: `${SHORT.infinity} has a private Single AC room for one working professional at ${inf('Single AC')} a month. Meals are included in the rent and are pure veg. ${fact('infinity', 'The address is')}`,
-    table: { caption: 'Single room rent per month at Housed Infinity PG', cols: ['Room', 'Rent per month', 'Who is in the room'],
-      rows: [['Single AC', inf('Single AC'), 'One person, no roommates']] },
-  },
   infinity: {
     first: `PG for working professionals in Kharadi, ${eon.phases[0].km.toFixed(1)} km by road to EON IT Park Phase 1. Meals included.`,
     answer: `${NAME.infinity} is a PG for working professionals with Single AC rooms at ${inf('Single AC')} and Double Sharing AC rooms at ${inf('Double Sharing AC')} per person a month. Meals are included in the rent and are pure veg. ${fact('infinity')}`,

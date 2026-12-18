@@ -43,6 +43,9 @@ export const kharadiFaqs = [
 ];
 
 // Questions parents ask about Goodluck Girls PG, answered from the six facts the operator confirmed plus facts already on the page.
+// Shashi, 19 Dec 2026 (HS-103): the one place a page may say "boys PG". Used on /pg-in-kharadi and /single-room-pg-in-kharadi only.
+export const BOYS_FAQ = { q: 'Is this a boys PG in Kharadi?', a: 'It is open to working men and women; most residents are men.' };
+
 export const parentFaqs = [
   { t: 'security', q: 'Is the PG safe for my daughter?', a: 'Entry is by biometric, there is a boom barrier at the gate, and security is three-tier: society gate guards 24x7, a lady caretaker and a male guard for our building.' },
   { t: 'policies', q: 'Which languages do the wardens speak?', a: 'The wardens are fluent in English, Hindi and Marathi.' },

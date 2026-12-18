@@ -1,0 +1,7 @@
+---
+// The icon row under the first-screen price (19 Dec 2026). Only what is true of that PG: Goodluck's AC costs extra.
+import Icon from './Icon.astro';
+const { property } = Astro.props; // 'infinity' | 'goodluck'
+const items = [['meals', 'Meals'], ['leaf', 'Pure veg'], ['ac', property === 'goodluck' ? 'AC extra' : 'AC'], ['washroom', 'Attached washroom'], ['wifi', 'WiFi'], ['fingerprint', 'Biometric entry']];
+---
+<ul class="feat">{items.map(([icon, label]) => <li><Icon name={icon} />{label}</li>)}</ul>

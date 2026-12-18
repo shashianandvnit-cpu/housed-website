@@ -149,13 +149,15 @@ test('FAQPage: present at most once per page, across all JSON-LD blocks (no dupl
 
 test('no gender word on an Infinity page beyond "co-living" (page copy, title, description and the page\'s own JSON-LD)', () => {
   const GENDER = /\b(girls?|boys?|women|woman|men|ladies|gents|male|female|bachelors?)\b/i;
+  // Shashi, 19 Dec 2026 (HS-103): this one FAQ, on these two pages, is the exception. Nothing else is.
+  const allow = (p, s) => (['pg-in-kharadi', 'single-room-pg-in-kharadi'].includes(p) ? s.replaceAll('Is this a boys PG in Kharadi?', '').replaceAll('is-this-a-boys-pg-in-kharadi', '').replaceAll('It is open to working men and women; most residents are men.', '') : s);
   for (const p of INFINITY) {
     const h = html[p];
     // Everything between the site header and the footer: the H1, the hero photo's alt text and the intro as well as <main>. The nav and footer are shared across properties and are not Infinity copy.
-    const main = strip(h.slice(h.indexOf('</header>'), h.indexOf('<footer'))).replace(/For working professionals, men and women\./g, ''); // 19 Dec 2026 (item 22): stated once
+    const main = strip(h.slice(h.indexOf('</header>'), h.indexOf('<footer'))).replace(p === 'pg-in-kharadi' ? /For working professionals, men and women\./g : /(?!)/, ''); // 19 Dec 2026 (item 22): stated once
     const meta = decode(h.match(/<title>([^<]*)<\/title>/)[1] + ' ' + (h.match(/name="description" content="([^"]*)"/) || [, ''])[1]);
     const own = JSON.stringify(flat(ldBlocks(p)).filter((b) => !['Organization', 'WebSite'].includes(b['@type'])));
-    for (const [what, s] of [['main', main], ['meta', meta], ['json-ld', own]]) assert.ok(!GENDER.test(s), `${p} ${what}: "${s.match(GENDER)?.[0]}"`);
+    for (const [what, s] of [['main', allow(p, main)], ['meta', meta], ['json-ld', allow(p, own)]]) assert.ok(!GENDER.test(s), `${p} ${what}: "${s.match(GENDER)?.[0]}"`);
   }
 });
 
@@ -213,6 +215,8 @@ test('A8: the eight answers are in the page body; one FAQ list per page on the r
       assert.ok(t.includes(norm(q.a)), `${p}: answer missing: ${q.a}`);
     }
   }
+  const faq = (html.faq.match(/<div class="qa">/g) || []).length;
+  assert.equal(faq, 16, '/faq: eight per PG');
 });
 
 test('A8: the answer sheet facts are in the answers: prices from offers.js, terms, meals, walkable, move-in', () => {

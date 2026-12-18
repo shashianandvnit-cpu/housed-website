@@ -79,7 +79,7 @@ for (const [p, key] of Object.entries(MONEY)) {
   test(`/${p}: every FAQ question in the page and in its FAQPage carries the property name`, () => {
     const faq = nodes(p).find((n) => n['@type'] === 'FAQPage');
     assert.ok(faq.mainEntity.length >= 10);
-    for (const q of faq.mainEntity) assert.ok(q.name.includes(places[key].short), q.name);
+    for (const q of faq.mainEntity) if (q.name !== 'Is this a boys PG in Kharadi?') assert.ok(q.name.includes(places[key].short), q.name); // that one keeps Shashi's exact wording (HS-103)
   });
 }
 

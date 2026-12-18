@@ -3,12 +3,12 @@
 import { PREVIEW } from '../data/site.js';
 const { property, id } = Astro.props; // property: 'infinity' | 'goodluck'
 ---
-<form class="cbf" action="#" novalidate data-callback data-property={property === 'goodluck' ? 'Goodluck' : 'Infinity'} data-preview={PREVIEW ? '1' : undefined} aria-label="Request a callback">
+<form class="cbf" action="#" method="dialog" novalidate data-callback data-property={property === 'goodluck' ? 'Goodluck' : 'Infinity'} data-preview={PREVIEW ? '1' : undefined} aria-label="Request a callback">
   <label class="sr" for={`${id}-n`}>Name</label>
   <input data-name id={`${id}-n`} type="text" autocomplete="name" maxlength="60" placeholder="Your name" />
   <label class="sr" for={`${id}-p`}>Phone</label>
-  <input data-phone id={`${id}-p`} type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="Mobile number" />
-  <input data-website class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <input data-phone id={`${id}-p`} type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Mobile number" />
+  <input data-trap class="hp" type="text" name="hx_leave_blank" readonly tabindex="-1" autocomplete="off" aria-hidden="true" data-lpignore="true" data-1p-ignore />
   <button data-send class="btn" type="submit">Request a callback</button>
   <p data-status class="cbf-status" role="status" aria-live="polite"></p>
   <a data-wa class="btn btn--ghost" href="https://wa.me/918000580800" hidden>Continue on WhatsApp</a>

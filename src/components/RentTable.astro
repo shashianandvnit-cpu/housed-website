@@ -1,13 +1,17 @@
 ---
 // First screen (8 Dec 2026): who it is for and how far, then the rent table. Used under the H1 of the two property pages and /single-room-pg-in-kharadi.
-const { a } = Astro.props;
+// Below 1024 px each row is a card with the room's photo and labelled lines (19 Dec 2026): six columns did not fit a phone.
+const { a, rooms = [] } = Astro.props;
+const photoOf = (name) => rooms.find((r) => r.img && r.name.toLowerCase().startsWith(name.toLowerCase()));
 ---
 <p class="who">{a.first}</p>
 <div class="cmp-wrap">
   <table class="cmp" data-pricing>
     <caption>{a.table.caption}</caption>
     <thead><tr>{a.table.cols.map((h) => <th scope="col">{h}</th>)}</tr></thead>
-    <tbody>{a.table.rows.map((r) => <tr><th scope="row">{r[0]}</th>{r.slice(1).map((v) => <td>{v}</td>)}</tr>)}</tbody>
+    <tbody>{a.table.rows.map((r) => { const p = photoOf(r[0]); return (
+      <tr><th scope="row">{p && <img class="cmp-ph" src={`${p.base}-400.webp`} width={p.img.w} height={p.img.h} alt={p.img.alt} loading="lazy" decoding="async" />}{r[0]}</th>{r.slice(1).map((v, i) => <td data-l={a.table.cols[i + 1]}>{v}</td>)}</tr>
+    ); })}</tbody>
   </table>
 </div>
 <style is:global>
@@ -18,4 +22,15 @@ const { a } = Astro.props;
   .cmp[data-pricing] caption{text-align:left;padding-bottom:8px}
   .cmp[data-pricing] th,.cmp[data-pricing] td{border-bottom:1px solid var(--rule);padding:10px 12px 10px 0;text-align:left;vertical-align:top}
   .title .cmp[data-pricing] th,.title .cmp[data-pricing] td,.page-h .cmp[data-pricing] th,.page-h .cmp[data-pricing] td{padding-block:6px}
+  .cmp-ph{display:none}
+  @media (max-width:1023.98px){
+    .col>.cmp-wrap{padding-inline:var(--gx)}
+    .cmp[data-pricing],.cmp[data-pricing] caption,.cmp[data-pricing] tbody,.cmp[data-pricing] tr,.cmp[data-pricing] th,.cmp[data-pricing] td{display:block}
+    .cmp[data-pricing] thead{position:absolute;left:-9999px}
+    .cmp[data-pricing] tr{border:1px solid var(--rule);border-radius:var(--r-card);padding:12px 14px;margin-bottom:12px}
+    .cmp[data-pricing] th,.cmp[data-pricing] td{border:0;padding:3px 0}
+    .cmp[data-pricing] td{display:flex;justify-content:space-between;gap:12px;text-align:right}
+    .cmp[data-pricing] td::before{content:attr(data-l);color:var(--muted);text-align:left}
+    .cmp-ph{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:8px}
+  }
 </style>

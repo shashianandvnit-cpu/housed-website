@@ -8,7 +8,7 @@ test('release pages: two-button bar, no Book a visit', () => {
   for (const p of ['pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-offices-kharadi', 'girls-pg-in-viman-nagar', 'about']) assert.doesNotMatch(bar(p), /Book a visit/, p);
 });
 test('other pages keep Book a visit and the plain reviews link', () => {
-  for (const p of ['pg-near-eon-it-park', 'single-room-pg-in-kharadi', 'pg-near-symbiosis-viman-nagar']) {
+  for (const p of ['pg-near-business-parks-viman-nagar', 'pg-near-symbiosis-viman-nagar']) {
     assert.match(bar(p), /Book a visit/, p);
     assert.match(page(p), /<div class="rating[^"]*"[^>]*><a [^>]*>Read reviews on Google<\/a>/, p);
   }

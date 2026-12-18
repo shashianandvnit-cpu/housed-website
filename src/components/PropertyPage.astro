@@ -23,6 +23,8 @@ import { dedupeFaqs } from '../data/schema.js';
 import AnswerFirst from './AnswerFirst.astro'; // answer-first block, pricing table, Last updated
 import { answerFirst } from '../data/answer-first.js';
 import RentTable from './RentTable.astro';
+import Chips from './Chips.astro';
+import Booking from './Booking.astro';
 const waPing = ping('wa', Astro.url.pathname);
 const { meta, c } = Astro.props;
 const variants = (base) => [400, 800, 1200].map((w) => `${base}-${w}.webp ${w}w`).join(', ');
@@ -34,7 +36,8 @@ const avifVariants = (base) => [400, 660, 800, 1200].map((w) => `${base}-${w}.av
 const hero = first.avif
   ? { href: `${firstBase}-800.avif`, srcset: avifVariants(firstBase), sizes: HERO_SIZES, type: 'image/avif' }
   : { href: `${firstBase}-800.webp`, srcset: heroWebp(firstBase), sizes: HERO_SIZES };
-const preload = [{ href: `/img/first/${c.key}.webp`, media: '(max-width: 1023.98px)' }, { ...hero, media: '(min-width: 1024px)' }];
+// One high-priority request per page: the phone's first-screen photo, which is early in the HTML. The desktop preload runs at normal priority.
+const preload = { ...hero, media: '(min-width: 1024px)', high: false };
 // Room cards use gallery photos by id, so their size and alt text always come from gallery.js.
 const rooms = c.rooms.map((r) => {
   if (r.photo === null) return { ...r, img: null, base: null }; // a room type with no photo of its own shows text only
@@ -55,13 +58,15 @@ const from = `${c.key === 'goodluck' ? 'Goodluck rooms from' : 'From'} ${c.price
     <section class="title" aria-labelledby="h1">
       <h1 id="h1" tabindex="-1">{c.h1}</h1>
       {!c.safety && <div class="sub">{c.sub}</div>}
-      <FirstScreen property={c.key} photo={c.photoAlt} cards={c.priceCards} facts={c.safety} />
+      <FirstScreen property={c.key} photo={c.photoAlt} cards={c.priceCards} facts={c.safety} incl={c.incl} />
+      <Chips rent="rent" rooms="rooms" location="commute" reviews="gr-h" faq="faqs" />
       {c.audience && <p class="who">{c.audience}</p>}
       <Opening path={meta.path} />
     </section>
     <Gallery property={c.key} altSuffix={`, ${places[c.key].gbp}`} />
   </div>
 
+  <span id="rent"></span>
   <div class="prices" role="region" aria-label="Prices">
     <div class="terms">{c.terms}</div>
     <div class="terms">Electricity is billed on actuals, per unit at the MSEB rate.</div>
@@ -76,7 +81,7 @@ const from = `${c.key === 'goodluck' ? 'Goodluck rooms from' : 'From'} ${c.price
 
   <div class="grid">
     <main id="main" tabindex="-1" class="col">
-      {af && <RentTable a={af} />}
+      {af && <RentTable a={af} rooms={rooms} />}
       {af && <AnswerFirst property={c.key} />}
 
       <section class="sec" aria-labelledby="inc">
@@ -116,7 +121,7 @@ const from = `${c.key === 'goodluck' ? 'Goodluck rooms from' : 'From'} ${c.price
       <GoogleReviews property={c.key} />
 
       <section class="sec faq" aria-labelledby="faqs" id="faq">
-        <h2 id="faqs">Questions people ask</h2>
+        <h2 id="faqs">What do people ask about this PG?</h2>
         <div class="faq-list">
           {head.map((f, i) => <FaqRow q={f.q} a={f.a} open={i === 0} />)}
           {rest.length > 0 && (
@@ -128,13 +133,15 @@ const from = `${c.key === 'goodluck' ? 'Goodluck rooms from' : 'From'} ${c.price
         </div>
       </section>
 
+      <Booking property={c.key} />
+
       <section class="side visit" id="visit" aria-labelledby="book">
-        <h2 id="book">Book a visit</h2>
+        <h2 id="book">How do you book a visit?</h2>
         <WhatsAppForm property={places[c.key].formName} wa={c.wa} pingWa={waPing} only={meta.infinityOnly || meta.goodluckOnly ? places[c.key].formName : undefined} />
       </section>
     </main>
 
-    <SideCard property={c.key} rows={c.sideRows} note={c.sideNote} wa={c.wa} from={from} />
+    <SideCard property={c.key} rows={c.sideRows} note={c.sideNote} wa={c.wa} from={from} incl={c.incl} />
   </div>
   </div>
 

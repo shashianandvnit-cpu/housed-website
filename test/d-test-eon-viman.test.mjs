@@ -14,8 +14,6 @@ const INF = { alt: 'Housed Infinity PG building with the vertical Housed sign', 
 const GL = { alt: 'Building facade seen from the lane, with the Housed GoodLuck sign, a large tree and a paved path', other: /Kharadi|Infinity|EON|working professionals|\bsingle non-AC/i };
 // D site-wide (Shashi 19 Nov 2026 22:09): every property and local page. key = the phrase that must be in the H4, H5 and H6 headings of the block.
 const PAGES = {
-  eon: { file: 'pg-near-eon-it-park.html', key: 'EON IT Park', ...INF },
-  single: { file: 'single-room-pg-in-kharadi.html', key: 'Kharadi', ...INF },
   prof: { file: 'working-professionals-pg-kharadi.html', key: 'Kharadi', ...INF },
   ww: { file: 'working-women-pg-viman-nagar.html', key: 'Viman Nagar', ...GL, alt: null }, // no photo on this page: no alt to lengthen
   symb: { file: 'pg-near-symbiosis-viman-nagar.html', key: 'Symbiosis', ...GL },
@@ -33,7 +31,7 @@ before(() => {
   all = fs.readdirSync(OUT).filter((f) => f.endsWith('.html'));
 });
 
-test('exactly the six local pages left in the D test (19 Dec 2026: it ended on the release pages) carry one test block; no other page does', () => {
+test('exactly the four local pages left in the D test (19 Dec 2026: it ended on the ad landing pages) carry one test block; no other page does', () => {
   for (const f of all) {
     const h = fs.readFileSync(path.join(OUT, f), 'utf8');
     const isTest = Object.values(PAGES).some((p) => p.file === f);

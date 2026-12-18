@@ -14,5 +14,5 @@ export function reviewsBlockHtml({ excerpts, profileUrl, property }) {
   const items = (Array.isArray(excerpts) ? excerpts : []).map((r) => ({ name: firstName(r?.name), quote: String(r?.quote ?? '').trim() })).filter((r) => r.name && r.quote).slice(0, MAX_EXCERPTS);
   const link = httpsUrl(profileUrl);
   if (!items.length || !link) return '';
-  return `<section class="sec gr-block gr-${esc(property)}" aria-labelledby="gr-h">${CSS}<h2 id="gr-h">What residents say on Google</h2><div class="gr-list">${items.map((r) => `<figure class="gr-q"><blockquote><p>“${esc(r.quote)}”</p></blockquote><figcaption>${esc(r.name)}</figcaption></figure>`).join('')}</div><p class="gr-more"><a class="linkblock" href="${esc(link)}" rel="noopener">Read on Google</a></p></section>`;
+  return `<section class="sec gr-block gr-${esc(property)}" aria-labelledby="gr-h">${CSS}<h2 id="gr-h">What do residents say?</h2><div class="gr-list">${items.map((r) => `<figure class="gr-q"><blockquote><p>“${esc(r.quote)}”</p></blockquote><figcaption>${esc(r.name)}</figcaption></figure>`).join('')}</div><p class="gr-more"><a class="linkblock" href="${esc(link)}" rel="noopener">Read on Google</a></p></section>`;
 }

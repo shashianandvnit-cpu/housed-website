@@ -56,14 +56,6 @@ const kharadiRows = (h5, h6, rent = I.rent, meal = I.meal) => ({ h5: { h: h5, p:
 const vimanRows = (h5, h6, p5 = G.dist, b5 = ['From the PG']) => ({ h5: { h: h5, p: p5, bold: b5 }, h6: { h: h6, p: G.rent, bold: ['Triple sharing'] } });
 
 export const dTest = {
-  '/pg-near-eon-it-park': entry({
-    prop: 'infinity', topic: 'PG near EON IT Park', alt: ', a PG for working professionals near EON IT Park, Kharadi, Pune', bold: ['EON IT Park', 'Pune Nagar Road'],
-    h4: { h: 'PG for working professionals near EON IT Park', p: I.dist4, bold: ['EON IT Park'] },
-    ...kharadiRows('Single AC and Double Sharing AC rooms near EON IT Park', 'Meals included at the PG near EON IT Park'),
-    nearMe: 'PG near me close to EON IT Park',
-    lead: `Housed Infinity PG is a PG near EON IT Park for working professionals, on Pune Nagar Road in Tulaja Bhawani Nagar, Kharadi, Pune. ${I.dist4} For the rooms, see the PG for working professionals near Kharadi page.`,
-    variants: ['paying guest near EON IT Park', 'PG in Kharadi near EON IT Park', 'PG near EON Free Zone', 'PG for working professionals near me in Kharadi', 'PG near International Tech Park in Kharadi'],
-  }),
   '/pg-in-viman-nagar': entry({
     prop: 'goodluck', topic: 'PG in Viman Nagar for women', alt: ', Goodluck Girls PG, a women-only PG in Viman Nagar, Pune', bold: ['PG for women only', 'Viman Nagar'],
     h4: { h: "Women's PG in Viman Nagar, pure veg", p: G.who, bold: ['Women only', 'Jain options'] },
@@ -71,15 +63,6 @@ export const dTest = {
     nearMe: 'ladies PG near me in Viman Nagar',
     lead: `Goodluck Girls PG is a PG for women only in Viman Nagar, Pune, for working women and Symbiosis students. ${G.distLong}`,
     variants: ['girls PG in Viman Nagar', "women's PG in Viman Nagar", 'paying guest for women in Viman Nagar', 'PG for girls near me in Viman Nagar'],
-  }),
-  '/single-room-pg-in-kharadi': entry({
-    prop: 'infinity', topic: 'Single room PG in Kharadi', alt: ', a PG in Kharadi, Pune with private Single AC rooms', bold: ['Single AC room'],
-    h4: { h: 'Single room PG in Kharadi for working professionals', p: `Housed Infinity PG is a PG for working professionals in Kharadi, Pune. ${I.dist}`, bold: ['Single room PG in Kharadi'] },
-    h5: { h: 'Private Single AC room in Kharadi', p: `Single AC is ${rateI('Single AC')} a month for one person, with no roommate, and meals included.`, bold: ['Single AC'] },
-    h6: { h: 'Meals included with the single room in Kharadi', p: I.meal, bold: ['Pure vegetarian meals'] },
-    nearMe: 'single room PG near me in Kharadi',
-    lead: `Housed Infinity PG is a single room PG in Kharadi, Pune for working professionals. ${I.dist}`,
-    variants: ['single room PG in Kharadi Pune', 'private room PG in Kharadi', 'single room for working professionals in Kharadi', 'paying guest single room in Kharadi'],
   }),
   '/working-professionals-pg-kharadi': entry({
     prop: 'infinity', topic: 'PG for working professionals in Kharadi', alt: ', a PG for working professionals in Kharadi, Pune', bold: ['PG for working professionals'],

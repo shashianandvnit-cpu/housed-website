@@ -23,7 +23,7 @@ test('title, H1 and meta description are the locked ones', () => {
 });
 
 test('the opening paragraph: the PG, Kharadi, Pune, km by road to both phases, a rent figure, meals included; one sentence; no travel time, rating, offer or other property', () => {
-  const lede = decode(html.match(/<p class="lede">([\s\S]*?)<\/p>/)[1]);
+  const lede = decode(html.match(/<p class="lede" data-answer>([\s\S]*?)<\/p>/)[1]);
   assert.equal((lede.match(/[.!?](\s|$)/g) ?? []).length, 1, 'one sentence: ' + lede);
   for (const must of ['Housed Infinity PG', 'PG near EON IT Park', 'Kharadi, Pune', '1.8 km by road', 'Phase 1', '2.2 km', 'Phase 2', '₹10,000', 'meals included']) assert.ok(lede.includes(must), `"${must}" in: ${lede}`);
   assert.equal(lede.split('EON IT Park').length - 1, 1, '"EON IT Park" once');

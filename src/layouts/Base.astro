@@ -67,7 +67,7 @@ const blocks = resolveRefs([...(noOrganization ? [] : [organization]), website, 
     {!PREVIEW && <link rel="sitemap" type="application/xml" href="/sitemap.xml" />}
     <link rel="ard" href="/.well-known/ard.json" />
     <link rel="ai-catalog" href="/ai-catalog.json" />
-    {[preload].flat().filter(Boolean).map((l) => <link rel="preload" as="image" href={l.href} imagesrcset={l.srcset} imagesizes={l.sizes} type={l.type} media={l.media} fetchpriority="high" />)}
+    {[preload].flat().filter(Boolean).map((l) => <link rel="preload" as="image" href={l.href} imagesrcset={l.srcset} imagesizes={l.sizes} type={l.type} media={l.media} fetchpriority={l.high === false ? undefined : 'high'} />)}
     <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/vollkorn-600.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />

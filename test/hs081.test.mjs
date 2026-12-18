@@ -27,7 +27,7 @@ const LIST = [
 test('offices: the answer, then the office table with the route button, then photos and quotes (19 Dec 2026)', () => {
   const h = page('pg-near-offices-kharadi');
   const at = (s) => { const i = h.indexOf(s, h.indexOf('<h1')); assert.ok(i > 0, s); return i; };
-  const order = [at('data-answer'), at('class="cmp offices"'), at('Check the route from your office</a>'), at('<blockquote>')];
+  const order = [at('data-answer'), at('class="cmp offices"'), at('Check the route from your office</a>'), at('<blockquote')];
   assert.deepEqual([...order].sort((a, b) => a - b), order, String(order));
   assert.doesNotMatch(h, /class="office-line"|class="office-list"/);
 });
@@ -48,11 +48,9 @@ test('offices: no time figure anywhere; no Thite, other area or men wording', ()
   assert.match(s, /PG for working professionals/);
 });
 
-test('single room: the photo loads lazily with no priority hint; every other hero page keeps eager and high', () => {
+test('every hero page photo is eager; on first-screen pages it is the one high-priority image (19 Dec 2026)', () => {
   const img = (p) => page(p).match(/<figure class="hero-photo[\s\S]*?<img[^>]*>/)[0];
-  assert.match(img('single-room-pg-in-kharadi'), /loading="lazy"/);
-  assert.doesNotMatch(img('single-room-pg-in-kharadi'), /fetchpriority/);
-  for (const p of ['pg-near-offices-kharadi', 'pg-near-eon-it-park', 'ac-pg-in-kharadi']) {
+  for (const p of ['single-room-pg-in-kharadi', 'pg-near-offices-kharadi', 'pg-near-eon-it-park', 'ac-pg-in-kharadi']) {
     assert.match(img(p), /loading="eager"/, p);
     assert.match(img(p), /fetchpriority="high"/, p);
   }

@@ -11,7 +11,7 @@ const store = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? 
 const node = (value = '') => ({ value, textContent: '', href: '', hidden: true, disabled: false, attrs: {}, setAttribute(k, v) { this.attrs[k] = v; }, removeAttribute(k) { delete this.attrs[k]; }, focus() {} });
 
 function visit({ name = 'Asha', phone = '9876543210', hp = '', property = 'Infinity', search = '', reply = { status: 200, body: { ok: true } }, shared = store(), preview = false, timeout = false } = {}) {
-  const els = { name: node(name), phone: node(phone), website: node(hp), status: node(), wa: node(), send: node() };
+  const els = { name: node(name), phone: node(phone), trap: node(hp), status: node(), wa: node(), send: node() };
   const listeners = {};
   const form = { getAttribute: (k) => ({ 'data-property': property, 'data-preview': preview ? '1' : null })[k], querySelector: (s) => els[s.slice(6, -1)], addEventListener: (t, f) => (listeners[t] = f) }; // s = [data-x]
   const sent = [], logs = [], timers = [];
@@ -79,8 +79,8 @@ test('400 marks the field and does not leave the page', async () => {
   assert.equal(v.location.href, '');
 });
 
-test('a bad phone, an empty name or a filled honeypot sends nothing', async () => {
-  for (const o of [{ phone: '12345' }, { phone: '1234567890' }, { name: '  ' }, { hp: 'x' }]) {
+test('a bad phone or an empty name sends nothing', async () => {
+  for (const o of [{ phone: '12345' }, { phone: '1234567890' }, { name: '  ' }]) {
     const v = visit(o);
     await v.submit();
     assert.equal(v.sent.length, 0, JSON.stringify(o));
@@ -119,3 +119,27 @@ test('the same number can enquire about the other PG the same day; the browser m
   assert.equal(c.sent.length, 0, 'the same PG twice is not sent again');
   assert.ok(seen.length && seen.every((v) => !v.includes('9876543210')), String(seen));
 });
+
+test('a corrected number with the same last four digits is still sent the same day: no lost lead', async () => {
+  const shared = store();
+  await visit({ shared, phone: '9876543210' }).submit();
+  const b = visit({ shared, phone: '9123453210' });
+  await b.submit();
+  assert.equal(b.sent.length, 1);
+});
+
+test('a filled spam trap posts nothing and sends the visitor to WhatsApp with name and phone: never a dead button', async () => {
+  const v = visit({ hp: 'x' });
+  await v.submit();
+  assert.equal(v.sent.length, 0);
+  assert.match(waText(v.location.href), /^Hi, I am Asha\. My number is 9876543210\./);
+  assert.equal(v.els.wa.hidden, false);
+});
+
+for (const phone of ['+91 098765 43210', '(+91) 98765 43210', '(+91)-098765-43210', '0091 98765 43210', '919876543210', '9198765432']) {
+  test(`phone ${phone} is accepted`, async () => {
+    const v = visit({ phone });
+    await v.submit();
+    assert.equal(v.sent[0]?.body.phone, phone === '9198765432' ? '9198765432' : '9876543210');
+  });
+}

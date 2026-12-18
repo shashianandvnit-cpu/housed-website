@@ -8,7 +8,7 @@ import { cardPlaces, commute, dist } from '../src/data/landmarks.js';
 import { facts } from '../src/data/facts.js';
 import { flatRents } from '../src/data/flat-rents.js';
 
-const FIVE = ['pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-offices-kharadi', 'girls-pg-in-viman-nagar', 'about'];
+const FIVE = ['pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-offices-kharadi', 'girls-pg-in-viman-nagar', 'about', 'pg-near-eon-it-park', 'single-room-pg-in-kharadi'];
 const body = (p) => page(p).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
 const text = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/\s+/g, ' ').replace(/ ([.,?])/g, '$1');
 const main = (p) => body(p).split('<footer')[0];
@@ -32,7 +32,7 @@ for (const p of FIVE) {
   });
 }
 
-for (const p of FIVE.slice(0, 4)) {
+for (const p of FIVE.filter((x) => x !== 'about')) {
   test(`${p}: one FAQ list, each question once, and the FAQPage schema matches it`, () => {
     const m = main(p);
     assert.equal([...m.matchAll(/class="sec faq"/g)].length, 1);
@@ -134,7 +134,9 @@ test('item 13: the business parks page and the girls page give the landmarks.js 
 test('review 19 Dec: privacy names the Telegram fallback and the browser mark; the guide makes no false price or AC claim', () => {
   const p = page('privacy').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   assert.match(p, /on Telegram/);
-  assert.match(p, /Your browser keeps the PG, the last four digits of your number and the date/);
+  assert.match(p, /Your browser keeps the PG, a short code made from your number and the date/);
+  // privacy.astro: the three things the page said about this endpoint before the form was retired (commit 63c92fc).
+  for (const re of [/the country the request came from/, /counts the requests from each IP address for up to one hour/, /keeps your number for one hour/]) assert.match(p, re);
   const g = page('pg-guide-kharadi-viman-nagar');
   assert.doesNotMatch(g, /rent starts lower|Every room has AC/i);
 });

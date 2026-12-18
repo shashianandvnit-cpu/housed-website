@@ -4,11 +4,11 @@
 import CallbackForm from './CallbackForm.astro';
 import callback from '../scripts/callback.js?raw';
 import { ping } from '../data/site.js';
-const { property, rows, note, wa, from } = Astro.props;
+const { property, rows, note, wa, from, incl } = Astro.props;
 ---
 <aside class="side card" id="card" aria-label="Prices and callback">
   <p class="card-from">{from}</p>
-  <div class="card-rows">{rows.map((r) => <div class="srow"><span class="k">{r.k}</span><span class="v">{r.v}</span></div>)}</div>
+  <div class="card-rows">{rows.map((r) => <div class="srow"><span class="k">{r.k}{incl && <small class="inc">{incl}</small>}</span><span class="v">{r.v}</span></div>)}</div>
   <p class="snote">{note}</p>
   <p class="card-or">Or we call you</p>
   <CallbackForm property={property} id="card" />

@@ -25,12 +25,14 @@
       if (!/^[6-9]\d{9}$/.test(p)) return bad(phone, 'Enter a 10-digit mobile number.');
       if (trap.value) return; // a bot filled the hidden field
       if (f.getAttribute('data-preview') === '1') return say('preview, not sent');
-      var mark = p + '|' + new Date().toDateString(), store = null;
-      try { store = window.localStorage; if (store.getItem('housed_cb') === mark) return say('We already have your number. We will call you back.'); } catch (x) {}
+      var mark, store = null;
+      try { store = window.localStorage; } catch (x) {}
       var a = (window.housedAttr && window.housedAttr()) || {}, source = 'website';
       if (a.utm_campaign) source += '|utm_campaign=' + a.utm_campaign;
       if (a.utm_term) source += '|utm_term=' + a.utm_term;
       var body = { name: n, phone: p, property: property, owner: 'Naresh', lead_type: 'Normal', move_in: '', lead_source: source, gclid: a.gclid || '', gbraid: a.gbraid || '', wbraid: a.wbraid || '', ctwa_clid: '' };
+      mark = property + '|' + p.slice(-4) + '|' + new Date().toDateString(); // once per PG per day; no full number kept
+      try { if (store && store.getItem('housed_cb') === mark) return say('We already have your number. We will call you back.'); } catch (x) {}
       if (!window.fetch) return toWhatsApp(n, p);
       busy = true;
       send.disabled = true;

@@ -104,3 +104,18 @@ test('a preview build sends nothing', async () => {
   assert.equal(v.sent.length, 0);
   assert.equal(v.els.status.textContent, 'preview, not sent');
 });
+
+test('the same number can enquire about the other PG the same day; the browser mark holds no full number', async () => {
+  const shared = store(), seen = [];
+  const set = shared.setItem;
+  shared.setItem = (k, v) => { seen.push(v); set(k, v); };
+  const a = visit({ shared });
+  await a.submit();
+  const b = visit({ shared, property: 'Goodluck' });
+  await b.submit();
+  assert.equal(b.sent.length, 1, 'the Goodluck enquiry is sent');
+  const c = visit({ shared, property: 'Goodluck' });
+  await c.submit();
+  assert.equal(c.sent.length, 0, 'the same PG twice is not sent again');
+  assert.ok(seen.length && seen.every((v) => !v.includes('9876543210')), String(seen));
+});

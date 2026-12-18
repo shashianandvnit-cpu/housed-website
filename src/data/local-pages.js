@@ -186,8 +186,8 @@ export const guide = {
   tradeoffs: {
     heading: 'What are the trade-offs of each neighbourhood?',
     items: [
-      `Kharadi: Housed Infinity PG is on Pune Nagar Road, ${dist(placeOf('infinity', 'city-vista'))} from City Vista. Every room has AC. The rent is higher for a room of your own, and there is no car parking.`,
-      `Viman Nagar: Goodluck Girls PG is for women only, ${dist(placeOf('goodluck', 'symbiosis-law-school'))} from Symbiosis Law School. The rent starts lower. AC costs extra, and power backup covers common areas only.`,
+      `Kharadi: Housed Infinity PG is on Pune Nagar Road, ${dist(placeOf('infinity', 'city-vista'))} from City Vista. Both room types on this site have AC. The rent is higher for a room of your own, and there is no car parking.`,
+      `Viman Nagar: Goodluck Girls PG is for women only, ${dist(placeOf('goodluck', 'symbiosis-law-school'))} from Symbiosis Law School. The lowest rent there is for triple sharing. AC costs extra, and power backup covers common areas only.`,
     ],
   },
   title: 'PG Guide for Kharadi and Viman Nagar, Pune',

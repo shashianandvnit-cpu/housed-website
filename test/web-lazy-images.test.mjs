@@ -35,7 +35,7 @@ for (const [p, key] of Object.entries(MONEY)) {
       assert.ok(s.srcset && s.sizes, `${p} slide ${i + 1}: srcset and sizes kept`);
       assert.equal(s.width, String(data[i].w)); assert.equal(s.height, String(data[i].h));
       assert.ok(s.alt.startsWith(data[i].alt) || s.alt === data[i].alt, `${p} slide ${i + 1}: alt text is the data's`);
-      if (i === 0) { assert.equal(s.loading, 'eager'); assert.ok(!s.fetchpriority); } // 19 Dec 2026: the first screen photo is the prioritised one on phones; desktop is preloaded else { assert.equal(s.loading, 'lazy', `${p} slide ${i + 1}`); assert.equal(s.decoding, 'async'); }
+      if (i === 0) { assert.equal(s.loading, 'eager'); assert.ok(!s.fetchpriority); } /* 19 Dec 2026: the first screen photo is the prioritised one on phones; desktop is preloaded */ else { assert.equal(s.loading, 'lazy', `${p} slide ${i + 1}`); assert.equal(s.decoding, 'async'); }
     });
   });
 

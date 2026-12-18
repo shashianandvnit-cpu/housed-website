@@ -119,3 +119,22 @@ test('copy pass (stop-slop): no doubled "is, is", a plain deposit sentence, and 
     assert.doesNotMatch(page(p), / is, is |One month is the refundable deposit|per person, a month/, p);
   }
 });
+
+test('item 13: the business parks page and the girls page give the landmarks.js figure for the same places', async () => {
+  const { placeOf, dist } = await import('../src/data/landmarks.js');
+  for (const id of ['sky-one-corporate-park', 'weikfield-it-citi-info-park']) {
+    const d = dist(placeOf('goodluck', id));
+    for (const p of ['girls-pg-in-viman-nagar', 'pg-near-business-parks-viman-nagar']) {
+      const t = page(p).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+      assert.ok(t.includes(d), `${p} lacks ${d} for ${id}`);
+    }
+  }
+});
+
+test('review 19 Dec: privacy names the Telegram fallback and the browser mark; the guide makes no false price or AC claim', () => {
+  const p = page('privacy').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.match(p, /on Telegram/);
+  assert.match(p, /Your browser keeps the PG, the last four digits of your number and the date/);
+  const g = page('pg-guide-kharadi-viman-nagar');
+  assert.doesNotMatch(g, /rent starts lower|Every room has AC/i);
+});

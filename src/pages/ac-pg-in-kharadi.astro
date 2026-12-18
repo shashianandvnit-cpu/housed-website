@@ -10,7 +10,9 @@ import HeroPhoto from '../components/HeroPhoto.astro';
 import WhatsAppForm from '../components/WhatsAppForm.astro';
 import { faqPage, dedupeFaqs, lodging, inGraph as inGraphOf } from '../data/schema.js';
 import { withRooms } from '../data/accommodation.js';
-import { linkify } from '../data/quick-answers.js';
+import Opening from '../components/Opening.astro';
+import OfficeTable from '../components/OfficeTable.astro';
+import Proof from '../components/Proof.astro';
 import { acQuick } from '../data/ac-quick.js';
 import { acPage as a } from '../data/ac-page.js';
 import { gallery, roomPhotos } from '../data/gallery.js';
@@ -44,7 +46,7 @@ const priceCards = offers.infinity.priceCards.filter((c) => c.l !== 'Single non-
     <h1>{a.h1}</h1>
     <div class="pc-row">{priceCards.map((c) => <div class="pc"><div class="l">{c.l}</div><div class="v">{c.v}</div><div class="n">{c.n}</div></div>)}</div>
     <FirstScreen property="infinity" />
-    <p>{a.intro}</p>
+    <Opening path="/ac-pg-in-kharadi" />
     <HeroPhoto property="infinity" />
     <p class="cta-row">
       <a class="btn" href={wa} ping={waPing}>WhatsApp us</a>
@@ -114,6 +116,7 @@ const priceCards = offers.infinity.priceCards.filter((c) => c.l !== 'Single non-
 
     <section class="prose" aria-labelledby="commute">
       <h2 id="commute">{a.commute.heading}</h2>
+      <OfficeTable />
       <p>{a.commute.text} <a href={a.commute.link[0]}>{a.commute.link[1]}</a> page.</p>
     </section>
 
@@ -122,20 +125,12 @@ const priceCards = offers.infinity.priceCards.filter((c) => c.l !== 'Single non-
       <WhatsAppForm property={place.formName} wa={wa} pingWa={waPing} only={place.formName} />
     </section>
 
-    <section class="quick" aria-labelledby="quick-infinity">
-      <h2 id="quick-infinity" class="qh">Quick answers</h2>
-      {quickAnswers.map((f) => (
-        <div class="qa">
-          <h3>{f.q}</h3>
-          <p set:html={linkify(f.a)} />
-        </div>
-      ))}
-    </section>
+    <Proof />
 
     <section class="sec faq" aria-labelledby="faqs">
       <h2 id="faqs">Questions about AC rooms in Kharadi</h2>
       <div class="faq-list">
-        {a.faqs.map((f, i) => <FaqRow q={f.q} a={f.a} open={i === 0} />)}
+        {dedupeFaqs(quickAnswers, a.faqs).map((f, i) => <FaqRow q={f.q} a={f.a} open={i === 0} />)}
       </div>
     </section>
 

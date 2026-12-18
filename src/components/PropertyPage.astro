@@ -17,14 +17,14 @@ import StickyBar from './StickyBar.astro';
 import { gallery, roomPhotos } from '../data/gallery.js';
 import { ping, places } from '../data/site.js';
 import { HERO_SIZES } from '../data/gallery-sizes.js';
-import { lede } from '../data/lede.js';
+import Opening from './Opening.astro';
+import FlatCompare from './FlatCompare.astro';
 import { dedupeFaqs } from '../data/schema.js';
 import AnswerFirst from './AnswerFirst.astro'; // answer-first block, pricing table, Last updated
 import { answerFirst } from '../data/answer-first.js';
 import RentTable from './RentTable.astro';
 const waPing = ping('wa', Astro.url.pathname);
 const { meta, c } = Astro.props;
-const ledeText = meta.lede ?? lede[meta.path]; // a page may pass its own opening line (meta.lede); the rest read lede.js
 const variants = (base) => [400, 800, 1200].map((w) => `${base}-${w}.webp ${w}w`).join(', ');
 const heroWebp = (base) => [400, 660, 800, 1200].map((w) => `${base}-${w}.webp ${w}w`).join(', '); // gallery photos only; room cards keep variants()
 const first = gallery[c.key][0];
@@ -59,15 +59,14 @@ const from = `From ${c.priceCards[c.key === 'infinity' ? 1 : 0].v} a month`;
         {c.safety && <p class="fs-facts">{c.safety}</p>}
       </FirstScreen>
       {c.audience && <p class="who">{c.audience}</p>}
-      {af && <p class="who">{af.first}</p>}
-      {ledeText && <p class="lede">{ledeText}</p>}
-      {af && <p class="lede" data-answer>{af.answer}</p>}
+      <Opening path={meta.path} />
     </section>
     <Gallery property={c.key} />
   </div>
 
   <div class="prices" role="region" aria-label="Prices">
     <div class="terms">{c.terms}</div>
+    <div class="terms">Electricity is billed on actuals, per unit at the MSEB rate.</div>
     {c.roomsLink && <div class="terms solo"><a href={c.roomsLink.href}>{c.roomsLink.label}</a></div>}
     {c.trust && (
       <div class="terms">
@@ -83,7 +82,7 @@ const from = `From ${c.priceCards[c.key === 'infinity' ? 1 : 0].v} a month`;
       {af && <AnswerFirst property={c.key} />}
 
       <section class="sec" aria-labelledby="inc">
-        <h2 id="inc">{c.tilesHeading ?? 'What is included'}</h2>
+        <h2 id="inc">{c.tilesHeading ?? 'What is included in the rent?'}</h2>
         <Tiles items={c.tiles} />
       </section>
 
@@ -107,11 +106,13 @@ const from = `From ${c.priceCards[c.key === 'infinity' ? 1 : 0].v} a month`;
       <CommuteCard which={c.key} noTimes={c.noTimes} note={c.commuteNote} heading={c.commuteHeading} />
 
       <section class="sec" aria-labelledby="suits">
-        <h2 id="suits">Who it suits and where it is</h2>
+        <h2 id="suits">Who is this PG for, and where is it?</h2>
         <p class="lead">{c.suits}</p>
         <p class="lead solo"><a href={c.landmark.href}>{c.landmark.label}</a></p>
         {c.more && <p class="lead solo"><a href={c.more.href}>{c.more.label}</a></p>}
       </section>
+
+      {c.key === 'infinity' && <FlatCompare />}
 
       <Reviews property={c.key} />
       <GoogleReviews property={c.key} />

@@ -29,7 +29,7 @@ const ogImage = new URL('/img/brand/og.png', Astro.site).toString();
 const allNav = [['/pg-in-kharadi', 'Kharadi'], ['/ac-pg-in-kharadi', 'AC PG'], ['/girls-pg-in-viman-nagar', 'Viman Nagar'], ['/working-women-pg-viman-nagar', 'Working Women'], ['/pg-near-eon-it-park', 'Near EON IT Park'], ['/pg-near-symbiosis-viman-nagar', 'Near Symbiosis'], ['/faq', 'FAQ']];
 // A page of the Infinity PG alone links no Viman Nagar page.
 // A page of the Goodluck PG alone links the Infinity PG once (the Kharadi link), and no AC or EON page.
-const nav = infinityOnly ? allNav.filter(([href]) => !/viman|symbiosis/.test(href)) : goodluckOnly ? allNav.filter(([href]) => !/ac-pg|eon/.test(href)) : allNav;
+const nav = infinityOnly ? allNav.filter(([href]) => !/viman|symbiosis/.test(href)) : goodluckOnly ? allNav.filter(([href]) => !/kharadi|ac-pg|eon/.test(href)) : allNav;
 
 // Site-wide structured data on every page: Organization and WebSite. Page-specific blocks come from the page.
 const BUILD_DATE = dateOf(current).iso; // this page's date: WebSite.dateModified, the footer date, the visible "Last updated" line and the sitemap all read the ledger (src/data/updated.js)

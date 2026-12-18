@@ -1,0 +1,37 @@
+---
+// /about: company facts only (19 Dec 2026): no names, no app screenshots.
+import Base from '../layouts/Base.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import StickyBar from '../components/StickyBar.astro';
+import Opening from '../components/Opening.astro';
+import { facts } from '../data/facts.js';
+import { places, ping } from '../data/site.js';
+const wa = `https://wa.me/918000580800?text=${encodeURIComponent('Hi Housed, I have a question after reading the About page')}`;
+---
+<Base title="About Housed: two PGs in Kharadi and Viman Nagar, Pune" description="Who runs Housed Infinity PG in Kharadi and Goodluck Girls PG in Viman Nagar: since when, how many beds, and how to reach us." path="/about" wa={wa}>
+  <div role="region" aria-label="Introduction">
+  <section class="page-h">
+    <h1>About Housed</h1>
+    <Opening path="/about" />
+  </section>
+  </div>
+  <main id="main" tabindex="-1">
+    <section class="prose" aria-labelledby="runs">
+      <h2 id="runs">Who runs these PGs?</h2>
+      <p>Housed runs both PGs itself. Housed started in {facts.since} with Goodluck Girls PG. Housed Infinity PG opened in {facts.infinity.opened}.</p>
+    </section>
+    <section class="prose" aria-labelledby="beds">
+      <h2 id="beds">How many beds are there?</h2>
+      <p>Housed Infinity PG in <a href={places.infinity.page}>Kharadi</a> has {facts.infinity.beds} beds. Goodluck Girls PG in <a href={places.goodluck.page}>Viman Nagar</a> has {facts.goodluck.beds} beds.</p>
+    </section>
+    <section class="prose" aria-labelledby="wardens">
+      <h2 id="wardens">Which languages do the wardens speak?</h2>
+      <p>The wardens are fluent in English, Hindi and Marathi.</p>
+    </section>
+    <section class="prose alt" aria-label="Contact">
+      <p><a href={wa} ping={ping('wa', Astro.url.pathname)}>WhatsApp us</a> · <a href="tel:+918000580800" ping={ping('call', Astro.url.pathname)}>080005 80800</a> · <a href="/">Home</a></p>
+    </section>
+  </main>
+  <SiteFooter />
+  <StickyBar wa={wa} tel="tel:+918000580800" />
+</Base>

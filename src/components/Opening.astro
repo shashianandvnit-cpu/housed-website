@@ -1,0 +1,9 @@
+---
+import { openings } from '../data/openings.js';
+const o = openings[Astro.props.path];
+---
+<p class="lede" data-answer>{o.text}</p>
+<ul class="sum" data-summary>{o.summary.map(([k, v]) => <li><strong>{k}:</strong> {v}</li>)}</ul>
+<style is:global>
+  .sum{margin:0;padding:0;list-style:none;display:grid;gap:2px;font-size:var(--f-n)}
+</style>

@@ -24,14 +24,14 @@ export const answerFirst = {
   infinity: {
     first: `PG for working professionals in Kharadi, ${eon.phases[0].km.toFixed(1)} km by road to EON IT Park Phase 1. Meals included.`,
     answer: `${NAME.infinity} is a PG for working professionals with Single AC rooms at ${inf('Single AC')} and Double Sharing AC rooms at ${inf('Double Sharing AC')} per person a month. Meals are included in the rent and are pure veg. ${fact('infinity')}`,
-    table: { caption: 'Rent per person per month at Housed Infinity PG', cols: ['Room', 'Rent per person per month', 'Who is in the room'],
-      rows: [['Single AC', inf('Single AC'), 'One person, no roommates'], ['Double Sharing AC', inf('Double Sharing AC'), 'Two people only']] },
+    table: { caption: 'Rooms at Housed Infinity PG, rent per person per month', cols: ['Room', 'Rent', 'Deposit', 'Washroom', 'AC', 'Who shares'],
+      rows: [['Single AC', inf('Single AC'), 'One month', 'Attached', 'Yes', 'One person, no roommates'], ['Double Sharing AC', inf('Double Sharing AC'), 'One month', 'Attached', 'Yes', 'Two people only']] },
     link: { href: '/single-or-double-room-in-kharadi', label: 'Single or double room in Kharadi' },
   },
   goodluck: {
     first: `Girls-only PG in Viman Nagar for working women and students. From the PG: Symbiosis Law School ${dist(law)}, Symbiosis Centre for Media and Communication ${dist(scmc)}. Meals included.`,
     answer: `${NAME.goodluck} is a girls-only PG where ${goodluckRents()}. Meals are included, pure veg, with Jain options. ${fact('goodluck', 'The address is')}`,
-    table: { caption: 'Rent per month at Goodluck Girls PG', cols: ['Room', 'Rent per month'],
-      rows: [['Triple sharing', gl('Triple sharing')], ['Double sharing', gl('Double sharing')], ['Bigger double room', gl('Bigger double room')]] },
+    table: { caption: 'Rooms at Goodluck Girls PG, rent per month', cols: ['Room', 'Rent', 'Deposit', 'Washroom', 'AC', 'Who shares'],
+      rows: [['Triple sharing', gl('Triple sharing'), 'One month', 'Attached', 'Extra charge', 'Three women'], ['Double sharing', gl('Double sharing'), 'One month', 'Attached', 'Extra charge', 'Two women'], ['Bigger double room', gl('Bigger double room'), 'One month', 'Attached', 'Extra charge', 'Two women']] },
   },
 };

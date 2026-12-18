@@ -487,7 +487,7 @@ p,li{text-wrap:pretty}
 .f1 .card-wa{order:-3}.f1 .card-call{order:-2}
 .f1 .card-or{display:block;order:-1;margin:0}
 .side.visit{padding:28px var(--gx)}
-@media (max-width:1023.98px){.side.card{display:none}.v3 .fs{display:grid;grid-template-columns:112px 1fr;align-items:center}.v3 .fs>*{grid-column:1/-1}.v3 .fs>.fs-photo{grid-column:1;grid-row:2}.v3 .fs>.pc-row{grid-column:2;grid-row:2;flex-direction:column}.v3 .fs-photo img{aspect-ratio:1}}
+@media (max-width:1023.98px){.side.card{display:none}.fs .pc-row{display:flex}.fs .pc .v{font-size:1.375rem}.v3 .fs{display:grid;grid-template-columns:112px 1fr;align-items:center}.v3 .fs>*{grid-column:1/-1}.v3 .fs>.fs-photo{grid-column:1;grid-row:2}.v3 .fs>.pc-row{grid-column:2;grid-row:2;flex-direction:column}.v3 .fs-photo img{aspect-ratio:1}}
 @media (min-width:1024px){
   .pg{display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:40px;padding-right:var(--gx);align-items:start}
   .pg>*{grid-column:1;min-width:0}
@@ -497,3 +497,4 @@ p,li{text-wrap:pretty}
   .pg>.side.card,.pg>.grid>.side.card{grid-column:2;grid-row:1/span 6;position:sticky;top:16px;align-self:start;margin-top:20px;padding:20px;gap:10px}
   .pg .side.visit{position:static;max-width:46rem;margin:12px 0 32px}
 }
+.foot-maps img{display:block;width:100%;height:auto;border-radius:12px}

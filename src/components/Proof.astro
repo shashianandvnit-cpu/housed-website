@@ -1,0 +1,20 @@
+---
+// Room photos (approved, already in the gallery) and resident quotes (the Google excerpts in reviews.js) on the AC and offices pages.
+import { gallery, roomPhotos } from '../data/gallery.js';
+import { googleReviews } from '../data/reviews.js';
+const ids = ['02_room', '03_room', '06_bathroom', '04_common-area', '05_common-area'];
+const photos = ids.map((id) => [...gallery.infinity, ...roomPhotos.infinity].find((g) => g.id === id)).filter(Boolean);
+const quotes = googleReviews.infinity.slice(0, 4);
+---
+<section class="prose" aria-labelledby="see">
+  <h2 id="see">What do the rooms look like?</h2>
+  <div class="proof">{photos.map((g) => <img src={`/img/g/infinity/${g.id}-800.webp`} srcset={`/img/g/infinity/${g.id}-400.webp 400w, /img/g/infinity/${g.id}-800.webp 800w`} sizes="(min-width: 1024px) 22vw, 45vw" width={g.w} height={g.h} alt={g.alt} loading="lazy" decoding="async" />)}</div>
+</section>
+<section class="prose" aria-labelledby="said">
+  <h2 id="said">What do residents say?</h2>
+  {quotes.map((q) => <blockquote><p>{q.quote}</p><cite>{q.name}, Google review</cite></blockquote>)}
+</section>
+<style is:global>
+  .proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:46rem}
+  .proof img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-card)}
+</style>

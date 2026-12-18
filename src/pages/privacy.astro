@@ -4,20 +4,31 @@ import SiteFooter from '../components/SiteFooter.astro';
 ---
 <Base
   title="Privacy Policy | Housed Infinity PG and Goodluck Girls PG"
-  description="What this website collects when you tap WhatsApp or Call: the ad click ID in your browser, Google Ads and Cloudflare measurement, and for how long."
+  description="What this website collects when you request a callback or tap WhatsApp or Call: the ad click ID in your browser, Google Ads and Cloudflare measurement, and for how long."
   path="/privacy"
   breadcrumb={[['Home', '/'], ['Privacy Policy', '/privacy']]}
 >
   <div role="region" aria-label="Introduction">
   <section class="page-h">
     <h1>Privacy Policy</h1>
-    <p>Last updated 21 October 2026.</p>
+    <p>Last updated 19 December 2026.</p>
   </section>
   </div>
   <main id="main" tabindex="-1" class="stripe">
     <section class="prose" aria-labelledby="who">
       <h2 id="who">Who we are</h2>
       <p>Housed Property Solutions offers rental accommodation through www.housed.co.in. This page covers the Housed Infinity PG (Kharadi) and Goodluck Girls PG (Viman Nagar) pages on this site.</p>
+    </section>
+
+    <section class="prose" aria-labelledby="callback">
+      <h2 id="callback">What does the callback form collect?</h2>
+      <ul>
+        <li>Your name and mobile number, as you type them, and which PG page you used.</li>
+        <li>If you arrived from a Google ad, the ad click identifier (gclid, gbraid or wbraid) and the campaign and keyword values in the link.</li>
+      </ul>
+      <p>The form sends these to our lead endpoint, which runs on Cloudflare, and it records them in our lead sheet through Google Forms. We use them to call or message you about your enquiry.</p>
+      <p>The endpoint keeps a delivery record for 90 days: the last four digits of your number, the PG, the ad identifiers and whether the save worked. It does not hold your name.</p>
+      <p>If the form cannot save your request, it opens WhatsApp with your name and number filled in. Nothing is sent until you press send.</p>
     </section>
 
     <section class="prose" aria-labelledby="ads">

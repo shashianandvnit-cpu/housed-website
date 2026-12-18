@@ -1,7 +1,7 @@
 // The four local-search pages built from the operator's drafts of 30 Oct 2026 (BU/upload/local_seo_drafts_2026-10-30.html), in the landmark-page template
 // (LandmarkPage.astro), plus the guide's data. Every distance and price is read from landmarks.js and offers.js, never typed here.
 // Each page stands alone: drop one by deleting its key here and its file in src/pages; the footer links follow this list.
-import { commute, placeOf, km, dist, eonIs, eonKm, nearestFirst, driveNote } from './landmarks.js';
+import { commute, placeOf, km, dist, eonIs, eonKm, nearestFirst, driveNote, extraPlaces } from './landmarks.js';
 import { offers, goodluckSharing, goodluckRents } from './offers.js';
 import { GOODLUCK_AC } from './goodluck-ac.js';
 import { places } from './site.js';
@@ -154,36 +154,26 @@ export const localPages = {
     h1: 'PG near Kharadi Offices and IT Parks', h1Sub: 'Housed Infinity PG: for working professionals.',
     waText: 'Hi Housed Infinity PG, I work in Kharadi and am enquiring about a room near my office.',
     intro: `${NAME.infinity} is a PG for working professionals in Kharadi, Pune, near Chandan Marbles and Tulaja Bhawani Nagar at Pune - Nagar Rd. Rooms, photos and reviews are on the`,
-    roomsHeading: 'Rooms and rent', quick: false,
+    roomsHeading: 'What does a room cost?', quick: false,
     // HS-081 option B (Shashi 8 Dec 2026): names only, no figure. A building appears once; companies in it follow its name. The button leaves the origin blank, so Maps starts from the visitor.
-    officeLine: "Minutes from Kharadi's IT offices",
-    officeList: [
-      'EON IT Park',
-      'City Vista',
-      'Panchshil Business Hub: Citi',
-      'BNY (Prestige Alphatech)',
-      'World Trade Center (WTC) Kharadi',
-      'International Tech Park Pune (ITPP): Deloitte USI, KPMG Global Services',
-      'Gera Commerzone: BP Business Solutions',
-      'AP4 Tech Park',
-      'Zensar Knowledge Park',
-      'Nyati Plaza',
-    ],
+    // 19 Dec 2026 (items 15 to 17): km per office from landmarks.js. This replaces the 8 Dec names-only rule.
+    opening: true, proof: true,
+    officeTable: { also: { 'panchshil-business-hub': 'Citi', itpp: 'Deloitte USI, KPMG Global Services', 'gera-commerzone': 'BP Business Solutions' }, rest: [['Zensar Knowledge Park', `${extraPlaces.infinity.find((x) => x.id === 'zensar-knowledge-park').km.toFixed(1)} km by road`], ['Nyati Plaza', 'ask us']] },
     routeUrl: `https://www.google.com/maps/dir/?api=1&destination=${commute.infinity.origin.lat},${commute.infinity.origin.lng}`,
     summary: `Housed Infinity PG is a PG for working professionals in Kharadi, Pune, at ${ADDR_I}.`,
     sections: [
-      section('included', 'Meals and what is included', { paragraphs: [MEALS_I], items: INCLUDED_I }),
-      section('notice', 'Notice period', { paragraphs: [NOTICE] }),
+      section('included', 'What is included in the rent?', { paragraphs: [MEALS_I], items: INCLUDED_I }),
+      section('notice', 'What is the notice period?', { paragraphs: [NOTICE] }),
     ],
     links: [['/pg-in-kharadi', 'PG in Kharadi: rooms, photos and reviews'], ['/pg-near-eon-it-park', 'PG near EON IT Park'], ['/working-professionals-pg-kharadi', 'PG for working professionals in Kharadi']],
     faqs: [
-      { q: 'Is there a PG near WTC Kharadi?', a: nearAnswer('WTC Kharadi') },
-      { q: 'Is there a PG near Gera Commerzone?', a: nearAnswer('Gera Commerzone') },
-      { q: 'Is there a PG near ITPP?', a: nearAnswer('International Tech Park Pune (ITPP)') },
-      { q: 'Is there a PG near BNY?', a: nearAnswer('BNY (Prestige Alphatech)') },
-      { q: 'Is there a PG near City Vista?', a: nearAnswer('City Vista') },
-      { q: 'Is there a PG near Panchshil Business Hub?', a: nearAnswer('Panchshil Business Hub') },
-      { q: 'Is there a PG near EON IT Park?', a: nearAnswer('EON IT Park') },
+      { q: 'Is there a PG near WTC Kharadi?', a: `WTC Kharadi is ${inf('wtc-kharadi')} from Housed Infinity PG.` },
+      { q: 'Is there a PG near Gera Commerzone?', a: `Gera Commerzone, where BP Business Solutions is, is ${inf('gera-commerzone')} from Housed Infinity PG.` },
+      { q: 'Is there a PG near ITPP?', a: `International Tech Park Pune, with Deloitte USI and KPMG Global Services, is ${inf('itpp')} from Housed Infinity PG.` },
+      { q: 'Is there a PG near BNY?', a: `BNY at Prestige Alphatech is ${inf('bny')} from Housed Infinity PG.` },
+      { q: 'Is there a PG near City Vista?', a: `City Vista is the closest office on our list, ${inf('city-vista')} from Housed Infinity PG.` },
+      { q: 'Is there a PG near Panchshil Business Hub?', a: `Panchshil Business Hub, where Citi is, is ${inf('panchshil-business-hub')} from Housed Infinity PG.` },
+      { q: 'Is there a PG near EON IT Park?', a: `${eonIs(' from the PG')}.` },
       { q: 'What does a room cost?', a: `A Single AC costs ${rateI('Single AC')} per month with meals included; a Double Sharing AC costs ${rateI('Double Sharing AC')} per person per month with meals included.` },
       { q: 'Are meals included?', a: 'Yes. Pure vegetarian meals are included, and residents can cook in the pantry room.' },
     ],
@@ -193,6 +183,13 @@ export const localPages = {
 // The guide: nine questions to ask any PG before you pay, with the answers at both PGs. Plain text only (the page renders them as headings and paragraphs).
 export const guide = {
   path: '/pg-guide-kharadi-viman-nagar',
+  tradeoffs: {
+    heading: 'What are the trade-offs of each neighbourhood?',
+    items: [
+      `Kharadi: Housed Infinity PG is on Pune Nagar Road, ${dist(placeOf('infinity', 'city-vista'))} from City Vista. Every room has AC. The rent is higher for a room of your own, and there is no car parking.`,
+      `Viman Nagar: Goodluck Girls PG is for women only, ${dist(placeOf('goodluck', 'symbiosis-law-school'))} from Symbiosis Law School. The rent starts lower. AC costs extra, and power backup covers common areas only.`,
+    ],
+  },
   title: 'PG Guide for Kharadi and Viman Nagar, Pune',
   description: 'PG guide for Kharadi and Viman Nagar: nine questions to ask before you pay, with the answers at Housed Infinity PG and Goodluck Girls PG.',
   h1: 'PG Guide: Kharadi and Viman Nagar',

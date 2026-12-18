@@ -1,0 +1,15 @@
+---
+// Offices and their distance from Housed Infinity PG: km only, a walking figure says "walk" (landmarks.js is the one source). `also`: tenant names per place id.
+import { cardPlaces, dist } from '../data/landmarks.js';
+const { also = {}, rest = [] } = Astro.props; // rest: names with no figure in the data, listed under the table
+---
+<div class="cmp-wrap">
+  <table class="cmp offices">
+    <thead><tr><th scope="col">Office</th><th scope="col">From the PG</th></tr></thead>
+    <tbody>{cardPlaces('infinity').map((p) => <tr><th scope="row">{p.long ?? p.name}{also[p.id] ? `: ${also[p.id]}` : ''}</th><td>{dist(p)}</td></tr>)}{rest.map(([n, d]) => <tr><th scope="row">{n}</th><td>{d}</td></tr>)}</tbody>
+  </table>
+</div>
+<style is:global>
+  .cmp.offices{border-collapse:collapse;width:100%;max-width:46rem}
+  .cmp.offices th,.cmp.offices td{border-bottom:1px solid var(--rule);padding:8px 12px 8px 0;text-align:left;vertical-align:top}
+</style>

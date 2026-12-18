@@ -1,6 +1,6 @@
 // /ac-pg-in-kharadi: what AC means at Housed Infinity PG, which room is for whom, meals, the EON commute and an FAQ. Every sentence restates a fact that is
 // already published on the Kharadi page, the FAQ, the Terms or the House rules; the prices and drive times are read from offers.js and landmarks.js.
-import { placeOf, km, dist, kharadiDistance, eonIs, officesNamed } from './landmarks.js';
+import { placeOf, km, dist, kharadiDistance, eonIs } from './landmarks.js';
 import { offers } from './offers.js';
 import { places, SITE } from './site.js';
 import { NAME } from './names.js';
@@ -27,17 +27,18 @@ export const acPage = {
   roomDesc: { 'Single AC room': 'Your own air-conditioned room, with no roommates.', 'Double sharing AC': 'Air-conditioned, for 2 people only.' },
   // What AC means here: each line carries the page it comes from.
   meaning: {
-    heading: 'What AC means here',
+    heading: 'What does AC mean here?',
     items: [
       { t: 'Both rooms, the Single AC room and the Double Sharing AC room, are air-conditioned.' },
       { t: 'The rent includes AC in the AC rooms, with meals, WiFi, daily housekeeping, maintenance, and biometric entry, 24/7 CCTV and a security guard.' },
-      { t: 'Electricity is billed separately, on actuals. Meter readings are taken by the 28th of each month and the charge is split between residents by how long each stayed.', link: ['/terms', 'Terms'] },
+      { t: 'ACs are serviced every 6 months.' },
+      { t: 'Electricity is billed on actuals, per unit at the MSEB rate. Meter readings are taken by the 28th of each month and the charge is split between residents by how long each stayed.', link: ['/terms', 'Terms'] },
       { t: 'Power backup is 100%: when power runs on generator backup, use of ACs, geysers, washing machines and lifts is restricted, and management may switch them off temporarily to save backup power.', link: ['/rules', 'House rules'] },
       { t: 'When you leave the room, switch off lights, fans and all appliances, including the AC.', link: ['/rules', 'House rules'] },
     ],
   },
   whom: {
-    heading: 'Which room is for whom',
+    heading: 'Which room is for whom?',
     rows: [
       { k: 'Single AC room', v: singleAc, t: 'A private room with AC and no roommates, for a working professional who wants a private single room.', link: ['/single-room-pg-in-kharadi', 'Single room PG in Kharadi, Pune'] },
       { k: 'Double Sharing AC room', v: `${doubleAc} per person`, t: 'A room with AC for 2 people only, priced per person.' },
@@ -47,7 +48,7 @@ export const acPage = {
   },
   // Deposit, lock-in and the pre-booking fee. Kharadi facts only on this page (A1 batch, 17 Nov 2026): the lock-in line names Housed Infinity PG alone; /terms keeps the two-property sentence (test/seo-meta.test.mjs).
   booking: {
-    heading: 'Deposit, lock-in and the pre-booking fee',
+    heading: 'What are the deposit, lock-in and pre-booking fee?',
     items: [
       'The security deposit is one month.',
       'The lock-in is 3 months at Housed Infinity PG.',
@@ -57,12 +58,12 @@ export const acPage = {
     link: ['/terms', 'Read the full terms'],
   },
   meals: {
-    heading: 'Pure vegetarian meals, included',
+    heading: 'Are meals included?',
     text: 'Meals are included in the rent. They are 100% pure vegetarian and home-cooked, made in-house daily, with no eggs and no meat.',
   },
   // Where the AC page stops on the commute: the EON figure and a pointer; the seven-row table and the map belong to the EON page.
   commute: {
-    heading: `Offices near the PG: ${officesNamed(undefined, { longIds: ['wtc-kharadi', 'bny'] })}`,
+    heading: 'How far are the offices near the PG?',
     text: `${eonIs(' from the PG')}. The map and directions to each office are on the`,
     link: ['/pg-near-eon-it-park', 'PG near EON IT Park'],
   },

@@ -12,7 +12,7 @@ import { goodluck as w1, goodluckQuick, asLocalBusiness, goodluckOffers } from '
 const place = places.goodluck;
 
 // SEO W1 (26 Oct 2026): the page's FAQ is its own ten questions (src/data/w1-pages.js); the quick answers above it are the shared eight, with the distance answer in kilometres by road.
-const faqs = namedFaqs('goodluck', w1.faqs); // every question carries the property name (22 Nov 2026)
+const faqs = [...namedFaqs('goodluck', w1.faqs), { q: 'Can female visitors and family visit Goodluck Girls PG?', a: 'Female visitors and family are welcome, up to the common area.' }]; // every question carries the property name (22 Nov 2026)
 const quick = namedFaqs('goodluck', goodluckQuick());
 // FAQPage structured data is built from the lists that are rendered, so the two always match: the quick answers first, then the questions below them, each question once.
 const faqSchema = faqPage(dedupeFaqs(quick, faqs), ['goodluck']);
@@ -32,7 +32,7 @@ const c = {
   noTimes: true, commuteNote: w1.commuteNote, commuteHeading: w1.commuteHeading,
   h1: 'Girls PG in Viman Nagar',
   photoAlt: 'Room with two single beds, window curtains and wardrobes',
-  safety: 'Women only. AC costs extra. CCTV and a warden. Gate closes 22:30 and opens 06:00. Residents can enter 24x7.',
+  safety: 'Women only. AC costs extra. CCTV and a warden. Gate closes 22:30 and opens 06:00. Residents can enter 24x7. Female visitors and family are welcome, up to the common area.',
   roomsHeading: 'What does a girls PG in Viman Nagar cost?',
   sub: 'for working women and students, pure veg meals included',
   addrShort: 'Ganga Nebula, B4, Mhada Colony, Viman Nagar',

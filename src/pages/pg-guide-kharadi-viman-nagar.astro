@@ -1,5 +1,6 @@
 ---
 // The guide: nine questions to ask any PG before you pay, with our answers at both PGs (data: src/data/local-pages.js). The questions are plain headings and paragraphs.
+import FlatCompare from '../components/FlatCompare.astro';
 import Base from '../layouts/Base.astro';
 import FaqRow from '../components/FaqRow.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -49,6 +50,11 @@ const schema = faqPage(dedupeFaqs(guide.short, guide.questions, guide.faqs), ['i
         </>
       ))}
     </section>
+    <section class="prose" aria-labelledby="tradeoffs">
+      <h2 id="tradeoffs">{guide.tradeoffs.heading}</h2>
+      <ul>{guide.tradeoffs.items.map((t) => <li>{t}</li>)}</ul>
+    </section>
+    <FlatCompare />
     <section class="prose dark" id="visit" aria-labelledby="glance">
       <h2 id="glance">Kharadi and Viman Nagar at a glance</h2>
       {guide.glance.map(([k, v]) => <div class="srow"><span class="k">{k}</span><span class="v">{v}</span></div>)}

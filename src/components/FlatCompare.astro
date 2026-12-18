@@ -1,0 +1,14 @@
+---
+import { flatRents } from '../data/flat-rents.js';
+---
+{flatRents.length > 0 && (
+  <section class="prose" aria-labelledby="flat">
+    <h2 id="flat">PG or 1BHK flat in Kharadi: what does each cost?</h2>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead><tr><th scope="col">Cost</th><th scope="col">Housed Infinity PG</th><th scope="col">1BHK flat</th><th scope="col">Source</th></tr></thead>
+        <tbody>{flatRents.map((r) => <tr><th scope="row">{r.item}</th><td>{r.pg}</td><td>{r.flat}</td><td><a href={r.url}>{r.source}</a></td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+)}

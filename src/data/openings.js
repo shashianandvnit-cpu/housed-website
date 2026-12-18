@@ -10,7 +10,7 @@ const single = inf('Single AC'), double = inf('Double Sharing AC');
 const vista = dist(placeOf('infinity', 'city-vista'));
 const eon = placeOf('infinity', 'eon-it-park').phases[0].km.toFixed(1);
 const scmc = dist(placeOf('goodluck', 'symbiosis-scmc'));
-const infSummary = [['Rent', `Single AC ${single}, Double Sharing AC ${double} per person, a month`], ['Meals', 'Included, pure veg'], ['Nearest', `City Vista, ${vista}`], ['Deposit', 'One month, refundable']];
+const infSummary = [['Rent', `Single AC ${single} a month, Double Sharing AC ${double} per person a month`], ['Meals', 'Included, pure veg'], ['Nearest', `City Vista, ${vista}`], ['Deposit', 'One month, refundable']];
 
 export const openings = {
   '/pg-in-kharadi': {
@@ -18,7 +18,7 @@ export const openings = {
     summary: infSummary,
   },
   '/ac-pg-in-kharadi': {
-    text: `Both room types at ${NAME.infinity} have AC for working professionals. You pay ${single} a month for a room to yourself, or ${double} each to share, with meals. The PG is ${vista} from City Vista and ${eon} km by road from EON IT Park Phase 1. One month is the refundable deposit.`,
+    text: `Both room types at ${NAME.infinity} have AC for working professionals. You pay ${single} a month for a room to yourself, or ${double} each to share, with meals. The PG is ${vista} from City Vista and ${eon} km by road from EON IT Park Phase 1. The refundable deposit is one month.`,
     summary: [['AC rooms', `Single AC ${single}, Double Sharing AC ${double} each`], ['Meals', 'Included, pure veg'], ['Nearest', `EON IT Park, ${eon} km by road`], ['Deposit', 'One month, refundable']],
   },
   '/pg-near-offices-kharadi': {

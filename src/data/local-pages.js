@@ -168,11 +168,11 @@ export const localPages = {
     links: [['/pg-in-kharadi', 'PG in Kharadi: rooms, photos and reviews'], ['/pg-near-eon-it-park', 'PG near EON IT Park'], ['/working-professionals-pg-kharadi', 'PG for working professionals in Kharadi']],
     faqs: [
       { q: 'Is there a PG near WTC Kharadi?', a: `WTC Kharadi is ${inf('wtc-kharadi')} from Housed Infinity PG.` },
-      { q: 'Is there a PG near Gera Commerzone?', a: `Gera Commerzone, where BP Business Solutions is, is ${inf('gera-commerzone')} from Housed Infinity PG.` },
+      { q: 'Is there a PG near Gera Commerzone?', a: `BP Business Solutions is at Gera Commerzone, ${inf('gera-commerzone')} from Housed Infinity PG.` },
       { q: 'Is there a PG near ITPP?', a: `International Tech Park Pune (ITPP), with Deloitte USI and KPMG Global Services, is ${inf('itpp')} from Housed Infinity PG.` },
       { q: 'Is there a PG near BNY?', a: `BNY at Prestige Alphatech is ${inf('bny')} from Housed Infinity PG.` },
       { q: 'Is there a PG near City Vista?', a: `City Vista is the closest office on our list, ${inf('city-vista')} from Housed Infinity PG.` },
-      { q: 'Is there a PG near Panchshil Business Hub?', a: `Panchshil Business Hub, where Citi is, is ${inf('panchshil-business-hub')} from Housed Infinity PG.` },
+      { q: 'Is there a PG near Panchshil Business Hub?', a: `Citi is at Panchshil Business Hub, ${inf('panchshil-business-hub')} from Housed Infinity PG.` },
       { q: 'Is there a PG near EON IT Park?', a: `${eonIs(' from the PG')}.` },
       { q: 'What does a room cost?', a: `A Single AC costs ${rateI('Single AC')} per month with meals included; a Double Sharing AC costs ${rateI('Double Sharing AC')} per person per month with meals included.` },
       { q: 'Are meals included?', a: 'Yes. Pure vegetarian meals are included, and residents can cook in the pantry room.' },

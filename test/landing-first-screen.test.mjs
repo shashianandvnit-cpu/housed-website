@@ -98,3 +98,7 @@ test('offices: rating and the callback form come before the long opening, so the
   const at = (s) => h.indexOf(s, h.indexOf('<h1'));
   assert.ok(at('data-callback') < at('data-answer'));
 });
+
+test('short phones (under 700 px tall) get a shorter first photo so the callback button clears the bar (390x664, 19 Dec 2026)', () => {
+  assert.match(css('girls-pg-in-viman-nagar'), /height<=700px\)\{\.fs-photo img\{aspect-ratio:5\/2/);
+});

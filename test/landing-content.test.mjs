@@ -113,3 +113,9 @@ test('footer map offers the AVIF the commute card already uses, so a page never 
   const f = page('pg-in-kharadi').match(/<footer[\s\S]*<\/footer>/)[0];
   assert.match(f, /<picture><source type="image\/avif" srcset="\/img\/map\/infinity-[^"]+\.avif">/);
 });
+
+test('copy pass (stop-slop): no doubled "is, is", a plain deposit sentence, and "per person a month" without a stray comma', () => {
+  for (const p of ['pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-offices-kharadi']) {
+    assert.doesNotMatch(page(p), / is, is |One month is the refundable deposit|per person, a month/, p);
+  }
+});

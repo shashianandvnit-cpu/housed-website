@@ -500,3 +500,4 @@ p,li{text-wrap:pretty}
 .foot-maps img{display:block;width:100%;height:auto;border-radius:12px}
 @media (max-width:1023.98px){.fs-facts~.pc-row .pc .n{display:none}}
 @media (max-width:420px){.title h1{font-size:1.625rem}}
+@media (max-width:1023.98px) and (max-height:700px){.fs-photo img{aspect-ratio:5/2;object-fit:cover;width:100%;height:auto}}

@@ -1,10 +1,13 @@
 ---
 import { ping } from '../data/site.js';
-const { wa, tel } = Astro.props;
+import { inRelease } from '../data/release.js';
+const { wa, tel, visit = '#visit' } = Astro.props;
+const book = !inRelease(Astro.url.pathname);
 ---
 <aside aria-label="Contact">
 <div class="cta-bar">
   <a class="btn" href={wa} ping={ping('wa', Astro.url.pathname)}>WhatsApp us</a>
   {tel && <a class="btn btn--ghost btn--call" href={tel} ping={ping('call', Astro.url.pathname)} aria-label="Call 080005 80800">Call</a>}
+  {book && <a class="btn btn--ghost" href={visit}>Book a visit</a>}
 </div>
 </aside>

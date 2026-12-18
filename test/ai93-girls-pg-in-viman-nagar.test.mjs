@@ -23,18 +23,13 @@ before(() => {
 test('title, H1 and meta description are the exact Business Profile name versions (the 19 Nov lock was lifted by Shashi, 22 Nov 2026)', () => {
   assert.equal(decode(html.match(/<title>([\s\S]*?)<\/title>/)[1]), 'Goodluck Girls PG - Viman Nagar Branch: PG from ₹11,500');
   assert.equal(decode(html.match(/<meta name="description" content="([^"]*)"/)[1]), 'Goodluck Girls PG - Viman Nagar Branch: girls PG for working women and Symbiosis students, pure veg, Jain options, meals included, from ₹11,500.');
-  assert.equal(decode(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '')), 'Goodluck Girls PG - Viman Nagar Branch, pure veg, near Symbiosis');
+  assert.equal(decode(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '')), 'Girls PG in Viman Nagar');
 });
 
-test('the first paragraph: area, 0.9 km walk from the Symbiosis Centre for Media and Communication, rent from, lock-in; no affiliation, no other room', () => {
-  const lede = decode(html.match(/<p class="lede">([\s\S]*?)<\/p>/)[1]);
-  assert.equal((lede.match(/[.!?](\s|$)/g) ?? []).length, 1, 'one sentence');
-  assert.ok(lede.split(/\s+/).length <= 50, `50 words or fewer: ${lede}`);
-  for (const must of ['Viman Nagar, Pune', '0.9 km walk from the Symbiosis Centre for Media and Communication', '₹11,500', '3-month lock-in', 'girls']) assert.ok(lede.includes(must), `"${must}" in: ${lede}`);
-  assert.ok(/(rooms from|start from) ₹11,500/.test(lede), `the rent is "from": ${lede}`);
-  assert.equal(lede.split('PG in Viman Nagar').length - 1, 1, '"PG in Viman Nagar" once');
-  assert.ok(!/\bminutes?\b|\bmin\b|drive|(?<!km )walk(?!ing or by road)|same[- ]day|all[- ]inclusive|affiliat|partner|campus student|Kharadi|Infinity|four|AC\b|air-condition|17,500|22,000|15,000|single|season|May\b|0\.8|SCMS|SID|offer|discount|deposit|rating|review/i.test(lede), `a banned word in: ${lede}`);
-  assert.deepEqual(lede.match(/₹[\d,]+/g), ['₹11,500'], 'the only price is the "from" price');
+test('the first paragraph: the answer-first opening from openings.js, 45 to 60 words, on its own PG (19 Dec 2026)', () => {
+  const t = decode(html.match(/<p class="lede" data-answer>([\s\S]*?)<\/p>/)[1]), n = t.split(/\s+/).length;
+  assert.ok(n >= 45 && n <= 60, `${n} words: ${t}`);
+  assert.ok(!/same[- ]day|all[- ]inclusive|affiliat|partner|Kharadi|Infinity|offer|discount|\bminutes?\b/i.test(t), `a banned word in: ${t}`);
 });
 
 test('JSON-LD: the graph lists Double and Triple as Accommodation, and only those, each with occupancy and leaseLength P3M', () => {

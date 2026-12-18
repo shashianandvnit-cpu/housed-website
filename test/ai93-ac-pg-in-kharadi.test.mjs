@@ -25,12 +25,10 @@ test('title, H1 and meta description: the title lost its " | Housed" suffix (nam
   assert.equal(decode(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '')), 'AC PG in Kharadi near EON IT Park');
 });
 
-test('the first paragraph: area, km by road to both EON IT Park phases, rent from, lock-in, working professionals, Kharadi facts only', () => {
-  const p = decode(html.slice(html.indexOf('<section class="page-h">')).match(/<p>([\s\S]*?)<\/p>/)[1]); // the first paragraph in the page header (above the photo and the price cards since audit ticket 03, 19 Nov 2026)
-  for (const must of ['Kharadi, Pune', '1.8 km by road', 'EON IT Park Phase 1', '2.2 km', 'Phase 2', 'from ₹10,000 per person', '3-month', 'lock-in', 'for working professionals', 'air-conditioned']) assert.ok(p.includes(must) || p.includes(must.replace('air-conditioned', 'AC')), `"${must}" in: ${p}`);
-  assert.equal(p.split('EON IT Park').length - 1, 1, '"EON IT Park" once');
-  assert.ok(!/\bminutes?\b|\bmin\b|drive|(?<!km )walk(?!ing or by road)|same[- ]day|all[- ]inclusive|Symbiosis|Goodluck|Viman|girls?|women|ladies|\bmen\b|boys|offer|discount|deposit|2\.3|non-?\s?AC|rating|review/i.test(p), `a banned word in: ${p}`);
-  assert.deepEqual(p.match(/₹[\d,]+/g), ['₹10,000'], 'the only price is the "from" price (the room cards above carry the room prices)');
+test('the first paragraph: the answer-first opening from openings.js, 45 to 60 words, on its own PG (19 Dec 2026)', () => {
+  const t = decode(html.match(/<p class="lede" data-answer>([\s\S]*?)<\/p>/)[1]), n = t.split(/\s+/).length;
+  assert.ok(n >= 45 && n <= 60, `${n} words: ${t}`);
+  assert.ok(!/same[- ]day|all[- ]inclusive|Symbiosis|Goodluck|Viman|girls?|ladies|offer|discount|non-?\s?AC|rating|\bminutes?\b/i.test(t), `a banned word in: ${t}`);
 });
 
 test('JSON-LD: the graph lists Single AC and Double Sharing AC as Accommodation, each with occupancy and leaseLength P3M', () => {

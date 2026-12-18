@@ -47,11 +47,11 @@ test('googleReviews: the six Infinity and five Goodluck excerpts, verbatim, firs
   for (const r of [...googleReviews.infinity, ...googleReviews.goodluck]) { assert.deepEqual(Object.keys(r).sort(), ['name', 'quote']); assert.ok(!/\s/.test(r.name)); assert.ok(!/\d{5,}/.test(r.quote), 'no phone number'); }
 });
 for (const [page, key, list, own, other] of [['pg-in-kharadi', 'infinity', INF, INF_MAP, GL_MAP], ['girls-pg-in-viman-nagar', 'goodluck', GL, GL_MAP, INF_MAP]]) {
-  test(`${page}: one lazy map iframe (its own PG), one reviews block with every excerpt, the profile link, nothing of the other PG`, () => {
+  test(`${page}: one static map (its own PG), one reviews block with every excerpt, the profile link, nothing of the other PG`, () => {
     const h = html[page];
     const frames = [...h.matchAll(/<iframe\b[^>]*>/g)].map((m) => decode(m[0]));
-    assert.equal(frames.length, 1, 'one iframe');
-    assert.ok(frames[0].includes(`src="${own}"`) && /loading="lazy"/.test(frames[0]) && !/<iframe[^>]*\bhidden\b/.test(frames[0]));
+    assert.equal(frames.length, 0, 'no iframe: a static map image linked to directions (19 Dec 2026)');
+    assert.match(h, new RegExp(`<img src="/img/map/${key}-[^"]+\\.webp"[^>]*loading="lazy"`));
     assert.ok(!decode(h).includes(other), 'the other PG map is absent');
     assert.equal((h.match(/class="[^"]*\bgr-block\b/g) ?? []).length, 1);
     const blk = decode(h.match(/<section class="sec gr-block[\s\S]*?<\/section>/)[0]);

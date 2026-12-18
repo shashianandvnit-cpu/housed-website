@@ -19,7 +19,7 @@ before(() => {
   for (const f of fs.readdirSync(OUT).filter((f) => f.endsWith('.html'))) all[f] = fs.readFileSync(path.join(OUT, f), 'utf8');
   for (const [k, f] of Object.entries(P)) html[k] = all[f];
 });
-const answer = (k) => text(html[k].match(/<p[^>]*data-answer[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '');
+const answer = (k) => text(html[k].match(/<p[^>]*data-facts[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '');
 const table = (k) => html[k].match(/<table[^>]*data-pricing[\s\S]*?<\/table>/)?.[0];
 const rowsOf = (t) => [...t.matchAll(/<tr>\s*<th scope="row">([\s\S]*?)<\/th>([\s\S]*?)<\/tr>/g)].map((m) => [text(m[1]), text(m[2])]);
 
@@ -27,7 +27,7 @@ for (const k of ['infinity', 'goodluck']) {
   test(`${k}: answer-first block is 40 to 80 words, sits under the H1 before the gallery, and has the rents`, () => {
     const t = answer(k), n = t.split(/\s+/).filter(Boolean).length;
     assert.ok(n >= 40 && n <= 80, `${n} words: ${t}`);
-    assert.ok(html[k].indexOf('data-answer') > html[k].indexOf('<h1') && html[k].indexOf('data-answer') < html[k].indexOf('class="gal'), 'between H1 and gallery');
+    assert.ok(html[k].indexOf('data-facts') > html[k].indexOf('<h1'), 'after the H1');
     for (const re of [/lock-in[^.]*3 months/i, /deposit[^.]*one month[^.]*refundable/i, /electricity[^.]*actuals/i, /meals/i]) assert.match(t, re);
   });
   test(`${k}: visible "Last updated" date`, () => {
@@ -35,7 +35,7 @@ for (const k of ['infinity', 'goodluck']) {
     assert.match(html[k], new RegExp(`Last updated:?\\s*<time datetime="${iso}">${label}</time>`));
   });
   test(`${k}: title and H1 are the exact Business Profile names (the 19 Nov lock was lifted by Shashi, 22 Nov 2026)`, () => {
-    const want = { infinity: [/<title>Housed Infinity PG - Kharadi Branch: PG from ₹10,000<\/title>/, /^Housed Infinity PG - Kharadi Branch/], goodluck: [/<title>Goodluck Girls PG - Viman Nagar Branch: PG from ₹11,500<\/title>/, /^Goodluck Girls PG - Viman Nagar Branch ?, pure veg/] }[k];
+    const want = { infinity: [/<title>Housed Infinity PG - Kharadi Branch: PG from ₹10,000<\/title>/, /^PG in Kharadi$/], goodluck: [/<title>Goodluck Girls PG - Viman Nagar Branch: PG from ₹11,500<\/title>/, /^Girls PG in Viman Nagar$/] }[k];
     assert.equal((html[k].match(/<h1[\s>]/g) ?? []).length, 1);
     assert.match(html[k], want[0]);
     assert.match(text(html[k].match(/<h1[\s\S]*?<\/h1>/)[0]), want[1]);
@@ -57,7 +57,7 @@ test('goodluck: table of Triple 11,500 and Double from 15,000 only; girls only; 
   assert.deepEqual(rowsOf(t).map((r) => [r[0], r[1].match(/₹[\d,]+/)[0]]), [['Triple sharing', '₹11,500'], ['Double sharing', '₹15,000'], ['Bigger double room', '₹17,500']]);
   const mine = `${answer('goodluck')} ${text(t)}`;
   assert.match(mine, /girls[- ]only/i);
-  assert.ok(!/single|four|4-sharing|quad|AC\b|air.?condition|upgrade|22,000/i.test(mine), mine);
+  assert.ok(!/single|four|4-sharing|quad|AC\b[^.]*included|air.?condition|upgrade|22,000/i.test(mine), mine);
   assert.ok(!/single-or-double-room-in-kharadi/.test(html.goodluck), 'no link to the Infinity page from the Goodluck page');
 });
 

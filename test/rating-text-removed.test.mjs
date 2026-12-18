@@ -9,6 +9,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { profiles } from '../src/data/reviews.js';
 import { places } from '../src/data/site.js';
+import { inRelease } from '../src/data/release.js';
 import { tmpDir } from './tmp.mjs';
 
 const OUT = tmpDir('housed-rating-');
@@ -24,6 +25,15 @@ before(() => {
 });
 
 for (const [p, key] of Object.entries(PAGES)) {
+  if (inRelease(`/${p}`)) {
+    // 19 Dec 2026 release: rating as plain text, linked to the listing (Shashi, 19 Dec)
+    test(`${p}: the Google rating and count as plain text linked to the listing, no star`, () => {
+      const body = html[p].replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
+      assert.ok(!/class="st"|★/.test(body), 'no star');
+      assert.ok(body.includes(`<a href="${profiles[key].replace(/&/g, '&#38;')}">${places[key].rating} on Google from ${places[key].reviewCount} reviews</a>`) || body.includes(`>${places[key].rating} on Google from ${places[key].reviewCount} reviews</a>`));
+    });
+    continue;
+  }
   test(`${p}: no star, no rating figure and no review count in the visible page; one plain link to the profile`, () => {
     const body = html[p].replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
     assert.ok(!/class="st"|★/.test(body), 'no star');

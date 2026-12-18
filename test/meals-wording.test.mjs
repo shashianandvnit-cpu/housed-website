@@ -29,10 +29,10 @@ test('no sentence about Goodluck says "breakfast and dinner included" on any pag
   assert.deepEqual(bad, []);
 });
 
-test('/girls-pg-in-viman-nagar says "meals included" in its opening paragraph, its glance list and its FAQ', () => {
+test('/girls-pg-in-viman-nagar says "meals included" in its opening, its summary and its FAQ', () => {
   const h = pages['girls-pg-in-viman-nagar.html'];
-  assert.match(h, /<p class="lede">[^<]*, meals included, on a 3-month lock-in\.<\/p>/);
-  assert.match(h, /<li>Meals included, pure veg with Jain options<\/li>/);
+  assert.match(h, /<p class="lede" data-answer>[^<]*Meals are included\./);
+  assert.match(h, /<li><strong>Meals:<\/strong> Included, pure veg, Jain options<\/li>/);
   assert.match(bodyText(h), /Yes, meals are included, pure veg, cooked in our own kitchen, with Jain options\./);
 });
 

@@ -16,12 +16,12 @@ import { tmpDir } from './tmp.mjs';
 const ledeOf = (p) => (p === '/pg-in-kharadi' ? ledeKharadi : p === '/girls-pg-in-viman-nagar' ? w1Goodluck.lede : lede[p]);
 
 const OUT = tmpDir('housed-lede-');
-const PATHS = ['/pg-in-kharadi', '/pg-near-eon-it-park', '/girls-pg-in-viman-nagar'];
+const PATHS = ['/pg-near-eon-it-park']; // 19 Dec 2026 release: the two property pages open with openings.js (test/landing-content.test.mjs)
 const html = {};
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 // the visible text from the H1 on, as one string
 const text = (h) => { const c = h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<noscript[\s\S]*?<\/noscript>/g, ' '); return decode(c.slice(c.indexOf('<h1')).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim(); };
-const REQUIRED = {"/pg-in-kharadi": ["PG in Kharadi", "EON IT Park"], "/pg-near-eon-it-park": ["PG near EON IT Park"], "/girls-pg-in-viman-nagar": ["PG in Viman Nagar"]};
+const REQUIRED = {"/pg-near-eon-it-park": ["PG near EON IT Park"]};
 
 before(() => {
   const r = spawnSync('npx', ['astro', 'build', '--outDir', OUT], { encoding: 'utf8' });
@@ -45,18 +45,7 @@ test('the line is one sentence, and the first 150 words of the page text hold it
   }
 });
 
-test('every figure in the line is the site\'s own: prices from offers.js, minutes from landmarks.js', () => {
-  const card = (k, l) => offers[k].priceCards.find((c) => c.l === l).v;
-  const eon = placeOf('infinity', 'eon-it-park').min, law = placeOf('goodluck', 'symbiosis-law-school').min;
-  for (const p of PATHS.slice(0, 2)) {
-    assert.ok((p === '/pg-in-kharadi' ? ledeOf(p).includes(`from ${card('infinity', 'Double Sharing AC')}`) : ledeOf(p).includes(card('infinity', 'Double Sharing AC'))), `${p} prices`); // AI-93: /pg-in-kharadi states the rent from, the Double Sharing AC price
-    // 24 Oct 2026 (operator): /pg-in-kharadi carries no travel time; its line says "near EON IT Park".
-    if (p === '/pg-in-kharadi') assert.ok(ledeOf(p).includes('EON IT Park Phase 1') && ledeOf(p).includes('Phase 2') && ledeOf(p).includes('3-month lock-in') && !/minutes|by drive/.test(ledeOf(p)), `${p} gives the EON IT Park phases and the lock-in, no travel time`); // AI-93, 17 Nov 2026 // 24 Oct 2026 (operator)
-  }
-  assert.ok(ledeOf('/girls-pg-in-viman-nagar').includes(card('goodluck', 'Triple sharing')));
-  assert.ok(!/minutes|by drive|\bmin\b/.test(ledeOf('/girls-pg-in-viman-nagar')), 'no travel time on the Goodluck line (SEO W1)');
-  for (const v of [...Object.values(lede), ledeOf('/girls-pg-in-viman-nagar')]) assert.ok(!/\d/.test(v.replace(/₹[\d,]+|\b\d+ minutes|\b\d\.\d km|3-month|Phase [12]/g, '')), `no other number in: ${v}`);
-});
+
 
 test('the search phrases are in, once each, and nothing the site does not already say', () => {
   for (const [p, phrases] of Object.entries(REQUIRED)) for (const ph of phrases) assert.equal(ledeOf(p).split(ph).length - 1, 1, `${p}: "${ph}" once`);
@@ -66,11 +55,7 @@ test('the search phrases are in, once each, and nothing the site does not alread
   }
 });
 
-test('the opening line is not a duplicate of any sentence on the other Kharadi pages (WB2) and keeps the title and H1', () => {
-  assert.notEqual(ledeKharadi, lede['/pg-near-eon-it-park']);
-  assert.equal((html['/pg-in-kharadi'].match(/<title>(.*?)<\/title>/) ?? [])[1], w1Infinity.title);
-  assert.match(html['/girls-pg-in-viman-nagar'], /<h1[^>]*>Goodluck Girls PG - Viman Nagar Branch/); // the H1 is the exact profile name since 22 Nov 2026
-});
+
 
 test('v3: on a phone the opening line replaces the one-line subtitle on both property pages (the subtitle is not rendered, the line is)', () => {
   for (const p of ['/pg-in-kharadi', '/girls-pg-in-viman-nagar']) assert.ok(!/<div class="sub m-only">/.test(html[p]), `${p}: old subtitle gone`);

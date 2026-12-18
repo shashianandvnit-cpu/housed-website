@@ -6,8 +6,8 @@ const read = (f) => fs.readFileSync(f, 'utf8');
 // Every page under src/pages except the 404 is a route that must be in the sitemap and have its own 200 and its two 301 lines.
 const routes = fs.readdirSync('src/pages').filter((f) => f.endsWith('.astro') && f !== '404.astro').map((f) => (f === 'index.astro' ? '/' : `/${f.replace('.astro', '')}`));
 
-test('there are nineteen routes (the HTML sitemap since AI-62), including the AC page, the working-women page, /contact, the four local-search pages and the guide', () => {
-  assert.equal(routes.length, 19); // 21 Nov 2026: + /single-or-double-room-in-kharadi; 29 Nov: /pg-in-viman-nagar is now a 301
+test('there are twenty routes (the HTML sitemap since AI-62), including the AC page, the working-women page, /contact, the four local-search pages and the guide', () => {
+  assert.equal(routes.length, 20); // 19 Dec 2026: + /about // 21 Nov 2026: + /single-or-double-room-in-kharadi; 29 Nov: /pg-in-viman-nagar is now a 301
   assert.ok(routes.includes('/single-room-pg-in-kharadi'));
   assert.ok(routes.includes('/ac-pg-in-kharadi'));
   assert.ok(routes.includes('/working-women-pg-viman-nagar'));

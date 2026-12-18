@@ -5,5 +5,5 @@ const H = `h${level}`;
 ---
 <details open={open}>
   <summary><H>{q}</H></summary>
-  {a.includes('Terms page') ? <p set:html={linkify(a)} /> : <p>{a}</p>}
+  <p set:html={linkify(a)} />
 </details>

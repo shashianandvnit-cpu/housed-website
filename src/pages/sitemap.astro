@@ -8,7 +8,7 @@ const local = (key) => Object.values(localPages).filter((p) => p.key === key).ma
 const groups = [
   { id: 'infinity', h: 'Housed Infinity PG, Kharadi', pages: [['/pg-in-kharadi', NAME.infinity], ['/ac-pg-in-kharadi', 'AC PG in Kharadi'], ['/pg-near-eon-it-park', 'PG near EON IT Park'], ['/single-or-double-room-in-kharadi', 'Single or double room in Kharadi'], ...local('infinity')] },
   { id: 'goodluck', h: 'Goodluck Girls PG, Viman Nagar', pages: [['/girls-pg-in-viman-nagar', NAME.goodluck], ['/working-women-pg-viman-nagar', 'Working Women PG in Viman Nagar'], ['/pg-near-symbiosis-viman-nagar', 'PG near Symbiosis, Viman Nagar'], ...local('goodluck')] },
-  { id: 'both', h: 'Both PGs', pages: [['/', 'Home'], ['/faq', 'FAQ'], [guide.path, 'PG guide for Kharadi and Viman Nagar'], ['/contact', 'Contact'], ['/terms', 'Terms'], ['/rules', 'House rules'], ['/privacy', 'Privacy Policy']] },
+  { id: 'both', h: 'Both PGs', pages: [['/', 'Home'], ['/faq', 'FAQ'], [guide.path, 'PG guide for Kharadi and Viman Nagar'], ['/about', 'About Housed'], ['/contact', 'Contact'], ['/terms', 'Terms'], ['/rules', 'House rules'], ['/privacy', 'Privacy Policy']] },
 ];
 ---
 <Base

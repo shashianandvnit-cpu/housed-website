@@ -24,14 +24,12 @@ const LIST = [
   'Nyati Plaza',
 ];
 
-test('offices: the line, then every office by name with no building twice, then the route button, after the photo and before the price cards', () => {
+test('offices: the answer, then the office table with the route button, then photos and quotes (19 Dec 2026)', () => {
   const h = page('pg-near-offices-kharadi');
   const at = (s) => { const i = h.indexOf(s, h.indexOf('<h1')); assert.ok(i > 0, s); return i; };
-  const order = [at('class="hero-photo'), at('class="office-line"'), at('class="office-list"'), at('Check the route from your office</a>'), at('class="pc-row')];
+  const order = [at('data-answer'), at('class="cmp offices"'), at('Check the route from your office</a>'), at('<blockquote>')];
   assert.deepEqual([...order].sort((a, b) => a - b), order, String(order));
-  assert.equal(text(h.match(/<p class="office-line"[^>]*>[\s\S]*?<\/p>/)[0]), "Minutes from Kharadi's IT offices");
-  assert.deepEqual([...h.match(/<ul class="office-list"[^>]*>[\s\S]*?<\/ul>/)[0].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => text(m[1])), LIST);
-  assert.doesNotMatch(h, /<section class="sec sec--commute|<ol class="commute"/);
+  assert.doesNotMatch(h, /class="office-line"|class="office-list"/);
 });
 
 test('offices: the button opens directions to the PG pin with no origin; WhatsApp and call stay', () => {
@@ -42,12 +40,10 @@ test('offices: the button opens directions to the PG pin with no origin; WhatsAp
   assert.match(h, />Call 080005 80800<\/a>/);
 });
 
-test('offices: no distance or time figure anywhere; the only "minutes" is the line; no Thite, other area or men wording', () => {
+test('offices: no time figure anywhere; no Thite, other area or men wording', () => {
   const s = seen(page('pg-near-offices-kharadi'));
-  assert.deepEqual(s.match(/\bkms?\b|kilomet|\bmetres?\b/gi) ?? [], []);
-  assert.deepEqual(s.match(/\bmin(s|utes?)?\b/gi), ['Minutes']);
-  assert.deepEqual(s.match(/\d\s?(kms?|m|meters?|metres?|mins?|minutes?|hours?|hrs?)\b/gi) ?? [], []);
-  assert.doesNotMatch(s, /the way between/, 'the button starts from the visitor, not from a named office');
+  assert.deepEqual(s.match(/\bmin(s|utes?)?\b/gi) ?? [], []);
+  assert.deepEqual(s.match(/\d\s?(hours?|hrs?)\b/gi) ?? [], []);
   assert.doesNotMatch(s, /thite|viman|goodluck|symbiosis|\bmen\b|\bboys\b|\bgents\b/i);
   assert.match(s, /PG for working professionals/);
 });

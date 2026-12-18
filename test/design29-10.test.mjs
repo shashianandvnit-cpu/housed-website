@@ -20,7 +20,7 @@ test('item 10: every gallery photo has a 660 px file under a new name, smaller t
     const imgs = [...gal.matchAll(/<img[^>]*>/g)].map((m) => m[0]);
     for (const t of imgs) assert.match(t, /srcset="[^"]*-660\.webp 660w/);
     for (const t of imgs.slice(1)) assert.ok(t.includes('sizes="(min-width: 1024px) 22vw, calc(100vw - 40px)"'), t);
-    const pre = h.match(/<link rel="preload" as="image"[^>]*>/)[0].match(/imagesrcset="([^"]+)"/)[1];
+    const pre = h.match(/<link rel="preload" as="image"[^>]*imagesrcset[^>]*>/)[0].match(/imagesrcset="([^"]+)"/)[1];
     const hero = gal.match(/<source type="image\/avif" srcset="([^"]+)"/)?.[1] ?? imgs[0].match(/srcset="([^"]+)"/)[1];
     assert.equal(pre, hero, `${p}: preload and hero offer the same files`);
     assert.match(pre, /-660\./);

@@ -73,13 +73,10 @@ test('W1 (4): eight to sixteen FAQ rows in the page and in the FAQPage, the same
   assert.match(visible(html['pg-in-kharadi']), /Can I cook at Housed Infinity PG\? Yes, residents can cook\. Cooking is in the pantry room/);
 });
 
-test('W1 (5): an "At a glance" block at the top of each page: six facts at Goodluck, five at Infinity (the "Rated ... reviews" line left on 19 Nov 2026)', () => {
+test('no "At a glance" block on either property page; a short summary follows the opening (19 Dec 2026)', () => {
   for (const p of PAGES) {
-    const m = html[p].match(/<section class="glance"[\s\S]*?<\/section>/);
-    assert.ok(m, p);
-    assert.equal([...m[0].matchAll(/<li>/g)].length, p === 'pg-in-kharadi' ? 5 : 6, `${p}: facts`);
-    assert.ok(!/Rated|reviews/i.test(m[0]), `${p}: no rating line in the glance list`);
-    assert.ok(html[p].indexOf('class="glance"') < html[p].indexOf('id="quick-'), `${p}: before the quick answers`);
+    assert.doesNotMatch(html[p], /class="glance"|At a glance/, p);
+    assert.match(html[p], /data-answer>[\s\S]*?<\/p>\s*<ul class="sum" data-summary>/, p);
   }
 });
 
@@ -88,7 +85,7 @@ test('W1 (6): no text about the other PG in the body, the form or the footer (th
   assert.doesNotMatch(noNav(html['girls-pg-in-viman-nagar']), /Kharadi|Infinity|EON/);
   assert.doesNotMatch(JSON.stringify(ld(html['pg-in-kharadi'])), /Viman|Symbiosis|Goodluck/);
   assert.doesNotMatch(JSON.stringify(ld(html['girls-pg-in-viman-nagar'])), /Kharadi|Infinity|EON/);
-  assert.match(visible(html['girls-pg-in-viman-nagar']), /Kharadi/, 'the header keeps one link to the other property');
+  assert.doesNotMatch(visible(html['girls-pg-in-viman-nagar']), /Kharadi/, 'no Kharadi link in the girls header (item 19, 19 Dec 2026)');
   const TIME = /\bminutes?\b|\bmins?\b(?!-)|by drive|drive time|\bdrive\b|-minute/i;
   for (const p of PAGES) { assert.doesNotMatch(visible(html[p]), TIME, `${p} text`); assert.doesNotMatch(JSON.stringify(ld(html[p])), TIME, `${p} JSON-LD`); }
   // Single non-AC: the one FAQ line kept on /pg-in-kharadi on 24 Oct 2026 was removed on 15 Nov 2026 (AI-74 batch 1): no Infinity room without AC anywhere on the page, in text or JSON-LD

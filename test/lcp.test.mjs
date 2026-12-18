@@ -26,8 +26,7 @@ test('every gallery photo flagged avif has all three AVIF files, each smaller th
 test('only the first photo is eager and carries the AVIF source; every other gallery photo has a real src and native lazy loading (24 Nov 2026: no longer held until the load event)', () => {
   const g = read('src/components/Gallery.astro');
   assert.match(g, /<source type="image\/avif"/);
-  assert.match(g, /fetchpriority="high"/);
-  assert.equal((g.match(/fetchpriority="high"/g) || []).length, 1);
+  assert.doesNotMatch(g, /fetchpriority="high"/); // 19 Dec 2026: the first screen photo takes it
   assert.match(g, /<img src=\{`\$\{base\}-800\.webp`\} srcset=\{srcset\}[^>]*loading="lazy" decoding="async" \/>/);
   assert.ok(!/data-src|<noscript>/.test(g.replace(/<script is:inline>[\s\S]*$/, '')), 'no held image and no noscript copy in the markup');
   // the lightbox reads the photo's real address
@@ -36,7 +35,7 @@ test('only the first photo is eager and carries the AVIF source; every other gal
 
 test('the hero decodes off the main thread (decoding=async): a sync AVIF decode is a long task on a slow phone', () => {
   const g = read('src/components/Gallery.astro');
-  assert.match(g, /loading="eager" decoding="async" fetchpriority="high"/);
+  assert.match(g, /loading="eager" decoding="async"/);
   assert.ok(!/decoding="sync"/.test(g));
 });
 
@@ -48,7 +47,7 @@ test('the property page gives its room photos a real src with native lazy loadin
   assert.equal((p.match(/defer-images|deferImages/g) || []).length, 0); // the release script is gone (24 Nov 2026)
   assert.match(p, /type: 'image\/avif'/);
   const base = read('src/layouts/Base.astro');
-  assert.match(base, /type=\{preload\.type\}/);
+  assert.match(base, /type=\{[\w.]*type\}/);
 });
 
 test('the commute card shows the map as a lazy picture on every page (24 Nov 2026: AVIF, WebP, PNG fallback; no page holds it until the load event any more); nothing passes defer', () => {

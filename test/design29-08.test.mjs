@@ -13,7 +13,7 @@ test('item 8: the rent table on both property pages is left-aligned and ruled; t
     assert.doesNotMatch(cells, /(^|;)color:|font-size/);
     const table = page(p).match(/<table[^>]*data-pricing[\s\S]*?<\/table>/)[0].replace(/<[^>]+>/g, ' ');
     assert.doesNotMatch(table, /non[- ]?ac|four|\bmin(ute)?s?\b|upgrade/i, p);
-    if (p.startsWith('girls')) assert.doesNotMatch(table, /single|\bAC\b/i);
+    if (p.startsWith('girls')) assert.doesNotMatch(table, /single|\bAC\b[^.]*included/i); // 19 Dec 2026: the table has an AC column ("Extra charge")
   }
 });
 

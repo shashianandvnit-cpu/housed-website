@@ -25,9 +25,9 @@ test('/pg-in-kharadi: title, H1 and opening paragraph carry the query; one H1; n
   const title = decode(h.match(/<title>([\s\S]*?)<\/title>/)[1]);
   assert.ok(title.startsWith('Housed Infinity PG - Kharadi Branch') && title.length <= 60, title); // names release, 22 Nov 2026: the profile name leads
   assert.equal((h.match(/<h1[\s>]/g) ?? []).length, 1);
-  assert.match(visible(h), /Housed Infinity PG - Kharadi Branch ?, a PG for working professionals near EON IT Park/);
-  const lede = decode(h.match(/<p class="lede">([\s\S]*?)<\/p>/)[1]);
-  assert.ok(lede.split(/\s+/).length <= 50 && lede.includes('from ₹10,000') && lede.includes('3-month lock-in'), lede);
+  assert.match(h, /<h1[^>]*>PG in Kharadi<\/h1>/); // 19 Dec 2026: H1 is the search phrase
+  const lede = decode(h.match(/<p class="lede" data-answer>([\s\S]*?)<\/p>/)[1]);
+  assert.ok(lede.startsWith('Housed Infinity PG - Kharadi Branch') && lede.includes('₹10,000'), lede);
   const shown = visible(h.replace(/<time\b[\s\S]*?<\/time>/g, ' ')); // 21 Nov 2026: the visible "Last updated" date (a <time> element) is required by the AI-visibility brief
   assert.ok(!BANNED.test(shown), 'banned string in visible text: ' + (shown.match(BANNED) ?? [])[0]);
   assert.ok(!/\b(girls?|women|ladies|female)\b/i.test(lede));
@@ -35,8 +35,8 @@ test('/pg-in-kharadi: title, H1 and opening paragraph carry the query; one H1; n
 
 test('/ac-pg-in-kharadi: a real HTML table of Single AC and Double Sharing AC only; no non-AC in the visible text or the JSON-LD', () => {
   const h = html['ac-pg-in-kharadi'];
-  assert.equal((h.match(/<table[\s>]/g) ?? []).length, 1);
-  const tbl = h.match(/<table[\s\S]*?<\/table>/)[0];
+  assert.equal((h.match(/<table[\s>]/g) ?? []).length, 2); // 19 Dec 2026: rent table and office table
+  const tbl = h.match(/<table[\s\S]*?<\/table>/g).find((t) => t.includes('₹'));
   assert.ok(/<caption>/.test(tbl) && (tbl.match(/<th scope="col"/g) ?? []).length === 3 && (tbl.match(/<tr[\s>]/g) ?? []).length >= 5);
   assert.ok(tbl.includes('₹17,000') && tbl.includes('₹10,000') && !/non-?\s?AC/i.test(tbl));
   assert.equal((h.match(/<h1[\s>]/g) ?? []).length, 1);

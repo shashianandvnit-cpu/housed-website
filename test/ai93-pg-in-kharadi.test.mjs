@@ -22,18 +22,13 @@ before(() => {
 test('title, H1 and meta description are the locked ones (audit ticket 06, approved by Shashi 19 Nov 2026; before that, live commit 7b630df)', () => {
   assert.equal(decode(html.match(/<title>([\s\S]*?)<\/title>/)[1]), 'Housed Infinity PG - Kharadi Branch: PG from ₹10,000'); // names release, Shashi 22 Nov 2026 (the 19 Nov lock was lifted)
   assert.equal(decode(html.match(/<meta name="description" content="([^"]*)"/)[1]), 'Housed Infinity PG - Kharadi Branch: 1.8 km by road to EON IT Park Phase 1, 2.2 km to Phase 2. Rooms from ₹10,000 per person, meals included, 3-month lock-in.');
-  assert.equal(decode(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '')), 'Housed Infinity PG - Kharadi Branch, a PG for working professionals near EON IT Park');
+  assert.equal(decode(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '')), 'PG in Kharadi');
 });
 
-test('the first paragraph: area, km by road to both EON IT Park phases, rent from, lock-in, working professionals', () => {
-  const lede = decode(html.match(/<p class="lede">([\s\S]*?)<\/p>/)[1]);
-  assert.equal((lede.match(/[.!?](\s|$)/g) ?? []).length, 1, 'one sentence');
-  assert.ok(lede.split(/\s+/).length <= 50, `50 words or fewer: ${lede}`);
-  for (const must of ['Kharadi, Pune', '1.8 km by road', 'EON IT Park Phase 1', '2.2 km', 'Phase 2', 'from ₹10,000 per person', '3-month lock-in', 'for working professionals']) assert.ok(lede.includes(must), `"${must}" in: ${lede}`);
-  assert.equal(lede.split('PG in Kharadi').length - 1, 1, '"PG in Kharadi" once');
-  assert.equal(lede.split('EON IT Park').length - 1, 1, '"EON IT Park" once');
-  assert.ok(!/\bminutes?\b|\bmin\b|drive|(?<!km )walk(?!ing or by road)|same[- ]day|all[- ]inclusive|Symbiosis|Goodluck|Viman|girls?|women|ladies|\bmen\b|boys|offer|discount|deposit|2\.3|non-?\s?AC|rating|review/i.test(lede), `a banned word in: ${lede}`);
-  assert.deepEqual(lede.match(/₹[\d,]+/g), ['₹10,000'], 'the only price is the "from" price');
+test('the first paragraph: the answer-first opening from openings.js, 45 to 60 words, on its own PG (19 Dec 2026)', () => {
+  const t = decode(html.match(/<p class="lede" data-answer>([\s\S]*?)<\/p>/)[1]), n = t.split(/\s+/).length;
+  assert.ok(n >= 45 && n <= 60, `${n} words: ${t}`);
+  assert.ok(!/same[- ]day|all[- ]inclusive|Symbiosis|Goodluck|Viman|girls?|ladies|offer|discount|non-?\s?AC|rating|\bminutes?\b/i.test(t), `a banned word in: ${t}`);
 });
 
 test('JSON-LD: the graph lists Single AC and Double Sharing AC as Accommodation, each with occupancy and leaseLength P3M', () => {

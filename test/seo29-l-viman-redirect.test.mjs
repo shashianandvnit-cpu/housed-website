@@ -29,9 +29,9 @@ for (const from of ['/pg-in-viman-nagar', '/pg-in-viman-nagar/', '/pg-in-viman-n
   });
 }
 
-test('the sitemap lists 19 URLs and not /pg-in-viman-nagar', () => {
+test('the sitemap lists 20 URLs and not /pg-in-viman-nagar', () => {
   const locs = [...fs.readFileSync('dist/sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
-  assert.equal(locs.length, 19);
+  assert.equal(locs.length, 20);
   assert.ok(!locs.includes('/pg-in-viman-nagar'));
   assert.ok(locs.includes(TO) && locs.includes('/working-women-pg-viman-nagar'));
 });

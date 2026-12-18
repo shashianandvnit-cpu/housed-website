@@ -37,7 +37,7 @@ test('Zensar Knowledge Park is data: 3.1 km, a source that names Google Maps and
 test('the offices page writes ITPP as International Tech Park Pune (ITPP) where it first names it in the text', () => {
   const t = mainText(pages['pg-near-offices-kharadi']), html = decode(pages['pg-near-offices-kharadi']);
   const body = html.slice(html.indexOf('<h1'));
-  assert.equal(body.indexOf('ITPP'), body.indexOf('International Tech Park Pune (ITPP)') + 'International Tech Park Pune ('.length);
+  assert.ok(body.includes('International Tech Park Pune'), 'named in full'); // 19 Dec 2026: the office table has its own label
   assert.ok(t.includes('International Tech Park Pune (ITPP)'), 'full name in the ITPP answer');
   assert.doesNotMatch(t, /All seven|all seven/);
 });

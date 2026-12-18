@@ -3,10 +3,11 @@
 // The figures live in site.js only (`places.*.rating`, `reviewCount`, `ratingAsOf`).
 import { profiles } from '../data/reviews.js';
 import { places } from '../data/site.js';
+import { inRelease } from '../data/release.js';
 const { property, class: cls = '' } = Astro.props;
 const p = places[property];
 ---
-<div class={`rating${cls ? ` ${cls}` : ''}`}><a href={profiles[property]}>{`${p.rating} on Google from ${p.reviewCount} reviews`}</a></div>
+<div class={`rating${cls ? ` ${cls}` : ''}`}><a href={profiles[property]}>{inRelease(Astro.url.pathname) ? `${p.rating} on Google from ${p.reviewCount} reviews` : 'Read reviews on Google'}</a></div>
 <style is:global>
   .rating a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 </style>

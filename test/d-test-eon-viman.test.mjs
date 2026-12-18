@@ -15,12 +15,8 @@ const GL = { alt: 'Building facade seen from the lane, with the Housed GoodLuck 
 // D site-wide (Shashi 19 Nov 2026 22:09): every property and local page. key = the phrase that must be in the H4, H5 and H6 headings of the block.
 const PAGES = {
   eon: { file: 'pg-near-eon-it-park.html', key: 'EON IT Park', ...INF },
-  kharadi: { file: 'pg-in-kharadi.html', key: 'Kharadi', ...INF },
-  ac: { file: 'ac-pg-in-kharadi.html', key: 'Kharadi', ...INF },
   single: { file: 'single-room-pg-in-kharadi.html', key: 'Kharadi', ...INF },
   prof: { file: 'working-professionals-pg-kharadi.html', key: 'Kharadi', ...INF },
-  offices: { file: 'pg-near-offices-kharadi.html', key: 'Kharadi', ...INF },
-  girls: { file: 'girls-pg-in-viman-nagar.html', key: 'Viman Nagar', ...GL },
   ww: { file: 'working-women-pg-viman-nagar.html', key: 'Viman Nagar', ...GL, alt: null }, // no photo on this page: no alt to lengthen
   symb: { file: 'pg-near-symbiosis-viman-nagar.html', key: 'Symbiosis', ...GL },
   parks: { file: 'pg-near-business-parks-viman-nagar.html', key: 'Viman Nagar', ...GL },
@@ -37,7 +33,7 @@ before(() => {
   all = fs.readdirSync(OUT).filter((f) => f.endsWith('.html'));
 });
 
-test('exactly the ten property and local pages carry one test block; no other page does', () => {
+test('exactly the six local pages left in the D test (19 Dec 2026: it ended on the release pages) carry one test block; no other page does', () => {
   for (const f of all) {
     const h = fs.readFileSync(path.join(OUT, f), 'utf8');
     const isTest = Object.values(PAGES).some((p) => p.file === f);

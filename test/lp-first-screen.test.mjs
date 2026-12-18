@@ -11,20 +11,18 @@ import { offers, goodluckSharing } from '../src/data/offers.js';
 const text = (h) => h.replace(/<(script|style|dialog)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const KEY = { 'pg-in-kharadi': 'infinity', 'girls-pg-in-viman-nagar': 'goodluck' };
 
-test('first screen: the who-and-km line and then the rent table follow the H1, ahead of the review link, the lede and the photos', () => {
+test('first screen: H1, rating, price cards and the form come before the opening and the photos (19 Dec 2026)', () => {
   for (const p of PROPERTY) {
     const h = page(p), at = (s) => { const i = h.indexOf(s, h.indexOf('<h1')); assert.ok(i > 0, `${p}: ${s}`); return i; };
-    const order = [at('class="who"'), at('data-pricing'), at('class="rating'), at('class="lede"'), at('class="gallery"')];
+    const order = [at('class="rating'), at('class="pc-row'), at('data-callback'), at('data-answer'), at('class="gallery"'), at('data-pricing')];
     assert.deepEqual([...order].sort((a, b) => a - b), order, `${p}: ${order}`);
     assert.equal((h.match(/<table[^>]*data-pricing/g) ?? []).length, 1, `${p}: one rent table`);
   }
-  assert.match(text(page('pg-in-kharadi').match(/<p class="who"[\s\S]*?<\/p>/)[0]), /working professionals.*1\.8 km by road to EON IT Park Phase 1/);
-  assert.match(text(page('girls-pg-in-viman-nagar').match(/<p class="who"[\s\S]*?<\/p>/)[0]), /Girls-only.*Symbiosis Law School 1\.2 km walk/);
 });
 
 test('fact block: names the PG, says meals included and pure veg, gives the address and 8000580800', () => {
   for (const p of PROPERTY) {
-    const f = text(page(p).match(/<p class="lede" data-answer>([\s\S]*?)<\/p>/)[1]);
+    const f = text(page(p).match(/<p data-facts>([\s\S]*?)<\/p>/)[1]);
     for (const s of [places[KEY[p]].short, places[KEY[p]].address, '8000580800', 'pure veg']) assert.ok(f.toLowerCase().includes(s.toLowerCase()), `${p} lacks ${s}: ${f}`);
     assert.match(f, /meals are included/i, p);
   }

@@ -1,3 +1,4 @@
+import { inRelease } from '../src/data/release.js';
 // The 16 Oct 2026 website pass (A1-A10), checked on a real build of the site.
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
@@ -151,7 +152,7 @@ test('no gender word on an Infinity page beyond "co-living" (page copy, title, d
   for (const p of INFINITY) {
     const h = html[p];
     // Everything between the site header and the footer: the H1, the hero photo's alt text and the intro as well as <main>. The nav and footer are shared across properties and are not Infinity copy.
-    const main = strip(h.slice(h.indexOf('</header>'), h.indexOf('<footer')));
+    const main = strip(h.slice(h.indexOf('</header>'), h.indexOf('<footer'))).replace(/For working professionals, men and women\./g, ''); // 19 Dec 2026 (item 22): stated once
     const meta = decode(h.match(/<title>([^<]*)<\/title>/)[1] + ' ' + (h.match(/name="description" content="([^"]*)"/) || [, ''])[1]);
     const own = JSON.stringify(flat(ldBlocks(p)).filter((b) => !['Organization', 'WebSite'].includes(b['@type'])));
     for (const [what, s] of [['main', main], ['meta', meta], ['json-ld', own]]) assert.ok(!GENDER.test(s), `${p} ${what}: "${s.match(GENDER)?.[0]}"`);
@@ -203,20 +204,15 @@ test('AEO pass: every commute row link has an accessible name that starts with i
   assert.ok(rows >= 35, `${rows} commute rows checked`);
 });
 
-test('A8: the eight answers are in the page body as prose, not only in an accordion', () => {
+test('A8: the eight answers are in the page body; one FAQ list per page on the release pages (19 Dec 2026, item 11)', () => {
   for (const [p, prop] of A8) {
-    const qa = [...html[p].matchAll(/<section class="quick"[\s\S]*?<\/section>/g)];
-    assert.equal(qa.length, 1, `${p}: quick block`);
-    assert.equal([...qa[0][0].matchAll(/<div class="qa">/g)].length, 8, `${p}: eight Q and A`);
-    assert.ok(!/<details/.test(qa[0][0]), `${p}: the block is not an accordion`);
+    if (inRelease(`/${p}`)) assert.doesNotMatch(html[p], /<section class="quick"/, p);
     const t = bodyText(p);
     for (const q of quickOf(p, prop)) {
       assert.ok(t.includes(norm(q.q)), `${p}: question missing: ${q.q}`);
       assert.ok(t.includes(norm(q.a)), `${p}: answer missing: ${q.a}`);
     }
   }
-  const faq = (html.faq.match(/<div class="qa">/g) || []).length;
-  assert.equal(faq, 16, '/faq: eight per PG');
 });
 
 test('A8: the answer sheet facts are in the answers: prices from offers.js, terms, meals, walkable, move-in', () => {

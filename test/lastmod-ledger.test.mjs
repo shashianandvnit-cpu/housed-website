@@ -58,7 +58,7 @@ test('the sitemap lastmod of every URL is the ledger date, and each date is a re
   const ledger = JSON.parse(fs.readFileSync('lastmod-ledger.json', 'utf8'));
   const sm = fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8');
   const urls = [...sm.matchAll(/<loc>https:\/\/www\.housed\.co\.in(\/[^<]*)<\/loc><lastmod>([^<]+)<\/lastmod>/g)];
-  assert.equal(urls.length, 19);
+  assert.equal(urls.length, 20);
   const today = new Date().toISOString().slice(0, 10);
   for (const [, p, d] of urls) { assert.equal(d, ledger.pages[p].lastmod, p); assert.ok(d >= '2026-11-15' && d <= today, `${p}: ${d}`); }
 });

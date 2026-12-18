@@ -8,6 +8,7 @@ const a = answerFirst[property];
 const date = dateOf(pathOf(Astro.url.pathname));
 ---
 <div class="prose">
+  <p data-facts>{a.answer}</p>
   {a.link && <p>Not sure which room to take? The <a href={a.link.href}>{a.link.label}</a> page compares them.</p>}
   <p>Last updated: <time datetime={date.iso}>{date.label}</time></p>
 </div>

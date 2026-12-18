@@ -76,7 +76,7 @@ test('review figures are the Business Profile ones wherever the site states them
   const all = PAGES.map((p) => visible(html[p])).join(' ');
   assert.doesNotMatch(all, /170\+/);
   assert.doesNotMatch(all, /rated 4\.6 on Google from 50\+/i);
-  assert.match(visible(html['index']), /Rated 4\.7 on Google from 50\+ reviews/);
-  assert.match(visible(html['index']), /Rated 4\.6 on Google from 160\+ reviews/);
+  assert.match(visible(html['index']), /Rated 4\.8 on Google from 59 reviews/);
+  assert.match(visible(html['index']), /Rated 4\.6 on Google from 187 reviews/);
   for (const f of ['llms.txt', 'ai/faq.json']) assert.doesNotMatch(fs.readFileSync(path.join(OUT, f), 'utf8'), /170\+/, f);
 });

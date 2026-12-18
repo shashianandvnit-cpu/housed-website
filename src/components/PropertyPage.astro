@@ -47,7 +47,7 @@ const af = ['/pg-in-kharadi', '/girls-pg-in-viman-nagar'].includes(meta.path) ? 
 const all = dedupeFaqs(c.quick ?? [], c.faqs);
 const FIRST = 5;
 const head = all.slice(0, FIRST), rest = all.slice(FIRST);
-const from = `From ${c.priceCards[c.key === 'infinity' ? 1 : 0].v} a month`;
+const from = `${c.key === 'goodluck' ? 'Goodluck rooms from' : 'From'} ${c.priceCards[c.key === 'infinity' ? 1 : 0].v} a month`;
 ---
 <Base {...meta} wa={c.wa} preload={preload}>
   <div class="pg">
@@ -61,7 +61,7 @@ const from = `From ${c.priceCards[c.key === 'infinity' ? 1 : 0].v} a month`;
       {c.audience && <p class="who">{c.audience}</p>}
       <Opening path={meta.path} />
     </section>
-    <Gallery property={c.key} />
+    <Gallery property={c.key} altSuffix={`, ${places[c.key].gbp}`} />
   </div>
 
   <div class="prices" role="region" aria-label="Prices">

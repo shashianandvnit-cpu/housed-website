@@ -2,8 +2,12 @@
   "version": 1,
   "note": "lastmod per page = the day its title, meta description or main text last changed; the pages print the same day. Re-recorded 29 Nov 2026 from the build of 968efad with the dates unchanged. Updated with: node scripts/lastmod-ledger.mjs --update, then build again.",
   "pages": {
+    "/about": {
+      "hash": "6bf1caf261cf8cbf",
+      "lastmod": "2026-12-18"
+    },
     "/ac-pg-in-kharadi": {
-      "hash": "deabfac3d2864116",
+      "hash": "90d1a0b70c743e26",
       "lastmod": "2026-12-18"
     },
     "/contact": {
@@ -11,23 +15,23 @@
       "lastmod": "2026-11-29"
     },
     "/faq": {
-      "hash": "07a6e5640b8cfc64",
+      "hash": "a29a24f2e743c72f",
       "lastmod": "2026-12-18"
     },
     "/girls-pg-in-viman-nagar": {
-      "hash": "3365f3c057ca230f",
+      "hash": "5a8ecb876513071c",
       "lastmod": "2026-12-18"
     },
     "/": {
-      "hash": "5762ab910997918b",
+      "hash": "e47725ac5265ee36",
       "lastmod": "2026-12-18"
     },
     "/pg-guide-kharadi-viman-nagar": {
-      "hash": "3f94e53c70d5ff1f",
+      "hash": "257c81c887678166",
       "lastmod": "2026-12-18"
     },
     "/pg-in-kharadi": {
-      "hash": "e54b654822a862eb",
+      "hash": "14de344c115b7f87",
       "lastmod": "2026-12-18"
     },
     "/pg-near-business-parks-viman-nagar": {
@@ -39,7 +43,7 @@
       "lastmod": "2026-12-18"
     },
     "/pg-near-offices-kharadi": {
-      "hash": "f88ac44538f524d8",
+      "hash": "e9b6923e21871007",
       "lastmod": "2026-12-18"
     },
     "/pg-near-symbiosis-viman-nagar": {
@@ -47,8 +51,8 @@
       "lastmod": "2026-12-18"
     },
     "/privacy": {
-      "hash": "efedbd56d7e68baa",
-      "lastmod": "2026-11-22"
+      "hash": "a91569cb77863e12",
+      "lastmod": "2026-12-18"
     },
     "/rules": {
       "hash": "125c26f369e2c268",
@@ -59,19 +63,19 @@
       "lastmod": "2026-12-18"
     },
     "/single-room-pg-in-kharadi": {
-      "hash": "53621a1571b0ebd8",
+      "hash": "3bdfb23f5b4bb743",
       "lastmod": "2026-12-18"
     },
     "/sitemap": {
-      "hash": "7fdd11604cc8d466",
-      "lastmod": "2026-11-29"
+      "hash": "ee38b25a97711215",
+      "lastmod": "2026-12-18"
     },
     "/terms": {
       "hash": "c78970c62951d632",
       "lastmod": "2026-11-22"
     },
     "/working-professionals-pg-kharadi": {
-      "hash": "83bee8a2a8299233",
+      "hash": "ca0d94c9146aa81a",
       "lastmod": "2026-12-18"
     },
     "/working-women-pg-viman-nagar": {

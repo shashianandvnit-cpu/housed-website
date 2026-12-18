@@ -67,9 +67,8 @@ test('built pages: the card lists AP4 as 8 with its mode, no walk figure is call
   }
 });
 
-test('/pg-near-offices-kharadi names AP4 Tech Park and carries no km and no digit+min', () => {
-  const t = text(page('pg-near-offices-kharadi').replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ')).replace("Minutes from Kharadi's IT offices", ' '); // the one allowed line (HS-081)
+test('/pg-near-offices-kharadi names AP4 Tech Park, gives km only and no travel time (19 Dec 2026: km per office)', () => {
+  const t = text(page('pg-near-offices-kharadi').replace(/<(script|style)[\s\S]*?<\/\1>/g, ' '));
   assert.match(t, /AP4 Tech Park/);
-  assert.doesNotMatch(t, /\bkm\b/i);
-  assert.deepEqual(t.match(/\d\s?(kms?|mins?|minutes?)\b/gi) ?? [], []);
+  assert.deepEqual(t.match(/\d\s?(mins?|minutes?)\b/gi) ?? [], []);
 });

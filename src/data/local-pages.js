@@ -169,7 +169,7 @@ export const localPages = {
     faqs: [
       { q: 'Is there a PG near WTC Kharadi?', a: `WTC Kharadi is ${inf('wtc-kharadi')} from Housed Infinity PG.` },
       { q: 'Is there a PG near Gera Commerzone?', a: `Gera Commerzone, where BP Business Solutions is, is ${inf('gera-commerzone')} from Housed Infinity PG.` },
-      { q: 'Is there a PG near ITPP?', a: `International Tech Park Pune, with Deloitte USI and KPMG Global Services, is ${inf('itpp')} from Housed Infinity PG.` },
+      { q: 'Is there a PG near ITPP?', a: `International Tech Park Pune (ITPP), with Deloitte USI and KPMG Global Services, is ${inf('itpp')} from Housed Infinity PG.` },
       { q: 'Is there a PG near BNY?', a: `BNY at Prestige Alphatech is ${inf('bny')} from Housed Infinity PG.` },
       { q: 'Is there a PG near City Vista?', a: `City Vista is the closest office on our list, ${inf('city-vista')} from Housed Infinity PG.` },
       { q: 'Is there a PG near Panchshil Business Hub?', a: `Panchshil Business Hub, where Citi is, is ${inf('panchshil-business-hub')} from Housed Infinity PG.` },

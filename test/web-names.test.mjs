@@ -45,7 +45,7 @@ for (const [p, key] of Object.entries(MONEY)) {
   test(`/${p}: title, H1, description, og:site_name, og:image:alt and the hero alt carry the exact profile name`, () => {
     const n = NAME[key];
     assert.ok(title(p).startsWith(`${n}:`) || title(p).startsWith(`${n} |`), title(p));
-    assert.ok(h1(p).startsWith(n), h1(p));
+    assert.equal(h1(p), p === 'pg-in-kharadi' ? 'PG in Kharadi' : 'Girls PG in Viman Nagar'); // 19 Dec 2026: H1 is the search phrase
     assert.ok(desc(p).startsWith(n), desc(p));
     assert.equal(meta(p, 'og:site_name'), n);
     assert.equal(meta(p, 'og:image:alt'), n);
@@ -53,10 +53,10 @@ for (const [p, key] of Object.entries(MONEY)) {
     assert.ok(new RegExp(`<img[^>]*alt="[^"]*${n}[^"]*"[^>]*fetchpriority="high"`).test(html[p]), 'the hero photo alt names the property');
   });
 
-  test(`/${p}: the answer-first paragraph starts with the exact profile name`, () => {
+  test(`/${p}: the answer-first paragraph carries the exact profile name`, () => {
     const m = html[p].match(/<p class="lede" data-answer>([\s\S]*?)<\/p>/);
     assert.ok(m, 'answer-first paragraph present');
-    assert.ok(text(m[1]).startsWith(`${NAME[key]} is `), text(m[1]).slice(0, 80));
+    assert.ok(text(m[1]).includes(NAME[key]), text(m[1]).slice(0, 80));
   });
 
   test(`/${p}: the LodgingBusiness is named as the profile, with a stable @id, NAP, areaServed, sameAs and the parent organisation`, () => {

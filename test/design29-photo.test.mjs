@@ -4,14 +4,4 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { page, css, PROPERTY } from './design29-build.mjs';
 
-test('photo: on both property pages the address line and the desktop buttons share one row, and the title block is closed up', () => {
-  for (const p of PROPERTY) {
-    const meta = page(p).match(/<div class="hero-meta"[^>]*>[\s\S]*?class="cta-row hero-row"/)?.[0];
-    assert.ok(meta, `${p}: no hero-meta wrapper`);
-    assert.match(meta, /class="addr d-only"/, p);
-    const c = css(p);
-    assert.match(c, /\.hero-meta\{display:contents\}/, p);
-    assert.match(c, /\.top \.title\{[^}]*gap:6px/, p);
-    assert.match(c, /\.top \.title \.rating a\{margin-block:-11px\}/, p);
-  }
-});
+// 19 Dec 2026 release: the hero-meta row left with the desktop buttons; the side card replaces it (test/landing-first-screen.test.mjs).

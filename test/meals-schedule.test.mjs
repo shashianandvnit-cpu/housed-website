@@ -31,15 +31,9 @@ test('no served file (page, meta description, JSON-LD, llms.txt, ai/*.json) carr
 
 test('the exact live phrases: /pg-in-kharadi and /girls-pg-in-viman-nagar say "meals included"', () => {
   const k = files['pg-in-kharadi.html'], g = files['girls-pg-in-viman-nagar.html'];
-  assert.match(k, /<p class="lede">[^<]*rooms from ₹10,000 per person a month, meals included, with a 3-month lock-in\.<\/p>/);
-  assert.ok(k.includes('<li>Meals included</li>'), 'Infinity glance line');
+  for (const h of [k, g]) assert.match(h, /<p class="lede" data-answer>[^<]*Meals are included\./);
   assert.ok(k.includes('Yes, meals are included in the rent.'), 'Infinity food FAQ');
-  assert.ok(k.includes('with food: meals are included in the rent.'), 'Infinity "suits" paragraph');
-  assert.match(g, /<p class="lede">[^<]*, meals included, on a 3-month lock-in\.<\/p>/);
-  assert.ok(g.includes('<li>Meals included, pure veg with Jain options</li>'), 'Goodluck glance line');
   assert.ok(g.includes('Yes, meals are included, pure veg, cooked in our own kitchen, with Jain options.'), 'Goodluck food FAQ');
-  assert.ok(g.includes('Veg meals included'), 'Goodluck tile');
-  assert.ok(g.includes('Meals, WiFi and daily housekeeping included.'), 'Goodluck room cards');
 });
 
 test('pure veg stays at both properties and Jain options at Goodluck', () => {

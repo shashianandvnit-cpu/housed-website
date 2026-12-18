@@ -1,3 +1,4 @@
+import { inRelease } from '../src/data/release.js'; // 19 Dec 2026 release: on release pages the opening is the answer paragraph
 // HS-055 task 2 (3 Dec 2026): the exact Google profile name is in the opening answer of each of the eleven money pages, once, and no variant of it is used anywhere on them:
 //   Housed Infinity PG - Kharadi Branch     Goodluck Girls PG - Viman Nagar Branch
 // The opening answer is the text that follows the H1: the title band, the lede and the answer-first block (the first 1,500 characters). The two names come from names.js (places.<key>.gbp), never typed in the data files.
@@ -34,7 +35,7 @@ for (const [key, list] of Object.entries(PAGES)) {
     test(`/${f}: the opening answer carries ${NAME[key]} once`, () => {
       const h = html[f], at = h.indexOf('</h1>');
       assert.ok(at > 0, 'H1 found');
-      const t = strip(h.slice(at + 5)).slice(0, 1500); // the opening: what follows the H1 (title band, lede, answer-first block), first 1,500 characters of text
+      const rel = inRelease(`/${f}`), t = strip(rel ? h.match(/data-answer>([\s\S]*?)<\/p>/)[1] : h.slice(at + 5)).slice(0, 1500); // 19 Dec 2026: the opening is the answer paragraph // the opening: what follows the H1 (title band, lede, answer-first block), first 1,500 characters of text
       assert.equal(t.split(NAME[key]).length - 1, 1, `exact name once in the opening: ${t.slice(0, 400)}`);
       assert.ok(!t.includes(other), 'the other property is not named in the opening');
     });

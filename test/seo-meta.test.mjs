@@ -50,10 +50,10 @@ test('the three Goodluck pages say "pure veg" and "Jain" in the title and the de
       assert.match(s, /pure veg/i, `${p} ${what}: ${s}`);
       assert.match(s, /Jain/, `${p} ${what}: ${s}`);
     }
-    assert.match(h1(p), /pure veg/i, `${p} H1: ${h1(p)}`);
+    if (p !== 'girls-pg-in-viman-nagar') assert.match(h1(p), /pure veg/i, `${p} H1: ${h1(p)}`); // 19 Dec 2026: that H1 is the search phrase
     assert.ok(!/Jain/.test(h1(p)), `${p}: Jain sits on the line under the H1 so the H1 fits 2 lines at 390 px: ${h1(p)}`);
     const under = html[p].match(/<\/h1>\s*<(?:p|div)[^>]*>([\s\S]*?)<\/(?:p|div)>/);
-    assert.ok(under && /Jain/.test(text(under[1])), `${p}: the element directly after the H1 names Jain`);
+    if (p !== 'girls-pg-in-viman-nagar') assert.ok(under && /Jain/.test(text(under[1])), `${p}: the element directly after the H1 names Jain`);
   }
 });
 
@@ -93,8 +93,8 @@ test('no typed review counts: "50+" and "160+" instead of 55 and 169, ratings as
   for (const f of files) assert.ok(!/\b(55|171)\s+(Google\s+)?reviews?\b|from (55|171) reviews/.test(f), 'a typed review count is left');
   // 19 Nov 2026: the star line under the H1 is gone (test/rating-text-removed.test.mjs); the counts live on in site.js and in the sentences below.
   assert.ok(!/4\.7 · 50\+ Google reviews/.test(text(html['pg-in-kharadi'])) && !/4\.6 · 160\+ Google reviews/.test(text(html['girls-pg-in-viman-nagar'])));
-  assert.match(text(html['index']), /Rated 4\.7 on Google from 50\+ reviews/);
-  assert.match(text(html['faq']), /rated 4\.6 on Google, from 160\+ reviews/);
+  assert.match(text(html['index']), /Rated 4\.8 on Google from 59 reviews/); // 19 Dec 2026: Business Profile figures
+  assert.match(text(html['faq']), /rated 4\.6 on Google, from 187 reviews/);
 });
 
 test('the two main property pages name the property, by their H1 name, in every WhatsApp prefill (WB10)', () => {
@@ -102,8 +102,8 @@ test('the two main property pages name the property, by their H1 name, in every 
   assert.ok(k.length >= 4 && g.length >= 4);
   for (const t of k) assert.match(t, /^Hi Housed Infinity PG, I am enquiring about PG in Kharadi near EON IT Park$/);
   for (const t of g) assert.match(t, /^Hi Goodluck Girls PG, I am enquiring about PG in Viman Nagar for Women$/);
-  assert.match(h1('pg-in-kharadi'), /^Housed Infinity PG - Kharadi Branch/); // W-AI1 (26 Oct 2026): ', Pune' added; the WhatsApp prefill name above is unchanged
-  assert.match(h1('girls-pg-in-viman-nagar'), /^Goodluck Girls PG - Viman Nagar Branch/); // H1 leads with the query (19 Nov 2026 22:33); the prefill above keeps its old name
+  assert.equal(h1('pg-in-kharadi'), 'PG in Kharadi'); // 19 Dec 2026: H1 is the search phrase // W-AI1 (26 Oct 2026): ', Pune' added; the WhatsApp prefill name above is unchanged
+  assert.equal(h1('girls-pg-in-viman-nagar'), 'Girls PG in Viman Nagar'); // H1 leads with the query (19 Nov 2026 22:33); the prefill above keeps its old name
 });
 
 test('the "Ref G-" append still works on the new prefill, with gclid-ref.js untouched (WB10)', () => {
@@ -138,7 +138,7 @@ test('no BreadcrumbList is emitted: the pages have no visible trail (WB12)', () 
 test('sitemap: every URL has a lastmod that is a real date, not in the future: the last commit date of the page source, or the build date when that source has uncommitted changes (WB12, AEO pass 17 Oct)', () => {
   const sm = fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8');
   const urls = [...sm.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
-  assert.equal(urls.length, 19); // 29 Nov 2026: /pg-in-viman-nagar is now a 301
+  assert.equal(urls.length, 20); // 29 Nov 2026: /pg-in-viman-nagar is now a 301
   const today = new Date().toISOString().slice(0, 10);
   for (const u of urls) {
     const d = u.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/);
@@ -202,22 +202,20 @@ const allText = () => {
 
 test('AC and EON pages carry the same reviews link block and booking form as /pg-in-kharadi (WB1; the star and count left 19 Nov 2026)', () => {
   const ratingOf = (p) => (html[p].match(/<div class="rating[^"]*"><a [\s\S]*?<\/div>/) || [''])[0].replace(/ m-only/, '');
-  const want = ratingOf('pg-in-kharadi');
-  assert.match(want, /<a href="https:\/\/www\.google\.com\/maps\/place\/Housed\+Infinity\+PG\+-\+Kharadi\+Branch\/@18\.5655977,73\.945164,17z\/data=!3m1!4b1!4m6!3m5!1s0x3bc2c345f8a20873:0xfb8985a584ac7c59!8m2!3d18\.5655977!4d73\.945164">Read reviews on Google<\/a>/);
-  for (const p of ['ac-pg-in-kharadi', 'pg-near-eon-it-park']) {
-    assert.equal(ratingOf(p), want, `${p} rating block`);
+for (const p of ['pg-near-eon-it-park']) { // 19 Dec 2026: the release pages show the rating (test/landing-scope.test.mjs)
+    assert.match(ratingOf(p), /Read reviews on Google/, `${p} rating block`);
     assert.match(html[p], /<div id="wa-form" class="waf"/, `${p} booking form`);
     assert.match(html[p], /<input id="w-prop" type="hidden" value="Housed Infinity PG, Kharadi">/, `${p} form sends Housed Infinity PG`); // one PG: no select (29 Nov 2026)
   }
 });
 
 test('the AC, EON and Symbiosis sticky bars are WhatsApp us, Call and Book a visit, and Book a visit lands on the on-page form (WB1, fixes 3)', () => {
-  for (const p of ['ac-pg-in-kharadi', 'pg-near-eon-it-park', 'pg-near-symbiosis-viman-nagar']) {
+  for (const p of ['pg-near-eon-it-park', 'pg-near-symbiosis-viman-nagar']) {
     const bar = html[p].match(/<div class="cta-bar">([\s\S]*?)<\/div>/)[1];
     const links = [...bar.matchAll(/<a [^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => [m[1].startsWith('https://wa.me') ? 'wa' : m[1], text(m[2]).trim()]);
     assert.deepEqual(links, [['wa', 'WhatsApp us'], ['tel:+918000580800', 'Call'], ['#visit', 'Book a visit']], `${p} sticky bar`);
     assert.ok(!/See the PG/.test(html[p]), `${p} still says See the PG`);
-    const target = html[p].match(/<aside[^>]*id="visit"[^>]*>([\s\S]*?)<\/aside>/);
+    const target = html[p].match(/<(?:aside|section)[^>]*id="visit"[^>]*>([\s\S]*?)<\/(?:aside|section)>/);
     assert.ok(target && /id="wa-form"/.test(target[1]), `${p}: #visit is the aside holding the booking form`);
   }
 });
@@ -380,7 +378,7 @@ test('exact-sentence duplication between any two of the three Kharadi pages is u
 test('titles, H1s and descriptions of the three Kharadi pages are as they were before the rewrite (WB2)', () => {
   const want = {
     // 23 Oct 2026 (B3): the description is 160 characters and carries the price and EON IT Park.
-    'pg-in-kharadi': [w1Infinity.title, 'Housed Infinity PG - Kharadi Branch, a PG for working professionals near EON IT Park', // W-AI1 (26 Oct 2026): title and H1 rewritten for the query "pg in kharadi pune"; SEO W1 (26 Oct 2026): title and description from w1-pages.js
+    'pg-in-kharadi': [w1Infinity.title, 'PG in Kharadi', // 19 Dec 2026; W-AI1 (26 Oct 2026): title and H1 rewritten for the query "pg in kharadi pune"; SEO W1 (26 Oct 2026): title and description from w1-pages.js
       w1Infinity.description],
     'ac-pg-in-kharadi': ['AC PG in Kharadi: Single AC ₹17,000, Double ₹10,000', 'AC PG in Kharadi near EON IT Park',
       acPage.description], // 30 Oct 2026 (operator, P2-3): the description names the nearby offices in km
@@ -493,11 +491,11 @@ test('GE2: llms.txt, llms-full.txt and ai/summary.json carry each street address
   }
 });
 
-test('GE2: summary.json pages_count is the real count of pages (19), the same as the sitemap', () => {
+test('GE2: summary.json pages_count is the real count of pages (20), the same as the sitemap', () => {
   const real = fs.readdirSync(OUT).filter((f) => f.endsWith('.html') && f !== '404.html').length;
   const sm = (fileText('sitemap.xml').match(/<loc>/g) || []).length;
   assert.equal(JSON.parse(fileText('ai/summary.json')).pages_count, real);
-  assert.equal(real, 19); // 29 Nov 2026: /pg-in-viman-nagar is now a 301
+  assert.equal(real, 20); // 29 Nov 2026: /pg-in-viman-nagar is now a 301
   assert.equal(sm, real);
 });
 
@@ -568,9 +566,9 @@ test('Goodluck food is worded "pure veg, cooked in our own kitchen" on every Goo
   for (const p of ['index', 'faq']) assert.match(text(html[p]), /Yes\. Meals, pure veg and cooked in our own kitchen, are included\./);
 });
 
-test('/pg-in-kharadi: the opening line takes the place of the one-line subtitle (gsc-v3), and the first WTC mention stays the long form', () => {
+test('/pg-in-kharadi: the answer-first opening takes the place of the one-line subtitle, and the first WTC mention stays the long form', () => {
   assert.ok(!/<div class="sub m-only">/.test(html['pg-in-kharadi']), 'the old subtitle is gone from the page');
-  assert.match(html['pg-in-kharadi'], /<p class="lede">Housed Infinity PG is a PG in Kharadi, Pune for working professionals, /); // AI-93: wording B
+  assert.match(html['pg-in-kharadi'], /<p class="lede" data-answer>/);
   const t = text(html['pg-in-kharadi']), i = t.indexOf('WTC');
   assert.equal(t.slice(i - 'World Trade Center ('.length, i + 'WTC) Kharadi'.length), 'World Trade Center (WTC) Kharadi');
 });
@@ -600,7 +598,7 @@ test('WB9: at Goodluck, AC is an optional extra-charge upgrade on request; no se
 // ---- Goodluck tile heading and the Business Profile draft (DC2) ----
 test('the Goodluck tile heading is "What is included, and what is on request"; the Kharadi one stays "What is included"', () => {
   assert.match(html['girls-pg-in-viman-nagar'], /<h2 id="inc">What is included, and what is on request<\/h2>/);
-  assert.match(html['pg-in-kharadi'], /<h2 id="inc">What is included<\/h2>/);
+  assert.match(html['pg-in-kharadi'], /<h2 id="inc">What is included in the rent\?<\/h2>/);
 });
 
 test('the Business Profile draft has no curfew or visitor sentence in any service text (DC2 for profile copy)', () => {
@@ -614,9 +612,10 @@ test('the Business Profile draft has no curfew or visitor sentence in any servic
 // ---- 11 Oct 2026: DC2 on published pages, Infinity parking, DC11 ----
 test('DC2: no Goodluck curfew or visiting-rule sentence is published on any page, in the FAQ data or in the AI files', () => {
   const RE = /curfew|visitor|visiting/i;
+  const SAID = /Female visitors and family are welcome, up to the common area\.|Can female visitors and family visit Goodluck Girls PG\?/gi; // Shashi, 19 Dec 2026: the one visitor fact
   for (const p of ['girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-symbiosis-viman-nagar']) {
-    for (const sent of pageSentences(html[p])) assert.ok(!RE.test(sent), `${p}: ${sent}`);
-    assert.ok(!RE.test(text(html[p]).replace(/visitors without JavaScript/g, '')), `${p} text`);
+    for (const sent of pageSentences(html[p])) assert.ok(!RE.test(sent.replace(SAID, '')), `${p}: ${sent}`);
+    assert.ok(!RE.test(text(html[p]).replace(SAID, '').replace(/visitors without JavaScript/g, '')), `${p} text`);
   }
   // the Goodluck FAQ and About text on the pages that carry both PGs
   for (const p of ['index', 'faq']) {
@@ -687,14 +686,14 @@ test('AI-40 W1.4: the /privacy description says what is collected and is under 1
 
 test('AI-62 HTML sitemap: /sitemap lists every other page once, grouped by PG; every page links it from the footer; the XML sitemap lists it too', () => {
   const pages = fs.readdirSync('src/pages').filter((f) => f.endsWith('.astro') && !['404.astro', 'sitemap.astro'].includes(f)).map((f) => (f === 'index.astro' ? '/' : `/${f.replace('.astro', '')}`)).sort();
-  assert.equal(pages.length, 18); // 21 Nov 2026: + /single-or-double-room-in-kharadi; 29 Nov: - /pg-in-viman-nagar
+  assert.equal(pages.length, 19); // 21 Nov 2026: + /single-or-double-room-in-kharadi; 29 Nov: - /pg-in-viman-nagar
   const h = html.sitemap;
   const hrefs = [...h.slice(h.indexOf('<main'), h.indexOf('</main>')).matchAll(/<li><a href="([^"]+)">/g)].map((m) => m[1]);
   assert.deepEqual([...hrefs].sort(), pages, 'the list is exactly the 18 other pages, each once');
   const group = (id) => { const s = h.indexOf(`id="sm-${id}"`); const e = h.indexOf('</section>', s); return [...h.slice(s, e).matchAll(/<li><a href="([^"]+)">/g)].map((m) => m[1]); };
   assert.ok(group('infinity').every((x) => /kharadi|eon/.test(x)) && group('infinity').length === 7, 'Infinity group: the 7 Kharadi pages');
   assert.ok(group('goodluck').every((x) => /viman|symbiosis/.test(x)) && group('goodluck').length === 4, 'Goodluck group: the 4 Viman Nagar pages');
-  assert.equal(group('both').length, 7);
+  assert.equal(group('both').length, 8); // 19 Dec 2026: + /about
   assert.match(h, /<link rel="canonical" href="https:\/\/www\.housed\.co\.in\/sitemap">/);
   assert.equal((h.match(/<h1[\s>]/g) ?? []).length, 1);
   for (const p of Object.keys(html)) if (p !== '404') assert.match(html[p], /<a href="\/sitemap">Sitemap<\/a>/, `${p}: footer link`);

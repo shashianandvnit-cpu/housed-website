@@ -1,12 +1,13 @@
 // The commute data and the helpers that build the card's links and the Static Maps URL.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { commute, commuteMeta, placeOf, directionsUrl, staticMapUrl, mapVersion, km, faqDrive, aboutDrive, driveNote, kharadiDistance } from '../src/data/landmarks.js';
+import { commute, commuteMeta, placeOf, directionsUrl, staticMapUrl, mapVersion, km, dist, faqDrive, aboutDrive, driveNote, kharadiDistance } from '../src/data/landmarks.js';
 
-test('each PG has seven places, unique ids, real coordinates near Pune, a Google place id, a distance and a whole drive time of at least 1 minute', () => {
+test('each PG has its places (Goodluck seven, Kharadi eight since 18 Dec 2026), unique ids, real coordinates near Pune, a Google place id, a distance and a whole drive time of at least 1 minute', () => {
   for (const [key, { origin, places }] of Object.entries(commute)) {
-    assert.equal(places.length, 7, key);
-    assert.equal(new Set(places.map((p) => p.id)).size, 7, `${key} ids are unique`);
+    const n = key === 'infinity' ? 8 : 7;
+    assert.equal(places.length, n, key);
+    assert.equal(new Set(places.map((p) => p.id)).size, n, `${key} ids are unique`);
     assert.match(origin.fid, /^0x[0-9a-f]+:0x[0-9a-f]+$/);
     for (const p of [origin, ...places]) { assert.ok(p.lat > 18.4 && p.lat < 18.7 && p.lng > 73.7 && p.lng < 74.1, `${key} ${p.id ?? 'origin'} is near Pune`); }
     for (const p of places) {
@@ -21,7 +22,7 @@ test('each PG has seven places, unique ids, real coordinates near Pune, a Google
 });
 
 test('the places are the ones the card names, in the order it numbers them', () => {
-  assert.deepEqual(commute.infinity.places.map((p) => p.name), ['EON IT Park', 'City Vista', 'Panchshil Business Hub', 'BNY', 'WTC Kharadi', 'ITPP', 'Gera Commerzone']);
+  assert.deepEqual(commute.infinity.places.map((p) => p.name), ['EON IT Park', 'City Vista', 'Panchshil Business Hub', 'BNY', 'WTC Kharadi', 'ITPP', 'Gera Commerzone', 'AP4 Tech Park']);
   assert.deepEqual(commute.goodluck.places.map((p) => p.name), ['Symbiosis Law School', 'Symbiosis Centre for Media and Communication', 'Poloroche Business Avenue', 'Sky One Corporate Park', 'Weikfield IT Citi Info Park', 'Solitaire Business Hub', 'Panchshil Business Park Tower B']);
 });
 
@@ -48,10 +49,10 @@ test('the Static Maps URL: 600x300 at scale 2, the PG pin in teal, the places as
 
 test('copy helpers read the same data: km, the FAQ list and the About sentence', () => {
   assert.equal(km({ km: 2 }), '2.0 km');
-  assert.equal(faqDrive('infinity', ['gera-commerzone']), `Gera Commerzone ${km(placeOf('infinity', 'gera-commerzone'))}`); // kilometres by road since 26 Oct 2026
-  assert.match(aboutDrive('goodluck'), /^Symbiosis Law School is 1\.3 km away by road, Symbiosis Centre for Media and Communication 0\.7 km, .* and Panchshil Business Park Tower B 1\.1 km\.$/);
-  assert.equal(driveNote('goodluck'), 'Approximate distances by road from the PG.');
-  assert.equal(driveNote('infinity'), 'Approximate distances by road from the PG.');
+  assert.equal(faqDrive('infinity', ['gera-commerzone']), `Gera Commerzone ${dist(placeOf('infinity', 'gera-commerzone'))}`); // each figure with its mode since 18 Dec 2026
+  assert.match(aboutDrive('goodluck'), /^Symbiosis Law School is 1\.2 km walk, Symbiosis Centre for Media and Communication 0\.9 km walk, .* and Panchshil Business Park Tower B 1\.0 km by road\.$/);
+  assert.equal(driveNote('goodluck'), 'Shortest Google Maps distance from the PG, walking or by road.');
+  assert.equal(driveNote('infinity'), 'Shortest Google Maps distance from the PG, walking or by road.');
 });
 
 test('Goodluck drive times: the free-flow OSRM time x 1.6, rounded up; factor and source are in the file (Kharadi comes from the CSV, see commute-csv.test.mjs)', () => {
@@ -87,11 +88,13 @@ test('landmark pins are near-black, the property pin is teal (no navy)', () => {
 
 test('kharadiDistance() is exactly the operator sentence of 17 Oct 2026, and the Kharadi pins the map draws are the ones in this file', () => {
   // 24 Oct 2026 (operator): the Infinity pages carry distances only, no travel time.
-  assert.equal(kharadiDistance(), 'Near EON IT Park Phase 1 1.8 km, Phase 2 2.2 km by road. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are within 2 km. ITPP 1.8 km, BNY (Prestige Alphatech) 1.4 km and Gera Commerzone 2.1 km by road.');
+  assert.equal(kharadiDistance(), 'Near EON IT Park Phase 1 1.8 km, Phase 2 2.2 km by road. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are within 2 km. ITPP 1.4 km by road, BNY (Prestige Alphatech) 1.5 km by road and Gera Commerzone 2.1 km walk.');
   // the /map function draws its pins from staticMapUrl(), which reads commute.infinity: every place, in card order, at its own lat and lng, and nothing else
   const markers = new URL(staticMapUrl('infinity', 'K')).searchParams.getAll('markers');
-  assert.equal(markers.length, 1 + commute.infinity.places.length);
-  commute.infinity.places.forEach((p, i) => assert.ok(markers[i + 1].endsWith(`|${p.lat},${p.lng}`), `${p.id} pin`));
+  const pinned = commute.infinity.places.filter((p) => !p.offMap); // AP4 Tech Park is on the card but has no pin until the map image is regenerated (landmarks.js, 18 Dec 2026)
+  assert.equal(commute.infinity.places.length - pinned.length, 1);
+  assert.equal(markers.length, 1 + pinned.length);
+  pinned.forEach((p, i) => assert.ok(markers[i + 1].endsWith(`|${p.lat},${p.lng}`), `${p.id} pin`));
   assert.ok(!staticMapUrl('infinity', 'K').includes('18.5535698'), 'the Global Business Hub pin (18.5535698,73.9493916) is gone from the map');
   // the corrected pins: Gera Commerzone at the Google Maps place "Gera Commerzone Kharadi" (operator), BNY at Prestige Alphatech (OSM); the old Vitthal Nagar pin and the OSM building pin are gone
   assert.deepEqual([placeOf('infinity', 'gera-commerzone').lat, placeOf('infinity', 'gera-commerzone').lng], [18.5548527, 73.955664]);

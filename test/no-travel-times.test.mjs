@@ -11,7 +11,7 @@ import { tmpDir } from './tmp.mjs';
 const OUT = tmpDir('housed-notimes-');
 const walkDir = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walkDir(path.join(d, e.name)) : [path.join(d, e.name)]));
 // Same cleaning for every file: drop styles, scripts other than JSON-LD, tags, and the travelmode URL parameter, then look at what a reader or a crawler sees.
-const visible = (s) => s.replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<script(?![^>]*ld\+json)[\s\S]*?<\/script>/g, ' ').replace(/travelmode=driving/g, ' ').replace(/<[^>]+>/g, ' ');
+const visible = (s) => s.replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<script(?![^>]*ld\+json)[\s\S]*?<\/script>/g, ' ').replace(/travelmode=driving/g, ' ').replace(/\b\d+\.\d km walk\b/g, ' ').replace(/walking or by road/g, ' ').replace(/<[^>]+>/g, ' ');
 const TRAVEL = /\b\d+(\.\d+)?\s?(?:-|to)?\s?(\d+\s?)?(?:min|mins|minutes?)\b|\bminutes?\b|\bdrive[sn]?\b|\bdriving\b|\bdrove\b|\bwalk(?:s|ed|ing|able)?\b|\bwalking distance\b|\bcommute time\b|\btravel time\b/i;
 // The one exception (Shashi 8 Dec 2026, HS-081 option B): /pg-near-offices-kharadi carries the line "Minutes from Kharadi's IT offices". Only that line, only on that page, no figure.
 const EXCEPT = 'pg-near-offices-kharadi.html';

@@ -16,7 +16,7 @@ before(() => {
 test('H2: How far is Housed Infinity PG from Kharadi IT parks?', () => {
   assert.equal(card.match(/<h2[^>]*>([\s\S]*?)<\/h2>/)[1], 'How far is Housed Infinity PG from Kharadi IT parks?');
 });
-test('the list is the same seven places and distances as before', () => {
+test('the list is the same places as before, with the shortest Google Maps distance and its mode (18 Dec 2026), AP4 Tech Park added', () => {
   assert.deepEqual([...card.matchAll(/<span class="nm">([^<]*)<\/span> <span class="t">([^<]*)<\/span>/g)].map((m) => `${m[1]} ${m[2]}`), [
-    'EON IT Park Phase 1 1.8 km, Phase 2 2.2 km', 'City Vista 1.5 km', 'Panchshil Business Hub 1.6 km', 'BNY (Prestige Alphatech) 1.4 km', 'World Trade Center (WTC) Kharadi 1.8 km', 'ITPP 1.8 km', 'Gera Commerzone 2.1 km']);
+    'EON IT Park Phase 1 1.8 km, Phase 2 2.2 km by road', 'City Vista 0.7 km walk', 'Panchshil Business Hub 1.4 km by road', 'BNY (Prestige Alphatech) 1.5 km by road', 'World Trade Center (WTC) Kharadi 1.8 km walk', 'ITPP 1.4 km by road', 'Gera Commerzone 2.1 km walk', 'AP4 Tech Park 1.0 km walk']);
 });

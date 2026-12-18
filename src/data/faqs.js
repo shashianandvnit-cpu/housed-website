@@ -1,6 +1,6 @@
 // a: answer text, or null for a bare CONFIRM. c: true appends a visible CONFIRM after the text (none in use now).
 // x: true = shown on /faq only, not on the property page.
-import { faqDrive, placeOf, driveNote, kharadiDistance, km } from './landmarks.js';
+import { faqDrive, placeOf, driveNote, kharadiDistance, km, dist } from './landmarks.js';
 import { GOODLUCK_AC } from './goodluck-ac.js';
 import { places } from './site.js';
 import { goodluckSharing } from './offers.js';
@@ -75,5 +75,5 @@ export const vimanFaqs = [
   { x: true, t: 'booking', q: 'What phone number can I call for the Viman Nagar PG?', a: '+91-80005-80800, or message on WhatsApp.' },
   { x: true, t: 'policies', q: 'Are the rooms in Viman Nagar air-conditioned?', a: `${GOODLUCK_AC} ${goodluckSharing()}` },
   { x: true, t: 'prices', q: 'Is housekeeping included in the Viman Nagar rent?', a: 'Yes. Housekeeping is daily and included, along with meals and WiFi.' },
-  { x: true, t: 'commute', q: 'How far is Symbiosis from the Viman Nagar PG?', a: `The Symbiosis Centre for Media and Communication is ${km(placeOf('goodluck', 'symbiosis-scmc'))} away and Symbiosis Law School ${km(placeOf('goodluck', 'symbiosis-law-school'))}, by road. ${driveNote('goodluck')}` },
+  { x: true, t: 'commute', q: 'How far is Symbiosis from the Viman Nagar PG?', a: `The Symbiosis Centre for Media and Communication is ${dist(placeOf('goodluck', 'symbiosis-scmc'))} and Symbiosis Law School ${dist(placeOf('goodluck', 'symbiosis-law-school'))}. ${driveNote('goodluck')}` },
 ];

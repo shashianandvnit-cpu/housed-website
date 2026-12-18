@@ -2,7 +2,7 @@
 // Facts only from offers.js, landmarks.js and the corrections log: deposit one month refundable (19 Nov), lock-in 3 months, electricity on actuals. Goodluck: girls only,
 // Triple and Double from only (no single, no four-sharing, no AC price). The "Last updated" date under the block is the page's own (updated.js).
 import { offers, goodluckRents } from './offers.js';
-import { placeOf, km } from './landmarks.js';
+import { placeOf, km, dist } from './landmarks.js';
 import { NAME, SHORT } from './names.js';
 import { places } from './site.js';
 
@@ -29,7 +29,7 @@ export const answerFirst = {
     link: { href: '/single-or-double-room-in-kharadi', label: 'Single or double room in Kharadi' },
   },
   goodluck: {
-    first: `Girls-only PG in Viman Nagar for working women and students. By road: Symbiosis Law School ${km(law)}, Symbiosis Centre for Media and Communication ${km(scmc)}. Meals included.`,
+    first: `Girls-only PG in Viman Nagar for working women and students. From the PG: Symbiosis Law School ${dist(law)}, Symbiosis Centre for Media and Communication ${dist(scmc)}. Meals included.`,
     answer: `${NAME.goodluck} is a girls-only PG where ${goodluckRents()}. Meals are included, pure veg, with Jain options. ${fact('goodluck', 'The address is')}`,
     table: { caption: 'Rent per month at Goodluck Girls PG', cols: ['Room', 'Rent per month'],
       rows: [['Triple sharing', gl('Triple sharing')], ['Double sharing', gl('Double sharing')], ['Bigger double room', gl('Bigger double room')]] },

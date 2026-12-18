@@ -2,12 +2,12 @@
 // LodgingBusiness geo in schema.js), Google rating, phone, prices and meals. Everything is read from the data files the pages use; nothing is typed here.
 // Not carried: curfew or visiting rules (decision DC2).
 import { SITE, PHONE_E164, phone, places } from './site.js';
-import { commute, kharadiDistance, km } from './landmarks.js';
+import { commute, kharadiDistance, km, dist } from './landmarks.js';
 import { GOODLUCK_AC } from './goodluck-ac.js';
 import { offers } from './offers.js';
 import { NAME } from './names.js';
 
-const goodluckDistance = () => `${commute.goodluck.places.map((p) => `${p.name} ${km(p)}`).join(', ')}, by road from the PG.`;
+const goodluckDistance = () => `${commute.goodluck.places.map((p) => `${p.name} ${dist(p)}`).join(', ')}, from the PG.`;
 
 const MEALS = {
   infinity: 'Meals are included, pure vegetarian and home-cooked.',

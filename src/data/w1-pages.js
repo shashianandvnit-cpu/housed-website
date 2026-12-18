@@ -2,7 +2,7 @@
 // FAQ, and LocalBusiness data. It lives in this file, not in the shared data files, so no other page's content or sitemap <lastmod> changes. Every figure is read from offers.js,
 // landmarks.js and site.js, never typed here. No travel time anywhere: distances are kilometres by road. One Infinity fact is still owed by the operator (the move-in date); it is an "ask" placeholder and carries no fact.
 import { offers, goodluckSharing } from './offers.js';
-import { placeOf, km, eonKm, eonIs } from './landmarks.js';
+import { placeOf, km, dist, eonKm, eonIs } from './landmarks.js';
 import { GOODLUCK_AC } from './goodluck-ac.js';
 import { places, phone } from './site.js';
 import { quick, quickFor } from './quick-answers.js';
@@ -60,22 +60,22 @@ export const infinity = {
 export const infinityQuick = () => quickFor('infinity', 'pg-in-kharadi');
 
 export const goodluck = {
-  lede: `Goodluck Girls PG is a PG in Viman Nagar, Pune, girls only, ${km(scmc)} by road from the ${scmc.name}, with rooms from ${gl('Triple sharing')} a month, meals included, on a 3-month lock-in.`,
-  sub: `Goodluck Girls PG · girls only · ${km(law)} to Symbiosis Law School`,
+  lede: `Goodluck Girls PG is a PG in Viman Nagar, Pune, girls only, ${dist(scmc)} from the ${scmc.name}, with rooms from ${gl('Triple sharing')} a month, meals included, on a 3-month lock-in.`,
+  sub: `Goodluck Girls PG · girls only · ${dist(law)} to Symbiosis Law School`,
   commuteHeading: 'Places nearby',
-  commuteNote: 'Approximate distances by road from the PG. Tap a row for directions in Google Maps.',
-  suits: `Goodluck Girls PG is a ladies PG in Viman Nagar, a girls-only PG for working women and Symbiosis students, with meals included. ${goodluckSharing()} Electricity is on actuals. It is ${km(law)} from Symbiosis Law School, ${km(scmc)} from the Symbiosis Centre for Media and Communication and ${km(sky)} from Sky One Corporate Park, by road. Residents are 100% female. ${SAFETY_GOODLUCK} ${NOT_AFFILIATED} If you are looking for a girls hostel in Viman Nagar, Pune, Goodluck Girls PG is a private PG, not a college hostel.`,
+  commuteNote: 'Shortest Google Maps distance from the PG, walking or by road. Tap a row for directions in Google Maps.',
+  suits: `Goodluck Girls PG is a ladies PG in Viman Nagar, a girls-only PG for working women and Symbiosis students, with meals included. ${goodluckSharing()} Electricity is on actuals. It is ${dist(law)} from Symbiosis Law School, ${dist(scmc)} from the Symbiosis Centre for Media and Communication and ${dist(sky)} from Sky One Corporate Park. Residents are 100% female. ${SAFETY_GOODLUCK} ${NOT_AFFILIATED} If you are looking for a girls hostel in Viman Nagar, Pune, Goodluck Girls PG is a private PG, not a college hostel.`,
   glance: [
     `Triple sharing ${gl('Triple sharing')} a month. ${GOODLUCK_AC}`,
     `Double sharing ${gl('Double sharing')}, or ${gl('Bigger double room')} for the bigger double room`,
     'Girls only, for working women and Symbiosis students',
     'Meals included, pure veg with Jain options',
-    `Symbiosis Law School ${km(law)} from the PG by road`,
+    `Symbiosis Law School ${dist(law)} from the PG`,
     "Deposit one month's rent, lock-in 3 months",
   ],
   faqs: [
     { q: 'How much is a girls PG in Viman Nagar?', a: `${goodluckSharing()} ${GOODLUCK_AC}` },
-    { q: 'Is there a girls PG near Symbiosis in Viman Nagar?', a: `Yes, Goodluck Girls PG is ${km(scmc)} from the Symbiosis Centre for Media and Communication and ${km(law)} from Symbiosis Law School, by road.` },
+    { q: 'Is there a girls PG near Symbiosis in Viman Nagar?', a: `Yes, Goodluck Girls PG is ${dist(scmc)} from the Symbiosis Centre for Media and Communication and ${dist(law)} from Symbiosis Law School.` },
     { q: 'Is Goodluck Girls PG only for girls?', a: 'Yes, it is 100% female only, with no males and no co-ed.' },
     { q: 'Is food included at the girls PG?', a: 'Yes, meals are included, pure veg, cooked in our own kitchen, with Jain options.' },
     { q: 'Does the PG have AC?', a: GOODLUCK_AC },
@@ -95,7 +95,7 @@ export const goodluck = {
 };
 /** /girls-pg-in-viman-nagar's quick answers: the shared list, with the distance answer in kilometres by road (no walk time, no drive time). */
 export const goodluckQuick = () => quick('goodluck', 0).map((f) => (/^How far/.test(f.q)
-  ? { q: f.q, a: `Symbiosis Law School is about ${km(law)} and the Symbiosis Centre for Media and Communication about ${km(scmc)} from the PG, by road. Sky One Corporate Park is about ${km(sky)}, and Weikfield IT Citi Info Park and the other Viman Nagar business parks are ${kmRange} away. More offices are on the PG near Viman Nagar offices for women page.` }
+  ? { q: f.q, a: `Symbiosis Law School is about ${dist(law)} and the Symbiosis Centre for Media and Communication about ${dist(scmc)} from the PG. Sky One Corporate Park is about ${dist(sky)}, and Weikfield IT Citi Info Park and the other Viman Nagar business parks are ${kmRange} away, on foot or by road. More offices are on the PG near Viman Nagar offices for women page.` }
   : f));
 
 /** The page's LodgingBusiness node as LocalBusiness data too (a LodgingBusiness is a LocalBusiness), with the offers of that PG. */

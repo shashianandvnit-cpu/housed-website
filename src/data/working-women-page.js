@@ -2,7 +2,7 @@
 // restates a fact already published on the Goodluck page, the FAQ, the rules or the commute card; prices and drive times are READ from offers.js, landmarks.js and faqs.js, never retyped.
 // Not stated, because the site does not publish it: curfew and visiting rules (DC2), the number of rooms, the age of residents, any claim about other PGs. (Drafted 8 Oct on branch goodluck-1, built 8 Oct.)
 import { SAFETY_GOODLUCK } from './shared-sentences.js';
-import { placeOf, faqDrive, driveNote, km } from './landmarks.js';
+import { placeOf, faqDrive, driveNote, km, dist } from './landmarks.js';
 import { offers, goodluckSharing } from './offers.js';
 import { GOODLUCK_AC } from './goodluck-ac.js';
 import { goodluckHead } from './goodluck-title.js';
@@ -29,7 +29,7 @@ export const workingWomenPage = {
   parentLabel: 'Girls PG in Viman Nagar',
   short: 'Working women PG in Viman Nagar',
   title: 'Working Women PG in Viman Nagar: Pure Veg, Jain',
-  description: `Working women PG in Viman Nagar, girls only: pure veg kitchen with Jain options, meals included, ${km(sky)} from Sky One Corporate Park.`,
+  description: `Working women PG in Viman Nagar, girls only: pure veg kitchen with Jain options, meals included, Sky One Corporate Park ${dist(sky)}.`,
   h1: 'Working Women PG in Viman Nagar',
   h1Tag: ', pure veg',
   h1Sub: goodluckHead.h1Sub,

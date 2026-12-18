@@ -32,7 +32,7 @@ test('the first paragraph: area, km by road to both EON IT Park phases, rent fro
   for (const must of ['Kharadi, Pune', '1.8 km by road', 'EON IT Park Phase 1', '2.2 km', 'Phase 2', 'from ₹10,000 per person', '3-month lock-in', 'for working professionals']) assert.ok(lede.includes(must), `"${must}" in: ${lede}`);
   assert.equal(lede.split('PG in Kharadi').length - 1, 1, '"PG in Kharadi" once');
   assert.equal(lede.split('EON IT Park').length - 1, 1, '"EON IT Park" once');
-  assert.ok(!/\bminutes?\b|\bmin\b|drive|walk|same[- ]day|all[- ]inclusive|Symbiosis|Goodluck|Viman|girls?|women|ladies|\bmen\b|boys|offer|discount|deposit|2\.3|non-?\s?AC|rating|review/i.test(lede), `a banned word in: ${lede}`);
+  assert.ok(!/\bminutes?\b|\bmin\b|drive|(?<!km )walk(?!ing or by road)|same[- ]day|all[- ]inclusive|Symbiosis|Goodluck|Viman|girls?|women|ladies|\bmen\b|boys|offer|discount|deposit|2\.3|non-?\s?AC|rating|review/i.test(lede), `a banned word in: ${lede}`);
   assert.deepEqual(lede.match(/₹[\d,]+/g), ['₹10,000'], 'the only price is the "from" price');
 });
 

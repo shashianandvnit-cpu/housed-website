@@ -19,6 +19,7 @@ const LIST = [
   'World Trade Center (WTC) Kharadi',
   'International Tech Park Pune (ITPP): Deloitte USI, KPMG Global Services',
   'Gera Commerzone: BP Business Solutions',
+  'AP4 Tech Park',
   'Zensar Knowledge Park',
   'Nyati Plaza',
 ];

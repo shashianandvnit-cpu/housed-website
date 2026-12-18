@@ -79,5 +79,5 @@ test('no other page carries the reviews block; pages of one PG carry only that P
   }
 });
 test('no travel-time wording, ratings or phone numbers came in with the data', () => {
-  for (const p of ['pg-in-kharadi', 'girls-pg-in-viman-nagar']) assert.ok(!/\bwalk\b|\bdrive\b|\d+\s?min\b/i.test(html[p].replace(/<style[\s\S]*?<\/style>/g, '').replace(/<script[\s\S]*?<\/script>/g, '').replace(/travelmode=driving/g, '')), p);
+  for (const p of ['pg-in-kharadi', 'girls-pg-in-viman-nagar']) assert.ok(!/(?<!km )\bwalk(?!ing or by road)\b|\bdrive\b|\d+\s?min\b/i.test(html[p].replace(/<style[\s\S]*?<\/style>/g, '').replace(/<script[\s\S]*?<\/script>/g, '').replace(/travelmode=driving/g, '')), p);
 });

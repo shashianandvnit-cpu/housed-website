@@ -95,7 +95,7 @@ for (const [k, p] of Object.entries(PAGES)) {
     const rest = text(html[k].replace(b, ' '));
     for (const m of bt.match(/\d+(\.\d+)?\s?km/g) ?? []) assert.ok(rest.includes(m), `${m} also appears outside the block`);
     for (const m of bt.match(/₹[\d,]+/g) ?? []) assert.ok(rest.includes(m), `${m} also appears outside the block`);
-    assert.ok(!/\b\d+\s?(min|minutes?|mins)\b|\bdrive\b|walk|same[- ]day|24\s?\/\s?7|all[- ]inclusive|rating|stars?\b|review|offer|discount|\bdeposit\b|non-?\s?AC|affiliat|official/i.test(bt), `a banned word in: ${bt}`);
+    assert.ok(!/\b\d+\s?(min|minutes?|mins)\b|\bdrive\b|(?<!km )walk(?!ing or by road)|same[- ]day|24\s?\/\s?7|all[- ]inclusive|rating|stars?\b|review|offer|discount|\bdeposit\b|non-?\s?AC|affiliat|official/i.test(bt), `a banned word in: ${bt}`);
     assert.ok(!p.other.test(bt), `the other PG or area in: ${bt}`);
   });
 

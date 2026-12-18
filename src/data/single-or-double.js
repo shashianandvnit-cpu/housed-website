@@ -3,7 +3,7 @@
 // timing or other operator. Single AC and Double Sharing AC only (Shashi, 29 Nov 2026).
 import { offers } from './offers.js';
 import { NAME } from './names.js';
-import { placeOf, km } from './landmarks.js';
+import { placeOf, km, dist } from './landmarks.js';
 
 export const PATH = '/single-or-double-room-in-kharadi';
 import { NOTICE } from './shared-sentences.js';
@@ -36,9 +36,9 @@ const rows = [
   ['BNY (Prestige Alphatech)', 'bny'], ['World Trade Center (WTC) Kharadi', 'wtc-kharadi'], ['EON IT Park', 'eon-it-park'], ['Gera Commerzone', 'gera-commerzone'],
 ].flatMap(([name, id]) => {
   const p = placeOf('infinity', id);
-  return p.phases ? p.phases.map((x) => ({ name: `${name} ${x.label}`, km: x.km })) : [{ name, km: p.km }];
+  return p.phases ? p.phases.map((x) => ({ name: `${name} ${x.label}`, km: x.km, mode: 'road' })) : [{ name, km: p.km, mode: p.mode }];
 }).sort((a, b) => a.km - b.km || a.name.localeCompare(b.name));
-export const distances = { heading: 'How far the PG is from the offices', note: 'Distances are approximate and measured by road from the PG.', rows: rows.map((r) => [r.name, `${r.km.toFixed(1)} km`]) };
+export const distances = { heading: 'How far the PG is from the offices', note: 'Distances are approximate: the shortest Google Maps distance from the PG, walking or by road.', rows: rows.map((r) => [r.name, `${r.km.toFixed(1)} km ${r.mode === 'walk' ? 'walk' : 'by road'}`]) };
 
 export const gapMonthly = gap(num(R.singleAc) - num(R.doubleAc));
 export const choose = [
@@ -50,7 +50,7 @@ export const choose = [
 export const faqs = [
   { q: 'Is a single or a double room cheaper in Kharadi?', a: `A double room. Double Sharing AC is ${R.doubleAc} per person a month, against ${R.singleAc} for Single AC. A Double Sharing AC room is shared by two people only.` },
   { q: 'What is the same in every room?', a: 'Meals are included and are pure veg, electricity is on actuals, the deposit is one month and refundable, the lock-in is 3 months, and there is 24x7 CCTV.' },
-  { q: 'How far is the PG from EON IT Park?', a: `By road, EON IT Park ${km(placeOf('infinity', 'eon-it-park'))}. BNY (Prestige Alphatech) is 1.4 km, World Trade Center (WTC) Kharadi 1.8 km and Gera Commerzone 2.1 km.` },
+  { q: 'How far is the PG from EON IT Park?', a: `EON IT Park ${km(placeOf('infinity', 'eon-it-park'))} by road. BNY (Prestige Alphatech) is ${dist(placeOf('infinity', 'bny'))}, World Trade Center (WTC) Kharadi ${dist(placeOf('infinity', 'wtc-kharadi'))} and Gera Commerzone ${dist(placeOf('infinity', 'gera-commerzone'))}.` },
   { q: 'Do I pay rent per room or per person?', a: `Per person. The table shows the rent per person per month: ${R.singleAc} for Single AC and ${R.doubleAc} for Double Sharing AC.` },
   { q: 'How do I book a visit?', a: 'Message the PG on WhatsApp or call 8000580800 and ask to see a single or a double room.' },
 ];

@@ -22,7 +22,7 @@ for (const [key, { origin, places }] of Object.entries(commute)) {
     if (write) {
       const re = new RegExp(`(id: '${p.id}'[^\\n]*?km: )[0-9.]+(, osrmSec: )[0-9]+(, min: )[0-9]+`);
       if (!re.test(src)) throw new Error(`cannot find the line for ${p.id}`);
-      src = src.replace(re, `$1${km}$2${osrmSec}$3${min}`);
+      src = src.replace(re, `$1${p.km}$2${osrmSec}$3${min}`); // km is kept: since 18 Dec 2026 km and mode are the Google Maps readings (commute-from-csv.mjs); OSRM gives only osrmSec and min
     }
     await new Promise((s) => setTimeout(s, 400));
   }

@@ -19,7 +19,7 @@ test('first screen: the who-and-km line and then the rent table follow the H1, a
     assert.equal((h.match(/<table[^>]*data-pricing/g) ?? []).length, 1, `${p}: one rent table`);
   }
   assert.match(text(page('pg-in-kharadi').match(/<p class="who"[\s\S]*?<\/p>/)[0]), /working professionals.*1\.8 km by road to EON IT Park Phase 1/);
-  assert.match(text(page('girls-pg-in-viman-nagar').match(/<p class="who"[\s\S]*?<\/p>/)[0]), /Girls-only.*Symbiosis Law School 1\.3 km/);
+  assert.match(text(page('girls-pg-in-viman-nagar').match(/<p class="who"[\s\S]*?<\/p>/)[0]), /Girls-only.*Symbiosis Law School 1\.2 km walk/);
 });
 
 test('fact block: names the PG, says meals included and pure veg, gives the address and 8000580800', () => {

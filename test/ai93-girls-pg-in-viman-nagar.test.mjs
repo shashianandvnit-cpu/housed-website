@@ -26,14 +26,14 @@ test('title, H1 and meta description are the exact Business Profile name version
   assert.equal(decode(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '')), 'Goodluck Girls PG - Viman Nagar Branch, pure veg, near Symbiosis');
 });
 
-test('the first paragraph: area, 0.7 km by road from the Symbiosis Centre for Media and Communication, rent from, lock-in; no affiliation, no other room', () => {
+test('the first paragraph: area, 0.9 km walk from the Symbiosis Centre for Media and Communication, rent from, lock-in; no affiliation, no other room', () => {
   const lede = decode(html.match(/<p class="lede">([\s\S]*?)<\/p>/)[1]);
   assert.equal((lede.match(/[.!?](\s|$)/g) ?? []).length, 1, 'one sentence');
   assert.ok(lede.split(/\s+/).length <= 50, `50 words or fewer: ${lede}`);
-  for (const must of ['Viman Nagar, Pune', '0.7 km by road from the Symbiosis Centre for Media and Communication', '₹11,500', '3-month lock-in', 'girls']) assert.ok(lede.includes(must), `"${must}" in: ${lede}`);
+  for (const must of ['Viman Nagar, Pune', '0.9 km walk from the Symbiosis Centre for Media and Communication', '₹11,500', '3-month lock-in', 'girls']) assert.ok(lede.includes(must), `"${must}" in: ${lede}`);
   assert.ok(/(rooms from|start from) ₹11,500/.test(lede), `the rent is "from": ${lede}`);
   assert.equal(lede.split('PG in Viman Nagar').length - 1, 1, '"PG in Viman Nagar" once');
-  assert.ok(!/\bminutes?\b|\bmin\b|drive|walk|same[- ]day|all[- ]inclusive|affiliat|partner|campus student|Kharadi|Infinity|four|AC\b|air-condition|17,500|22,000|15,000|single|season|May\b|0\.8|SCMS|SID|offer|discount|deposit|rating|review/i.test(lede), `a banned word in: ${lede}`);
+  assert.ok(!/\bminutes?\b|\bmin\b|drive|(?<!km )walk(?!ing or by road)|same[- ]day|all[- ]inclusive|affiliat|partner|campus student|Kharadi|Infinity|four|AC\b|air-condition|17,500|22,000|15,000|single|season|May\b|0\.8|SCMS|SID|offer|discount|deposit|rating|review/i.test(lede), `a banned word in: ${lede}`);
   assert.deepEqual(lede.match(/₹[\d,]+/g), ['₹11,500'], 'the only price is the "from" price');
 });
 

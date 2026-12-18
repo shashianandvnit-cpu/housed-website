@@ -3,7 +3,7 @@
 // Schema checked against spec/schemas/ard-entry.schema.json and Lighthouse's ConformanceTester (specVersion, entries,
 // URN identifiers, exactly one of url/data, 2-5 representativeQueries).
 import fs from 'node:fs';
-import { placeOf, km, eonKm } from '../src/data/landmarks.js';
+import { placeOf, km, dist, eonKm } from '../src/data/landmarks.js';
 import { acPage } from '../src/data/ac-page.js';
 import { workingWomenPage } from '../src/data/working-women-page.js';
 import { goodluckHead } from '../src/data/goodluck-title.js';
@@ -42,10 +42,10 @@ const catalog = {
       workingWomenPage.description,
       ['working women PG in Viman Nagar', 'PG for working women near Sky One Corporate Park', 'girls only PG near Weikfield IT Citi Info Park']),
     entry('page', 'pg-near-eon-it-park', 'PG near EON IT Park, Kharadi: Housed Infinity PG', 'text/html', '/pg-near-eon-it-park',
-      `Housed Infinity PG in Kharadi is near ${eonKm()} by road, with distances to seven offices and tech parks: Single AC ${INF.single} and Double Sharing AC ${INF.double} per person per month, meals included.`,
+      `Housed Infinity PG in Kharadi is near ${eonKm()} by road, with distances to eight offices and tech parks: Single AC ${INF.single} and Double Sharing AC ${INF.double} per person per month, meals included.`,
       ['PG near EON IT Park', 'how far is Housed Infinity PG from EON IT Park', 'PG near WTC Kharadi and City Vista']),
     entry('page', 'pg-near-symbiosis-viman-nagar', 'Girls PG near Symbiosis, Viman Nagar: Goodluck Girls PG', 'text/html', '/pg-near-symbiosis-viman-nagar',
-      `${GL.sharing} The girls-only PG is ${km(scmc)} to ${km(law)} by road from the Symbiosis Centre for Media and Communication and Symbiosis Law School in Viman Nagar, and the page gives distances to seven places. Meals are included.`,
+      `${GL.sharing} The girls-only PG is ${dist(scmc)} from the Symbiosis Centre for Media and Communication and ${dist(law)} from Symbiosis Law School in Viman Nagar, and the page gives distances to seven places. Meals are included.`,
       ['girls PG near Symbiosis Viman Nagar', 'how far is Goodluck Girls PG from Symbiosis Law School', 'ladies PG near Symbiosis Centre for Media and Communication']),
     entry('page', 'faq', 'FAQ for both PGs', 'text/html', '/faq',
       'Answers on prices, food, security, commute, booking and policies for Housed Infinity PG in Kharadi and Goodluck Girls PG in Viman Nagar.',

@@ -234,8 +234,8 @@ test('A8: the answer sheet facts are in the answers: prices from offers.js, term
   assert.match(inf, /we will tell you which rooms are open and arrange a visit/); // no availability claim on an Infinity page since 24 Oct 2026 (operator)
   assert.doesNotMatch(inf, /available now|short notice/);
   assert.match(gld, /Meals are pure vegetarian, with Jain options\./);
-  assert.match(gld, /Sky One Corporate Park is about 1\.8 km/); // kilometres by road, no walk or drive time (26 Oct 2026, operator)
-  assert.doesNotMatch(gld, /walk|drive|minutes?/i);
+  assert.match(gld, /Sky One Corporate Park is about 1\.6 km walk/); // shortest Google Maps distance with its mode (18 Dec 2026); no walk or drive time
+  assert.doesNotMatch(gld, /(?<!km )walk(?!ing or by road)|drive|minutes?/i);
   assert.match(gld, /Mini cooking is allowed/);
   assert.doesNotMatch(gld, /available now|move[- ]in now/i); // audit ticket 02, 19 Nov 2026: no availability promise
   assert.match(gld, /AC on request at extra charge; listed prices are without AC\./);
@@ -338,7 +338,7 @@ test('item 4: Sky One is "about 1.8 km, a 20-minute walk"; "walking distance" is
     assert.ok(!/Sky One[^.?!]*walking distance|walking distance[^.?!]*Sky One/.test(t), `${p}: Sky One walkable`);
   }
   // SEO W1 (26 Oct 2026): /girls-pg-in-viman-nagar gives no walk or drive time, only kilometres by road.
-  for (const p of GOODLUCK) { assert.match(bodyText(p), /Sky One Corporate Park is about 1\.8 km/, p); assert.doesNotMatch(bodyText(p), /20-minute walk|walking distance/, p); }
+  for (const p of GOODLUCK) { assert.match(bodyText(p), /Sky One Corporate Park is about 1\.6 km walk/, p); assert.doesNotMatch(bodyText(p), /20-minute walk|walking distance/, p); }
 });
 
 test('item 5: every terms answer carries the ₹1,000 pre-booking fee sentence, in its three wordings', () => {
@@ -346,12 +346,12 @@ test('item 5: every terms answer carries the ₹1,000 pre-booking fee sentence, 
 });
 
 test('item 6: the Kharadi distance standard (17 Oct 2026) is on every Infinity page; no Global Business Hub, ITPL or AP4 on any served page, and no stale Gera or ITPP minutes', () => {
-  const STD = 'Near EON IT Park Phase 1 1.8 km, Phase 2 2.2 km by road. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are within 2 km. ITPP 1.8 km, BNY (Prestige Alphatech) 1.4 km and Gera Commerzone 2.1 km by road.'; // 24 Oct 2026 (operator): distances only
+  const STD = 'Near EON IT Park Phase 1 1.8 km, Phase 2 2.2 km by road. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are within 2 km. ITPP 1.4 km by road, BNY (Prestige Alphatech) 1.5 km by road and Gera Commerzone 2.1 km walk.'; // 24 Oct 2026 (operator): distances only
   // B3 (23 Oct 2026): /pg-in-kharadi asks the distance question once, in its Quick answers; the repeat below them, which carried this sentence, is gone.
   for (const p of INFINITY.filter((x) => x !== 'pg-in-kharadi')) assert.ok(bodyText(p).includes(STD), `${p}: the standard sentence`);
   for (const f of fs.readdirSync(OUT, { recursive: true }).filter((x) => /\.(html|txt|json|md|xml)$/.test(x))) {
     const t = serveFile(f);
-    assert.ok(!/\b(?:ITPL|AP4)\b/.test(t), `${f}: ITPL or AP4`);
+    assert.ok(!/\bITPL\b/.test(t), `${f}: ITPL`); // AP4 Tech Park joined the Kharadi list on 18 Dec 2026
     assert.ok(!/Global Business Hub/i.test(t), `${f}: Global Business Hub is off every Kharadi list, pin and sentence`);
     assert.ok(!/Gera Commerzone[^.\n]{0,40}\b(?:9 min|9 minutes)\b|\b(?:9 min|9 minutes)\b[^.\n]{0,40}Gera Commerzone/.test(t), `${f}: a stale 9 min next to Gera Commerzone`);
     assert.ok(!/ITPP[^.\n]{0,40}\b(?:7 min|7 minutes)\b|\b(?:7 min|7 minutes)\b[^.\n]{0,40}ITPP/.test(t), `${f}: a stale 7 min next to ITPP`);

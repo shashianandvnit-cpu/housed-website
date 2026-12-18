@@ -1,7 +1,7 @@
 // The four local-search pages built from the operator's drafts of 30 Oct 2026 (BU/upload/local_seo_drafts_2026-10-30.html), in the landmark-page template
 // (LandmarkPage.astro), plus the guide's data. Every distance and price is read from landmarks.js and offers.js, never typed here.
 // Each page stands alone: drop one by deleting its key here and its file in src/pages; the footer links follow this list.
-import { commute, placeOf, km, eonIs, eonKm, nearestFirst, driveNote } from './landmarks.js';
+import { commute, placeOf, km, dist, eonIs, eonKm, nearestFirst, driveNote } from './landmarks.js';
 import { offers, goodluckSharing, goodluckRents } from './offers.js';
 import { GOODLUCK_AC } from './goodluck-ac.js';
 import { places } from './site.js';
@@ -9,8 +9,8 @@ import { NAME } from './names.js';
 import { NOTICE, SAFETY_INFINITY, SAFETY_GOODLUCK } from './shared-sentences.js';
 
 const I = offers.infinity, G = offers.goodluck;
-const gl = (id) => km(placeOf('goodluck', id));
-const inf = (id) => km(placeOf('infinity', id));
+const gl = (id) => dist(placeOf('goodluck', id));
+const inf = (id) => dist(placeOf('infinity', id));
 const rateI = (label) => I.priceCards.find((c) => c.l === label).v;
 const rateG = (label) => G.rows.find((r) => r.k === label).v;
 
@@ -35,15 +35,15 @@ const ADDR_I = places.infinity.address.replace(', Pune, Maharashtra 411014', ', 
 const ADDR_G = places.goodluck.address.replace(', Pune, Maharashtra 411014', ', Pune 411014');
 
 const closestI = () => {
-  const all = ['bny', 'city-vista', 'panchshil-business-hub', 'wtc-kharadi', 'itpp', 'gera-commerzone', 'eon-it-park'].map((id) => placeOf('infinity', id));
+  const all = ['bny', 'city-vista', 'panchshil-business-hub', 'wtc-kharadi', 'itpp', 'gera-commerzone', 'ap4-tech-park', 'eon-it-park'].map((id) => placeOf('infinity', id));
   const kms = all.flatMap((p) => (p.phases ? p.phases.map((x) => x.km) : [p.km]));
   const near = all.filter((p) => !p.phases).reduce((x, y) => (y.km < x.km ? y : x));
-  return `${near.long ?? near.name} is the closest, at ${km(near)} from the PG. All seven places on the list above are within ${Math.max(...kms).toFixed(1)} km of the PG.`;
+  return `${near.long ?? near.name} is the closest, ${dist(near)} from the PG. All eight places on the list above are within ${Math.max(...kms).toFixed(1)} km of the PG.`;
 };
 const closestG = () => {
   const ps = placeOf('goodluck', 'symbiosis-scmc');
   const far = Math.max(...['symbiosis-law-school', 'symbiosis-scmc', 'poloroche-business-avenue', 'sky-one-corporate-park', 'weikfield-it-citi-info-park', 'solitaire-business-hub', 'panchshil-business-park-tower-b'].map((id) => placeOf('goodluck', id).km));
-  return `${ps.name} is the closest, at ${km(ps)} from the PG. All seven places on the list above are within ${far.toFixed(1)} km of the PG.`;
+  return `${ps.name} is the closest, ${dist(ps)} from the PG. All seven places on the list above are within ${far.toFixed(1)} km of the PG.`;
 };
 
 const section = (id, heading, extra) => ({ id, heading, ...extra });
@@ -63,7 +63,7 @@ export const localPages = {
     roomsHeading: 'Rooms and rent', cardHeading: 'Distance from the PG to each office park and college', quick: false,
     summary: `Goodluck Girls PG is a PG for women only in Viman Nagar, Pune, at ${ADDR_G}.`,
     sections: [
-      section('closest', 'Which place is closest', { paragraphs: [closestG(), `From the PG by road, nearest first: ${nearestFirst('goodluck', ['panchshil-business-park-tower-b', 'solitaire-business-hub', 'poloroche-business-avenue', 'sky-one-corporate-park', 'weikfield-it-citi-info-park'])}.`] }),
+      section('closest', 'Which place is closest', { paragraphs: [closestG(), `From the PG, nearest first: ${nearestFirst('goodluck', ['panchshil-business-park-tower-b', 'solitaire-business-hub', 'poloroche-business-avenue', 'sky-one-corporate-park', 'weikfield-it-citi-info-park'])}.`] }),
       section('included', 'Meals and what is included', { paragraphs: [MEALS_G], items: INCLUDED_G }),
       section('safety', 'Safety', { paragraphs: [SAFETY_GOODLUCK] }),
       section('notice', 'Notice period', { paragraphs: [NOTICE] }),
@@ -102,7 +102,7 @@ export const localPages = {
       { q: 'Are meals included?', a: 'Yes. Pure vegetarian meals are included, and residents can cook in the pantry room.' },
       { q: 'What is included in the rent?', a: 'The rent includes meals, 300 Mbps WiFi, AC, daily housekeeping, maintenance, 100% power backup, four covered two-wheeler spots (no car parking), and security with biometric entry, CCTV and a guard. Every room has an attached washroom. Electricity is on actuals.' },
       { q: 'How far is EON IT Park from the PG?', a: `${eonIs(' from the PG')}.` },
-      { q: 'Which offices are near the PG?', a: `Near the PG, by road: ${eonKm()}, City Vista ${inf('city-vista')}, Panchshil Business Hub ${inf('panchshil-business-hub')}, BNY (Prestige Alphatech) ${inf('bny')}, WTC Kharadi ${inf('wtc-kharadi')}, ITPP ${inf('itpp')} and Gera Commerzone ${inf('gera-commerzone')}.` },
+      { q: 'Which offices are near the PG?', a: `Near the PG: ${eonKm()} by road, City Vista ${inf('city-vista')}, Panchshil Business Hub ${inf('panchshil-business-hub')}, BNY (Prestige Alphatech) ${inf('bny')}, WTC Kharadi ${inf('wtc-kharadi')}, ITPP ${inf('itpp')} and Gera Commerzone ${inf('gera-commerzone')}.` },
       { q: 'Is there parking?', a: 'Parking: 4 covered two-wheeler spots, no car parking.' },
       { q: 'What are the deposit, lock-in and notice period?', a: "The deposit is one month's rent with a 3-month lock-in and 30-day notice; there is no brokerage and a one-time non-refundable pre-booking fee of ₹1,000 adjusted against the first month's rent." },
       { q: 'Is brokerage charged?', a: 'No, there is no brokerage.' },
@@ -142,7 +142,7 @@ export const localPages = {
       { q: 'Is the single room air-conditioned?', a: 'Yes. The Single AC room is air-conditioned.' },
       { q: 'Does the single room rent include meals?', a: `Yes. The ${rateI('Single AC')} rent for the single room includes pure vegetarian meals.` },
       { q: 'How far is the single room from EON IT Park?', a: `The single room is in the same building as every room at the PG, which is ${placeOf('infinity', 'eon-it-park').phases[0].km.toFixed(1)} km by road from EON IT Park Phase 1 and ${placeOf('infinity', 'eon-it-park').phases[1].km.toFixed(1)} km from Phase 2.` },
-      { q: 'Which offices are close to the single room?', a: `By road, BNY (Prestige Alphatech) is ${inf('bny')} away, WTC Kharadi ${inf('wtc-kharadi')} and ITPP ${inf('itpp')}.` },
+      { q: 'Which offices are close to the single room?', a: `BNY (Prestige Alphatech) is ${inf('bny')}, WTC Kharadi ${inf('wtc-kharadi')} and ITPP ${inf('itpp')}.` },
       { q: 'How do I book the single room?', a: `A ${feeOf(I)} non-refundable pre-booking fee holds the room and is adjusted against your first month's rent. The lock-in is 3 months.` },
     ],
   },
@@ -165,6 +165,7 @@ export const localPages = {
       'World Trade Center (WTC) Kharadi',
       'International Tech Park Pune (ITPP): Deloitte USI, KPMG Global Services',
       'Gera Commerzone: BP Business Solutions',
+      'AP4 Tech Park',
       'Zensar Knowledge Park',
       'Nyati Plaza',
     ],
@@ -204,7 +205,7 @@ export const guide = {
     { q: 'How do I find a PG in Kharadi without a broker?', a: 'Contact the PG directly, visit it, and ask for the rent, deposit, lock-in and notice terms in writing. Housed Infinity PG in Kharadi is booked directly with us, with no brokerage: WhatsApp or call 8000580800.' },
     { q: 'Should I take a flat or a PG when starting a job?', a: 'A PG suits you if you want a furnished room and meals without arranging furniture, cooking or utilities yourself. A flat suits you if you want your own kitchen and house rules. Compare the full monthly cost and the lock-in of both. At Housed, meals are included, electricity is on actuals and the lock-in is 3 months.' },
     { q: 'How do I check that a PG is safe for a girl student?', a: `Visit in person. Ask who can enter and how, whether there is CCTV, who is on duty at night and who to call in an emergency, and read the house rules. At Goodluck Girls PG: ${SAFETY_GOODLUCK.charAt(0).toLowerCase()}${SAFETY_GOODLUCK.slice(1)}` },
-    { q: 'What should a parent check in a Viman Nagar PG?', a: `Check the distance to the college by road, see the room and the washroom, ask about the food, and get the deposit, refund and notice terms in writing. Goodluck Girls PG is ${placeOf('goodluck', 'symbiosis-law-school').km.toFixed(1)} km by road from Symbiosis Law School, is girls only and serves pure veg meals with Jain options.` },
+    { q: 'What should a parent check in a Viman Nagar PG?', a: `Check the distance to the college by road, see the room and the washroom, ask about the food, and get the deposit, refund and notice terms in writing. Goodluck Girls PG is ${dist(placeOf('goodluck', 'symbiosis-law-school'))} from Symbiosis Law School, is girls only and serves pure veg meals with Jain options.` },
   ],
   questionsHeading: 'Nine questions to ask any PG before you pay',
   questionsLead: 'Ask these at every PG you visit, in Kharadi, Viman Nagar or anywhere else in Pune, and ask for the answers in writing. Our answers follow each question.',

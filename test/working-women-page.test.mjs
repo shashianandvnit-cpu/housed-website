@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { workingWomenPage as w } from '../src/data/working-women-page.js';
 import { goodluckHead, goodluckTitleH1 } from '../src/data/goodluck-title.js';
 import { offers } from '../src/data/offers.js';
-import { commute, placeOf, km } from '../src/data/landmarks.js';
+import { commute, placeOf, km, dist } from '../src/data/landmarks.js';
 import { places } from '../src/data/site.js';
 import { vimanFaqs } from '../src/data/faqs.js';
 
@@ -65,9 +65,9 @@ test('FAQ: unique questions, answers reused from the Goodluck FAQ word for word,
   }
   const drive = w.faqs.find((f) => f.q.startsWith('How far is the PG from the Viman Nagar tech parks'));
   for (const id of ['poloroche-business-avenue', 'sky-one-corporate-park', 'weikfield-it-citi-info-park', 'solitaire-business-hub', 'panchshil-business-park-tower-b']) {
-    const p = placeOf('goodluck', id); assert.ok(drive.a.includes(`${p.name} ${km(p)}`), p.name);
+    const p = placeOf('goodluck', id); assert.ok(drive.a.includes(`${p.name} ${dist(p)}`), p.name);
   }
-  assert.match(drive.a, /Approximate distances by road from the PG/);
+  assert.match(drive.a, /Shortest Google Maps distance from the PG, walking or by road/);
 });
 
 test('no Place block of its own: the page refers to the one Goodluck Girls PG LodgingBusiness by @id (WB3, WB16)', async () => {

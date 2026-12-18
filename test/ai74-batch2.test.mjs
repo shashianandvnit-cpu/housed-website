@@ -24,7 +24,7 @@ test('the Symbiosis page opens with a line that answers the hostel search: girls
   assert.ok(m, 'an opening line');
   const l = decode(m[1]);
   assert.match(l, /^Pure veg, cooked in our own kitchen, with Jain options\./);
-  for (const s of ['girls-only PG in Viman Nagar', '0.7 km by road', '1.3 km', 'At Goodluck Girls PG, triple sharing is ₹11,500 a month and double sharing is ₹15,000, or ₹17,500 for the bigger double room.', 'meals included']) assert.ok(l.includes(s), s);
+  for (const s of ['girls-only PG in Viman Nagar', '0.9 km walk', '1.2 km walk', 'At Goodluck Girls PG, triple sharing is ₹11,500 a month and double sharing is ₹15,000, or ₹17,500 for the bigger double room.', 'meals included']) assert.ok(l.includes(s), s);
   assert.equal((l.match(/[.!?](\s|$)/g) ?? []).length, 4, 'four sentences: food, the PG and its distances, the sharing sentence (HS-056 addendum), not a hostel');
   const body = text(html['pg-near-symbiosis-viman-nagar']);
   assert.ok(body.split(' ').slice(0, 150).join(' ').includes('not a Symbiosis hostel'));

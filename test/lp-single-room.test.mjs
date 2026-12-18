@@ -28,7 +28,7 @@ test('single room: the table has the one Single AC row; the fact block names the
   for (const s of [places.infinity.short, places.infinity.address, '8000580800', 'pure veg', rate]) assert.ok(f.includes(s), `${s}: ${f}`);
   assert.match(f, /meals are included/i);
   const mine = `${f} ${text(tables[0])} ${text(h.match(/<p class="who"[\s\S]*?<\/p>/)[0])}`;
-  assert.ok(!/double|non-?\s?AC|Viman|Goodluck|girls|women|\bmen\b|boys|\bminutes?\b|drive|walk/i.test(mine), mine);
+  assert.ok(!/double|non-?\s?AC|Viman|Goodluck|girls|women|\bmen\b|boys|\bminutes?\b|drive|(?<!km )walk(?!ing or by road)/i.test(mine), mine);
 });
 
 test('no photo preload on the single-room page (its photo starts below the first screen); the other hero pages keep theirs', () => {

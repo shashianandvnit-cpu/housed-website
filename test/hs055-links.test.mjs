@@ -24,7 +24,7 @@ const ROWS = [
   ['pg-in-kharadi', A.wp, 'Housed Infinity PG is a co-living PG for working professionals in Kharadi, Pune, on Pune - Nagar Rd near Chandan Marbles.'],
   ['pg-near-eon-it-park', A.wp, 'Housed Infinity PG is a PG near EON IT Park for working professionals, on Pune Nagar Road in Tulaja Bhawani Nagar, Kharadi, Pune.'],
   ['ac-pg-in-kharadi', A.single, 'A private room with AC and no roommates, for a working professional who wants a private single room.'],
-  ['girls-pg-in-viman-nagar', A.parks, 'Sky One Corporate Park is about 1.8 km, and Weikfield IT Citi Info Park and the other Viman Nagar business parks are 1.1 to 1.8 km away.'],
+  ['girls-pg-in-viman-nagar', A.parks, 'Sky One Corporate Park is about 1.6 km walk, and Weikfield IT Citi Info Park and the other Viman Nagar business parks are 1.0 to 1.7 km away, on foot or by road.'],
   ['working-women-pg-viman-nagar', A.parks, 'Working women and Symbiosis students stay here.'],
 ];
 const FILES = [...new Set(ROWS.map((r) => r[0]))];

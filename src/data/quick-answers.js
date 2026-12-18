@@ -5,7 +5,7 @@
 // Prices and drive times are read from offers.js and landmarks.js, never typed here. The Kharadi distance is the operator's standard (kharadiDistance in landmarks.js,
 // 16 Oct 2026, reworded 17 Oct 2026); the offices within 2 km are named from kharadiNear(), never typed here.
 import { offers, goodluckSharing } from './offers.js';
-import { placeOf, km, kharadiNear, eonKm, eonIs } from './landmarks.js';
+import { placeOf, km, dist, kharadiNear, eonKm, eonIs } from './landmarks.js';
 import { GOODLUCK_AC } from './goodluck-ac.js';
 import { places } from './site.js';
 import { linkPhrases } from './page-links.js';
@@ -15,7 +15,7 @@ const gl = (label) => offers.goodluck.rows.find((r) => r.k === label).v;
 const kmNear = ['poloroche-business-avenue', 'panchshil-business-park-tower-b', 'sky-one-corporate-park', 'weikfield-it-citi-info-park', 'solitaire-business-hub'].map((id) => placeOf('goodluck', id).km);
 const kmRange = `${Math.min(...kmNear).toFixed(1)} to ${Math.max(...kmNear).toFixed(1)} km`; // kilometres by road, no travel time (26 Oct 2026)
 const NEAR = kharadiNear(); // the offices within 2 km (the long form of WTC at its first mention on a page, GE1)
-const skyKm = km(placeOf('goodluck', 'sky-one-corporate-park'));
+const skyKm = dist(placeOf('goodluck', 'sky-one-corporate-park'));
 const FEE = ['A ₹1,000 pre-booking fee holds the room and is adjusted against rent.', 'A ₹1,000 pre-booking fee holds the room, and the amount is adjusted against rent.', 'The room is held with a ₹1,000 pre-booking fee, which is adjusted against rent.'];
 const PHONE = '080005 80800';
 const PRICES_I = (a, b) => `Single AC is ${a} a month and Double Sharing AC is ${b} per person a month, with meals included.`;
@@ -93,9 +93,9 @@ const goodluck = [
     ['Can I do mini cooking at Goodluck Girls PG?', 'Mini cooking is allowed for residents, following the House rules. Meals are included, pure vegetarian with Jain options, and the rent also covers WiFi and housekeeping, with electricity billed on actuals.'],
   ],
   [
-    ['How far is Goodluck Girls PG from Symbiosis and the offices nearby?', `Symbiosis Law School is about ${km(placeOf('goodluck', 'symbiosis-law-school'))} and the Symbiosis Centre for Media and Communication about ${km(placeOf('goodluck', 'symbiosis-scmc'))} from the PG, by road. Sky One Corporate Park is about ${skyKm}, and Weikfield IT Citi Info Park and the other Viman Nagar business parks are ${kmRange} away.`],
-    ['Which Symbiosis campus is closest to the PG?', `By road from the PG, the Symbiosis Centre for Media and Communication is about ${km(placeOf('goodluck', 'symbiosis-scmc'))} and Symbiosis Law School about ${km(placeOf('goodluck', 'symbiosis-law-school'))}. Sky One Corporate Park is about ${skyKm} away.`],
-    ['How far are Sky One and the offices from the PG?', `Sky One Corporate Park is about ${skyKm} from the PG by road. Weikfield IT Citi Info Park and the other Viman Nagar business parks are ${kmRange} away, and the Symbiosis campuses are ${km(placeOf('goodluck', 'symbiosis-scmc'))} and ${km(placeOf('goodluck', 'symbiosis-law-school'))} away.`],
+    ['How far is Goodluck Girls PG from Symbiosis and the offices nearby?', `Symbiosis Law School is about ${dist(placeOf('goodluck', 'symbiosis-law-school'))} and the Symbiosis Centre for Media and Communication about ${dist(placeOf('goodluck', 'symbiosis-scmc'))} from the PG. Sky One Corporate Park is about ${skyKm}, and Weikfield IT Citi Info Park and the other Viman Nagar business parks are ${kmRange} away, on foot or by road.`],
+    ['Which Symbiosis campus is closest to the PG?', `From the PG, the Symbiosis Centre for Media and Communication is about ${dist(placeOf('goodluck', 'symbiosis-scmc'))} and Symbiosis Law School about ${dist(placeOf('goodluck', 'symbiosis-law-school'))}. Sky One Corporate Park is about ${skyKm} away.`],
+    ['How far are Sky One and the offices from the PG?', `Sky One Corporate Park is about ${skyKm} from the PG. Weikfield IT Citi Info Park and the other Viman Nagar business parks are ${kmRange} away, on foot or by road, and the Symbiosis campuses are ${dist(placeOf('goodluck', 'symbiosis-scmc'))} and ${dist(placeOf('goodluck', 'symbiosis-law-school'))} away.`],
   ],
   [
     ['How do I check bed availability at Goodluck Girls PG?', `Ask us on WhatsApp or call ${PHONE} which beds are open, and arrange a visit. ${PRICES_G()}`],

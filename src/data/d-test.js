@@ -1,7 +1,7 @@
 // D (Shashi 19 Nov 2026): extra on-page text. A contained test on /pg-near-eon-it-park and /pg-in-viman-nagar (20:46), then site-wide on every property and local page (22:09).
 // Nothing here is a new fact: distances come from landmarks.js, rents from offers.js, the address from site.js, the wording rules are the site's own.
 // To end it on a page, delete its key here; to end it everywhere, empty `dTest`. The page returns to its earlier build. Revert rule: see reports/web_d_sitewide_2026-11-19.md.
-import { eonIs, nearestFirst, placeOf, km } from './landmarks.js';
+import { eonIs, nearestFirst, placeOf, km, dist } from './landmarks.js';
 import { offers, goodluckSharing } from './offers.js';
 import { places } from './site.js';
 import { GOODLUCK_AC } from './goodluck-ac.js';
@@ -28,8 +28,8 @@ const I = {
 };
 const G = {
   who: 'Women only: working women and Symbiosis students. Pure vegetarian meals with Jain options are included.',
-  dist: `From the PG by road, nearest first: ${nearestFirst('goodluck', ['symbiosis-scmc', 'symbiosis-law-school'])}.`,
-  distLong: `The Symbiosis Centre for Media and Communication is ${km(placeOf('goodluck', 'symbiosis-scmc'))} by road and Symbiosis Law School ${km(placeOf('goodluck', 'symbiosis-law-school'))}.`,
+  dist: `From the PG, nearest first: ${nearestFirst('goodluck', ['symbiosis-scmc', 'symbiosis-law-school'])}.`,
+  distLong: `The Symbiosis Centre for Media and Communication is ${dist(placeOf('goodluck', 'symbiosis-scmc'))} and Symbiosis Law School ${dist(placeOf('goodluck', 'symbiosis-law-school'))}.`,
   rent: `${goodluckSharing()} ${GOODLUCK_AC} Electricity on actuals.`,
   rentLong: `${goodluckSharing()} Pure vegetarian meals are included, with Jain options.`,
   addr: `${places.goodluck.address}.`,
@@ -53,7 +53,7 @@ const entry = ({ prop, topic, alt, bold = [], h4, h5, h6, nearMe, lead, variants
   };
 };
 const kharadiRows = (h5, h6, rent = I.rent, meal = I.meal) => ({ h5: { h: h5, p: rent, bold: ['Single AC', 'Double Sharing AC'] }, h6: { h: h6, p: meal, bold: [meal.match(/pure vegetarian( meals)?/i)[0]] } });
-const vimanRows = (h5, h6, p5 = G.dist, b5 = ['by road']) => ({ h5: { h: h5, p: p5, bold: b5 }, h6: { h: h6, p: G.rent, bold: ['Triple sharing'] } });
+const vimanRows = (h5, h6, p5 = G.dist, b5 = ['From the PG']) => ({ h5: { h: h5, p: p5, bold: b5 }, h6: { h: h6, p: G.rent, bold: ['Triple sharing'] } });
 
 export const dTest = {
   '/pg-near-eon-it-park': entry({
@@ -142,9 +142,9 @@ export const dTest = {
   '/pg-near-business-parks-viman-nagar': entry({
     prop: 'goodluck', topic: 'PG near Viman Nagar offices', alt: ', Goodluck Girls PG, a PG for women near Viman Nagar offices', bold: ['PG for women only'],
     h4: { h: "Women's PG near Viman Nagar offices", p: G.who, bold: ['Women only', 'Jain options'] },
-    ...vimanRows('PG near Viman Nagar business parks', 'Triple and double rooms near Viman Nagar offices', `From the PG by road, nearest first: ${nearestFirst('goodluck', ['panchshil-business-park-tower-b', 'solitaire-business-hub', 'poloroche-business-avenue', 'sky-one-corporate-park', 'weikfield-it-citi-info-park'])}.`),
+    ...vimanRows('PG near Viman Nagar business parks', 'Triple and double rooms near Viman Nagar offices', `From the PG, nearest first: ${nearestFirst('goodluck', ['panchshil-business-park-tower-b', 'solitaire-business-hub', 'poloroche-business-avenue', 'sky-one-corporate-park', 'weikfield-it-citi-info-park'])}.`),
     nearMe: 'PG for women near me in Viman Nagar offices',
-    lead: `Goodluck Girls PG is a PG for women only in Viman Nagar, Pune. Panchshil Business Park Tower B is ${km(placeOf('goodluck', 'panchshil-business-park-tower-b'))} from the PG and Solitaire Business Hub is ${km(placeOf('goodluck', 'solitaire-business-hub'))}.`,
+    lead: `Goodluck Girls PG is a PG for women only in Viman Nagar, Pune. Panchshil Business Park Tower B is ${dist(placeOf('goodluck', 'panchshil-business-park-tower-b'))} from the PG and Solitaire Business Hub is ${dist(placeOf('goodluck', 'solitaire-business-hub'))}.`,
     variants: ['PG near Viman Nagar business parks', 'women PG near Panchshil Business Park', 'ladies PG near Solitaire Business Hub', 'paying guest for working women near Viman Nagar offices'],
   }),
 };

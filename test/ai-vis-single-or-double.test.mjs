@@ -56,15 +56,15 @@ test('the same in every room: meals (pure veg), electricity on actuals, deposit 
   for (const re of [/meals included/i, /pure veg/i, /electricity[^.]*actuals/i, /deposit[^.]*one month[^.]*refundable/i, /lock-in[^.]*3 months/i, /24x7 CCTV/]) assert.match(t, re);
 });
 
-test('distances by road, km only: EON IT Park Phase 1 1.8, Phase 2 2.2, BNY 1.4, WTC Kharadi 1.8, Gera Commerzone 2.1', () => {
+test('distances with their mode: EON IT Park Phase 1 1.8, Phase 2 2.2 (by road), BNY 1.5 by road, WTC Kharadi 1.8 walk, Gera Commerzone 2.1 walk', () => {
   const sec = h.match(/<section[^>]*data-distances[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(sec, 'a section marked data-distances');
   const t = text(sec);
-  for (const re of [/EON IT Park Phase 1[^.]*1\.8 km/, /EON IT Park Phase 2[^.]*2\.2 km/, /BNY[^.]*1\.4 km/, /WTC[^.]*1\.8 km/, /Gera Commerzone[^.]*2\.1 km/, /by road/i]) assert.match(t, re);
+  for (const re of [/EON IT Park Phase 1[^.]*1\.8 km/, /EON IT Park Phase 2[^.]*2\.2 km/, /BNY[^.]*1\.5 km by road/, /WTC[^.]*1\.8 km walk/, /Gera Commerzone[^.]*2\.1 km walk/, /by road/i]) assert.match(t, re);
 });
 
 test('a visible "Last updated" date, in a <time> element', () => {
-  assert.match(h, /Last updated:?\s*<time datetime="2026-12-03">3 December 2026<\/time>/);
+  assert.match(h, /Last updated:?\s*<time datetime="2026-12-18">18 December 2026<\/time>/);
 });
 
 test('JSON-LD: FAQPage equals the visible questions; BreadcrumbList equals a visible breadcrumb', () => {
@@ -99,7 +99,7 @@ test('CTA is WhatsApp or a call to 8000580800; no form, input, select or textare
 test('copy guard: PG for working professionals; no men, travel time, offer, ₹14,000, year, meal timing, competitor, rating, other PG', () => {
   const t = text(h.match(/<body[\s\S]*<\/body>/)[0]);
   assert.match(t, /PG for working professionals/);
-  const bad = /\bmen\b|men's|\bmale\b|gents|\bboys?\b|\bminutes?\b|\bmins?\b|\bdrive|\bwalk|same[- ]day|24\s?\/\s?7|all[- ]inclusive|\boffers?\b|discount|₹14,000|14,000|established|since 20\d\d|since \d{4}|meal timing|breakfast at|lunch at|dinner at|\d\s?(am|pm)\b|stanza|zolo|nestaway|colive|oyo|cofynd|justdial|magicbricks|housing\.com|rating|\bstars?\b|reviews?\b|Goodluck|Viman|girls|women|ladies/i;
+  const bad = /\bmen\b|men's|\bmale\b|gents|\bboys?\b|\bminutes?\b|\bmins?\b|\bdrive|(?<!km )\bwalk(?!ing or by road)|same[- ]day|24\s?\/\s?7|all[- ]inclusive|\boffers?\b|discount|₹14,000|14,000|established|since 20\d\d|since \d{4}|meal timing|breakfast at|lunch at|dinner at|\d\s?(am|pm)\b|stanza|zolo|nestaway|colive|oyo|cofynd|justdial|magicbricks|housing\.com|rating|\bstars?\b|reviews?\b|Goodluck|Viman|girls|women|ladies/i;
   assert.ok(!bad.test(t), `banned wording: ${t.match(bad)?.[0]}`);
 });
 

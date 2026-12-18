@@ -62,7 +62,7 @@ test('every page with a commute map shows it as AVIF, then WebP, then the PNG; t
     assert.match(inner, /^\s*<picture>/);
     assert.equal(img.width, '600'); assert.equal(img.height, '300');
     assert.equal(img.loading, 'lazy'); assert.equal(img.decoding, 'async'); assert.equal(img.fetchpriority, 'low');
-    const n = commute[key].places.length;
+    const n = commute[key].places.filter((x) => !x.offMap).length; // a place with offMap (AP4 Tech Park) is listed but has no pin
     assert.equal(img.alt, `Map of ${places[key].short} and the ${n} places in the list below, numbered 1 to ${n}. Opens the PG in Google Maps.`, `${p}: alt text unchanged`);
     assert.ok(!/data-src|<noscript>/.test(inner), `${p}: no data-src and no noscript copy of the map`);
   }

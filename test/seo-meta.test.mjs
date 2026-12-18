@@ -67,7 +67,7 @@ test('Kharadi pages may say "pure veg" in the description only, never in the tit
 test('no page claims a Google Maps weekday 9 am source for the drive times, and the Kharadi card says "Approximate drive times by car." (amendment a)', () => {
   for (const p of PAGES) assert.ok(!/weekday 9 am|Google Maps at weekday/i.test(text(html[p])), `${p} still claims a Google Maps 9 am source`);
   // 24 Oct 2026 (operator): the Infinity pages show distances only.
-  for (const p of ['pg-in-kharadi', 'pg-near-eon-it-park']) assert.ok(text(html[p]).includes('Approximate distances by road from the PG.') && !/drive times/i.test(text(html[p])), `${p} commute card note`);
+  for (const p of ['pg-in-kharadi', 'pg-near-eon-it-park']) assert.ok(text(html[p]).includes('Shortest Google Maps distance from the PG, walking or by road.') && !/drive times/i.test(text(html[p])), `${p} commute card note`);
 });
 
 test('EON IT Park is 6 min everywhere it is stated with a time, and never 8 (DC15)', () => {
@@ -77,7 +77,7 @@ test('EON IT Park is 6 min everywhere it is stated with a time, and never 8 (DC1
     if (p !== 'index') assert.ok(!/\b\d+ min(?:utes)?\b|by drive/.test(t), `${p} states a travel time`);
     assert.ok(!/EON IT Park[^.]{0,60}\b8 min|\b8 min[^.]{0,30}EON|EON IT Park is 8 minutes|EON IT Park about 2\.3 km \(8 min/.test(t), `${p} still says 8 min for EON`);
   }
-  assert.ok(/<span class="t">Phase 1 1\.8 km, Phase 2 2\.2 km<\/span>/.test(html['pg-in-kharadi']), 'the card row on /pg-in-kharadi reads Phase 1 1.8 km, Phase 2 2.2 km, with no minutes (operator, 30 Oct 2026)');
+  assert.ok(/<span class="t">Phase 1 1\.8 km, Phase 2 2\.2 km by road<\/span>/.test(html['pg-in-kharadi']), 'the card row on /pg-in-kharadi reads Phase 1 1.8 km, Phase 2 2.2 km, with no minutes (operator, 30 Oct 2026)');
   assert.ok(!/<strong>8 min<\/strong>/.test(html['pg-in-kharadi']), 'no 8 min row on the card');
 });
 
@@ -385,15 +385,15 @@ test('titles, H1s and descriptions of the three Kharadi pages are as they were b
     'ac-pg-in-kharadi': ['AC PG in Kharadi: Single AC ₹17,000, Double ₹10,000', 'AC PG in Kharadi near EON IT Park',
       acPage.description], // 30 Oct 2026 (operator, P2-3): the description names the nearby offices in km
     'pg-near-eon-it-park': ['PG near EON IT Park, Kharadi, for professionals', 'PG near EON IT Park, Kharadi',
-      'PG for working professionals near EON IT Park, Kharadi, with distances to seven offices and tech parks, pure veg meals included.'],
+      'PG for working professionals near EON IT Park, Kharadi, with distances to eight offices and tech parks, pure veg meals included.'],
   };
   for (const [p, [t, h, d]] of Object.entries(want)) assert.deepEqual([title(p), h1(p).replace(/ ,/g, ','), desc(p)], [t, h, d], p);
 });
 
 test('each Kharadi page leads on its own job: the full commute card is on the property and EON pages only, and the AC page links to the EON page (WB2)', () => {
   const rows = (p) => (html[p].match(/<ol class="commute">[\s\S]*?<\/ol>/) || [''])[0].match(/<li>/g)?.length ?? 0;
-  assert.equal(rows('pg-in-kharadi'), 7);
-  assert.equal(rows('pg-near-eon-it-park'), 7);
+  assert.equal(rows('pg-in-kharadi'), 8); // AP4 Tech Park added 18 Dec 2026
+  assert.equal(rows('pg-near-eon-it-park'), 8);
   assert.equal(rows('ac-pg-in-kharadi'), 0);
   assert.match(html['ac-pg-in-kharadi'], /<a [^>]*href="\/pg-near-eon-it-park"/);
   const acT = text(html['ac-pg-in-kharadi']);
@@ -434,8 +434,8 @@ test('"How do I book or visit?" points to the form on this page wherever the pag
 test('the EON page states the Kharadi distance standard (17 Oct 2026) in its FAQ and its band, worked out from the commute data (WB2)', () => {
   const t = text(html['pg-near-eon-it-park']);
   // 24 Oct 2026 (operator): distances only, no travel time.
-  assert.ok(t.includes('Near EON IT Park Phase 1 1.8 km, Phase 2 2.2 km by road. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are within 2 km. ITPP 1.8 km, BNY (Prestige Alphatech) 1.4 km and Gera Commerzone 2.1 km by road.'));
-  assert.ok(t.includes('World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are each within 2 km of the PG. By road from the PG, ITPP 1.8 km, BNY (Prestige Alphatech) 1.4 km and Gera Commerzone 2.1 km.'));
+  assert.ok(t.includes('Near EON IT Park Phase 1 1.8 km, Phase 2 2.2 km by road. World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are within 2 km. ITPP 1.4 km by road, BNY (Prestige Alphatech) 1.5 km by road and Gera Commerzone 2.1 km walk.'));
+  assert.ok(t.includes('World Trade Center (WTC) Kharadi, City Vista and Panchshil Business Hub are each within 2 km of the PG. From the PG, ITPP 1.4 km by road, BNY (Prestige Alphatech) 1.5 km by road and Gera Commerzone 2.1 km walk.'));
 });
 
 // ---- geo-2026-10-10: GE1, GE2, GE10, GE12 ----
@@ -469,7 +469,7 @@ test('GE1: the Symbiosis page intro leads with the food: pure veg, cooked in our
   assert.ok(intro, 'an intro paragraph that starts with Pure veg');
   assert.match(intro[1], /^Pure veg, cooked in our own kitchen, with Jain options\./);
   const head = html[p].match(/<section class="page-h">([\s\S]*?)<\/section>/)[1];
-  assert.ok(head.indexOf('Pure veg, cooked') < head.indexOf('by road from the Symbiosis'), 'food before the distances'); // distances only since 26 Oct 2026
+  assert.ok(head.indexOf('Pure veg, cooked') < head.indexOf('from the Symbiosis'), 'food before the distances'); // distances only since 26 Oct 2026; each with its mode since 18 Dec 2026
 });
 
 const fileText = (f) => fs.readFileSync(path.join(OUT, f), 'utf8');

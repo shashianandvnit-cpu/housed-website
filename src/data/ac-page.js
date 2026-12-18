@@ -1,6 +1,6 @@
 // /ac-pg-in-kharadi: what AC means at Housed Infinity PG, which room is for whom, meals, the EON commute and an FAQ. Every sentence restates a fact that is
 // already published on the Kharadi page, the FAQ, the Terms or the House rules; the prices and drive times are read from offers.js and landmarks.js.
-import { placeOf, km, kharadiDistance, eonIs, officesNamed } from './landmarks.js';
+import { placeOf, km, dist, kharadiDistance, eonIs, officesNamed } from './landmarks.js';
 import { offers } from './offers.js';
 import { places, SITE } from './site.js';
 import { NAME } from './names.js';
@@ -19,7 +19,7 @@ export const acPage = {
   parentLabel: 'PG in Kharadi',
   short: 'AC PG in Kharadi',
   title: `AC PG in Kharadi: Single AC ${singleAc}, Double ${doubleAc}`,
-  description: `AC PG in Kharadi: Single AC ${singleAc}, Double ${doubleAc} per person, near ${officesNamed(['eon-it-park'], { firstPhaseOnly: true })}, ${officesNamed(['bny', 'wtc-kharadi'], { longIds: ['wtc-kharadi'] })}.`,
+  description: `AC PG in Kharadi: Single AC ${singleAc}, Double ${doubleAc} per person, near EON IT Park Phase 1 ${p1} km by road, World Trade Center (WTC) Kharadi ${dist(placeOf('infinity', 'wtc-kharadi'))}.`, // 18 Dec 2026: BNY left out to keep the description within 155 characters now that each figure carries its mode; EON stays by road (operator phase figure)
   h1: 'AC PG in Kharadi near EON IT Park',
   intro: `${NAME.infinity}, a PG for working professionals in Kharadi, Pune, is ${p1} km by road from EON IT Park Phase 1 and ${p2} km from Phase 2. Its two air-conditioned rooms start from ${from} per person a month with meals included, on a 3-month lock-in.`,
   waText: 'Hi Housed Infinity PG, I am looking for an AC room in Kharadi',

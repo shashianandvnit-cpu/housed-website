@@ -21,7 +21,7 @@ before(() => {
 
 test('title, H1 and meta description: the title lost its " | Housed" suffix (names release, Shashi 22 Nov 2026); H1 and meta are the locked ones', () => {
   assert.equal(decode(html.match(/<title>([\s\S]*?)<\/title>/)[1]), 'AC PG in Kharadi: Single AC ₹17,000, Double ₹10,000');
-  assert.equal(decode(html.match(/<meta name="description" content="([^"]*)"/)[1]), 'AC PG in Kharadi: Single AC ₹17,000, Double ₹10,000 per person, near EON IT Park Phase 1 1.8 km, BNY 1.4 km, World Trade Center (WTC) Kharadi 1.8 km.');
+  assert.equal(decode(html.match(/<meta name="description" content="([^"]*)"/)[1]), 'AC PG in Kharadi: Single AC ₹17,000, Double ₹10,000 per person, near EON IT Park Phase 1 1.8 km by road, World Trade Center (WTC) Kharadi 1.8 km walk.');
   assert.equal(decode(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '')), 'AC PG in Kharadi near EON IT Park');
 });
 
@@ -29,7 +29,7 @@ test('the first paragraph: area, km by road to both EON IT Park phases, rent fro
   const p = decode(html.slice(html.indexOf('<section class="page-h">')).match(/<p>([\s\S]*?)<\/p>/)[1]); // the first paragraph in the page header (above the photo and the price cards since audit ticket 03, 19 Nov 2026)
   for (const must of ['Kharadi, Pune', '1.8 km by road', 'EON IT Park Phase 1', '2.2 km', 'Phase 2', 'from ₹10,000 per person', '3-month', 'lock-in', 'for working professionals', 'air-conditioned']) assert.ok(p.includes(must) || p.includes(must.replace('air-conditioned', 'AC')), `"${must}" in: ${p}`);
   assert.equal(p.split('EON IT Park').length - 1, 1, '"EON IT Park" once');
-  assert.ok(!/\bminutes?\b|\bmin\b|drive|walk|same[- ]day|all[- ]inclusive|Symbiosis|Goodluck|Viman|girls?|women|ladies|\bmen\b|boys|offer|discount|deposit|2\.3|non-?\s?AC|rating|review/i.test(p), `a banned word in: ${p}`);
+  assert.ok(!/\bminutes?\b|\bmin\b|drive|(?<!km )walk(?!ing or by road)|same[- ]day|all[- ]inclusive|Symbiosis|Goodluck|Viman|girls?|women|ladies|\bmen\b|boys|offer|discount|deposit|2\.3|non-?\s?AC|rating|review/i.test(p), `a banned word in: ${p}`);
   assert.deepEqual(p.match(/₹[\d,]+/g), ['₹10,000'], 'the only price is the "from" price (the room cards above carry the room prices)');
 });
 

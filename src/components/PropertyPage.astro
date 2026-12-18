@@ -1,6 +1,7 @@
 ---
 // One template for both property pages, built from docs/design/kharadi-mobile-390.html and kharadi-desktop-1366.html.
 // Mobile and desktop share one DOM; .m-only / .d-only switch the few lines that differ at 1024px.
+// 19 Dec 2026: first screen (FirstScreen), sticky desktop card (SideCard), one FAQ list, 4-field form at the bottom.
 import Base from '../layouts/Base.astro';
 import Gallery from './Gallery.astro';
 import Tiles from './Tiles.astro';
@@ -9,35 +10,31 @@ import Reviews from './Reviews.astro';
 import GoogleReviews from './GoogleReviews.astro';
 import FaqRow from './FaqRow.astro';
 import WhatsAppForm from './WhatsAppForm.astro';
-import Rating from './Rating.astro';
-import QuickAnswers from './QuickAnswers.astro';
+import FirstScreen from './FirstScreen.astro';
+import SideCard from './SideCard.astro';
 import SiteFooter from './SiteFooter.astro';
 import StickyBar from './StickyBar.astro';
 import { gallery, roomPhotos } from '../data/gallery.js';
 import { ping, places } from '../data/site.js';
 import { HERO_SIZES } from '../data/gallery-sizes.js';
 import { lede } from '../data/lede.js';
-import { linkify } from '../data/quick-answers.js';
-import { profiles } from '../data/reviews.js';
-import { dTest } from '../data/d-test.js'; // D (site-wide, 19 Nov 2026): an entry adds the block and a longer hero alt
-import DTestBlock from './DTestBlock.astro';
+import { dedupeFaqs } from '../data/schema.js';
 import AnswerFirst from './AnswerFirst.astro'; // answer-first block, pricing table, Last updated
 import { answerFirst } from '../data/answer-first.js';
 import RentTable from './RentTable.astro';
-const waPing = ping('wa', Astro.url.pathname), callPing = ping('call', Astro.url.pathname);
+const waPing = ping('wa', Astro.url.pathname);
 const { meta, c } = Astro.props;
-const dt = dTest[meta.path];
 const ledeText = meta.lede ?? lede[meta.path]; // a page may pass its own opening line (meta.lede); the rest read lede.js
 const variants = (base) => [400, 800, 1200].map((w) => `${base}-${w}.webp ${w}w`).join(', ');
 const heroWebp = (base) => [400, 660, 800, 1200].map((w) => `${base}-${w}.webp ${w}w`).join(', '); // gallery photos only; room cards keep variants()
 const first = gallery[c.key][0];
 const firstBase = `/img/g/${c.key}/${first.id}`;
-// The first photo is the LCP element: AVIF where the gallery has it (smaller), WebP otherwise; the preload names its type so a browser without AVIF fetches nothing twice.
+// From 1024 px the first gallery photo is the LCP element (AVIF where the gallery has it); on phones it is the room photo of the first screen.
 const avifVariants = (base) => [400, 660, 800, 1200].map((w) => `${base}-${w}.avif ${w}w`).join(', ');
-const preload = first.avif
+const hero = first.avif
   ? { href: `${firstBase}-800.avif`, srcset: avifVariants(firstBase), sizes: HERO_SIZES, type: 'image/avif' }
   : { href: `${firstBase}-800.webp`, srcset: heroWebp(firstBase), sizes: HERO_SIZES };
-const n = gallery[c.key].length;
+const preload = [{ href: `/img/first/${c.key}.webp`, media: '(max-width: 1023.98px)' }, { ...hero, media: '(min-width: 1024px)' }];
 // Room cards use gallery photos by id, so their size and alt text always come from gallery.js.
 const rooms = c.rooms.map((r) => {
   if (r.photo === null) return { ...r, img: null, base: null }; // a room type with no photo of its own shows text only
@@ -46,45 +43,30 @@ const rooms = c.rooms.map((r) => {
   return { ...r, img, base: `/img/g/${c.key}/${r.photo}` };
 });
 const af = ['/pg-in-kharadi', '/girls-pg-in-viman-nagar'].includes(meta.path) ? answerFirst[c.key] : undefined;
+// One list: the quick answers and the questions, each question once, as the FAQPage schema has them.
+const all = dedupeFaqs(c.quick ?? [], c.faqs);
 const FIRST = 5;
-const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
+const head = all.slice(0, FIRST), rest = all.slice(FIRST);
+const from = `From ${c.priceCards[c.key === 'infinity' ? 1 : 0].v} a month`;
 ---
 <Base {...meta} wa={c.wa} preload={preload}>
+  <div class="pg">
   <div class="top">
     <section class="title" aria-labelledby="h1">
-      <h1 id="h1" tabindex="-1">{c.h1}{c.h1Tag}<span class="d-only">{c.h1Wide}</span></h1>
-      {c.h1Sub && <div class="sub">{c.h1Sub}</div>}
-      {!ledeText && <div class="sub m-only">{c.sub}</div>}
-      {/* First screen (8 Dec 2026): who it is for, how far, and the rent table, ahead of everything else. WhatsApp and call are the bottom bar. */}
-      {af && <RentTable a={af} />}
-      <Rating property={c.key} class="m-only" />
-      {/* One row from 1024 px, so the buttons do not push the photo down; below that the wrapper is not there (display:contents). */}
-      <div class="hero-meta">
-        <div class="addr d-only"><span>{c.addrShort}</span><span class="rating"><a href={profiles[c.key]}>Read reviews on Google</a></span></div>
-        {/* Desktop first screen (design audit 29 Nov 2026, item 2): below 1024 px the sticky bar already holds these two. */}
-        <div class="d-only">
-          <p class="cta-row hero-row">
-            <a class="btn" href={c.wa} ping={waPing}>WhatsApp us</a>
-            <a class="btn btn--ghost" href="tel:+918000580800" ping={callPing}>Call</a>
-          </p>
-        </div>
-      </div>
+      <h1 id="h1" tabindex="-1">{c.h1}</h1>
+      <div class="sub">{c.sub}</div>
+      <FirstScreen property={c.key} photo={c.photoAlt} cards={c.priceCards}>
+        {c.safety && <p class="fs-facts">{c.safety}</p>}
+      </FirstScreen>
+      {c.audience && <p class="who">{c.audience}</p>}
+      {af && <p class="who">{af.first}</p>}
       {ledeText && <p class="lede">{ledeText}</p>}
       {af && <p class="lede" data-answer>{af.answer}</p>}
-      {c.glance && (
-        <section class="glance" aria-labelledby="glance">
-          <h2 id="glance">At a glance</h2>
-          <ul>{c.glance.map((g) => <li>{g}</li>)}</ul>
-        </section>
-      )}
     </section>
-    <Gallery property={c.key} altSuffix={dt?.altSuffix} />
+    <Gallery property={c.key} />
   </div>
 
   <div class="prices" role="region" aria-label="Prices">
-    <div class="pc-row m-only">
-      {c.priceCards.map((p) => <div class="pc"><div class="l">{p.l}</div><div class="v">{p.v}</div><div class="n">{p.n}</div></div>)}
-    </div>
     <div class="terms">{c.terms}</div>
     {c.roomsLink && <div class="terms solo"><a href={c.roomsLink.href}>{c.roomsLink.label}</a></div>}
     {c.trust && (
@@ -94,25 +76,10 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
       </div>
     )}
   </div>
-  <div class="cta-box m-only">
-    <a id="hero-cta" class="btn" href={c.wa} ping={waPing}>WhatsApp</a>
-    <a class="btn btn--ghost" href="tel:+918000580800" ping={callPing}>Call</a>
-  </div>
 
   <div class="grid">
     <main id="main" tabindex="-1" class="col">
-      {c.quick ? (
-        <section class="quick" aria-labelledby={`quick-${c.key}`}>
-          <h2 id={`quick-${c.key}`} class="qh">Quick answers</h2>
-          {c.quick.map((f) => (
-            <div class="qa">
-              <h3>{f.q}</h3>
-              <p set:html={linkify(f.a)} />
-            </div>
-          ))}
-        </section>
-      ) : <QuickAnswers property={c.key} page={meta.path.slice(1)} level={2} />}
-
+      {af && <RentTable a={af} />}
       {af && <AnswerFirst property={c.key} />}
 
       <section class="sec" aria-labelledby="inc">
@@ -146,8 +113,6 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
         {c.more && <p class="lead solo"><a href={c.more.href}>{c.more.label}</a></p>}
       </section>
 
-      {dt && <DTestBlock d={dt} />}
-
       <Reviews property={c.key} />
       <GoogleReviews property={c.key} />
 
@@ -157,51 +122,32 @@ const head = c.faqs.slice(0, FIRST), rest = c.faqs.slice(FIRST);
           {head.map((f, i) => <FaqRow q={f.q} a={f.a} open={i === 0} />)}
           {rest.length > 0 && (
             <details class="more">
-              <summary>See all {c.faqs.length} questions</summary>
+              <summary>See all {all.length} questions</summary>
               <div>{rest.map((f) => <FaqRow q={f.q} a={f.a} />)}</div>
             </details>
           )}
         </div>
       </section>
+
+      <section class="side visit" id="visit" aria-labelledby="book">
+        <h2 id="book">Book a visit</h2>
+        <WhatsAppForm property={places[c.key].formName} wa={c.wa} pingWa={waPing} only={meta.infinityOnly || meta.goodluckOnly ? places[c.key].formName : undefined} />
+      </section>
     </main>
 
-    <aside class="side" id="visit" aria-label="Prices and book a visit">
-      <div class="only-wide">
-        {c.sideRows.map((r) => <div class="srow"><span class="k">{r.k}</span><span class="v">{r.v}</span></div>)}
-        <div class="snote">{c.sideNote}</div>
-        <a class="btn" href={c.wa} ping={waPing}>WhatsApp us</a>
-        <a class="btn btn--ghost" href="tel:+918000580800" ping={callPing}>Call 080005 80800</a>
-        <div class="hr"></div>
-      </div>
-      <h2><span class="m-only">Book a visit</span><span class="d-only or">Or book a visit</span></h2>
-      <WhatsAppForm property={places[c.key].formName} wa={c.wa} pingWa={waPing} only={meta.infinityOnly || meta.goodluckOnly ? places[c.key].formName : undefined} />
-    </aside>
+    <SideCard property={c.key} rows={c.sideRows} note={c.sideNote} wa={c.wa} from={from} />
+  </div>
   </div>
 
   <SiteFooter infinityOnly={meta.infinityOnly} goodluckOnly={meta.goodluckOnly} />
   <StickyBar wa={c.wa} tel="tel:+918000580800" />
 </Base>
 <style is:global>
-  /* "At a glance" (SEO W1, 26 Oct 2026): six facts under the opening line of the two property pages. Here, not in global.css, so no other page's HTML changes. */
-  .glance{margin-top:12px;max-width:46rem}
-  .glance h2{font-family:var(--font);font-size:.875rem;font-weight:700;letter-spacing:0;margin:0 0 6px}
-  .glance ul{margin:0;padding-left:1.1rem;display:grid;gap:2px}
-  .glance li{font-size:1rem;line-height:1.4}
-  .title .glance{color:var(--body-2)}
-  .hero-row{max-width:34rem;margin:4px 0}
-  /* 29 Nov 2026: items 2, 5, 6 and 7 had pushed the photo down 53 to 118 px. Spacing only, so that it starts no lower than before them. */
-  .hero-meta{display:contents}
   .top .title{padding-top:16px;gap:6px}
-  .top .title .glance{margin-top:2px}
   .top .title .rating a{margin-block:-11px}
   .top .gallery{margin-top:10px}
   /* Restyle A (30 Nov): the Garden type had moved the photo 5 px up at 400 to 430 px wide, enough for the photo to out-measure the opening paragraph as the largest paint. This gives the 5 px back. */
   @media (min-width:400px) and (max-width:430.98px){.top .gallery{margin-top:15px}}
-  @media (min-width:1024px){
-    .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}
-    .hero-meta>div:last-child{flex:0 1 20rem}
-    .hero-meta .hero-row{margin:0}
-    .hero-meta .hero-row .btn{flex:1 1 8rem}
-    .top .gallery{margin-top:14px}
-  }
+  @media (min-width:1024px){.top .gallery{margin-top:14px}}
+  .fs-facts{margin:0;font-size:var(--f-n);font-weight:600}
 </style>

@@ -30,10 +30,12 @@ const meta = {
 };
 const H1 = 'PG in Kharadi near EON IT Park';
 const c = {
-  key: 'infinity', wa: waNamed('infinity', H1), faqs, quick, glance: w1.glance,
-  h1: places.infinity.gbp, h1Wide: ', a PG for working professionals near EON IT Park', // the WhatsApp prefill still uses the const H1 above (waNamed), so the enquiry text is unchanged
+  key: 'infinity', wa: waNamed('infinity', H1), faqs, quick,
+  h1: 'PG in Kharadi', // the WhatsApp prefill still uses the const H1 above (waNamed), so the enquiry text is unchanged
+  photoAlt: 'Room with a large bed and a single bed, blue floor, wardrobe and wall AC',
+  audience: 'For working professionals, men and women.',
   roomsHeading: 'What does a PG in Kharadi cost?',
-  sub: 'PG for working professionals · near EON IT Park',
+  sub: 'for working professionals near EON IT Park',
   addrShort: 'Pune - Nagar Rd, near Chandan Marbles, Kharadi',
   rating: place.rating, reviewCount: place.reviewCount, origin: place.address,
   priceCards: offers.infinity.priceCards.filter((p) => p.l !== 'Single non-AC'),

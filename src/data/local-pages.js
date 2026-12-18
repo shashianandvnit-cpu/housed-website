@@ -147,7 +147,7 @@ export const localPages = {
     ],
   },
   'pg-near-offices-kharadi': {
-    key: 'infinity', path: '/pg-near-offices-kharadi', parent: '/pg-in-kharadi', parentLabel: 'PG in Kharadi',
+    key: 'infinity', firstScreen: true, path: '/pg-near-offices-kharadi', parent: '/pg-in-kharadi', parentLabel: 'PG in Kharadi',
     short: 'PG near Kharadi offices',
     title: 'PG near WTC Kharadi, Gera Commerzone, ITPP',
     description: 'PG for working professionals near Kharadi offices: WTC Kharadi, Gera Commerzone, ITPP, EON IT Park, City Vista, Zensar and more.',

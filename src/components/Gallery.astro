@@ -21,7 +21,7 @@ const n = items.length;
           {i === 0 ? (
             <picture>
               {im.avif && <source type="image/avif" srcset={avifset} sizes={sizes} />}
-              <img class={property === 'infinity' ? 'focus-sign' : undefined} src={`${base}-800.webp`} srcset={srcset} sizes={sizes} width={im.w} height={im.h} alt={`${im.alt}${altSuffix}`} loading="eager" decoding="async" fetchpriority="high" />
+              <img class={property === 'infinity' ? 'focus-sign' : undefined} src={`${base}-800.webp`} srcset={srcset} sizes={sizes} width={im.w} height={im.h} alt={`${im.alt}${altSuffix}`} loading="eager" decoding="async" />
             </picture>
           ) : (
             // A real src with native lazy loading (24 Nov 2026): the browser fetches a slide only when it nears the viewport, and the photo is in the HTML for anything that does not run script.

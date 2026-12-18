@@ -6,7 +6,8 @@ import { SITE, sameAs, ping, PHONE_E164, PREVIEW } from '../data/site.js';
 import { lodgingRef, resolveRefs, SALES_CONTACT } from '../data/schema.js';
 import { NAME, BOTH } from '../data/names.js';
 import { dateOf, pathOf } from '../data/updated.js';
-interface Props { title: string; description: string; path: string; noindex?: boolean; schema?: object | object[]; breadcrumb?: [string, string][]; wide?: boolean; wa?: string; infinityOnly?: boolean; goodluckOnly?: boolean; skipTo?: string; noOrganization?: boolean; preload?: { href: string; srcset: string; sizes: string; type?: string } }
+interface Props { title: string; description: string; path: string; noindex?: boolean; schema?: object | object[]; breadcrumb?: [string, string][]; wide?: boolean; wa?: string; infinityOnly?: boolean; goodluckOnly?: boolean; skipTo?: string; noOrganization?: boolean; preload?: Preload | Preload[] }
+type Preload = { href: string; srcset?: string; sizes?: string; type?: string; media?: string }
 const { title, description, path, noindex = false, schema, breadcrumb, wide = false, wa = 'https://wa.me/918000580800?text=Hi%20Housed', infinityOnly = false, goodluckOnly = false, noOrganization = false, preload, skipTo = '#main' } = Astro.props;
 // og:site_name and og:image:alt are the property's exact Google Business Profile name on a page of one PG, and both short names on a page that covers both (22 Nov 2026).
 const siteName = infinityOnly ? NAME.infinity : goodluckOnly ? NAME.goodluck : BOTH;
@@ -66,7 +67,7 @@ const blocks = resolveRefs([...(noOrganization ? [] : [organization]), website, 
     {!PREVIEW && <link rel="sitemap" type="application/xml" href="/sitemap.xml" />}
     <link rel="ard" href="/.well-known/ard.json" />
     <link rel="ai-catalog" href="/ai-catalog.json" />
-    {preload && <link rel="preload" as="image" href={preload.href} imagesrcset={preload.srcset} imagesizes={preload.sizes} type={preload.type} fetchpriority="high" />}
+    {[preload].flat().filter(Boolean).map((l) => <link rel="preload" as="image" href={l.href} imagesrcset={l.srcset} imagesizes={l.sizes} type={l.type} media={l.media} fetchpriority="high" />)}
     <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/vollkorn-600.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -91,6 +92,7 @@ const blocks = resolveRefs([...(noOrganization ? [] : [organization]), website, 
     {PREVIEW ? <meta name="robots" content="noindex,nofollow" /> : noindex && <meta name="robots" content="noindex" />}
     {!notFound && blocks.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b)} />)}
     <script is:inline>document.documentElement.className += ' js';</script>
+    {PREVIEW && <script is:inline>if(/[?&]v=3\b/.test(location.search))document.documentElement.className+=' v3';if(/[?&]f=1\b/.test(location.search))document.documentElement.className+=' f1';</script>}
     {gadsOn && <script is:inline set:html={gadsTag} />}
   </head>
   <body>

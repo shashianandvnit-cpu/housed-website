@@ -7,6 +7,8 @@ import FaqRow from './FaqRow.astro';
 import SiteFooter from './SiteFooter.astro';
 import StickyBar from './StickyBar.astro';
 import Rating from './Rating.astro';
+import FirstScreen from './FirstScreen.astro';
+import SideCard from './SideCard.astro';
 import HeroPhoto from './HeroPhoto.astro';
 import WhatsAppForm from './WhatsAppForm.astro';
 import { faqPage, dedupeFaqs, lodging, inGraph } from '../data/schema.js';
@@ -35,6 +37,7 @@ const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quic
 <Base title={l.title} description={l.description} path={l.path} wa={wa} schema={inGraph(lodging(l.key), faqSchema)} preload={af ? undefined : heroPreload(l.key)}
   infinityOnly={l.key === 'infinity'} goodluckOnly={l.key === 'goodluck'} noOrganization
   breadcrumb={[['Home', '/'], [l.parentLabel, l.parent], [l.short, l.path]]}>
+  <div class={l.firstScreen ? 'pg' : undefined}>
   <div role="region" aria-label="Introduction">
   <section class="page-h">
     <h1>{l.h1}{l.h1Tag}</h1>
@@ -43,7 +46,7 @@ const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quic
     {af && <RentTable a={af} />}
     {ledeText && <p class="lede">{ledeText}</p>}
     {af && <p class="lede" data-answer>{af.answer}</p>}
-    <Rating property={l.key} />
+    {l.firstScreen ? <FirstScreen property={l.key} from={`From ${o.priceCards.at(-1).v} a month per person, meals included`} /> : <Rating property={l.key} />}
     <HeroPhoto property={l.key} altSuffix={dt?.altSuffix} lazy={!!af} />
     {l.officeList && (
       <>
@@ -109,10 +112,10 @@ const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quic
     </section>
     )}
 
-    <aside class="side" id="visit" aria-labelledby="book">
+    <section class="side visit" id="visit" aria-labelledby="book">
       <h2 id="book">Book a visit</h2>
       <WhatsAppForm property={place.formName} wa={wa} pingWa={waPing} only={place.formName} />
-    </aside>
+    </section>
 
     {l.quick !== false && <QuickAnswers property={l.key} page={l.path.slice(1)} level={2} />}
 
@@ -131,6 +134,8 @@ const faqSchema = faqPage(l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quic
       </address>
     </section>
   </main>
+  {l.firstScreen && <SideCard property={l.key} rows={o.rows.filter((r) => !/non-AC/i.test(r.k))} note={o.note} wa={wa} from={`From ${o.priceCards.at(-1).v} a month`} />}
+  </div>
   <SiteFooter infinityOnly={l.key === 'infinity'} goodluckOnly={l.key === 'goodluck'} />
   <StickyBar wa={wa} tel="tel:+918000580800" />
 </Base>

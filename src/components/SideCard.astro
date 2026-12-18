@@ -1,0 +1,18 @@
+---
+// The sticky desktop card (19 Dec 2026): rent, the 2-field form, then WhatsApp and Call. Not shown on phones (the first screen and the bottom bar hold these).
+// It is the last callback form in the page, so the one script here sets up every form. Preview only: ?f=1 shows the other version (class f1 on <html>, Base.astro).
+import CallbackForm from './CallbackForm.astro';
+import callback from '../scripts/callback.js?raw';
+import { ping } from '../data/site.js';
+const { property, rows, note, wa, from } = Astro.props;
+---
+<aside class="side card" id="card" aria-label="Prices and callback">
+  <p class="card-from">{from}</p>
+  <div class="card-rows">{rows.map((r) => <div class="srow"><span class="k">{r.k}</span><span class="v">{r.v}</span></div>)}</div>
+  <p class="snote">{note}</p>
+  <p class="card-or">Or we call you</p>
+  <CallbackForm property={property} id="card" />
+  <a class="btn card-wa" data-cta="wa" href={wa} ping={ping('wa', Astro.url.pathname)}>WhatsApp us</a>
+  <a class="btn btn--ghost card-call" data-cta="call" href="tel:+918000580800" ping={ping('call', Astro.url.pathname)}>Call 080005 80800</a>
+</aside>
+<script is:inline set:html={callback} />

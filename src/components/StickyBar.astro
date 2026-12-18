@@ -1,11 +1,10 @@
 ---
 import { ping } from '../data/site.js';
-const { wa, tel, visit = '#visit', visitLabel = 'Book a visit' } = Astro.props;
+const { wa, tel } = Astro.props;
 ---
 <aside aria-label="Contact">
 <div class="cta-bar">
   <a class="btn" href={wa} ping={ping('wa', Astro.url.pathname)}>WhatsApp us</a>
   {tel && <a class="btn btn--ghost btn--call" href={tel} ping={ping('call', Astro.url.pathname)} aria-label="Call 080005 80800">Call</a>}
-  <a class="btn btn--ghost" href={visit}>{visitLabel}</a>
 </div>
 </aside>

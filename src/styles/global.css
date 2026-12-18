@@ -465,3 +465,35 @@ p,li{text-wrap:pretty}
 /* slot 7 */
 /* design audit 29 Nov 2026, item 7: at most 62 characters (the '0' width) a line. Last, so it wins over the 46rem and 640px caps above. */
 .lede,.page-h p:not(.cta-row),.quick .qa p,.prose p:not(.cta-row),.prose li,.faq-list details p,.sec .lead{max-width:62ch}
+
+/* release of 19 Dec 2026: first screen, callback form, desktop card */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fs{display:flex;flex-direction:column;gap:8px}
+.fs-photo{display:block}.fs-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r-panel)}
+.fs-from{margin:0;font-weight:700}
+.fs .pc-row{gap:8px;flex-wrap:nowrap}.fs .pc{flex:1 1 0;padding:8px 10px}.fs .pc:nth-child(3){flex-basis:0}
+.cbf{display:none}
+.js .cbf{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cbf input{height:48px;min-width:0;width:100%;border-radius:var(--r-input);border:1px solid var(--field);padding:0 12px;font:inherit;font-size:16px;background:var(--card);color:var(--text)}
+.cbf .btn,.cbf-status,.cbf-note{grid-column:1/-1}
+.cbf [hidden]{display:none}
+.cbf .hp{position:absolute;left:-9999px}
+.cbf-status,.cbf-note{margin:0;font-size:var(--f-s);color:var(--muted)}
+.cbf-status:empty{display:none}
+.card-from,.card-or{display:none}
+.side.card .btn{width:100%}
+.f1 .card-rows,.f1 .side.card .snote{display:none}
+.f1 .card-from{display:block;order:-4;margin:0;font-size:var(--f-p)}
+.f1 .card-wa{order:-3}.f1 .card-call{order:-2}
+.f1 .card-or{display:block;order:-1;margin:0}
+.side.visit{padding:28px var(--gx)}
+@media (max-width:1023.98px){.side.card{display:none}.v3 .fs{display:grid;grid-template-columns:112px 1fr;align-items:center}.v3 .fs>*{grid-column:1/-1}.v3 .fs>.fs-photo{grid-column:1;grid-row:2}.v3 .fs>.pc-row{grid-column:2;grid-row:2;flex-direction:column}.v3 .fs-photo img{aspect-ratio:1}}
+@media (min-width:1024px){
+  .pg{display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:40px;padding-right:var(--gx);align-items:start}
+  .pg>*{grid-column:1;min-width:0}
+  .pg>.grid{display:contents}
+  .pg>.grid>*{grid-column:1;min-width:0}
+  .pg .col{padding-left:var(--gx)}
+  .pg>.side.card,.pg>.grid>.side.card{grid-column:2;grid-row:1/span 6;position:sticky;top:16px;align-self:start;margin-top:20px;padding:20px;gap:10px}
+  .pg .side.visit{position:static;max-width:46rem;margin:12px 0 32px}
+}

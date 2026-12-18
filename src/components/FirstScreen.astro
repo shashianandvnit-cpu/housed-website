@@ -1,0 +1,21 @@
+---
+// The first screen of a release page (19 Dec 2026): rating, one room photo (phones), rent, and the 2-field callback form. The slot holds facts that must sit on that screen.
+import Rating from './Rating.astro';
+import CallbackForm from './CallbackForm.astro';
+const { property, photo, cards, from } = Astro.props;
+---
+<div class="fs">
+  <Rating property={property} />
+  {photo && (
+    <picture class="fs-photo m-only">
+      {/* From 1024 px the gallery is the photo; the empty source keeps a desktop from downloading this one. */}
+      <source media="(min-width: 1024px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
+      <img src={`/img/first/${property}.webp`} width="960" height="540" alt={photo} fetchpriority="high" decoding="async" />
+    </picture>
+  )}
+  {from && <p class="fs-from">{from}</p>}
+  {cards && <div class="pc-row m-only">{cards.map((p) => <div class="pc"><div class="l">{p.l}</div><div class="v">{p.v}</div><div class="n">{p.n}</div></div>)}</div>}
+  <div class="m-only"><CallbackForm property={property} id="fs" /></div>
+  <slot />
+</div>
+<span data-first-end></span>

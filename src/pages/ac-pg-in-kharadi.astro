@@ -4,7 +4,8 @@ import Base from '../layouts/Base.astro';
 import FaqRow from '../components/FaqRow.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import StickyBar from '../components/StickyBar.astro';
-import Rating from '../components/Rating.astro';
+import FirstScreen from '../components/FirstScreen.astro';
+import SideCard from '../components/SideCard.astro';
 import HeroPhoto from '../components/HeroPhoto.astro';
 import WhatsAppForm from '../components/WhatsAppForm.astro';
 import { faqPage, dedupeFaqs, lodging, inGraph as inGraphOf } from '../data/schema.js';
@@ -16,10 +17,7 @@ import { gallery, roomPhotos } from '../data/gallery.js';
 import { offers } from '../data/offers.js';
 import { places, ping } from '../data/site.js';
 import { heroPreload } from '../data/hero.js';
-import { dTest } from '../data/d-test.js';
-import DTestBlock from '../components/DTestBlock.astro';
 const place = places.infinity;
-const dt = dTest[a.path]; // D (site-wide, 19 Nov 2026)
 // AI-93 (17 Nov 2026): this page's graph adds one Accommodation per room (occupancy, leaseLength P3M) beside the LodgingBusiness; the shared lodging() in schema.js, used by other pages, is not changed.
 const inGraph = (lodgingNode, faq) => inGraphOf(...withRooms(lodgingNode, 'infinity'), faq);
 const wa = `https://wa.me/918000580800?text=${encodeURIComponent(a.waText)}`;
@@ -40,13 +38,14 @@ const priceCards = offers.infinity.priceCards.filter((c) => c.l !== 'Single non-
 <Base title={a.title} description={a.description} path={a.path} wa={wa} schema={inGraph(lodging('infinity', { without: 'non-AC' }), faqSchema)} preload={heroPreload('infinity')}
   infinityOnly noOrganization
   breadcrumb={[['Home', '/'], [a.parentLabel, a.parent], [a.short, a.path]]}>
+  <div class="pg">
   <div role="region" aria-label="Introduction">
   <section class="page-h">
     <h1>{a.h1}</h1>
-    <Rating property="infinity" />
-    <p>{a.intro}</p>
-    <HeroPhoto property="infinity" altSuffix={dt?.altSuffix} />
     <div class="pc-row">{priceCards.map((c) => <div class="pc"><div class="l">{c.l}</div><div class="v">{c.v}</div><div class="n">{c.n}</div></div>)}</div>
+    <FirstScreen property="infinity" />
+    <p>{a.intro}</p>
+    <HeroPhoto property="infinity" />
     <p class="cta-row">
       <a class="btn" href={wa} ping={waPing}>WhatsApp us</a>
       <a class="btn btn--ghost" href="tel:+918000580800" ping={callPing}>Call 080005 80800</a>
@@ -118,12 +117,10 @@ const priceCards = offers.infinity.priceCards.filter((c) => c.l !== 'Single non-
       <p>{a.commute.text} <a href={a.commute.link[0]}>{a.commute.link[1]}</a> page.</p>
     </section>
 
-    {dt && <DTestBlock d={dt} />}
-
-    <aside class="side" id="visit" aria-labelledby="book">
+    <section class="side visit" id="visit" aria-labelledby="book">
       <h2 id="book">Book a visit</h2>
       <WhatsAppForm property={place.formName} wa={wa} pingWa={waPing} only={place.formName} />
-    </aside>
+    </section>
 
     <section class="quick" aria-labelledby="quick-infinity">
       <h2 id="quick-infinity" class="qh">Quick answers</h2>
@@ -147,6 +144,8 @@ const priceCards = offers.infinity.priceCards.filter((c) => c.l !== 'Single non-
       <p><a href={a.parent}>Rooms, photos and reviews: {a.parentLabel}</a> · <a href="/pg-near-eon-it-park">PG near EON IT Park</a> · <a href="/">Home</a></p>
     </section>
   </main>
+  <SideCard property="infinity" rows={offers.infinity.rows.filter((r) => !/non-AC/i.test(r.k))} note={offers.infinity.note} wa={wa} from={`From ${priceCards[1].v} a month`} />
+  </div>
   <SiteFooter infinityOnly />
   <StickyBar wa={wa} tel="tel:+918000580800" />
 </Base>

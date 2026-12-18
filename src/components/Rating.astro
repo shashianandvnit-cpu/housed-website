@@ -1,10 +1,12 @@
 ---
-// Under a PG's H1 (property pages, AC and landmark pages): a plain link to the Google profile. The star, the rating and the review count were taken out
-// on 19 Nov 2026 (Shashi, corrections log "Bodhi buckets 1 to 8 adopted": the figures are not the Config values). They stay in site.js and in the schema.
+// Under a PG's H1: the Google rating as plain text, linked to the listing (Shashi, 19 Dec 2026: figures back, live from the Business Profile API). No widget.
+// The figures live in site.js only (`places.*.rating`, `reviewCount`, `ratingAsOf`).
 import { profiles } from '../data/reviews.js';
+import { places } from '../data/site.js';
 const { property, class: cls = '' } = Astro.props;
+const p = places[property];
 ---
-<div class={`rating${cls ? ` ${cls}` : ''}`}><a href={profiles[property]}>Read reviews on Google</a></div>
+<div class={`rating${cls ? ` ${cls}` : ''}`}><a href={profiles[property]}>{`${p.rating} on Google from ${p.reviewCount} reviews`}</a></div>
 <style is:global>
   .rating a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 </style>

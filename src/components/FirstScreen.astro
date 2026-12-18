@@ -3,10 +3,11 @@
 import Rating from './Rating.astro';
 import CallbackForm from './CallbackForm.astro';
 import { places } from '../data/site.js';
-const { property, photo, cards, from } = Astro.props;
+const { property, photo, cards, from, facts } = Astro.props;
 ---
 <div class="fs">
   <Rating property={property} />
+  {facts && <p class="fs-facts">{facts}</p>}
   {photo && (
     <picture class="fs-photo m-only">
       {/* From 1024 px the gallery is the photo; the empty source keeps a desktop from downloading this one. */}

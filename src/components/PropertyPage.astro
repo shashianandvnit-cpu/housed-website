@@ -54,10 +54,8 @@ const from = `${c.key === 'goodluck' ? 'Goodluck rooms from' : 'From'} ${c.price
   <div class="top">
     <section class="title" aria-labelledby="h1">
       <h1 id="h1" tabindex="-1">{c.h1}</h1>
-      <div class="sub">{c.sub}</div>
-      <FirstScreen property={c.key} photo={c.photoAlt} cards={c.priceCards}>
-        {c.safety && <p class="fs-facts">{c.safety}</p>}
-      </FirstScreen>
+      {!c.safety && <div class="sub">{c.sub}</div>}
+      <FirstScreen property={c.key} photo={c.photoAlt} cards={c.priceCards} facts={c.safety} />
       {c.audience && <p class="who">{c.audience}</p>}
       <Opening path={meta.path} />
     </section>

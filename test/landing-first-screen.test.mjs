@@ -85,3 +85,16 @@ test('the bar is at most 15% of a 844 px screen by its CSS boxes', () => {
   const c = css('pg-in-kharadi');
   assert.match(c, /\.cta-bar\{[^}]*padding:10px/); // 48 px button + 2 x 10 px padding + 2 px border + 12 px offset = 82 px
 });
+
+test('girls first screen fits 360x740: safety facts sit right under the rating, no one-line subtitle (19 Dec 2026)', () => {
+  const h = page('girls-pg-in-viman-nagar');
+  const at = (s) => h.indexOf(s, h.indexOf('<h1'));
+  assert.ok(at('class="rating') < at('class="fs-facts') && at('class="fs-facts') < at('class="fs-photo'), 'rating, facts, photo');
+  assert.doesNotMatch(h.slice(h.indexOf('<h1'), at('class="rating')), /class="sub/);
+});
+
+test('offices: rating and the callback form come before the long opening, so the button is on the first screen (19 Dec 2026)', () => {
+  const h = page('pg-near-offices-kharadi');
+  const at = (s) => h.indexOf(s, h.indexOf('<h1'));
+  assert.ok(at('data-callback') < at('data-answer'));
+});

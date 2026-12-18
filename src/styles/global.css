@@ -498,3 +498,5 @@ p,li{text-wrap:pretty}
   .pg .side.visit{position:static;max-width:46rem;margin:12px 0 32px}
 }
 .foot-maps img{display:block;width:100%;height:auto;border-radius:12px}
+@media (max-width:1023.98px){.fs-facts~.pc-row .pc .n{display:none}}
+@media (max-width:420px){.title h1{font-size:1.625rem}}

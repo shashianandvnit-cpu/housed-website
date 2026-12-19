@@ -74,7 +74,7 @@ const listed = l.firstScreen ? all : l.faqs; // one list on a first-screen page,
         <p><a class="btn" href={l.routeUrl}>Check the route from your office</a></p>
       </section>
     )}
-    {l.proof && <Proof quotesAt={l.quotesAt} />}
+    {l.proof && <Proof quotesAt={l.quotesAt} heading={l.proofHeading} />}
     {l.bands && (
       <section class="prose" aria-labelledby="bands">
         <h2 id="bands">{l.bands.heading}</h2>

@@ -7,7 +7,7 @@ const photos = ids.map((id) => [...gallery.infinity, ...roomPhotos.infinity].fin
 const quotes = googleReviews.infinity.slice(...(Astro.props.quotesAt ?? [0, 4])); // a page may show the other quotes, so two pages do not repeat one set
 ---
 <section class="prose" aria-labelledby="see">
-  <h2 id="see">What do the rooms look like?</h2>
+  <h2 id="see">{Astro.props.heading ?? 'What do the rooms look like?'}</h2>
   <div class="proof">{photos.map((g) => <img src={`/img/g/infinity/${g.id}-800.webp`} srcset={`/img/g/infinity/${g.id}-400.webp 400w, /img/g/infinity/${g.id}-800.webp 800w`} sizes="(min-width: 1024px) 22vw, 45vw" width={g.w} height={g.h} alt={g.alt} loading="lazy" decoding="async" />)}</div>
 </section>
 <section class="prose" aria-labelledby="said">

@@ -374,10 +374,16 @@ test('the unsourced 13-company list is gone from the EON page, its FAQ data and 
 });
 
 // ---- fixes-2026-10-10c: WB2 (the three Kharadi pages stop being near-duplicates), reviews link, FAQ "this page", WB13 is report-only ----
-// 19 Dec 2026: the EON page may reach 18%. Its stuffed test block (its own extra text) was removed on Shashi's word, and what it still shares is the distance text other rules require.
-test('exact-sentence duplication between any two of the three Kharadi pages is under 15% of each page, 18% for the EON page (WB2)', () => {
+test('exact-sentence duplication between any two of the three Kharadi pages is under 15% of each page (WB2)', () => {
   const { res } = measureDup(Object.fromEntries(DUP_PAGES.map((p) => [p, html[p]])));
-  for (const [p, r] of Object.entries(res)) assert.ok(r.share < (p === 'pg-near-eon-it-park' ? 18 : 15), `${p}: ${r.share}% (${r.dup} of ${r.words} sentence words)`);
+  for (const [p, r] of Object.entries(res)) assert.ok(r.share < 15, `${p}: ${r.share}% (${r.dup} of ${r.words} sentence words)`);
+});
+
+// 19 Dec 2026: the EON page keeps its own wording where it would repeat another Kharadi page (landmark-pages.js; the heading passes through LandmarkPage.astro to Proof.astro).
+test('the EON page has its own card note and rooms heading, and its "how far" answer states the two phases once', () => {
+  const t = text(html['pg-near-eon-it-park']);
+  for (const s of ['Each figure is the shortest one Google Maps gives from the PG, on foot or by road.', 'What are the rooms like inside?']) assert.ok(t.includes(s), s);
+  assert.ok(!t.includes('EON IT Park Phase 1 is 1.8 km and Phase 2 is 2.2 km by road from the PG.'), 'the repeat after the distance standard is gone');
 });
 
 test('titles, H1s and descriptions of the three Kharadi pages are as they were before the rewrite (WB2)', () => {

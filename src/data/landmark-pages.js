@@ -53,7 +53,9 @@ export const landmarks = {
     summary: `Housed Infinity PG is a PG for working professionals on Pune Nagar Road in Tulaja Bhawani Nagar, Kharadi, near EON IT Park.`,
     rooms: false, // this page leads on the commute; rooms and prices are on the PG in Kharadi page, and the price cards at the top carry the figures
     // The line under the commute card, in this page's own words (the property page's card keeps the standard one).
-    cardNote: `${driveNote('infinity')} Each row opens directions in Google Maps.`,
+    // Its own sentence, not driveNote(): the property page shows that one (15% limit). Keep the method the same as commuteMeta.notes.
+    cardNote: 'Each figure is the shortest one Google Maps gives from the PG, on foot or by road. Each row opens directions in Google Maps.',
+    proofHeading: 'What are the rooms like inside?',
     // How far each office is, as distances by road (shown under the commute card).
     bands: {
       heading: 'Which offices are within 2 km of the PG?',
@@ -67,7 +69,7 @@ export const landmarks = {
     nearNote: `${zensarIs}. The Kharadi bypass is in the same part of Kharadi; message us on WhatsApp for directions.`,
     faqs: [
       { q: 'Is there a PG near EON IT Park?', a: `Yes. Housed Infinity PG is a PG for working professionals on Pune Nagar Road, in Tulaja Bhawani Nagar, Kharadi. ${eonIs(' from it')}.` },
-      { q: 'How far is the PG from EON IT Park and WTC Kharadi?', a: `${kharadiDistance()} ${eonIs(' from the PG')}. ${driveNote('infinity')}` },
+      { q: 'How far is the PG from EON IT Park and WTC Kharadi?', a: `${kharadiDistance()} ${driveNote('infinity')}` },
       { q: 'Which other offices are near the PG?', a: `${otherNear.names} are within 2 km of the PG. ${kharadiFar().byRoad} ${zensarIs}. For the Kharadi bypass, message us on WhatsApp for directions.` },
       { q: 'Where is the PG?', a: `${places.infinity.address}. Each row of the commute list opens Google Maps directions from the PG.` },
       { q: 'What does the PG near EON IT Park cost?', a: `A Single AC room is ${rate('Single AC')} a month and a Double Sharing AC room ${rate('Double Sharing AC')} per person, with meals included and electricity on actuals.` },

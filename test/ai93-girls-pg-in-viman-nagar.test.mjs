@@ -29,7 +29,9 @@ test('title, H1 and meta description are the exact Business Profile name version
 test('the first paragraph: the answer-first opening from openings.js, 45 to 60 words, on its own PG (19 Dec 2026)', () => {
   const t = decode(html.match(/<p class="lede" data-answer>([\s\S]*?)<\/p>/)[1]), n = t.split(/\s+/).length;
   assert.ok(n >= 45 && n <= 60, `${n} words: ${t}`);
-  assert.ok(!/same[- ]day|all[- ]inclusive|affiliat|partner|Kharadi|Infinity|offer|discount|\bminutes?\b/i.test(t), `a banned word in: ${t}`);
+  assert.ok(!/\bminutes?\b|\bmin\b|drive|(?<!km )walk(?!ing or by road)|same[- ]day|all[- ]inclusive|affiliat|partner|campus student|Kharadi|Infinity|four|AC\b|air-condition|22,000|single|season|May\b|0\.8|SCMS|SID|offer|discount|rating|review/i.test(t), `a banned word in: ${t}`);
+  for (const must of ['Viman Nagar', '0.9 km walk', 'Symbiosis Centre for Media and Communication']) assert.ok(t.includes(must), `"${must}" in: ${t}`);
+  assert.deepEqual(t.match(/₹[\d,]*\d/g), ['₹11,500', '₹15,000', '₹17,500'], 'the three room prices and no other');
 });
 
 test('JSON-LD: the graph lists Double and Triple as Accommodation, and only those, each with occupancy and leaseLength P3M', () => {

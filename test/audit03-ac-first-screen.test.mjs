@@ -23,3 +23,8 @@ test('first screen on the AC page: H1, price cards, rating, form, then the answe
   assert.deepEqual([...order].sort((a, b) => a - b), order, String(order));
   assert.match(head, /<h1[^>]*>AC PG in Kharadi near EON IT Park<\/h1>/);
 });
+
+test('the hero photo keeps its dimensions, eager loading and high priority, and has a preload', () => {
+  assert.match(html, /<figure class="hero-photo hero-photo--infinity[^>]*>[\s\S]*?<img [^>]*width="\d+" height="\d+"[^>]*loading="eager"[^>]*fetchpriority="high"/);
+  assert.match(html, /<link rel="preload" as="image"/);
+});

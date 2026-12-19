@@ -30,7 +30,7 @@ for (const [p, key] of Object.entries(PAGES)) {
     test(`${p}: the Google rating and count as plain text linked to the listing, no star`, () => {
       const body = html[p].replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
       assert.ok(!/class="st"|★/.test(body), 'no star');
-      assert.ok(body.includes(`<a href="${profiles[key].replace(/&/g, '&#38;')}">${places[key].rating} on Google from ${places[key].reviewCount} reviews</a>`) || body.includes(`>${places[key].rating} on Google from ${places[key].reviewCount} reviews</a>`));
+      assert.ok(body.includes(`<a href="${profiles[key].replace(/&/g, '&#38;')}">${places[key].rating} on Google from ${places[key].reviewCount} reviews</a>`), 'the rating text links to this PG\'s own listing');
     });
     continue;
   }

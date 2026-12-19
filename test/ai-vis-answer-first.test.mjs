@@ -28,6 +28,7 @@ for (const k of ['infinity', 'goodluck']) {
     const t = answer(k), n = t.split(/\s+/).filter(Boolean).length;
     assert.ok(n >= 40 && n <= 80, `${n} words: ${t}`);
     assert.ok(html[k].indexOf('data-facts') > html[k].indexOf('<h1'), 'after the H1');
+    assert.ok(html[k].indexOf('data-answer') > html[k].indexOf('<h1') && html[k].indexOf('data-answer') < html[k].indexOf('class="gal'), 'the opening sits between H1 and gallery'); // 19 Dec 2026: the facts block moved below; the opening holds the place
     for (const re of [/lock-in[^.]*3 months/i, /deposit[^.]*one month[^.]*refundable/i, /electricity[^.]*actuals/i, /meals/i]) assert.match(t, re);
   });
   test(`${k}: visible "Last updated" date`, () => {
@@ -55,9 +56,10 @@ test('goodluck: table of Triple 11,500 and Double from 15,000 only; girls only; 
   const t = table('goodluck');
   assert.ok(t);
   assert.deepEqual(rowsOf(t).map((r) => [r[0], r[1].match(/₹[\d,]+/)[0]]), [['Triple sharing', '₹11,500'], ['Double sharing', '₹15,000'], ['Bigger double room', '₹17,500']]);
-  const mine = `${answer('goodluck')} ${text(t)}`;
+  // 19 Dec 2026: the table has an AC column ("Extra charge"); only that header and those cells are taken out before the ban.
+  const mine = `${answer('goodluck')} ${text(t.replace(/<th scope="col"[^>]*>AC<\/th>|<td data-l="AC"[^>]*>Extra charge<\/td>/g, ' '))}`;
   assert.match(mine, /girls[- ]only/i);
-  assert.ok(!/single|four|4-sharing|quad|AC\b[^.]*included|air.?condition|upgrade|22,000/i.test(mine), mine);
+  assert.ok(!/single|four|4-sharing|quad|AC\b|air.?condition|upgrade|22,000/i.test(mine), mine);
   assert.ok(!/single-or-double-room-in-kharadi/.test(html.goodluck), 'no link to the Infinity page from the Goodluck page');
 });
 

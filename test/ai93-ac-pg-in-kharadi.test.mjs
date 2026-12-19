@@ -28,7 +28,10 @@ test('title, H1 and meta description: the title lost its " | Housed" suffix (nam
 test('the first paragraph: the answer-first opening from openings.js, 45 to 60 words, on its own PG (19 Dec 2026)', () => {
   const t = decode(html.match(/<p class="lede" data-answer>([\s\S]*?)<\/p>/)[1]), n = t.split(/\s+/).length;
   assert.ok(n >= 45 && n <= 60, `${n} words: ${t}`);
-  assert.ok(!/same[- ]day|all[- ]inclusive|Symbiosis|Goodluck|Viman|girls?|ladies|offer|discount|non-?\s?AC|rating|\bminutes?\b/i.test(t), `a banned word in: ${t}`);
+  assert.ok(!/\bminutes?\b|\bmin\b|drive|(?<!km )walk(?!ing or by road)|same[- ]day|all[- ]inclusive|Symbiosis|Goodluck|Viman|girls?|women|ladies|\bmen\b|boys|offer|discount|2\.3|non-?\s?AC|rating|review/i.test(t), `a banned word in: ${t}`);
+  for (const must of ['working professionals', 'Kharadi', '1.8 km by road', 'EON IT Park Phase 1', 'AC']) assert.ok(t.includes(must), `"${must}" in: ${t}`);
+  assert.equal(t.split('EON IT Park').length - 1, 1, '"EON IT Park" once');
+  assert.deepEqual(t.match(/₹[\d,]+/g), ['₹17,000', '₹10,000'], 'the two room prices and no other');
 });
 
 test('JSON-LD: the graph lists Single AC and Double Sharing AC as Accommodation, each with occupancy and leaseLength P3M', () => {

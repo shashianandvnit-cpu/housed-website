@@ -19,7 +19,12 @@ test('single room: the single price, the callback form and the answer come first
   assert.ok(text(h.match(/<p class="fs-from">[\s\S]*?<\/p>/)[0]).includes(rate));
   const f = text(h.match(/<p class="lede" data-answer[^>]*>([\s\S]*?)<\/p>/)[1]);
   for (const s of [places.infinity.short, 'working professional', rate, 'meals included']) assert.ok(f.includes(s), `${s}: ${f}`);
-  assert.ok(!/double|non-?\s?AC|Viman|Goodluck|girls|women|\bmen\b|boys|\bminutes?\b|drive/i.test(f), f);
+  assert.ok(!/double|non-?\s?AC|Viman|Goodluck|girls|women|\bmen\b|boys|\bminutes?\b|drive|(?<!km )walk(?!ing or by road)/i.test(f), f);
+});
+
+test('every hero page preloads exactly one image (the single room included since it took the first-screen template, 19 Dec 2026)', () => {
+  const preloads = (p) => (page(p).match(/<link rel="preload" as="image"/g) ?? []).length;
+  for (const p of ['single-room-pg-in-kharadi', 'pg-in-kharadi', 'girls-pg-in-viman-nagar', 'pg-near-eon-it-park', 'pg-near-offices-kharadi', 'ac-pg-in-kharadi']) assert.equal(preloads(p), 1, p);
 });
 
 test('Goodluck wording names the PG once in the fact block and each catalog description, and not again in the guide row', () => {

@@ -208,7 +208,13 @@ test('AEO pass: every commute row link has an accessible name that starts with i
 
 test('A8: the eight answers are in the page body; one FAQ list per page on the release pages (19 Dec 2026, item 11)', () => {
   for (const [p, prop] of A8) {
-    if (inRelease(`/${p}`)) assert.doesNotMatch(html[p], /<section class="quick"/, p);
+    const qa = [...html[p].matchAll(/<section class="quick"[\s\S]*?<\/section>/g)];
+    if (inRelease(`/${p}`)) assert.equal(qa.length, 0, `${p}: release pages have the one FAQ list`);
+    else {
+      assert.equal(qa.length, 1, `${p}: quick block`);
+      assert.equal([...qa[0][0].matchAll(/<div class="qa">/g)].length, 8, `${p}: eight Q and A`);
+      assert.ok(!/<details/.test(qa[0][0]), `${p}: the block is not an accordion`);
+    }
     const t = bodyText(p);
     for (const q of quickOf(p, prop)) {
       assert.ok(t.includes(norm(q.q)), `${p}: question missing: ${q.q}`);

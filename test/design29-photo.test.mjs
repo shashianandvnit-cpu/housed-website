@@ -5,3 +5,10 @@ import assert from 'node:assert/strict';
 import { page, css, PROPERTY } from './design29-build.mjs';
 
 // 19 Dec 2026 release: the hero-meta row left with the desktop buttons; the side card replaces it (test/landing-first-screen.test.mjs).
+test('photo: on both property pages the title block stays closed up', () => {
+  for (const p of PROPERTY) {
+    const c = css(p);
+    assert.match(c, /\.top \.title\{[^}]*gap:6px/, p);
+    assert.match(c, /\.top \.title \.rating a\{margin-block:-11px\}/, p);
+  }
+});

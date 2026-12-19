@@ -18,6 +18,10 @@ test('first screen: H1, rating, price cards and the form come before the opening
     assert.deepEqual([...order].sort((a, b) => a - b), order, `${p}: ${order}`);
     assert.equal((h.match(/<table[^>]*data-pricing/g) ?? []).length, 1, `${p}: one rent table`);
   }
+  // The who-and-km line now sits with the rent table, below the first screen (19 Dec 2026).
+  const who = (p) => [...page(p).matchAll(/<p class="who"[\s\S]*?<\/p>/g)].map((m) => text(m[0])).join(' | ');
+  assert.match(who('pg-in-kharadi'), /working professionals[^|]*1\.8 km by road to EON IT Park Phase 1/);
+  assert.match(who('girls-pg-in-viman-nagar'), /Girls-only[^|]*Symbiosis Law School 1\.2 km walk/);
 });
 
 test('fact block: names the PG, says meals included and pure veg, gives the address and 8000580800', () => {

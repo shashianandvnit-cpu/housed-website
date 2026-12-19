@@ -13,7 +13,8 @@ test('item 8: the rent table on both property pages is left-aligned and ruled; t
     assert.doesNotMatch(cells, /(^|;)color:|font-size/);
     const table = page(p).match(/<table[^>]*data-pricing[\s\S]*?<\/table>/)[0].replace(/<[^>]+>/g, ' ');
     assert.doesNotMatch(table, /non[- ]?ac|four|\bmin(ute)?s?\b|upgrade/i, p);
-    if (p.startsWith('girls')) assert.doesNotMatch(table, /single|\bAC\b[^.]*included/i); // 19 Dec 2026: the table has an AC column ("Extra charge")
+    // 19 Dec 2026: the girls table has an AC column ("Extra charge"); only that header and those cells are taken out before the ban.
+    if (p.startsWith('girls')) assert.doesNotMatch(page(p).match(/<table[^>]*data-pricing[\s\S]*?<\/table>/)[0].replace(/<th scope="col"[^>]*>AC<\/th>|<td data-l="AC"[^>]*>Extra charge<\/td>/g, ' ').replace(/<[^>]+>/g, ' '), /single|\bAC\b/i);
   }
 });
 

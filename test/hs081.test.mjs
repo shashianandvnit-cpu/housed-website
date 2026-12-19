@@ -30,6 +30,8 @@ test('offices: the answer, then the office table with the route button, then pho
   const order = [at('data-answer'), at('class="cmp offices"'), at('Check the route from your office</a>'), at('<blockquote')];
   assert.deepEqual([...order].sort((a, b) => a - b), order, String(order));
   assert.doesNotMatch(h, /class="office-line"|class="office-list"/);
+  const rows = [...h.match(/<table class="cmp offices"[\s\S]*?<\/table>/)[0].matchAll(/<th scope="row"[^>]*>([\s\S]*?)<\/th>/g)].map((m) => text(m[1]));
+  assert.deepEqual(rows.sort(), [...LIST].sort(), 'every office by name, no building twice (the table orders them by distance)');
 });
 
 test('offices: the button opens directions to the PG pin with no origin; WhatsApp and call stay', () => {
@@ -43,7 +45,9 @@ test('offices: the button opens directions to the PG pin with no origin; WhatsAp
 test('offices: no time figure anywhere; no Thite, other area or men wording', () => {
   const s = seen(page('pg-near-offices-kharadi'));
   assert.deepEqual(s.match(/\bmin(s|utes?)?\b/gi) ?? [], []);
-  assert.deepEqual(s.match(/\d\s?(hours?|hrs?)\b/gi) ?? [], []);
+  assert.deepEqual(s.match(/kilomet|\bmetres?\b/gi) ?? [], []); // km itself is shown since 19 Dec 2026
+  assert.deepEqual(s.match(/\d\s?(m|meters?|metres?|hours?|hrs?)\b/gi) ?? [], []);
+  assert.doesNotMatch(s, /the way between/, 'the button starts from the visitor, not from a named office');
   assert.doesNotMatch(s, /thite|viman|goodluck|symbiosis|\bmen\b|\bboys\b|\bgents\b/i);
   assert.match(s, /PG for working professionals/);
 });

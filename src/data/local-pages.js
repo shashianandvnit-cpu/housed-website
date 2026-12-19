@@ -161,7 +161,7 @@ export const localPages = {
     // HS-081 option B (Shashi 8 Dec 2026): names only, no figure. A building appears once; companies in it follow its name. The button leaves the origin blank, so Maps starts from the visitor.
     // 19 Dec 2026 (items 15 to 17): km per office from landmarks.js. This replaces the 8 Dec names-only rule.
     opening: true, proof: true,
-    officeTable: { also: { 'panchshil-business-hub': 'Citi', itpp: 'Deloitte USI, KPMG Global Services', 'gera-commerzone': 'BP Business Solutions' }, rest: [['Zensar Knowledge Park', `${extraPlaces.infinity.find((x) => x.id === 'zensar-knowledge-park').km.toFixed(1)} km by road`], ['Nyati Plaza', 'ask us']] },
+    officeTable: { inFull: ['itpp'], also: { 'panchshil-business-hub': 'Citi', itpp: 'Deloitte USI, KPMG Global Services', 'gera-commerzone': 'BP Business Solutions' }, rest: [['Zensar Knowledge Park', `${extraPlaces.infinity.find((x) => x.id === 'zensar-knowledge-park').km.toFixed(1)} km by road`], ['Nyati Plaza', 'ask us']] },
     routeUrl: `https://www.google.com/maps/dir/?api=1&destination=${commute.infinity.origin.lat},${commute.infinity.origin.lng}`,
     summary: `Housed Infinity PG is a PG for working professionals in Kharadi, Pune, at ${ADDR_I}.`,
     sections: [

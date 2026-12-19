@@ -10,6 +10,7 @@ import { placeOf } from '../src/data/landmarks.js';
 import { lede } from '../src/data/lede.js';
 import { ledeKharadi } from '../src/data/lede-kharadi.js';
 import { goodluck as w1Goodluck, infinity as w1Infinity } from '../src/data/w1-pages.js';
+import { openings } from '../src/data/openings.js';
 import { tmpDir } from './tmp.mjs';
 // W-AI1 (26 Oct 2026): /pg-in-kharadi's opening line is in lede-kharadi.js (lede.js is shared, so editing it would move other pages' sitemap lastmod).
 // SEO W1 (26 Oct 2026): /girls-pg-in-viman-nagar's line carries no travel time and is in w1-pages.js.
@@ -26,7 +27,7 @@ const REQUIRED = {"/pg-near-eon-it-park": ["PG near EON IT Park"]};
 before(() => {
   const r = spawnSync('npx', ['astro', 'build', '--outDir', OUT], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stdout + r.stderr);
-  for (const p of PATHS) html[p] = fs.readFileSync(path.join(OUT, `${p.slice(1)}.html`), 'utf8');
+  for (const p of [...PATHS, '/pg-in-kharadi', '/girls-pg-in-viman-nagar']) html[p] = fs.readFileSync(path.join(OUT, `${p.slice(1)}.html`), 'utf8');
 });
 
 test('each of the three pages carries its opening line, exactly once, as a visible paragraph', () => {
@@ -45,7 +46,21 @@ test('the line is one sentence, and the first 150 words of the page text hold it
   }
 });
 
+test('every figure in the line is the site\'s own: prices from offers.js, distances from landmarks.js', () => {
+  const card = (k, l) => offers[k].priceCards.find((c) => c.l === l).v;
+  const kharadi = openings['/pg-in-kharadi'].text, girls = openings['/girls-pg-in-viman-nagar'].text; // 19 Dec 2026: the two property pages open with openings.js
+  for (const p of PATHS) assert.ok(ledeOf(p).includes(card('infinity', 'Double Sharing AC')), `${p} prices`);
+  assert.ok(kharadi.includes(card('infinity', 'Double Sharing AC')) && kharadi.includes('EON IT Park Phase 1'), kharadi);
+  assert.ok(girls.includes(card('goodluck', 'Triple sharing')), girls);
+  for (const v of [kharadi, girls]) assert.ok(!/minutes|by drive|\bmin\b/.test(v), `no travel time: ${v}`);
+  for (const v of [...Object.values(lede), kharadi, girls]) assert.ok(!/\d/.test(v.replace(/₹[\d,]+|\b\d+ minutes|\b\d\.\d km|3-month|Phase [12]/g, '')), `no other number in: ${v}`);
+});
 
+test('the opening line is not a duplicate of the EON page\'s (WB2) and keeps the title and H1', () => {
+  assert.notEqual(openings['/pg-in-kharadi'].text, lede['/pg-near-eon-it-park']);
+  assert.equal((html['/pg-in-kharadi'].match(/<title>(.*?)<\/title>/) ?? [])[1], w1Infinity.title);
+  assert.match(html['/girls-pg-in-viman-nagar'], /<h1[^>]*>Girls PG in Viman Nagar<\/h1>/); // 19 Dec 2026: H1 is the search phrase
+});
 
 test('the search phrases are in, once each, and nothing the site does not already say', () => {
   for (const [p, phrases] of Object.entries(REQUIRED)) for (const ph of phrases) assert.equal(ledeOf(p).split(ph).length - 1, 1, `${p}: "${ph}" once`);

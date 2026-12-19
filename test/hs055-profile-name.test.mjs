@@ -37,7 +37,7 @@ for (const [key, list] of Object.entries(PAGES)) {
       assert.ok(at > 0, 'H1 found');
       const rel = inRelease(`/${f}`), t = strip(rel ? h.match(/data-answer>([\s\S]*?)<\/p>/)[1] : h.slice(at + 5)).slice(0, 1500); // 19 Dec 2026: the opening is the answer paragraph // the opening: what follows the H1 (title band, lede, answer-first block), first 1,500 characters of text
       assert.equal(t.split(NAME[key]).length - 1, 1, `exact name once in the opening: ${t.slice(0, 400)}`);
-      assert.ok(!t.includes(other), 'the other property is not named in the opening');
+      assert.ok(!t.includes(other) && !strip(h.slice(at + 5)).slice(0, 1500).includes(other), 'the other property is not named in the opening');
     });
     test(`/${f}: no variant of the profile name anywhere on the page`, () => {
       const t = strip(html[f]);

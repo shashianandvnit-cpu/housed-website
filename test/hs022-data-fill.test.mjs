@@ -53,6 +53,7 @@ for (const [page, key, list, own, other] of [['pg-in-kharadi', 'infinity', INF, 
     assert.equal(frames.length, 0, 'no iframe: a static map image linked to directions (19 Dec 2026)');
     assert.match(h, new RegExp(`<img src="/img/map/${key}-[^"]+\\.webp"[^>]*loading="lazy"`));
     assert.ok(!decode(h).includes(other), 'the other PG map is absent');
+    assert.doesNotMatch(h, new RegExp(`/img/map/${key === 'infinity' ? 'goodluck' : 'infinity'}-`), 'nor its static map image');
     assert.equal((h.match(/class="[^"]*\bgr-block\b/g) ?? []).length, 1);
     const blk = decode(h.match(/<section class="sec gr-block[\s\S]*?<\/section>/)[0]);
     for (const [n, q] of list) assert.ok(blk.includes(`“${q}”`) && blk.includes(n), n);

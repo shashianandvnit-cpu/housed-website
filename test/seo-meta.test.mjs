@@ -54,6 +54,7 @@ test('the three Goodluck pages say "pure veg" and "Jain" in the title and the de
     assert.ok(!/Jain/.test(h1(p)), `${p}: Jain sits on the line under the H1 so the H1 fits 2 lines at 390 px: ${h1(p)}`);
     const under = html[p].match(/<\/h1>\s*<(?:p|div)[^>]*>([\s\S]*?)<\/(?:p|div)>/);
     if (p !== 'girls-pg-in-viman-nagar') assert.ok(under && /Jain/.test(text(under[1])), `${p}: the element directly after the H1 names Jain`);
+    else assert.match(html[p], /<ul class="sum" data-summary>(?:(?!<\/ul>)[\s\S])*Jain/, `${p}: the summary under the opening names Jain (19 Dec 2026: the first screen sits under the H1)`);
   }
 });
 
@@ -202,18 +203,21 @@ const allText = () => {
 
 test('AC and EON pages carry the same reviews link block and booking form as /pg-in-kharadi (WB1; the star and count left 19 Nov 2026)', () => {
   const ratingOf = (p) => (html[p].match(/<div class="rating[^"]*"><a [\s\S]*?<\/div>/) || [''])[0].replace(/ m-only/, '');
-for (const p of ['pg-near-eon-it-park']) { // 19 Dec 2026: the release pages show the rating as text
-    assert.match(ratingOf(p), /on Google from \d+ reviews/, `${p} rating block`);
+  const want = ratingOf('pg-in-kharadi'); // 19 Dec 2026: the release pages show the rating as text
+  assert.match(want, /<a href="https:\/\/www\.google\.com\/maps\/place\/Housed\+Infinity\+PG\+-\+Kharadi\+Branch\/@18\.5655977,73\.945164,17z\/data=!3m1!4b1!4m6!3m5!1s0x3bc2c345f8a20873:0xfb8985a584ac7c59!8m2!3d18\.5655977!4d73\.945164">\d\.\d on Google from \d+ reviews<\/a>/);
+  for (const p of ['ac-pg-in-kharadi', 'pg-near-eon-it-park']) {
+    assert.equal(ratingOf(p), want, `${p} rating block`);
     assert.match(html[p], /<div id="wa-form" class="waf"/, `${p} booking form`);
     assert.match(html[p], /<input id="w-prop" type="hidden" value="Housed Infinity PG, Kharadi">/, `${p} form sends Housed Infinity PG`); // one PG: no select (29 Nov 2026)
   }
 });
 
 test('the AC, EON and Symbiosis sticky bars are WhatsApp us, Call and Book a visit, and Book a visit lands on the on-page form (WB1, fixes 3)', () => {
-  for (const p of ['pg-near-symbiosis-viman-nagar']) { // 19 Dec 2026: the EON page has the two-button bar
+  for (const p of ['ac-pg-in-kharadi', 'pg-near-eon-it-park', 'pg-near-symbiosis-viman-nagar']) {
     const bar = html[p].match(/<div class="cta-bar">([\s\S]*?)<\/div>/)[1];
     const links = [...bar.matchAll(/<a [^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => [m[1].startsWith('https://wa.me') ? 'wa' : m[1], text(m[2]).trim()]);
-    assert.deepEqual(links, [['wa', 'WhatsApp us'], ['tel:+918000580800', 'Call'], ['#visit', 'Book a visit']], `${p} sticky bar`);
+    const two = [['wa', 'WhatsApp us'], ['tel:+918000580800', 'Call']]; // 19 Dec 2026: the release pages have the two-button bar
+    assert.deepEqual(links, p === 'pg-near-symbiosis-viman-nagar' ? [...two, ['#visit', 'Book a visit']] : two, `${p} sticky bar`);
     assert.ok(!/See the PG/.test(html[p]), `${p} still says See the PG`);
     const target = html[p].match(/<(?:aside|section)[^>]*id="visit"[^>]*>([\s\S]*?)<\/(?:aside|section)>/);
     assert.ok(target && /id="wa-form"/.test(target[1]), `${p}: #visit is the aside holding the booking form`);
@@ -616,7 +620,7 @@ test('DC2: no Goodluck curfew or visiting-rule sentence is published on any page
   const HOURS = /Gate closes 22:30 and opens 06:00\.?/gi; // item 21 (19 Dec 2026): the girls page only
   const SAID = /Female visitors and family are welcome, up to the common area\.|Can female visitors and family visit Goodluck Girls PG\?/gi; // Shashi, 19 Dec 2026: the one visitor fact
   for (const p of ['girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-symbiosis-viman-nagar']) {
-    const known = (s) => (p === 'girls-pg-in-viman-nagar' ? s.replace(SAID, '').replace(HOURS, '') : s.replace(SAID, ''));
+    const known = (s) => (p === 'girls-pg-in-viman-nagar' ? s.replace(SAID, '').replace(HOURS, '') : s);
     for (const sent of pageSentences(html[p])) assert.ok(!RE.test(known(sent)), `${p}: ${sent}`);
     assert.ok(!RE.test(known(text(html[p])).replace(/visitors without JavaScript/g, '')), `${p} text`);
   }

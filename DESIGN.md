@@ -63,7 +63,7 @@ No shadows except under the floating phone bar and the open menu. Depth comes fr
 ### Do:
 - **Do** keep one filled button per screen.
 - **Do** keep layout shift at 0: every image has width and height.
-- **Do** keep inline CSS under 20 KB compressed.
+- **Do** keep inline CSS under 20 KB compressed (gzip). The limit is the compressed size, not raw (Shashi, 19 Dec 2026).
 - **Do** show a room photo whole where the space allows.
 
 ### Don't:

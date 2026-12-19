@@ -176,6 +176,24 @@ test('llms-full.txt (scripts/page-text.mjs) keeps each flat table row with its c
   assert.deepEqual(lines.filter((l) => /^(from ₹[\d,]+|₹[\d,]+, plus electricity|₹11,250|₹8,750|₹31,200|₹22,300)$/.test(l)), []);
 });
 
+// PropertyPage.astro (19 Dec 2026): one line under the first screen of the two property pages, figures from flat-rents.js and offers.js.
+test('PropertyPage.astro: the line under the first screen is on the two property pages only, after the callback form and before the chips', async () => {
+  const { APPROVED, lineMarkup } = await import('./no-flat.mjs');
+  for (const [p, area] of [['pg-in-kharadi', 'kharadi'], ['girls-pg-in-viman-nagar', 'vimanNagar']]) {
+    const h = page(p), at = h.indexOf(lineMarkup(APPROVED[area]));
+    assert.ok(at > 0, `${p}: ${lineMarkup(APPROVED[area])}`);
+    assert.equal(h.split('class="flat-line"').length, 2, `${p}: once`);
+    assert.ok(at > h.indexOf('data-first-end') && at < h.indexOf('class="chips'), `${p}: between the first screen and the chips`);
+    assert.ok(h.indexOf('data-callback') < at && h.indexOf('id="compare"') > at, `${p}: after the form, linking down to the table`);
+  }
+  for (const p of ['ac-pg-in-kharadi', 'pg-near-offices-kharadi', 'working-women-pg-viman-nagar', 'single-or-double-room-in-kharadi', 'pg-guide-kharadi-viman-nagar']) assert.doesNotMatch(page(p), /flat-line/, p);
+  const source = fs.readFileSync('src/components/PropertyPage.astro', 'utf8') + fs.readFileSync('src/data/flat-rents.js', 'utf8').split('\n').filter((l) => l.includes('teaser')).join();
+  assert.doesNotMatch(source, /₹\s?[\d,]{4,}|31,?200|22,?300/, 'no figure typed into the line');
+  const changed = page('pg-in-kharadi').replace('₹31,200 a month. Here', '₹31,000 a month. Here');
+  const { withoutApproved } = await import('./no-flat.mjs');
+  assert.match(withoutApproved(changed, 'kharadi'), /₹31,000/, 'a changed line stays in front of the guards');
+});
+
 // ---- in a browser ----
 const skip = !chromePath() && 'no Chrome on this machine';
 let server, chrome;

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { OUT, page, PROPERTY } from './design29-build.mjs';
-import { withoutApproved, approvedLines } from './no-flat.mjs';
+import { withoutApproved, approvedLines, APPROVED } from './no-flat.mjs';
 import { places } from '../src/data/site.js';
 import { offers, goodluckSharing } from '../src/data/offers.js';
 
@@ -47,7 +47,7 @@ const plain = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/
 const blocksOf = (f, s) => {
   if (f.endsWith('.json')) return strings(JSON.parse(s));
   // 19 Dec 2026: llms-full.txt may carry the approved Kharadi rows exactly; ₹17,500 there is a flat's rent, not Goodluck's.
-  if (!f.endsWith('.html')) return s.split('\n').filter((l) => !approvedLines('kharadi').has(l));
+  if (!f.endsWith('.html')) return s.split('\n').filter((l) => !approvedLines('kharadi').has(l) && l !== `${APPROVED.vimanNagar.line} See the comparison.`); // the second is the approved line under the Goodluck first screen
   const ld = [...s.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap((m) => strings(JSON.parse(m[1])));
   // All body text, cut at block ends. Spans stay with their block, so a row's own label ("Goodluck rooms") counts as naming the PG.
   // In the approved Viman Nagar table the column header names Goodluck, so its cells are not read one by one.

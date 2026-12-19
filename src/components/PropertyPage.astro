@@ -20,6 +20,8 @@ import { HERO_SIZES } from '../data/gallery-sizes.js';
 import { firstPhoto } from '../data/first-photo.js';
 import Opening from './Opening.astro';
 import FlatCompare from './FlatCompare.astro';
+import { flats } from '../data/flat-rents.js';
+import { offers } from '../data/offers.js';
 import { dedupeFaqs } from '../data/schema.js';
 import AnswerFirst from './AnswerFirst.astro'; // answer-first block, pricing table, Last updated
 import { answerFirst } from '../data/answer-first.js';
@@ -52,6 +54,11 @@ const all = dedupeFaqs(c.quick ?? [], c.faqs);
 const FIRST = 5;
 const head = all.slice(0, FIRST), rest = all.slice(FIRST);
 const from = `${c.key === 'goodluck' ? 'Goodluck rooms from' : 'From'} ${c.priceCards[c.key === 'infinity' ? 1 : 0].v} a month`;
+// The one line under the first screen (19 Dec 2026): the first flat table's total against our price on the same card.
+const area = c.key === 'infinity' ? 'kharadi' : 'vimanNagar';
+const flat = flats[area], shown = flat.tables[0];
+const here = `${shown.from ? 'from ' : ''}${offers[flat.property].priceCards.find((p) => p.l === shown.card).v}`;
+const line = flat.teaser(`₹${shown.total.toLocaleString('en-IN')}`, here);
 ---
 <Base {...meta} wa={c.wa} preload={preload}>
   <div class="pg">
@@ -60,6 +67,7 @@ const from = `${c.key === 'goodluck' ? 'Goodluck rooms from' : 'From'} ${c.price
       <h1 id="h1" tabindex="-1">{c.h1}</h1>
       {!c.safety && <div class="sub">{c.sub}</div>}
       <FirstScreen property={c.key} photo cards={c.priceCards} facts={c.safety} incl={c.incl} />
+      <p class="flat-line">{line} <a href="#compare">See the comparison.</a></p>
       <Chips rent="rent" rooms="rooms" location="commute" reviews="gr-h" faq="faqs" />
       {c.audience && <p class="who">{c.audience}</p>}
       <Opening path={meta.path} />
@@ -107,7 +115,7 @@ const from = `${c.key === 'goodluck' ? 'Goodluck rooms from' : 'From'} ${c.price
         </ul>
       </section>
 
-      <FlatCompare area={c.key === 'infinity' ? 'kharadi' : 'vimanNagar'} />
+      <FlatCompare area={area} />
 
       <CommuteCard which={c.key} noTimes={c.noTimes} note={c.commuteNote} heading={c.commuteHeading} />
 
@@ -157,4 +165,5 @@ const from = `${c.key === 'goodluck' ? 'Goodluck rooms from' : 'From'} ${c.price
   @media (min-width:400px) and (max-width:430.98px){.top .gallery{margin-top:15px}}
   @media (min-width:1024px){.top .gallery{margin-top:14px}}
   .fs-facts{margin:0;font-size:var(--f-n);font-weight:600}
+  .flat-line{margin:0;font-size:var(--f-n)}
 </style>

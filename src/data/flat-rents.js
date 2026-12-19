@@ -4,6 +4,7 @@ export const flats = {
   kharadi: {
     property: 'infinity',
     heading: 'What does a room in a Kharadi flat cost against a room here?',
+    teaser: (flat, here) => `A room in a Kharadi flat costs about ${flat} a month. Here it is ${here} plus electricity.`, // under the first screen of the property page
     guideId: 'compare',
     tables: [
       {
@@ -50,6 +51,7 @@ export const flats = {
   vimanNagar: {
     property: 'goodluck',
     heading: 'What does sharing a flat in Viman Nagar cost against a bed here?',
+    teaser: (flat, here) => `Sharing a flat in Viman Nagar costs about ${flat} a month each. Here it is ${here} plus electricity.`,
     guideId: 'compare-viman-nagar',
     tables: [
       {
@@ -62,7 +64,7 @@ export const flats = {
           { item: 'Groceries, gas', flat: 5850, home: 'Meals included' },
           { item: 'Housekeeping maid', flat: 1460, home: 'Included' },
           { item: 'WiFi', flat: 300, home: 'Included' },
-          { item: 'Electricity, water', flat: 670, home: 'On actuals' },
+          { item: 'Electricity, water', flat: 670, home: 'Electricity on actuals' },
         ],
         total: 22300,
       },
@@ -75,7 +77,7 @@ export const flats = {
           { item: 'Groceries, gas', flat: 5820, home: 'Meals included' },
           { item: 'Housekeeping maid', flat: 970, home: 'Included' },
           { item: 'WiFi', flat: 300, home: 'Included' },
-          { item: 'Electricity, water', flat: 590, home: 'On actuals' },
+          { item: 'Electricity, water', flat: 590, home: 'Electricity on actuals' },
         ],
         total: 17300,
       },

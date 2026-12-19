@@ -12,6 +12,7 @@ export const APPROVED = {
   kharadi: {
     method: 'flat-method',
     captions: ['Single room, per person a month', 'Double sharing, per person a month'],
+    line: `A room in a Kharadi flat costs about ₹31,200 a month. Here it is ${single} plus electricity.`,
     footnote: 'Flat rent is the median of 35 Kharadi rooms listed in December 2026. Cook, groceries, maid, WiFi and electricity are estimates.',
     tables: [
       [['Cost', 'Own room in a shared flat', 'Housed Single AC'],
@@ -25,14 +26,15 @@ export const APPROVED = {
   vimanNagar: {
     method: 'flat-method-viman-nagar',
     captions: ['Double sharing, per person a month', 'Triple sharing, per person a month'],
+    line: `Sharing a flat in Viman Nagar costs about ₹22,300 a month each. Here it is from ${double} plus electricity.`,
     footnote: 'Flat rent is the median of 14 furnished Viman Nagar society flats listed in December 2026. Cook, groceries, maid, WiFi and electricity are estimates.',
     tables: [
       [['Cost', '2BHK flat shared by four', 'Goodluck Double sharing'],
         ['Rent', '₹11,250', `from ${double}`], ['Furniture', 'In rent', 'Included'], ['Cook', '₹2,750', 'Meals included'], ['Groceries, gas', '₹5,850', 'Meals included'],
-        ['Housekeeping maid', '₹1,460', 'Included'], ['WiFi', '₹300', 'Included'], ['Electricity, water', '₹670', 'On actuals'], ['Typical total', '₹22,300', `from ${double}, plus electricity`]],
+        ['Housekeeping maid', '₹1,460', 'Included'], ['WiFi', '₹300', 'Included'], ['Electricity, water', '₹670', 'Electricity on actuals'], ['Typical total', '₹22,300', `from ${double}, plus electricity`]],
       [['Cost', '2BHK flat shared by six', 'Goodluck Triple sharing'],
         ['Rent', '₹7,500', triple], ['Furniture', 'In rent', 'Included'], ['Cook', '₹2,080', 'Meals included'], ['Groceries, gas', '₹5,820', 'Meals included'],
-        ['Housekeeping maid', '₹970', 'Included'], ['WiFi', '₹300', 'Included'], ['Electricity, water', '₹590', 'On actuals'], ['Typical total', '₹17,300', `${triple}, plus electricity`]],
+        ['Housekeeping maid', '₹970', 'Included'], ['WiFi', '₹300', 'Included'], ['Electricity, water', '₹590', 'Electricity on actuals'], ['Typical total', '₹17,300', `${triple}, plus electricity`]],
     ],
   },
 };
@@ -43,11 +45,14 @@ const markup = (caption, [head, ...rows]) => {
   return `<table class="cmp" data-flat><caption>${caption}</caption><thead>${tr(head.map((c) => `<th scope="col">${c}</th>`))}</thead><tbody>${rows.slice(0, -1).map(line).join('')}</tbody><tfoot>${line(rows.at(-1))}</tfoot></table>`;
 };
 
-/** A built page without the approved flat tables and footnote of `area` ('kharadi' or 'vimanNagar'). */
+export const lineMarkup = (a) => `<p class="flat-line">${a.line} <a href="#compare">See the comparison.</a></p>`;
+
+/** A built page without the approved flat tables, the line under the first screen and footnote of `area` ('kharadi' or 'vimanNagar'). */
 export const withoutApproved = (html, area) => {
   const a = APPROVED[area];
   let out = html;
   a.tables.forEach((t, i) => { out = out.replaceAll(markup(a.captions[i], t), ''); });
+  out = out.replaceAll(lineMarkup(a), '');
   for (const page of ['', '/pg-guide-kharadi-viman-nagar']) out = out.replaceAll(`<p class="terms">${a.footnote} <a href="${page}#${a.method}">How we worked this out</a></p>`, '');
   return out;
 };

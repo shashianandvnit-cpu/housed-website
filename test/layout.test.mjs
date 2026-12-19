@@ -164,7 +164,7 @@ test('inline CSS is under 20 KB compressed on each page', { skip }, () => {
 // Shashi, 19 Dec 2026: the cost table must not push the callback form, WhatsApp or Call down on a 390 px screen. Figures are live (main d782ce4):
 // top of the page to the callback form. Change them only when the content above the form changes on purpose. On a phone the header buttons are
 // hidden and Call and WhatsApp sit in the fixed bottom bar. NOT covered: the button rows and the WhatsApp form further down the content move down
-// by the table's height, because the table is placed after the price cards. That is an open point for Shashi (report, 19 Dec 2026).
+// by the table's height, because the table is placed after the price cards. Shashi accepted this on 19 Dec 2026.
 const LIVE_390 = { 'pg-in-kharadi': [545], 'ac-pg-in-kharadi': [526], 'pg-near-offices-kharadi': [365], 'pg-near-eon-it-park': [389], 'single-room-pg-in-kharadi': [365], 'girls-pg-in-viman-nagar': [600] };
 const NO_FORM = ['working-professionals-pg-kharadi', 'single-or-double-room-in-kharadi', 'working-women-pg-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'pg-near-business-parks-viman-nagar'];
 test('the callback form sits no lower than on live at 390 px, and Call and WhatsApp stay in the bottom bar', { skip }, async () => {
@@ -179,4 +179,24 @@ test('the callback form sits no lower than on live at 390 px, and Call and Whats
   assert.deepEqual(lower.map(([p]) => p), [], JSON.stringify(now));
   assert.deepEqual(NO_FORM.filter((p) => now[p].length), [], `a form or header button has appeared: ${JSON.stringify(now)}`);
   assert.deepEqual(bar, []);
+});
+
+// The one line under the first screen of the two property pages (19 Dec 2026): it moves no callback form at any width, and the page does not
+// shift while it loads. The last part shows the shift check can fail: content inserted above the fold is counted.
+// Every shift is counted: Chrome marks those within 500 ms of the viewport being set as user input, and no one is typing here.
+const SHIFT = `new Promise((ok) => { let v = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) v += e.value; }).observe({ type: 'layout-shift', buffered: true }); setTimeout(() => ok(v), 300); })`;
+const FORMS = `[...document.querySelectorAll('[data-callback]')].filter((e) => e.getClientRects().length).map((e) => Math.round(e.getBoundingClientRect().top + scrollY))`;
+test('the line under the first screen moves no callback form and adds no layout shift', { skip }, async () => {
+  for (const p of ['pg-in-kharadi', 'girls-pg-in-viman-nagar']) for (const width of [360, 390, 768, 1024, 1280, 1440]) {
+    await chrome.open(`${server.url}/${p}`, { width, height: 844 });
+    assert.equal(await chrome.evaluate(SHIFT), 0, `${p} ${width}: layout shift`);
+    const withLine = await chrome.evaluate(FORMS);
+    assert.ok(withLine.length, `${p} ${width}: a callback form is on the page`);
+    assert.equal(await chrome.evaluate(`document.querySelectorAll('.flat-line').length`), 1, `${p} ${width}: the line`);
+    const without = await chrome.evaluate(`(() => { document.querySelector('.flat-line').remove(); return ${FORMS}; })()`);
+    assert.deepEqual(withLine, without, `${p} ${width}: the form moved with the line`);
+  }
+  await chrome.open(`${server.url}/pg-in-kharadi`, { width: 390, height: 844 });
+  await chrome.evaluate(`new Promise((r) => { const d = document.createElement('div'); d.style.height = '200px'; document.body.prepend(d); requestAnimationFrame(() => requestAnimationFrame(r)); })`);
+  assert.ok(await chrome.evaluate(SHIFT) > 0, 'the shift check sees a shift');
 });

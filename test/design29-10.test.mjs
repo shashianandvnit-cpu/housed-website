@@ -22,9 +22,11 @@ test('item 10: every gallery photo has a 660 px file under a new name, smaller t
     for (const t of imgs.slice(1)) assert.ok(t.includes('sizes="(min-width: 1024px) 22vw, calc(100vw - 40px)"'), t);
     const pre = h.match(/<link rel="preload" as="image"[^>]*imagesrcset[^>]*>/)[0].match(/imagesrcset="([^"]+)"/)[1];
     const hero = gal.match(/<source type="image\/avif" srcset="([^"]+)"/)?.[1] ?? imgs[0].match(/srcset="([^"]+)"/)[1];
-    const first = h.match(/<picture class="fs-photo">\s*<img[^>]*srcset="([^"]+)"/)?.[1] ?? hero; // 19 Dec 2026: the preload follows the photo that is first on the page
+    const first = h.match(/<picture class="fs-photo[^"]*">[\s\S]*?<img[^>]*srcset="([^"]+)"/)?.[1] ?? hero; // 19 Dec 2026: the preload follows the photo that is first on the page
     assert.equal(pre, first, `${p}: preload and first photo offer the same files`);
     assert.match(pre, /-660\./);
+    const wide = h.match(/<link rel="preload" as="image"[^>]*media="\(min-width: 1024px\)"[^>]*>/)?.[0].match(/imagesrcset="([^"]+)"/)?.[1];
+    assert.equal(wide, hero, `${p}: from 1024 px the preload is the large gallery photo`);
   }
 });
 

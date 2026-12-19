@@ -12,8 +12,13 @@ test('a link colour inside a page header never reaches the buttons', () => {
 });
 
 test('the focus ring on the dark footer and in the photo viewer is the light colour', () => {
-  const rule = css.match(/([^{}]*):focus-visible\{outline-color:var\(--ground\)\}/g)?.join(' ') ?? '';
+  const rule = css.match(/([^{}]*):focus-visible\{outline-color:var\(--on-band\)\}/g)?.join(' ') ?? '';
   for (const box of ['.foot', '.photo-viewer', '.dark']) assert.ok(rule.includes(`${box} :focus-visible`), `${box} has a light focus ring`);
+});
+
+test('on-band is the light ground colour in the light theme', () => {
+  assert.match(css, /--on-band:#f7f1df;/);
+  assert.match(css, /--ground:#f7f1df;/);
 });
 
 test('paragraphs in a dark prose section use the on-dark colour', () => {
@@ -24,7 +29,7 @@ test('paragraphs in a dark prose section use the on-dark colour', () => {
 test('outline buttons change on hover, as they did before the restyle', () => {
   assert.ok(!css.includes('.btn--ghost,.btn--ghost:hover{'), 'the resting rule also sets the hover look, so hover does nothing');
   assert.ok(css.indexOf('.btn--ghost:hover{background:var(--surface);color:var(--text)}') > css.indexOf('.btn--ghost{background:transparent;color:var(--text);border:1px solid'), 'a hover rule follows the resting rule');
-  assert.match(css, /\.dark \.btn--ghost:hover\{background:rgba\(255,255,255,\.16\);color:var\(--ground\)\}/); // .btn:hover would otherwise set the filled button's text colour
+  assert.match(css, /\.dark \.btn--ghost:hover\{background:rgba\(255,255,255,\.16\);color:var\(--on-band\)\}/); // .btn:hover would otherwise set the filled button's text colour
 });
 
 test('folded FAQ questions use the body font, as on /faq', () => {

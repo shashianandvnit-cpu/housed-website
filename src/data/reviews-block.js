@@ -7,7 +7,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 export const firstName = (name) => { const w = String(name ?? '').trim().split(/\s+/)[0] ?? ''; return w ? w.charAt(0).toUpperCase() + w.slice(1) : ''; };
 const httpsUrl = (u) => (/^https:\/\/[^\s"'<>]+$/.test(String(u ?? '').trim()) ? String(u).trim() : '');
 
-const CSS = '<style>.gr-block .gr-list{display:grid;gap:14px;margin:0;padding:0}.gr-block .gr-q{margin:0;padding:14px 16px;background:var(--ground);border:1px solid var(--rule);border-radius:var(--r-card);line-height:1.55}.gr-block .gr-q blockquote{margin:0}.gr-block .gr-q figcaption{margin:8px 0 0;font-weight:700}.gr-block .gr-more{margin:16px 0 0}</style>';
+const CSS = '<style>.gr-block .gr-list{display:grid;gap:14px;margin:0;padding:0}.gr-block .gr-q{margin:0;padding:14px 16px;background:var(--ground);border:1px solid var(--rule);border-radius:var(--r-card);line-height:1.55}.gr-block .gr-q blockquote{margin:0}@media (max-width:599.98px){.gr-block .gr-q{padding-inline:0;border-width:1px 0 0;border-radius:0;background:none}}.gr-block .gr-q figcaption{margin:8px 0 0;font-weight:700}.gr-block .gr-more{margin:16px 0 0}</style>';
 
 /** @param {{excerpts: {name: string, quote: string}[] | undefined, profileUrl: string, property: string}} a */
 export function reviewsBlockHtml({ excerpts, profileUrl, property }) {

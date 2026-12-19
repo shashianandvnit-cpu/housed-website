@@ -37,7 +37,8 @@ const hero = first.avif
   ? { href: `${firstBase}-800.avif`, srcset: avifVariants(firstBase), sizes: HERO_SIZES, type: 'image/avif' }
   : { href: `${firstBase}-800.webp`, srcset: heroWebp(firstBase), sizes: HERO_SIZES };
 const fp = firstPhoto(c.key); // the first-screen photo is first on both widths; without one, the first gallery photo is
-const preload = { ...(fp ? { href: fp.src, srcset: fp.srcset, sizes: fp.sizes } : hero), high: false }; // the <img> itself carries fetchpriority
+// Phones show the first-screen photo (its <img> carries fetchpriority); from 1024 px the first gallery photo is the large one.
+const preload = fp ? [{ href: fp.src, srcset: fp.srcset, sizes: fp.sizes, media: '(max-width: 1023.98px)', high: false }, { ...hero, media: '(min-width: 1024px)', high: false }] : { ...hero, high: false };
 // Room cards use gallery photos by id, so their size and alt text always come from gallery.js.
 const rooms = c.rooms.map((r) => {
   if (r.photo === null) return { ...r, img: null, base: null }; // a room type with no photo of its own shows text only
@@ -66,7 +67,6 @@ const from = `${c.key === 'goodluck' ? 'Goodluck rooms from' : 'From'} ${c.price
     <Gallery property={c.key} altSuffix={`, ${places[c.key].gbp}`} />
   </div>
 
-  <span id="rent"></span>
   <div class="prices" role="region" aria-label="Prices">
     <div class="terms">{c.terms}</div>
     <div class="terms">Electricity is billed on actuals, per unit at the MSEB rate.</div>
@@ -81,6 +81,7 @@ const from = `${c.key === 'goodluck' ? 'Goodluck rooms from' : 'From'} ${c.price
 
   <div class="grid">
     <main id="main" tabindex="-1" class="col">
+      <span id="rent"></span>
       {af && <RentTable a={af} rooms={rooms} />}
       {af && <AnswerFirst property={c.key} />}
 

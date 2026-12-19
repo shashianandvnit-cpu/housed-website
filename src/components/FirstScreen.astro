@@ -13,7 +13,9 @@ const first = photo ? firstPhoto(property) : null;
   <Rating property={property} />
   {facts && <p class="fs-facts">{facts}</p>}
   {first && (
-    <picture class="fs-photo">
+    <picture class={`fs-photo${first.im.h > first.im.w ? ' fs-photo--tall' : ''}`}>
+      {/* Desktop shows this room in the gallery, so it does not download the copy. */}
+      <source media="(min-width: 1024px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
       <img src={first.src} srcset={first.srcset} sizes={first.sizes} width={first.im.w} height={first.im.h} alt={`${first.im.alt}, ${places[property].gbp}`} fetchpriority="high" decoding="async" />
     </picture>
   )}

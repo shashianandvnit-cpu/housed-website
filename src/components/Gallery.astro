@@ -18,7 +18,7 @@ const n = items.length;
       const sizes = i === 0 ? HERO_SIZES : '(min-width: 1024px) 22vw, calc(100vw - 40px)';
       const avifset = `${base}-400.avif 400w, ${base}-660.avif 660w, ${base}-800.avif 800w, ${base}-1200.avif 1200w`;
       return (
-        <button type="button" class="g-item" data-i={i} aria-label={`Open photo ${i + 1} of ${n}`}>
+        <button type="button" class="g-item" data-i={i} aria-label={`Open photo ${i + 1} of ${n}: ${im.alt}`}>
           {i === 0 ? (
             <picture>
               {im.avif && <source type="image/avif" srcset={avifset} sizes={sizes} />}

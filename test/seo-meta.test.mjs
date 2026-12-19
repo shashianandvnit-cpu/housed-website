@@ -177,7 +177,7 @@ test('hero image: sizes fits a roughly 370 px slot, and the preload says the sam
     const sizes = html[p].match(/<source type="image\/avif"[^>]*sizes="([^"]*)"/)[1];
     const pre = html[p].match(/<link rel="preload" as="image"[^>]*imagesizes="([^"]*)"/)[1];
     assert.equal(sizes, '(min-width: 1024px) 45vw, calc(100vw - 40px)', p);
-    const first = html[p].match(/<picture class="fs-photo">\s*<img[^>]*sizes="([^"]*)"/)?.[1] ?? sizes; // 19 Dec 2026: the preload follows the photo that is first on the page
+    const first = html[p].match(/<picture class="fs-photo[^"]*">[\s\S]*?<img[^>]*sizes="([^"]*)"/)?.[1] ?? sizes; // 19 Dec 2026: the preload follows the photo that is first on the page
     assert.equal(pre, first, `${p}: the preload and the first image agree`);
   }
 });

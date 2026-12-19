@@ -39,10 +39,11 @@ for (const p of SIX) {
     assert.match(text(s[0]), /non-refundable/);
     assert.ok(h.indexOf('data-booking') < h.indexOf('id="visit"'));
   });
-  test(`${p}: a room photo beside the H1 on desktop, and FAQ rows are native details`, () => {
-    const h = body(p), pic = h.match(/<picture class="fs-photo( d-only)?">[\s\S]*?<\/picture>/);
+  test(`${p}: one room photo on desktop (19 Dec 2026), and FAQ rows are native details`, () => {
+    const h = body(p), pic = h.match(/<picture class="fs-photo[^"]*">[\s\S]*?<\/picture>/);
     assert.ok(pic, 'photo');
-    assert.ok(!/media="\(min-width: 1024px/.test(pic[0]), 'not swapped away on desktop');
+    // a property page shows its gallery from 1024 px, so its first-screen copy is not downloaded there; the other pages keep theirs
+    assert.equal(/media="\(min-width: 1024px/.test(pic[0]), h.includes('id="g-strip"'));
     assert.ok([...h.matchAll(/<details[^>]*><summary><h3/g)].length >= 5);
   });
 }

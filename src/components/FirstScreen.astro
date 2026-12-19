@@ -4,15 +4,17 @@ import Rating from './Rating.astro';
 import CallbackForm from './CallbackForm.astro';
 import Features from './Features.astro';
 import { places } from '../data/site.js';
+import { firstPhoto } from '../data/first-photo.js';
 // photo: phones and desktop (beside the H1). side: a desktop-only photo, for pages whose phone photo sits lower down.
 const { property, photo, side, cards, from, facts, incl } = Astro.props; // incl: what every room line includes
+const first = photo ? firstPhoto(property) : null;
 ---
 <div class="fs">
   <Rating property={property} />
   {facts && <p class="fs-facts">{facts}</p>}
-  {photo && (
+  {first && (
     <picture class="fs-photo">
-      <img src={`/img/first/${property}.webp`} width="960" height="540" alt={`${photo}, ${places[property].gbp}`} fetchpriority="high" decoding="async" />
+      <img src={first.src} srcset={first.srcset} sizes={first.sizes} width={first.im.w} height={first.im.h} alt={`${first.im.alt}, ${places[property].gbp}`} fetchpriority="high" decoding="async" />
     </picture>
   )}
   {side && (

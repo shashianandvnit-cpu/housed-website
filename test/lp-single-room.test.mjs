@@ -23,8 +23,9 @@ test('single room: the single price, the callback form and the answer come first
 });
 
 test('every hero page preloads exactly one image (the single room included since it took the first-screen template, 19 Dec 2026)', () => {
-  const preloads = (p) => (page(p).match(/<link rel="preload" as="image"/g) ?? []).length;
-  for (const p of ['single-room-pg-in-kharadi', 'pg-in-kharadi', 'girls-pg-in-viman-nagar', 'pg-near-eon-it-park', 'pg-near-offices-kharadi', 'ac-pg-in-kharadi']) assert.equal(preloads(p), 1, p);
+  // One per screen width: a page whose first photo differs by width carries two links with opposite media.
+  const preloads = (p, wide) => (page(p).match(/<link rel="preload" as="image"[^>]*>/g) ?? []).filter((l) => !(wide ? /media="\(max-width/ : /media="\(min-width/).test(l)).length;
+  for (const p of ['single-room-pg-in-kharadi', 'pg-in-kharadi', 'girls-pg-in-viman-nagar', 'pg-near-eon-it-park', 'pg-near-offices-kharadi', 'ac-pg-in-kharadi']) for (const wide of [false, true]) assert.equal(preloads(p, wide), 1, `${p} ${wide ? 'desktop' : 'phone'}`);
 });
 
 test('Goodluck wording names the PG once in the fact block and each catalog description, and not again in the guide row', () => {

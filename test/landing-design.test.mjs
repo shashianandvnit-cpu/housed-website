@@ -42,7 +42,7 @@ for (const p of SIX) {
   test(`${p}: a room photo beside the H1 on desktop, and FAQ rows are native details`, () => {
     const h = body(p), pic = h.match(/<picture class="fs-photo( d-only)?">[\s\S]*?<\/picture>/);
     assert.ok(pic, 'photo');
-    assert.ok(!/min-width: 1024px/.test(pic[0]), 'not swapped away on desktop');
+    assert.ok(!/media="\(min-width: 1024px/.test(pic[0]), 'not swapped away on desktop');
     assert.ok([...h.matchAll(/<details[^>]*><summary><h3/g)].length >= 5);
   });
 }

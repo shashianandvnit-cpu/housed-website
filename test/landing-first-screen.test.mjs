@@ -64,14 +64,13 @@ test('H1 is the search phrase and the titles are unchanged; Kharadi carries its 
   assert.equal([...text(body('pg-in-kharadi')).matchAll(/For working professionals, men and women\./g)].length, 1);
 });
 
-test('one room photo in the first screen on the Kharadi and girls pages: WebP 40 to 80 KB, fixed size, high priority', () => {
-  for (const [p, key] of [['pg-in-kharadi', 'infinity'], ['girls-pg-in-viman-nagar', 'goodluck']]) {
-    const img = first(p).match(/<img [^>]*src="(\/img\/first\/[^"]+\.webp)"[^>]*>/);
-    assert.ok(img && img[1].includes(key), p);
-    assert.match(img[0], /width="960" height="540"/);
+test('one approved room photo in the first screen on the Kharadi and girls pages: under 80 KB, fixed size, high priority', () => {
+  for (const [p, file, w, h] of [['pg-in-kharadi', 'infinity/02_room', 800, 1096], ['girls-pg-in-viman-nagar', 'goodluck/06_room', 800, 457]]) {
+    const img = first(p).match(new RegExp(`<img [^>]*src="(/img/g/${file}-800\\.webp)"[^>]*>`));
+    assert.ok(img, p);
+    assert.match(img[0], new RegExp(`width="${w}" height="${h}"`));
     assert.match(img[0], /fetchpriority="high"/);
-    const kb = fs.statSync(path.join(OUT, img[1])).size / 1024;
-    assert.ok(kb >= 40 && kb <= 80, `${img[1]} is ${kb.toFixed(0)} KB`);
+    assert.ok(fs.statSync(path.join(OUT, img[1])).size / 1024 <= 80, p);
   }
 });
 

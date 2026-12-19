@@ -17,6 +17,7 @@ import StickyBar from './StickyBar.astro';
 import { gallery, roomPhotos } from '../data/gallery.js';
 import { ping, places } from '../data/site.js';
 import { HERO_SIZES } from '../data/gallery-sizes.js';
+import { firstPhoto } from '../data/first-photo.js';
 import Opening from './Opening.astro';
 import FlatCompare from './FlatCompare.astro';
 import { dedupeFaqs } from '../data/schema.js';
@@ -31,13 +32,12 @@ const variants = (base) => [400, 800, 1200].map((w) => `${base}-${w}.webp ${w}w`
 const heroWebp = (base) => [400, 660, 800, 1200].map((w) => `${base}-${w}.webp ${w}w`).join(', '); // gallery photos only; room cards keep variants()
 const first = gallery[c.key][0];
 const firstBase = `/img/g/${c.key}/${first.id}`;
-// From 1024 px the first gallery photo is the LCP element (AVIF where the gallery has it); on phones it is the room photo of the first screen.
 const avifVariants = (base) => [400, 660, 800, 1200].map((w) => `${base}-${w}.avif ${w}w`).join(', ');
 const hero = first.avif
   ? { href: `${firstBase}-800.avif`, srcset: avifVariants(firstBase), sizes: HERO_SIZES, type: 'image/avif' }
   : { href: `${firstBase}-800.webp`, srcset: heroWebp(firstBase), sizes: HERO_SIZES };
-// One high-priority request per page: the phone's first-screen photo, which is early in the HTML. The desktop preload runs at normal priority.
-const preload = { ...hero, media: '(min-width: 1024px)', high: false };
+const fp = firstPhoto(c.key); // the first-screen photo is first on both widths; without one, the first gallery photo is
+const preload = { ...(fp ? { href: fp.src, srcset: fp.srcset, sizes: fp.sizes } : hero), high: false }; // the <img> itself carries fetchpriority
 // Room cards use gallery photos by id, so their size and alt text always come from gallery.js.
 const rooms = c.rooms.map((r) => {
   if (r.photo === null) return { ...r, img: null, base: null }; // a room type with no photo of its own shows text only
@@ -58,7 +58,7 @@ const from = `${c.key === 'goodluck' ? 'Goodluck rooms from' : 'From'} ${c.price
     <section class="title" aria-labelledby="h1">
       <h1 id="h1" tabindex="-1">{c.h1}</h1>
       {!c.safety && <div class="sub">{c.sub}</div>}
-      <FirstScreen property={c.key} photo={c.photoAlt} cards={c.priceCards} facts={c.safety} incl={c.incl} />
+      <FirstScreen property={c.key} photo cards={c.priceCards} facts={c.safety} incl={c.incl} />
       <Chips rent="rent" rooms="rooms" location="commute" reviews="gr-h" faq="faqs" />
       {c.audience && <p class="who">{c.audience}</p>}
       <Opening path={meta.path} />

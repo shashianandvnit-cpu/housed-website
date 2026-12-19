@@ -1,0 +1,3 @@
+Removed from the site 19 Dec 2026 (no approved manifest row). Original paths: public/img/first/{goodluck,infinity}.webp, public/img/g/infinity/03_room-{400,800,1200,1600}.webp
+Also removed: uncropped infinity 03, 04, 05 common-area and goodluck 04 common-area (replaced by cropped files), goodluck 09 and 10 common-area (GL-009, held).
+Restored the same day: goodluck 09_common-area (GL-009, approved 19 Dec 11:41).

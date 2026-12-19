@@ -10,8 +10,9 @@ import { spawnSync } from 'node:child_process';
 import { tmpDir } from './tmp.mjs';
 
 const OUT = tmpDir('housed-dtest-');
-const INF = { alt: 'Housed Infinity PG building with the vertical Housed sign', other: /Viman|Goodluck|Symbiosis|girls?\b|women|ladies|female/i };
-const GL = { alt: 'Building facade seen from the lane, with the Housed GoodLuck sign, a large tree and a paved path', other: /Kharadi|Infinity|EON|working professionals|\bsingle non-AC/i };
+const INF = { alt: 'Room with one large bed in white linen, a padded headboard, a wall-mounted AC and beige curtains', // the first photo, Shashi's pick (19 Dec 2026)
+ other: /Viman|Goodluck|Symbiosis|girls?\b|women|ladies|female/i };
+const GL = { alt: 'Room with two single beds, padded headboards and grey bedding', other: /Kharadi|Infinity|EON|working professionals|\bsingle non-AC/i };
 // D site-wide (Shashi 19 Nov 2026 22:09): every property and local page. key = the phrase that must be in the H4, H5 and H6 headings of the block.
 const PAGES = {
   prof: { file: 'working-professionals-pg-kharadi.html', key: 'Kharadi', ...INF },

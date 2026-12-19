@@ -25,7 +25,7 @@ The only way to put this site on Cloudflare Pages is `npm run deploy` (`scripts/
 - Stage commits by exact pathspec, never `git add -A`.
 
 ## Hooks
-This repo has no Claude Code hooks of its own (`.claude/` holds skills only), so the rule above is documented, not enforced by a hook.
+The `impeccable` skill adds hooks in `.claude/settings.local.json` (SessionStart, after Edit or Write, Stop). They run only when Claude Code is started in this folder. No hook enforces the staging rule above.
 
 ## Routing
 

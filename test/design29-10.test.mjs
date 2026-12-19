@@ -11,7 +11,7 @@ test('item 10: every gallery photo has a 660 px file under a new name, smaller t
       for (const ext of im.avif ? ['webp', 'avif'] : ['webp']) {
         const at = (w) => `public/img/g/${prop}/${im.id}-${w}.${ext}`;
         assert.ok(fs.existsSync(at(660)), at(660));
-        assert.ok(fs.statSync(at(660)).size < fs.statSync(at(800)).size, at(660));
+        if (im.hw > 660) assert.ok(fs.statSync(at(660)).size < fs.statSync(at(800)).size, at(660)); // a narrower source (the INF-004 crop, 458 px) has one size only
       }
     }
   }
@@ -22,7 +22,8 @@ test('item 10: every gallery photo has a 660 px file under a new name, smaller t
     for (const t of imgs.slice(1)) assert.ok(t.includes('sizes="(min-width: 1024px) 22vw, calc(100vw - 40px)"'), t);
     const pre = h.match(/<link rel="preload" as="image"[^>]*imagesrcset[^>]*>/)[0].match(/imagesrcset="([^"]+)"/)[1];
     const hero = gal.match(/<source type="image\/avif" srcset="([^"]+)"/)?.[1] ?? imgs[0].match(/srcset="([^"]+)"/)[1];
-    assert.equal(pre, hero, `${p}: preload and hero offer the same files`);
+    const first = h.match(/<picture class="fs-photo">\s*<img[^>]*srcset="([^"]+)"/)?.[1] ?? hero; // 19 Dec 2026: the preload follows the photo that is first on the page
+    assert.equal(pre, first, `${p}: preload and first photo offer the same files`);
     assert.match(pre, /-660\./);
   }
 });
@@ -30,6 +31,6 @@ test('item 10: every gallery photo has a 660 px file under a new name, smaller t
 test('item 10: each 660 px file has its 200 line in public/_redirects, or the catch-all would send it to the home page', () => {
   const lines = new Set(fs.readFileSync('public/_redirects', 'utf8').split('\n'));
   const files = fs.readdirSync('public/img/g', { recursive: true }).filter((f) => /-660\.(webp|avif)$/.test(f));
-  assert.equal(files.length, 24);
+  assert.equal(files.length, 26);
   for (const f of files) assert.ok(lines.has(`/img/g/${f} /img/g/${f} 200`), f);
 });

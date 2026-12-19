@@ -2,8 +2,8 @@
 // The first photo of a PG above the fold on the AC and landmark pages. Same files, srcset and sizes as the property page's hero (src/data/hero.js);
 // the page preloads it through Base. Width and height are the photo's own, so the box is reserved before the file arrives.
 import { hero } from '../data/hero.js';
-const { property, altSuffix = '', lazy = false } = Astro.props; // lazy: the photo starts below the first screen (single-room page, HS-081). altSuffix: D test only (src/data/d-test.js); empty everywhere else, so the alt is the photo's own
-const h = hero(property);
+const { property, id, altSuffix = '', lazy = false } = Astro.props; // lazy: the photo starts below the first screen (single-room page, HS-081). altSuffix: D test only (src/data/d-test.js); empty everywhere else, so the alt is the photo's own
+const h = hero(property, id);
 ---
 <figure class={`hero-photo hero-photo--${property}`}>
   <picture>

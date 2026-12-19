@@ -35,14 +35,14 @@ for (const [p, key] of Object.entries(MONEY)) {
       assert.ok(s.srcset && s.sizes, `${p} slide ${i + 1}: srcset and sizes kept`);
       assert.equal(s.width, String(data[i].w)); assert.equal(s.height, String(data[i].h));
       assert.ok(s.alt.startsWith(data[i].alt) || s.alt === data[i].alt, `${p} slide ${i + 1}: alt text is the data's`);
-      if (i === 0) { assert.equal(s.loading, 'eager'); assert.ok(!s.fetchpriority); } /* 19 Dec 2026: the first screen photo is the prioritised one on phones; desktop is preloaded */ else { assert.equal(s.loading, 'lazy', `${p} slide ${i + 1}`); assert.equal(s.decoding, 'async'); }
+      if (i === 0) { assert.equal(s.loading, 'eager'); assert.ok(!s.fetchpriority); } /* 19 Dec 2026: the first screen photo is the prioritised one; the first slide is not */ /* 19 Dec 2026: the first screen photo is the prioritised one on phones; desktop is preloaded */ else { assert.equal(s.loading, 'lazy', `${p} slide ${i + 1}`); assert.equal(s.decoding, 'async'); }
     });
   });
 
   test(`/${p}: the room photos have a real src and loading=lazy, and no photo waits on a data-src (the commute map is a separate change)`, () => {
     const all = stripImgs(html[p]);
     assert.ok(all.filter((i) => !String(i['data-src'] ?? '').startsWith('/map/')).every((i) => !('data-src' in i)), `${p}: a photo still has data-src`);
-    const rooms = all.filter((i) => /-800\.webp$/.test(i.src ?? '') && /_room-800/.test(i.src) && !gallerySlides(html[p]).some((g) => g === i));
+    const rooms = stripImgs(html[p].replace(/id="g-strip"[\s\S]*?id="g-counter"/, '')).filter((i) => /_room-800\.webp$/.test(i.src ?? '') && i.fetchpriority !== 'high'); // outside the gallery strip, and not the first-screen photo
     assert.ok(rooms.length >= 1, `${p}: room photos found`);
     for (const r of rooms) { assert.equal(r.loading, 'lazy'); assert.ok(r.srcset && r.sizes && r.width && r.height && r.alt); }
   });

@@ -32,7 +32,7 @@ for (const k of ['infinity', 'goodluck']) {
     for (const re of [/lock-in[^.]*3 months/i, /deposit[^.]*one month[^.]*refundable/i, /electricity[^.]*actuals/i, /meals/i]) assert.match(t, re);
   });
   test(`${k}: visible "Last updated" date`, () => {
-    const [iso, label] = { infinity: ['2026-12-18', '18 December 2026'], goodluck: ['2026-12-18', '18 December 2026'] }[k]; // 18 Dec 2026 (shortest Maps distances with modes, AP4). 7 Dec 2026 (UTC, the ledger's date): first screen and fact block. Earlier: HS-055 (3 Dec 2026): both pages gained an in-content link, so their text changed that day
+    const [iso, label] = { infinity: ['2026-12-19', '19 December 2026'], goodluck: ['2026-12-18', '18 December 2026'] }[k]; // 19 Dec 2026: the Kharadi gallery dropped its unapproved photos, so the photo count in its text changed.18 Dec 2026 (shortest Maps distances with modes, AP4). 7 Dec 2026 (UTC, the ledger's date): first screen and fact block. Earlier: HS-055 (3 Dec 2026): both pages gained an in-content link, so their text changed that day
     assert.match(html[k], new RegExp(`Last updated:?\\s*<time datetime="${iso}">${label}</time>`));
   });
   test(`${k}: title and H1 are the exact Business Profile names (the 19 Nov lock was lifted by Shashi, 22 Nov 2026)`, () => {

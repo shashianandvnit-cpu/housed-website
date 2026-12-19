@@ -102,7 +102,7 @@ test('A6: the three pages that show a hero photo load it eagerly, high priority,
   for (const [p, prop] of [['ac-pg-in-kharadi', 'infinity'], ['pg-near-eon-it-park', 'infinity'], ['pg-near-symbiosis-viman-nagar', 'goodluck']]) {
     const fig = html[p].match(/<figure class="hero-photo[^"]*"[\s\S]*?<\/figure>/);
     assert.ok(fig, `${p}: no hero photo`);
-    const id = gallery[prop][0].id;
+    const id = html[p].includes('fs-photo d-only') ? '01_exterior' : gallery[prop][0].id; // the exterior, where the first photo is already beside the H1
     assert.match(fig[0], new RegExp(`/img/g/${prop}/${id}-800\\.webp`));
     assert.match(fig[0], /loading="eager"/);
     assert.match(fig[0], /fetchpriority="high"/);
@@ -134,10 +134,10 @@ test('A9: the EON IT Park drive time from Housed Infinity PG is 6 minutes, every
   }
 });
 
-test('A10: the Goodluck gallery opens with elevation, lounge, single room, common area', () => {
+test('A10: the Goodluck gallery opens with the two-bed room, the second two-bed room, the single bed room, the bathroom (Shashi, 19 Dec 2026)', () => {
   // Ids are the photo files (02_common-area is the lounge); the alt text says what each shows.
   const first = gallery.goodluck.slice(0, 4).map((g) => `${g.id} ${g.alt}`);
-  [/^01_exterior Building facade/, /^02_common-area Lounge/, /^03_room Room with one bed/, /^04_common-area Common area/].forEach((re, i) => assert.match(first[i], re, `position ${i + 1}: ${first[i]}`));
+  [/^06_room Room with two single beds/, /^11_room Room with two beds/, /^03_room Room with one bed/, /^05_bathroom Bathroom/].forEach((re, i) => assert.match(first[i], re, `position ${i + 1}: ${first[i]}`));
 });
 
 test('FAQPage: present at most once per page, across all JSON-LD blocks (no duplicate)', () => {

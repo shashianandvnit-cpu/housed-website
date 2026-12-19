@@ -13,7 +13,7 @@ export const offers = {
     rooms: [
       { name: 'Single AC room', photo: '02_room',
         desc: 'Private room, no roommates. Meals, WiFi, daily housekeeping, maintenance and security included. Every room has an attached washroom.', price: '₹17,000', unit: 'per month', unitWide: ', meals included' },
-      { name: 'Double sharing AC', photo: '03_room',
+      { name: 'Double sharing AC', photo: '07_collage', // until a double-room photo is shot (Shashi, 19 Dec 2026)
         desc: '2 people only. Meals, WiFi, daily housekeeping, maintenance and security included. Every room has an attached washroom.', price: '₹10,000', unit: 'per person per month', unitWide: ', meals included' },
     ],
     terms: 'Direct owner, fully furnished, move in at short notice · 1-month deposit · 3-month lock-in · 1-month notice · electricity on actuals · no brokerage · ₹1,000 pre-booking fee, non-refundable, adjusted against rent',

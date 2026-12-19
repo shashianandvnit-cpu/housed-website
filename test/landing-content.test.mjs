@@ -71,7 +71,7 @@ test('offices page: km per office with walk figures labelled, a different answer
   assert.match(text(table), /walk/);
   const answers = [...m.matchAll(/<details[\s\S]*?<\/details>/g)].map((d) => text(d[0]).replace(/^.*?\?/, '').trim());
   assert.equal(new Set(answers).size, answers.length);
-  const photos = [...m.matchAll(/<img [^>]*src="\/img\/g\/infinity\/(0\d_(room|bathroom|common-area))-800\.webp"/g)];
+  const photos = [...m.matchAll(/<img [^>]*src="\/img\/g\/infinity\/(\d\d_(room|bathroom|lounge|dining))-800\.webp"/g)];
   assert.ok(new Set(photos.map((x) => x[1])).size >= 4);
   const quotes = [...m.matchAll(/<blockquote/g)].length;
   assert.ok(quotes >= 3 && quotes <= 5, `${quotes} quotes`);

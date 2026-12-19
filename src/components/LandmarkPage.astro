@@ -43,7 +43,7 @@ const all = l.quick === false ? dedupeFaqs(faqs) : dedupeFaqs(quick(l.key, VARIA
 const faqSchema = faqPage(all, [l.key]);
 const listed = l.firstScreen ? all : l.faqs; // one list on a first-screen page, each question once, as its FAQPage has them
 ---
-<Base title={l.title} description={l.description} path={l.path} wa={wa} schema={inGraph(lodging(l.key), faqSchema)} preload={{ ...heroPreload(l.key), high: !l.firstScreen }}
+<Base title={l.title} description={l.description} path={l.path} wa={wa} schema={inGraph(lodging(l.key), faqSchema)} preload={side ? [{ href: side.src, media: '(min-width: 1024px)', high: false },{ ...heroPreload(l.key, '01_exterior'), media: '(max-width: 1023.98px)', high: false }] : heroPreload(l.key)}
   infinityOnly={l.key === 'infinity'} goodluckOnly={l.key === 'goodluck'} noOrganization
   breadcrumb={[['Home', '/'], [l.parentLabel, l.parent], [l.short, l.path]]}>
   <div class={l.firstScreen ? 'pg' : undefined}>
@@ -56,7 +56,7 @@ const listed = l.firstScreen ? all : l.faqs; // one list on a first-screen page,
     {l.firstScreen ? <FirstScreen property={l.key} from={from} side={side} /> : <Rating property={l.key} />}
     {l.firstScreen && <Chips rent={l.rooms === false ? 'rent' : 'stay'} rooms="see" location={l.officeTable ? 'offices' : 'commute'} reviews="said" faq="faqs" />}
     {l.opening && <Opening path={l.path} />}
-    <HeroPhoto property={l.key} altSuffix={l.opening ? `, ${place.gbp}` : dt?.altSuffix} />
+    <HeroPhoto property={l.key} id={side ? '01_exterior' : undefined} altSuffix={l.opening ? `, ${place.gbp}` : dt?.altSuffix} />
     <div class="pc-row" id="rent">{o.priceCards.map((c) => <div class="pc"><div class="l">{c.l}</div><div class="v">{c.v}</div><div class="n">{c.n}</div></div>)}</div>
     {dt ? <p><Fragment set:html={boldTerms(l.intro, dt.bold)} /> <a href={l.parent}>{l.parentLabel}</a> page.</p> : <p>{l.intro} <a href={l.parent}>{l.parentLabel}</a> page.</p>}
     <p class="cta-row">

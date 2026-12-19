@@ -20,7 +20,7 @@ test('every gallery photo flagged avif has all three AVIF files, each smaller th
   assert.ok(flagged >= 1);
   assert.equal(gallery.infinity[0].avif, true, 'the Kharadi hero is the AVIF one');
   assert.equal(gallery.goodluck[0].avif, true, 'the Goodluck hero is the AVIF one');
-  assert.ok(!gallery.infinity.slice(1).some((i) => i.avif) && !gallery.goodluck.slice(1).some((i) => i.avif), 'only the first photo of each PG is AVIF');
+  assert.ok([gallery.infinity, gallery.goodluck].every((g) => g.slice(1).every((i) => !i.avif || i.id === '01_exterior')), 'only the first photo of each PG, and the exterior the landmark pages show, is AVIF');
 });
 
 test('only the first photo is eager and carries the AVIF source; every other gallery photo has a real src and native lazy loading (24 Nov 2026: no longer held until the load event)', () => {

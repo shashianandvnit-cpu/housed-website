@@ -2,45 +2,13 @@
 export const gallery = {
  "infinity": [
   {
-   "id": "01_exterior",
-   "avif": true,
-   "alt": "Housed Infinity PG building with the vertical Housed sign",
-   "w": 800,
-   "h": 584,
-   "hw": 1184,
-   "hh": 864
-  },
-  {
    "id": "02_room",
-   "alt": "Room with one large bed in white linen with a padded headboard, a bedside table, a wall-mounted AC and beige curtains at the window",
+   "avif": true,
+   "alt": "Room with one large bed in white linen, a padded headboard, a wall-mounted AC and beige curtains",
    "w": 800,
    "h": 1096,
    "hw": 864,
    "hh": 1184
-  },
-  {
-   "id": "03_common-area",
-   "alt": "Reception counter in front of a black and white swirl wall graphic with the Housed logo, a wooden slat wall and dining tables with benches on the right",
-   "w": 800,
-   "h": 584,
-   "hw": 1184,
-   "hh": 864
-  },
-  {
-   "id": "04_common-area",
-   "alt": "Lounge with a purple corner sofa, wooden coffee tables, a hexagon shelf on a wooden slat wall and two water dispensers beside a white wall with hanging planters",
-   "w": 800,
-   "h": 584,
-   "hw": 1184,
-   "hh": 864
-  },
-  {
-   "id": "05_common-area",
-   "alt": "Common area with wooden slat walls, a wall-mounted TV, black-framed dining tables with wooden benches and a ceiling fan",
-   "w": 800,
-   "h": 584,
-   "hw": 1184,
-   "hh": 864
   },
   {
    "id": "06_bathroom",
@@ -51,12 +19,20 @@ export const gallery = {
    "hh": 1184
   },
   {
-   "id": "09_corridor",
-   "alt": "Corridor with wooden room doors on both sides and dark floor tiles",
-   "w": 800,
-   "h": 533,
-   "hw": 1248,
-   "hh": 832
+   "id": "16_lounge",
+   "alt": "Lounge with a purple corner sofa, wooden coffee tables and a hexagon shelf on a wooden slat wall",
+   "w": 458,
+   "h": 634,
+   "hw": 458,
+   "hh": 634
+  },
+  {
+   "id": "17_dining",
+   "alt": "Dining area with wooden slat walls, black-framed tables with wooden benches and a ceiling fan",
+   "w": 714,
+   "h": 864,
+   "hw": 714,
+   "hh": 864
   },
   {
    "id": "10_reception",
@@ -65,6 +41,31 @@ export const gallery = {
    "h": 1029,
    "hw": 896,
    "hh": 1152
+  },
+  {
+   "id": "15_reception",
+   "alt": "Reception counter in front of a black and white swirl wall graphic with the Housed logo, a wooden slat wall and dining tables with benches on the right",
+   "w": 800,
+   "h": 527,
+   "hw": 1184,
+   "hh": 780
+  },
+  {
+   "id": "01_exterior",
+   "avif": true,
+   "alt": "Housed Infinity PG building with the vertical Housed sign",
+   "w": 800,
+   "h": 584,
+   "hw": 1184,
+   "hh": 864
+  },
+  {
+   "id": "09_corridor",
+   "alt": "Corridor with wooden room doors on both sides and dark floor tiles",
+   "w": 800,
+   "h": 533,
+   "hw": 1248,
+   "hh": 832
   },
   {
    "id": "11_corridor",
@@ -93,33 +94,25 @@ export const gallery = {
  ],
  "goodluck": [
   {
-   "id": "01_exterior",
+   "id": "06_room",
    "avif": true,
-   "alt": "Building facade seen from the lane, with the Housed GoodLuck sign, a large tree and a paved path",
-   "w": 800,
-   "h": 800,
-   "hw": 1024,
-   "hh": 1024
-  },
-  {
-   "id": "02_common-area",
-   "alt": "Lounge with a brown corner sofa, black desks and cushioned chairs, curtains and wooden shelves",
-   "w": 800,
-   "h": 350,
-   "hw": 1280,
-   "hh": 560
-  },
-  {
-   "id": "03_room",
-   "alt": "Room with one bed in grey bedding, a three-door wooden wardrobe and a door",
+   "alt": "Room with two single beds, padded headboards and grey bedding",
    "w": 800,
    "h": 457,
    "hw": 1344,
    "hh": 768
   },
   {
-   "id": "04_common-area",
-   "alt": "Common area wall of wooden slats with a wall-mounted TV, two wall fans and pallet-wood ceiling lights",
+   "id": "11_room",
+   "alt": "Room with two beds with padded headboards and grey bedding, curtains behind",
+   "w": 800,
+   "h": 457,
+   "hw": 1344,
+   "hh": 768
+  },
+  {
+   "id": "03_room",
+   "alt": "Room with one bed in grey bedding, a three-door wooden wardrobe and a door",
    "w": 800,
    "h": 457,
    "hw": 1344,
@@ -134,36 +127,12 @@ export const gallery = {
    "hh": 1184
   },
   {
-   "id": "06_room",
-   "alt": "Room with two single beds with padded headboards and grey bedding, curtains behind, and the Housed logo in the corner",
-   "w": 800,
-   "h": 457,
-   "hw": 1344,
-   "hh": 768
-  },
-  {
-   "id": "07_common-area",
-   "alt": "Common area wall painted with a black and white mural and the Housed Managed Living Services logo, desks and chairs in front",
+   "id": "02_common-area",
+   "alt": "Lounge with a brown corner sofa, black desks and cushioned chairs, curtains and wooden shelves",
    "w": 800,
    "h": 350,
-   "hw": 1536,
-   "hh": 672
-  },
-  {
-   "id": "08_exterior",
-   "alt": "Building facade seen from below, with the Housed GoodLuck sign, the block number B4 and tree branches",
-   "w": 800,
-   "h": 800,
-   "hw": 1024,
-   "hh": 1024
-  },
-  {
-   "id": "09_common-area",
-   "alt": "Lounge with a corner sofa in front of a chessboard-pattern wall of black and white illustrated posters, a wall TV on the left and a desk with chairs",
-   "w": 800,
-   "h": 350,
-   "hw": 1536,
-   "hh": 672
+   "hw": 1280,
+   "hh": 560
   },
   {
    "id": "10_entrance",
@@ -174,18 +143,49 @@ export const gallery = {
    "hh": 1536
   },
   {
-   "id": "11_room",
-   "alt": "Room with two beds with padded headboards and grey bedding, curtains behind",
+   "id": "09_common-area",
+   "alt": "Lounge with a corner sofa in front of a chessboard-pattern wall of black and white illustrated posters, a wall TV on the left and a desk with chairs",
    "w": 800,
-   "h": 457,
-   "hw": 1344,
+   "h": 350,
+   "hw": 1536,
+   "hh": 672
+  },
+  {
+   "id": "07_common-area",
+   "alt": "Common area wall painted with a black and white mural and the Housed Managed Living Services logo, desks and chairs in front",
+   "w": 800,
+   "h": 350,
+   "hw": 1536,
+   "hh": 672
+  },
+  {
+   "id": "15_common-area",
+   "alt": "Common area wall of wooden slats with a wall fan and a pallet-wood ceiling light",
+   "w": 719,
+   "h": 768,
+   "hw": 719,
    "hh": 768
+  },
+  {
+   "id": "01_exterior",
+   "avif": true,
+   "alt": "Building facade seen from the lane, with the Housed GoodLuck sign, a large tree and a paved path",
+   "w": 800,
+   "h": 800,
+   "hw": 1024,
+   "hh": 1024
+  },
+  {
+   "id": "08_exterior",
+   "alt": "Building facade seen from below, with the Housed GoodLuck sign, the block number B4 and tree branches",
+   "w": 800,
+   "h": 800,
+   "hw": 1024,
+   "hh": 1024
   }
  ]
 };
 // Room-card photos that are not part of the gallery strip (looked up by id after the gallery, so a card can keep a photo the strip no longer shows).
 export const roomPhotos = {
-  infinity: [
-    { id: '03_room', alt: 'Room with a large bed and a single bed, blue floor, wardrobe and wall AC', w: 800, h: 543, hw: 1600, hh: 1085 },
-  ],
+  infinity: [],
 };

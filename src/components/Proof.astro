@@ -2,7 +2,7 @@
 // Room photos (approved, already in the gallery) and resident quotes (the Google excerpts in reviews.js) on the AC and offices pages.
 import { gallery, roomPhotos } from '../data/gallery.js';
 import { googleReviews } from '../data/reviews.js';
-const ids = ['02_room', '03_room', '06_bathroom', '04_common-area', '05_common-area'];
+const ids = ['02_room', '06_bathroom', '16_lounge', '17_dining'];
 const photos = ids.map((id) => [...gallery.infinity, ...roomPhotos.infinity].find((g) => g.id === id)).filter(Boolean);
 const quotes = googleReviews.infinity.slice(...(Astro.props.quotesAt ?? [0, 4])); // a page may show the other quotes, so two pages do not repeat one set
 ---

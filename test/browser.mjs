@@ -5,6 +5,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { findChrome } from '../scripts/speed-check.mjs';
+import { launchArgs } from '../scripts/chrome-launch.mjs';
 import { tmpDir } from './tmp.mjs';
 
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.json': 'application/json' };
@@ -24,7 +25,7 @@ export async function serve(dir) {
 export const chromePath = () => findChrome();
 
 export async function browser() {
-  const child = spawn(chromePath(), ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${tmpDir('housed-chrome-')}`, '--hide-scrollbars', '--no-first-run', '--disable-gpu'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  const child = spawn(chromePath(), launchArgs('--remote-debugging-port=0', `--user-data-dir=${tmpDir('housed-chrome-')}`, '--hide-scrollbars', '--no-first-run', '--disable-gpu'), { stdio: ['ignore', 'ignore', 'pipe'] });
   const wsUrl = await new Promise((ok, no) => {
     let err = '';
     child.stderr.on('data', (d) => { err += d; const m = err.match(/DevTools listening on (ws:\S+)/); if (m) ok(m[1]); });

@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { launchArgs } from './chrome-launch.mjs';
 
 export const PAGES = ['/', '/pg-in-kharadi', '/ac-pg-in-kharadi', '/girls-pg-in-viman-nagar'];
 export const LIMITS = { lcp_ms: 2500, cls: 0.1 };
@@ -73,7 +74,7 @@ export function runLighthouse(url, { bin = lighthouseBin(), chrome = findChrome(
   if (!fs.existsSync(bin)) throw new Error(`lighthouse not found at ${bin}`);
   if (!chrome) throw new Error(noBrowser());
   const env = { ...process.env, CHROME_PATH: chrome, NO_UPDATE_NOTIFIER: '1' };
-  const r = spawnSync(bin, [url, '--form-factor=mobile', '--only-categories=performance', '--output=json', '--output-path=stdout', '--quiet', '--chrome-flags=--headless=new --no-sandbox'], { encoding: 'utf8', env, maxBuffer: 128 * 1024 * 1024, timeout: 240000 });
+  const r = spawnSync(bin, [url, '--form-factor=mobile', '--only-categories=performance', '--output=json', '--output-path=stdout', '--quiet', `--chrome-flags=${launchArgs('--no-sandbox').join(' ')}`], { encoding: 'utf8', env, maxBuffer: 128 * 1024 * 1024, timeout: 240000 });
   if (r.error) throw new Error(`lighthouse could not start: ${r.error.message}`);
   if (r.status !== 0) throw new Error(`lighthouse exit ${r.status ?? r.signal}: ${(r.stderr || '').trim().slice(-120)}`);
   try { return JSON.parse(r.stdout); } catch { throw new Error('lighthouse printed no JSON'); }

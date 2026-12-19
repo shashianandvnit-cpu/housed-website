@@ -27,6 +27,10 @@ The only way to put this site on Cloudflare Pages is `npm run deploy` (`scripts/
 ## Hooks
 The `impeccable` skill adds hooks in `.claude/settings.local.json` (SessionStart, after Edit or Write, Stop). They run only when Claude Code is started in this folder. No hook enforces the staging rule above.
 
+## Browsers (19 Dec 2026)
+- Page checks and screenshots by hand: use Claude in Chrome, one agent at a time (subagents share its tabs); do not write launch scripts.
+- Every scripted browser launch of our own takes its flags from `scripts/chrome-launch.mjs` (mock keychain, so no "Chromium Safe Storage" prompt); Puppeteer and Lighthouse's launcher already add it by default.
+
 ## Routing
 
 Required skill, MCP server and repo per job: `~/.claude/TOOL_ROUTING.md`. Check it before starting a job; if you skip the listed tool, say why in the report.

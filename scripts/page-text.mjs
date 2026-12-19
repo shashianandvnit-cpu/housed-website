@@ -14,12 +14,20 @@ export const withoutDc2 = (faqs) => faqs.flatMap((f) => {
   return a ? [{ ...f, a }] : [];
 });
 
+// A flat-cost table becomes one list line per row, each value after its column name: cell by cell, a price would stand without its PG.
+const flatRows = (table) => {
+  const [head, ...body] = [...table.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map((r) => [...r[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((c) => c[1]));
+  const caption = table.match(/<caption[^>]*>([\s\S]*?)<\/caption>/)?.[1] ?? '';
+  return `<p>${caption}</p><ul>${body.map(([item, ...cells]) => `<li>${item}: ${cells.map((c, i) => `${head[i + 1]} ${c}`).join('; ')}</li>`).join('')}</ul>`;
+};
+
 export const pageMarkdown = (html, offset = 1) => {
   let h = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<noscript[\s\S]*?<\/noscript>|<!--[\s\S]*?-->/g, '');
   const i = h.indexOf('<h1'), j = h.indexOf('<footer');
   h = h.slice(i < 0 ? 0 : i, j > i ? j : undefined);
   h = h.replace(/<aside[^>]*id="visit"[\s\S]*?<\/aside>/g, '').replace(/<div id="wa-form"[\s\S]*?<\/div>/g, '')
-    .replace(/<(select|label|button)\b[\s\S]*?<\/\1>/g, '').replace(/<input\b[^>]*>/g, '');
+    .replace(/<(select|label|button)\b[\s\S]*?<\/\1>/g, '').replace(/<input\b[^>]*>/g, '')
+    .replace(/<table class="cmp" data-flat[\s\S]*?<\/table>/g, flatRows).replace(/<legend class="sr">[^<]*<\/legend>/g, '');
   h = h.replace(/<h([1-6])\b[^>]*>/g, (_, n) => `\n\n${'#'.repeat(Math.min(+n + offset, 6))} `).replace(/<\/h[1-6]>/g, '\n')
     .replace(/<li\b[^>]*>/g, '\n- ').replace(BLOCK, '\n');
   const t = unescape(h.replace(/<[^>]+>/g, ' '));

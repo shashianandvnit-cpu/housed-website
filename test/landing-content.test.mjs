@@ -6,7 +6,6 @@ import assert from 'node:assert/strict';
 import { page } from './design29-build.mjs';
 import { cardPlaces, commute, dist } from '../src/data/landmarks.js';
 import { facts } from '../src/data/facts.js';
-import { flatRents } from '../src/data/flat-rents.js';
 
 const FIVE = ['pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-offices-kharadi', 'girls-pg-in-viman-nagar', 'about', 'pg-near-eon-it-park', 'single-room-pg-in-kharadi'];
 const body = (p) => page(p).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
@@ -91,8 +90,7 @@ test('/about: company facts only, with the confirmed bed counts and years', () =
   for (const re of [/2024/, /December 2025/, new RegExp(`${facts.infinity.beds} beds`), new RegExp(`${facts.goodluck.beds} beds`), /English, Hindi and Marathi/]) assert.match(t, re);
 });
 
-test('flat rents: no rows yet, so no PG-or-flat table is shown; the guide carries the trade-offs', () => {
-  assert.deepEqual(flatRents, []);
+test('no 1BHK comparison on the Kharadi page; the guide carries the trade-offs of each neighbourhood', () => {
   assert.ok(!/1BHK/.test(main('pg-in-kharadi')));
   assert.ok(h2s('pg-guide-kharadi-viman-nagar').includes('What are the trade-offs of each neighbourhood?'));
 });

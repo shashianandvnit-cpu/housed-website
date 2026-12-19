@@ -54,7 +54,8 @@ const schema = faqPage(dedupeFaqs(guide.short, guide.questions, guide.faqs), ['i
       <h2 id="tradeoffs">{guide.tradeoffs.heading}</h2>
       <ul>{guide.tradeoffs.items.map((t) => <li>{t}</li>)}</ul>
     </section>
-    <FlatCompare />
+    <FlatCompare full method />
+    <FlatCompare area="vimanNagar" full method />
     <section class="prose dark" id="visit" aria-labelledby="glance">
       <h2 id="glance">Kharadi and Viman Nagar at a glance</h2>
       {guide.glance.map(([k, v]) => <div class="srow"><span class="k">{k}</span><span class="v">{v}</span></div>)}

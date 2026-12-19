@@ -12,6 +12,7 @@ import { places } from '../src/data/site.js';
 import { acPage } from '../src/data/ac-page.js';
 import { infinity as w1Infinity } from '../src/data/w1-pages.js';
 import { tmpDir } from './tmp.mjs';
+import { withoutApproved } from './no-flat.mjs';
 
 const OUT = tmpDir('housed-build-');
 const PAGES = ['index', 'pg-in-kharadi', 'ac-pg-in-kharadi', 'girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-eon-it-park', 'pg-near-symbiosis-viman-nagar', 'faq', 'terms', 'rules', 'privacy', 'sitemap', '404'];
@@ -415,10 +416,12 @@ test('no new facts on the AC and EON pages: every rupee amount is a known price 
   const money = new Set(['₹17,000', '₹14,000', '₹10,000', '₹1,000']);
   const mins = new Set(['4', '5', '6', '7', '9']);
   for (const p of ['ac-pg-in-kharadi', 'pg-near-eon-it-park']) {
-    const t = text(html[p]);
+    const t = text(withoutApproved(html[p], 'kharadi')); // 19 Dec 2026: the approved Kharadi flat table is not counted
     for (const m of t.match(/₹\d[\d,]*\d|₹\d/g) || []) assert.ok(money.has(m), `${p}: ${m}`);
     for (const m of t.matchAll(/\b(\d+) min(?:ute)?s?\b/g)) assert.ok(mins.has(m[1]), `${p}: ${m[0]}`);
   }
+  const changed = text(withoutApproved(html['ac-pg-in-kharadi'].replace('₹3,000', '₹3,100'), 'kharadi'));
+  assert.ok(changed.match(/₹\d[\d,]*\d|₹\d/g).includes('₹3,100'), 'a changed table value is still a new fact');
 });
 
 test('the "Read all reviews on Google" link uses the full Maps place URL of Infinity, and the other link is nowhere on the site (fixes 4)', () => {

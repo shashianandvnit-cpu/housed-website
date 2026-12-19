@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { tmpDir } from './tmp.mjs';
+import { withoutApproved } from './no-flat.mjs';
 
 const OUT = tmpDir('housed-hs056-');
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
@@ -43,7 +44,10 @@ test('D: /pg-in-kharadi shows the premium question and the approved answer, in t
   assert.match(m, /Is Housed Infinity PG a premium PG\?/);
   assert.ok(m.includes(PREMIUM_A));
   assert.ok(decode(h).includes(`"name":"Is Housed Infinity PG a premium PG?"`) && decode(h).includes(PREMIUM_A.replace(/"/g, '\\"')), 'FAQPage data');
-  assert.deepEqual([...new Set(m.match(/₹\s?[\d,]+/g))].sort(), ['₹1,000', '₹10,000', '₹17,000'], 'the same three figures as before');
+  // 19 Dec 2026: the approved Kharadi flat table is not counted; a changed value in it is.
+  const figures = (x) => [...new Set(mainText(withoutApproved(x, 'kharadi')).match(/₹\s?[\d,]+/g))].sort();
+  assert.deepEqual(figures(h), ['₹1,000', '₹10,000', '₹17,000'], 'the same three figures as before');
+  assert.ok(figures(h.replace('₹3,000', '₹3,100')).includes('₹3,100'), 'a changed table value is still a new price');
 });
 
 test('E: /single-or-double-room-in-kharadi says there is no triple sharing, and names no Single Non-AC figure', () => {
@@ -68,13 +72,16 @@ test('F: the Goodluck single price is on no built page, no generated AI file and
 });
 
 const SHARING = 'At Goodluck Girls PG, triple sharing is ₹11,500 a month and double sharing is ₹15,000, or ₹17,500 for the bigger double room.';
+const BANNED_GOODLUCK = /₹\s?22|[Dd]ouble from|from ₹15,000|[Ss]ingle/;
 test('F: each Goodluck page carries the sharing sentence (addendum, 17:12 IST), the figures from data, and no single price', () => {
   for (const f of GOODLUCK) {
     const m = mainText(page[f]);
     assert.ok(m.includes(SHARING), f);
-    assert.doesNotMatch(m, /₹\s?22|[Dd]ouble from|from ₹15,000|[Ss]ingle/, f);
+    assert.doesNotMatch(mainText(withoutApproved(page[f], 'vimanNagar')), BANNED_GOODLUCK, f); // 19 Dec 2026: the approved flat table says "from"
     for (const x of m.matchAll(/₹17,500/g)) assert.match(m.slice(Math.max(0, x.index - 40), x.index + 60), /[Bb]igger double room/, `₹17,500 is given only as the bigger double room: ${f}`);
   }
+  const changed = page['girls-pg-in-viman-nagar'].replace('₹2,750', '₹2,700');
+  assert.match(mainText(withoutApproved(changed, 'vimanNagar')), BANNED_GOODLUCK, 'a table that differs by one value is read in full');
 });
 
 test('G: /girls-pg-in-viman-nagar carries the independent-PG sentence, no other page does, and no percentage of Symbiosis residents is published', () => {

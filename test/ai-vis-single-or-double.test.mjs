@@ -7,6 +7,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { tmpDir } from './tmp.mjs';
+const ledger = JSON.parse(fs.readFileSync('lastmod-ledger.json', 'utf8')).pages;
+const long = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 const URL_PATH = '/single-or-double-room-in-kharadi';
 const OUT = tmpDir('housed-sod-');
@@ -64,7 +66,8 @@ test('distances with their mode: EON IT Park Phase 1 1.8, Phase 2 2.2 (by road),
 });
 
 test('a visible "Last updated" date, in a <time> element', () => {
-  assert.match(h, /Last updated:?\s*<time datetime="2026-12-18">18 December 2026<\/time>/);
+  const iso = ledger['/single-or-double-room-in-kharadi'].lastmod;
+  assert.match(h, new RegExp(`Last updated:?\\s*<time datetime="${iso}">${long(iso)}</time>`));
 });
 
 test('JSON-LD: FAQPage equals the visible questions; BreadcrumbList equals a visible breadcrumb', () => {

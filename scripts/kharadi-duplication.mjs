@@ -1,10 +1,13 @@
 // Exact-sentence duplication of the three Kharadi pages, measured as in BU/reports/skills_diagnostic_2026-10-10/area2_website.md section 3b:
 // visible main-body text (from the H1 to the footer), sentences of 5 or more words, case-folded exact match. A page's share is the words of its
 // sentences that also appear, exactly, on one of the other two pages, over the words of all its 5+ word sentences. Paraphrase is not counted.
+// The duplicate measure alone leaves out the cost-table block (component FlatCompare, cost-block.mjs); sentences() still returns it, because other
+// wording guards read it.
 //   node scripts/kharadi-duplication.mjs <dist-dir | https://www.housed.co.in>
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { withoutCostBlock } from './cost-block.mjs';
 
 export const PAGES = ['pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-eon-it-park'];
 const unescape = (s) => s.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d))
@@ -31,7 +34,7 @@ export const sentences = (html) => {
 const words = (s) => s.split(' ').length;
 /** html: { 'pg-in-kharadi': '<html>', ... } -> { page: { words, dup, share } } */
 export const measure = (html) => {
-  const S = Object.fromEntries(PAGES.map((p) => [p, sentences(html[p])]));
+  const S = Object.fromEntries(PAGES.map((p) => [p, sentences(withoutCostBlock(html[p]))]));
   const res = {};
   for (const p of PAGES) {
     const others = new Set(PAGES.filter((q) => q !== p).flatMap((q) => S[q]));

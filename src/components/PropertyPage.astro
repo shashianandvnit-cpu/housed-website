@@ -107,6 +107,8 @@ const from = `${c.key === 'goodluck' ? 'Goodluck rooms from' : 'From'} ${c.price
         </ul>
       </section>
 
+      <FlatCompare area={c.key === 'infinity' ? 'kharadi' : 'vimanNagar'} />
+
       <CommuteCard which={c.key} noTimes={c.noTimes} note={c.commuteNote} heading={c.commuteHeading} />
 
       <section class="sec" aria-labelledby="suits">
@@ -115,8 +117,6 @@ const from = `${c.key === 'goodluck' ? 'Goodluck rooms from' : 'From'} ${c.price
         <p class="lead solo"><a href={c.landmark.href}>{c.landmark.label}</a></p>
         {c.more && <p class="lead solo"><a href={c.more.href}>{c.more.label}</a></p>}
       </section>
-
-      {c.key === 'infinity' && <FlatCompare />}
 
       <Reviews property={c.key} />
       <GoogleReviews property={c.key} />

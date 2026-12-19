@@ -2,6 +2,7 @@
 // /working-women-pg-viman-nagar: Goodluck Girls PG for working women. Copy and structured data from src/data/working-women-page.js.
 import Base from '../layouts/Base.astro';
 import CommuteCard from '../components/CommuteCard.astro';
+import FlatCompare from '../components/FlatCompare.astro';
 import FaqRow from '../components/FaqRow.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import StickyBar from '../components/StickyBar.astro';
@@ -61,6 +62,8 @@ const faqSchema = faqPage(dedupeFaqs(quick('goodluck', VARIANT['working-women-pg
         <a class="btn btn--ghost" href="tel:+918000580800" ping={callPing}>Call 080005 80800</a>
       </p>
     </section>
+
+    <FlatCompare area="vimanNagar" />
 
     <CommuteCard which="goodluck" />
     {dt && <DTestBlock d={dt} />}

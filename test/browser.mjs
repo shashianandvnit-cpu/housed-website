@@ -52,19 +52,26 @@ export async function browser() {
   };
   return {
     evaluate,
-    async open(url, { width, height, scheme = 'light' }) {
+    async open(url, { width, height, scheme = 'light', script = true }) {
+      await s('Emulation.setScriptExecutionDisabled', { value: !script });
       await s('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 768 });
       await s('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scheme }] });
       const loaded = new Promise((ok) => events.set('Page.loadEventFired', ok));
       await s('Page.navigate', { url });
       await loaded;
-      await evaluate('document.fonts.ready.then(() => new Promise((r) => setTimeout(r, 150)))');
+      // With scripts off the page's own timers never fire, so the wait runs here.
+      if (script) await evaluate('document.fonts.ready.then(() => new Promise((r) => setTimeout(r, 150)))');
+      else await new Promise((r) => setTimeout(r, 300));
     },
-    /** Full page to a PNG file, with the lazy photos loaded. */
-    async shot(file) {
+    /** One press of a key, as the keyboard sends it. */
+    async press(key, keyCode) {
+      for (const type of ['keyDown', 'keyUp']) await s('Input.dispatchKeyEvent', { type, key, code: key, windowsVirtualKeyCode: keyCode });
+    },
+    /** Full page to a PNG file, with the lazy photos loaded; `clip` ({ y, height }) keeps one band of it. */
+    async shot(file, clip) {
       const height = await evaluate(`Promise.all([...document.images].map((i) => { i.loading = 'eager'; return i.decode().catch(() => {}); })).then(() => new Promise((r) => setTimeout(() => r(Math.min(document.documentElement.scrollHeight, 9000)), 150)))`);
       const width = await evaluate('innerWidth');
-      const { data } = await s('Page.captureScreenshot', { captureBeyondViewport: true, clip: { x: 0, y: 0, width, height, scale: 1 } });
+      const { data } = await s('Page.captureScreenshot', { captureBeyondViewport: true, clip: { x: 0, y: 0, width, height, scale: 1, ...clip } });
       fs.writeFileSync(file, Buffer.from(data, 'base64'));
     },
     close() { ws.close(); child.kill(); },

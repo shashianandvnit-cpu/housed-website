@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { OUT, page, PROPERTY } from './design29-build.mjs';
+import { withoutApproved, approvedLines } from './no-flat.mjs';
 import { places } from '../src/data/site.js';
 import { offers, goodluckSharing } from '../src/data/offers.js';
 
@@ -45,10 +46,12 @@ const strings = (o) => (typeof o === 'string' ? [o] : o && typeof o === 'object'
 const plain = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const blocksOf = (f, s) => {
   if (f.endsWith('.json')) return strings(JSON.parse(s));
-  if (!f.endsWith('.html')) return s.split('\n');
+  // 19 Dec 2026: llms-full.txt may carry the approved Kharadi rows exactly; ₹17,500 there is a flat's rent, not Goodluck's.
+  if (!f.endsWith('.html')) return s.split('\n').filter((l) => !approvedLines('kharadi').has(l));
   const ld = [...s.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap((m) => strings(JSON.parse(m[1])));
   // All body text, cut at block ends. Spans stay with their block, so a row's own label ("Goodluck rooms") counts as naming the PG.
-  const body = s.replace(/^[\s\S]*?<body\b[^>]*>/, '').replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ');
+  // In the approved Viman Nagar table the column header names Goodluck, so its cells are not read one by one.
+  const body = withoutApproved(s, 'vimanNagar').replace(/^[\s\S]*?<body\b[^>]*>/, '').replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ');
   return [...ld, ...body.split(/<\/(?:p|li|dt|dd|caption|div|section|td|th|tr|h[1-6]|summary|a|button|label|option)>|<br\s*\/?>/).map(plain)];
 };
 
@@ -60,6 +63,9 @@ test('every sentence that states a Goodluck price names Goodluck, in any wording
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
   const found = walk(OUT).filter((f) => /\.(html|txt|json)$/.test(f)).flatMap((f) => blocksOf(f, fs.readFileSync(f, 'utf8')).flatMap(unnamed).map((s) => `${path.basename(f)}: ${s}`));
   assert.deepEqual(found, []);
+  assert.ok(blocksOf('x.html', page('girls-pg-in-viman-nagar').replace('₹2,750', '₹2,700')).flatMap(unnamed).length > 0, 'a table that differs by one value is read cell by cell');
+  const row = [...approvedLines('kharadi')].find((l) => l.startsWith('- Rent: Own room'));
+  assert.equal(blocksOf('llms-full.txt', row.replace(/Single AC .*/, 'Single AC ₹11,500')).flatMap(unnamed).length, 1, 'an altered row is still read');
 });
 
 test('the EON page says near the top, in one sentence, that Housed Infinity PG is 1.8 km from EON IT Park', () => {

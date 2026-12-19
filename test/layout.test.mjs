@@ -16,6 +16,9 @@ const skip = !chromePath() && 'no Chrome on this machine';
 const found = new Map(); // `${page} ${width} ${scheme}` -> measurements
 let server, chrome;
 
+// where the callback form and the first call and WhatsApp buttons sit, from the top of the page
+const CONTACT = `[...document.querySelectorAll('[data-callback], .page-h .cta-row a, .title .cta-row a')].filter((e) => e.getClientRects().length).map((e) => Math.round(e.getBoundingClientRect().top + scrollY))`;
+
 // Runs in the page.
 const measure = () => {
   const vis = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && !e.closest('dialog, .sr-only, [aria-hidden="true"]'); };
@@ -104,7 +107,23 @@ before(async () => {
     found.set(`${p} ${width} ${scheme}`, await chrome.evaluate(`(${measure})()`));
     if (shots) await chrome.shot(path.join(shots, `${p}-${width}-${scheme}.png`));
   }
-}, { timeout: 600000 });
+  if (shots) await tableShots(path.join(shots, 'table'));
+}, { timeout: 900000 });
+
+// The flat cost table as it looks on every page that has it (19 Dec 2026), for the report.
+const TABLE_PAGES = ['pg-in-kharadi', 'ac-pg-in-kharadi', 'pg-near-offices-kharadi', 'pg-near-eon-it-park', 'single-room-pg-in-kharadi', 'working-professionals-pg-kharadi', 'single-or-double-room-in-kharadi',
+  'girls-pg-in-viman-nagar', 'working-women-pg-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'pg-near-business-parks-viman-nagar', 'pg-guide-kharadi-viman-nagar'];
+async function tableShots(dir) {
+  fs.mkdirSync(dir, { recursive: true });
+  for (const p of TABLE_PAGES) for (const width of [390, 1280]) for (const scheme of ['light', 'dark']) {
+    await chrome.open(`${server.url}/${p}`, { width, height: 900, scheme });
+    const band = await chrome.evaluate(`(() => { const all = [...document.querySelectorAll('.flat')];
+      const next = all.at(-1).nextElementSibling, last = next?.getAttribute('aria-labelledby')?.startsWith('flat-method') ? next : all.at(-1);
+      const top = all[0].getBoundingClientRect().top + scrollY;
+      return { y: Math.floor(top), height: Math.ceil(last.getBoundingClientRect().bottom + scrollY - top) }; })()`);
+    await chrome.shot(path.join(dir, `${p}-${width}-${scheme}.png`), band);
+  }
+}
 after(() => { chrome?.close(); server?.close(); });
 
 const where = (get) => [...found].flatMap(([k, m]) => [get(m)].flat().filter(Boolean).map((v) => `${k}: ${v}`));
@@ -141,4 +160,23 @@ test('inline CSS is under 20 KB compressed on each page', { skip }, () => {
     const css = gzipSync([...fs.readFileSync(path.join(OUT, `${p}.html`), 'utf8').matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('')).length;
     assert.ok(css < 20 * 1024, `${p}: ${css} bytes`);
   }
+});
+// Shashi, 19 Dec 2026: the cost table must not push the callback form, WhatsApp or Call down on a 390 px screen. Figures are live (main d782ce4):
+// top of the page to the callback form. Change them only when the content above the form changes on purpose. On a phone the header buttons are
+// hidden and Call and WhatsApp sit in the fixed bottom bar. NOT covered: the button rows and the WhatsApp form further down the content move down
+// by the table's height, because the table is placed after the price cards. That is an open point for Shashi (report, 19 Dec 2026).
+const LIVE_390 = { 'pg-in-kharadi': [545], 'ac-pg-in-kharadi': [526], 'pg-near-offices-kharadi': [365], 'pg-near-eon-it-park': [389], 'single-room-pg-in-kharadi': [365], 'girls-pg-in-viman-nagar': [600] };
+const NO_FORM = ['working-professionals-pg-kharadi', 'single-or-double-room-in-kharadi', 'working-women-pg-viman-nagar', 'pg-near-symbiosis-viman-nagar', 'pg-near-business-parks-viman-nagar'];
+test('the callback form sits no lower than on live at 390 px, and Call and WhatsApp stay in the bottom bar', { skip }, async () => {
+  const now = {}, bar = [];
+  for (const p of [...Object.keys(LIVE_390), ...NO_FORM]) {
+    await chrome.open(`${server.url}/${p}`, { width: 390, height: 844 });
+    now[p] = await chrome.evaluate(CONTACT);
+    const inBar = await chrome.evaluate(`[...document.querySelectorAll('.cta-bar a')].filter((e) => { const r = e.getBoundingClientRect(); return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight; }).map((e) => e.getAttribute('href').split(':')[0])`);
+    if (!inBar.includes('tel') || !inBar.includes('https')) bar.push(`${p}: ${inBar}`);
+  }
+  const lower = Object.entries(LIVE_390).filter(([p, live]) => now[p].length !== live.length || now[p].some((y, i) => y > live[i]));
+  assert.deepEqual(lower.map(([p]) => p), [], JSON.stringify(now));
+  assert.deepEqual(NO_FORM.filter((p) => now[p].length), [], `a form or header button has appeared: ${JSON.stringify(now)}`);
+  assert.deepEqual(bar, []);
 });

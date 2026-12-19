@@ -3,6 +3,7 @@
 // "Last updated" date, FAQPage and BreadcrumbList JSON-LD built from what is shown, a WhatsApp and call CTA, no form.
 import Base from '../layouts/Base.astro';
 import FaqRow from '../components/FaqRow.astro';
+import FlatCompare from '../components/FlatCompare.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import StickyBar from '../components/StickyBar.astro';
 import { places, phone, ping, SITE } from '../data/site.js';
@@ -39,6 +40,8 @@ const breadcrumbSchema = { '@context': 'https://schema.org', '@type': 'Breadcrum
       </div>
       {choose.map((t) => <p>{t}</p>)}
     </section>
+
+    <FlatCompare full />
 
     <section class="prose" aria-labelledby="same" data-same>
       <h2 id="same">The same in every room</h2>

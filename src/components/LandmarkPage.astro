@@ -27,8 +27,14 @@ import { dTest, boldTerms } from '../data/d-test.js'; // D test: an entry here a
 import DTestBlock from './DTestBlock.astro';
 import Chips from './Chips.astro';
 import Booking from './Booking.astro';
+import FlatCompare from './FlatCompare.astro';
 import { gallery } from '../data/gallery.js';
 const { which } = Astro.props;
+// The flat cost table (19 Dec 2026) opens main on these pages; their price cards sit under the H1. Each page gets its own area's table.
+const FLAT = {
+  '/pg-near-offices-kharadi': 'kharadi', '/pg-near-eon-it-park': 'kharadi', '/single-room-pg-in-kharadi': 'kharadi', '/working-professionals-pg-kharadi': 'kharadi',
+  '/pg-near-symbiosis-viman-nagar': 'vimanNagar', '/pg-near-business-parks-viman-nagar': 'vimanNagar',
+};
 const l = landmarks[which] ?? localPages[which], place = places[l.key], o = offers[l.key];
 const ledeText = l.lede ?? lede[l.path]; // a landmark entry may carry its own opening line (AI-74 batch 2: Symbiosis)
 const dt = dTest[l.path]; // undefined on every page but the two test pages
@@ -66,6 +72,7 @@ const listed = l.firstScreen ? all : l.faqs; // one list on a first-screen page,
   </section>
   </div>
   <main id="main" tabindex="-1">
+    {FLAT[l.path] && <FlatCompare area={FLAT[l.path]} />}
     {!l.officeTable && <CommuteCard which={l.key} note={l.cardNote} heading={l.cardHeading} />}
     {l.officeTable && (
       <section class="prose" aria-labelledby="offices">

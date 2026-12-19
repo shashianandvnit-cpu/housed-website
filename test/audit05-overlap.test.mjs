@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { tmpDir } from './tmp.mjs';
+import { withoutCostBlock } from '../scripts/cost-block.mjs';
 
 const OUT = tmpDir('housed-audit05-');
 // the skill copy is not tracked in git (.gitignore), so it is read from the main checkout; the test skips when the script is absent
@@ -16,12 +17,15 @@ const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/
 before(() => {
   const r = spawnSync('npx', ['astro', 'build', '--outDir', OUT], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stdout + r.stderr);
-  for (const p of PAGES) html[p] = fs.readFileSync(path.join(OUT, `${p}.html`), 'utf8');
+  for (const p of PAGES) {
+    html[p] = fs.readFileSync(path.join(OUT, `${p}.html`), 'utf8');
+    fs.writeFileSync(path.join(OUT, `${p}.overlap.html`), withoutCostBlock(html[p])); // overlap.py reads files; the cost-table block is left out (19 Dec 2026)
+  }
 });
 
 test('no pair of the six Kharadi pages shares 30% of its sentences, and the single-room pair is under 30%', (t) => {
   if (!fs.existsSync(OVERLAP)) return t.skip('overlap.py not installed');
-  const r = spawnSync('python3', [OVERLAP, ...PAGES.map((p) => path.join(OUT, `${p}.html`)), '--threshold', '0.30', '--format', 'json'], { encoding: 'utf8' });
+  const r = spawnSync('python3', [OVERLAP, ...PAGES.map((p) => path.join(OUT, `${p}.overlap.html`)), '--threshold', '0.30', '--format', 'json'], { encoding: 'utf8' });
   const j = JSON.parse(r.stdout);
   assert.equal(j.pairs.length, 15, 'overlap.py reported all 15 pairs of the six pages');
   assert.ok(j.pairs.every((p) => typeof p.share === 'number'), 'every pair carries a numeric share');

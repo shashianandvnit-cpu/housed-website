@@ -1,14 +1,59 @@
 ---
-import { flatRents } from '../data/flat-rents.js';
+// A flat against a bed here (flat-rents.js), one area at a time. Two radio buttons switch the table with CSS alone. `full` shows both tables
+// with no switch; `method` (the guide) adds the area's "How we worked this out" section.
+import { flats } from '../data/flat-rents.js';
+import { offers } from '../data/offers.js';
+const { area = 'kharadi', full = false, method = false } = Astro.props;
+const a = flats[area];
+const inr = (v) => (typeof v === 'number' ? `₹${v.toLocaleString('en-IN')}` : v);
+const rent = (t) => `${t.from ? 'from ' : ''}${offers[a.property].priceCards.find((c) => c.l === t.card).v}`;
+const id = method ? a.guideId : 'compare'; // the guide carries both areas, so each needs its own anchor
+const Box = full ? 'div' : 'fieldset';
 ---
-{flatRents.length > 0 && (
-  <section class="prose" aria-labelledby="flat">
-    <h2 id="flat">PG or 1BHK flat in Kharadi: what does each cost?</h2>
-    <div class="cmp-wrap">
-      <table class="cmp">
-        <thead><tr><th scope="col">Cost</th><th scope="col">Housed Infinity PG</th><th scope="col">1BHK flat</th><th scope="col">Source</th></tr></thead>
-        <tbody>{flatRents.map((r) => <tr><th scope="row">{r.item}</th><td>{r.pg}</td><td>{r.flat}</td><td><a href={r.url}>{r.source}</a></td></tr>)}</tbody>
-      </table>
-    </div>
+<section class="prose flat" data-component="FlatCompare" aria-labelledby={id}>
+  <h2 id={id}>{a.heading}</h2>
+  <Box class="flat-sw">
+    {!full && <legend class="sr">Room type</legend>}
+    {!full && a.tables.map((t, i) => (
+      <>
+        <input class="sr" type="radio" name="flat-room" id={`flat-${t.id}`} checked={i === 0} />
+        <label for={`flat-${t.id}`}>{t.tab}</label>
+      </>
+    ))}
+    {a.tables.map((t) => (
+      <div class="cmp-wrap">
+        <table class="cmp" data-flat>
+          <caption>{`${t.tab}, per person a month`}</caption>
+          <thead><tr><th scope="col">Cost</th><th scope="col">{t.flatCol}</th><th scope="col">{t.homeCol}</th></tr></thead>
+          <tbody>{t.rows.map((r) => <tr><th scope="row">{r.item}</th><td>{inr(r.flat)}</td><td>{r.home ?? rent(t)}</td></tr>)}</tbody>
+          <tfoot><tr><th scope="row">Typical total</th><td>{inr(t.total)}</td><td>{rent(t)}, plus electricity</td></tr></tfoot>
+        </table>
+      </div>
+    ))}
+  </Box>
+  <p class="terms">{a.footnote} <a href={`${method ? '' : '/pg-guide-kharadi-viman-nagar'}#${a.methodId}`}>How we worked this out</a></p>
+</section>
+{method && (
+  <section class="prose" aria-labelledby={a.methodId}>
+    <h2 id={a.methodId}>How we worked this out</h2>
+    <ul>{a.method.map((m) => <li>{m}</li>)}</ul>
   </section>
 )}
+<style is:global>
+  .flat-sw{border:0;margin:0;padding:0;min-width:0}
+  .flat-sw label{display:inline-flex;align-items:center;min-height:44px;margin:0 8px 12px 0;padding:0 18px;border:1px solid var(--rule);border-radius:var(--r-btn);font-weight:700;cursor:pointer}
+  .flat-sw input:checked+label{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .flat-sw input:focus-visible+label{outline:3px solid var(--accent);outline-offset:2px}
+  /* first pill checked hides the second table, and the other way round */
+  .flat-sw>input:first-of-type:checked~.cmp-wrap:last-of-type,.flat-sw>input:last-of-type:checked~.cmp-wrap:first-of-type{display:none}
+  div.flat-sw>.cmp-wrap+.cmp-wrap{margin-top:var(--gx)}
+  .flat .cmp-wrap{overflow-x:auto}
+  /* High-contrast mode drops the fill, so the chosen pill gets a heavier edge. */
+  @media (forced-colors:active){.flat-sw input:checked+label{border-width:3px}}
+  .cmp[data-flat]{border-collapse:collapse;width:100%;max-width:46rem;font-size:var(--f-n);font-variant-numeric:tabular-nums}
+  .cmp[data-flat] caption{padding-bottom:8px;color:var(--muted);text-align:left}
+  .cmp[data-flat] th,.cmp[data-flat] td{padding:10px 8px 10px 0;border-bottom:1px solid var(--rule);color:var(--body-2);text-align:left;vertical-align:top;white-space:normal}
+  .cmp[data-flat] thead th{color:var(--text);font-weight:700}
+  .cmp[data-flat] tbody th{color:var(--muted);font-weight:600;white-space:normal}
+  .cmp[data-flat] tfoot th,.cmp[data-flat] tfoot td{color:var(--text);font-weight:700}
+</style>

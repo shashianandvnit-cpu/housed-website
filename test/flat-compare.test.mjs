@@ -189,7 +189,7 @@ test('PropertyPage.astro: the line under the first screen is on the two property
   for (const p of ['ac-pg-in-kharadi', 'pg-near-offices-kharadi', 'working-women-pg-viman-nagar', 'single-or-double-room-in-kharadi', 'pg-guide-kharadi-viman-nagar']) assert.doesNotMatch(page(p), /flat-line/, p);
   const source = fs.readFileSync('src/components/PropertyPage.astro', 'utf8') + fs.readFileSync('src/data/flat-rents.js', 'utf8').split('\n').filter((l) => l.includes('teaser')).join();
   assert.doesNotMatch(source, /₹\s?[\d,]{4,}|31,?200|22,?300/, 'no figure typed into the line');
-  const changed = page('pg-in-kharadi').replace('₹31,200 a month. Here', '₹31,000 a month. Here');
+  const changed = page('pg-in-kharadi').replace('₹31,200 a month with food', '₹31,000 a month with food');
   const { withoutApproved } = await import('./no-flat.mjs');
   assert.match(withoutApproved(changed, 'kharadi'), /₹31,000/, 'a changed line stays in front of the guards');
 });

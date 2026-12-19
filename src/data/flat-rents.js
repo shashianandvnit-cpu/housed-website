@@ -4,7 +4,7 @@ export const flats = {
   kharadi: {
     property: 'infinity',
     heading: 'What does a room in a Kharadi flat cost against a room here?',
-    teaser: (flat, here) => `A room in a Kharadi flat costs about ${flat} a month. Here it is ${here} plus electricity.`, // under the first screen of the property page
+    teaser: (flat, here) => `Living in a room in a Kharadi flat costs about ${flat} a month with food and bills. A single AC room here is ${here} plus electricity.`, // under the first screen of the property page
     guideId: 'compare',
     tables: [
       {
@@ -51,7 +51,7 @@ export const flats = {
   vimanNagar: {
     property: 'goodluck',
     heading: 'What does sharing a flat in Viman Nagar cost against a bed here?',
-    teaser: (flat, here) => `Sharing a flat in Viman Nagar costs about ${flat} a month each. Here it is ${here} plus electricity.`,
+    teaser: (flat, here) => `Sharing a flat in Viman Nagar costs about ${flat} a month each with food and bills. A double sharing bed here is ${here} plus electricity.`,
     guideId: 'compare-viman-nagar',
     tables: [
       {

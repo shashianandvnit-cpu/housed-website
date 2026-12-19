@@ -12,7 +12,7 @@ export const APPROVED = {
   kharadi: {
     method: 'flat-method',
     captions: ['Single room, per person a month', 'Double sharing, per person a month'],
-    line: `A room in a Kharadi flat costs about ₹31,200 a month. Here it is ${single} plus electricity.`,
+    line: `Living in a room in a Kharadi flat costs about ₹31,200 a month with food and bills. A single AC room here is ${single} plus electricity.`,
     footnote: 'Flat rent is the median of 35 Kharadi rooms listed in December 2026. Cook, groceries, maid, WiFi and electricity are estimates.',
     tables: [
       [['Cost', 'Own room in a shared flat', 'Housed Single AC'],
@@ -26,7 +26,7 @@ export const APPROVED = {
   vimanNagar: {
     method: 'flat-method-viman-nagar',
     captions: ['Double sharing, per person a month', 'Triple sharing, per person a month'],
-    line: `Sharing a flat in Viman Nagar costs about ₹22,300 a month each. Here it is from ${double} plus electricity.`,
+    line: `Sharing a flat in Viman Nagar costs about ₹22,300 a month each with food and bills. A double sharing bed here is from ${double} plus electricity.`,
     footnote: 'Flat rent is the median of 14 furnished Viman Nagar society flats listed in December 2026. Cook, groceries, maid, WiFi and electricity are estimates.',
     tables: [
       [['Cost', '2BHK flat shared by four', 'Goodluck Double sharing'],
